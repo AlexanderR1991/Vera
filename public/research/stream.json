@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-11-29T07:28:46+00:00",
+  "updated_at": "2026-11-29T20:31:59+00:00",
   "status": "automatic_discovery_not_fact_checked",
   "analysis": "metadata_only",
   "source": "Crossref + arXiv",
@@ -9,10 +9,10 @@
     "arXiv": 3
   },
   "source_queries_succeeded": 8,
-  "new_items": 0,
+  "new_items": 1,
   "agents_enabled": false,
   "errors": [
-    "Crossref/ki: HTTPError: HTTP Error 429: Too Many Requests",
+    "Crossref/bewusstsein: HTTPError: HTTP Error 429: Too Many Requests",
     "Crossref/kunst: HTTPError: HTTP Error 429: Too Many Requests"
   ],
   "items": [
@@ -70,6 +70,24 @@
       "peer_review": "not_verified",
       "version": "1",
       "related_doi": "",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "10.1103/vn2w-p188",
+      "topic": "ki",
+      "title": "Lean-Verified Discovery of Exact Nonadditive Quantum Codes with Artificial Intelligence Assistants",
+      "date": "2026-11-23",
+      "date_precision": "day",
+      "authors": [
+        "Xi He",
+        "Sirui Lu",
+        "Bei Zeng"
+      ],
+      "venue": "PRX Intelligence",
+      "url": "https://doi.org/10.1103/vn2w-p188",
+      "source": "Crossref bibliographic metadata",
       "status": "unreviewed",
       "source_examined": "metadata_only",
       "agent_notes": {}
@@ -1475,23 +1493,6 @@
       "peer_review": "not_verified",
       "version": "1",
       "related_doi": "10.24963/ijcai.2026/412",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.1186/s40359-026-05673-1",
-      "topic": "liebe",
-      "title": "Social determinants of perinatal mental health and well-being: a social network analysis",
-      "date": "2026-10-09",
-      "authors": [
-        "Florencia Canessa",
-        "Martín Miranda",
-        "Susanne Schweizer"
-      ],
-      "venue": "BMC Psychology",
-      "url": "https://doi.org/10.1186/s40359-026-05673-1",
-      "source": "Crossref bibliographic metadata",
       "status": "unreviewed",
       "source_examined": "metadata_only",
       "agent_notes": {}
