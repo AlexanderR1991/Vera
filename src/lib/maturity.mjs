@@ -54,6 +54,7 @@ export function maturityErrors(claim){
   if(consensus.status==="not_assessed"&&consensus.records.length>0)errors.push("unassessed consensus must not contain positions");
   if(consensus.status!=="not_assessed"&&consensus.records.length===0)errors.push("documented consensus/dissent needs traceable positions");
   const stances=new Set(consensus.records.map(r=>r?.stance));
+  if(stances.has("agree")&&stances.has("disagree")&&consensus.status!=="mixed")errors.push("agreement and dissent require mixed consensus status");
   if(consensus.status==="documented_agreement"&&!stances.has("agree"))errors.push("agreement needs an agreeing position");
   if(consensus.status==="documented_dissent"&&!stances.has("disagree"))errors.push("dissent needs a dissenting position");
   if(consensus.status==="mixed"&&!(stances.has("agree")&&stances.has("disagree")))errors.push("mixed consensus requires agreement and dissent");

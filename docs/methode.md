@@ -28,6 +28,8 @@ Die [Erkenntnisreife R0–R4](erkenntnisreife.md) ist eine zusätzliche, rückst
 
 **Aussageart, Begründungslage und Prüfstatus** beantworten verschiedene Fragen. Eine Hypothese ist vorläufig. Ein abgeschlossener Review beschreibt eine Tätigkeit und ihren Umfang. Wie belastbar der geprüfte Satz ist, hängt von den Gründen ab. Öffentlich sichtbar wird diese Trennung im [Aussagenregister](aussagenregister.md).
 
+**Nicht belegt, widerlegt und absichtlich getäuscht** sind verschiedene Befunde. Eine fehlende Herleitung oder zurückgezogene Quelle beweist nicht das Gegenteil einer Aussage. Auch eine nachgewiesene Falschaussage belegt für sich genommen keine Täuschungsabsicht; diese Zuschreibung braucht eine eigene, überprüfbare Begründung. Dieselbe Prüfung gilt für Veras oberste Regeln und für die Behauptung, Vera funktioniere. Dass eine Regel derzeit gilt, beantwortet noch nicht den Einwand gegen ihre Begründung oder Wirkung. Änderungen folgen weiterhin dem dokumentierten Redaktionsverfahren.
+
 ## Beleglage, Zustimmung und Entscheidung
 
 **Was ist belegt? Wer stimmt welcher Fassung zu? Was wird aus welchen Gründen entschieden?** Vera hält diese drei Fragen getrennt. Eine Abstimmung belegt keine Wirkung. Ein wissenschaftlich gestützter Befund begründet allein noch keine Verpflichtung. Eine Entscheidung kann trotz verbleibender Unsicherheit nötig sein; diese bleibt dann sichtbar.
@@ -57,6 +59,8 @@ Die Karten des Navigators sind redaktionelle Entwürfe. Auswahl und Bedingungspr
 ## English
 
 **META-01:** [We are not building a system to be right. We are building a system that must learn from its mistakes.](selbstkorrektur.md) This is a *contestable process rule*, not a guarantee of correct outcomes. An objection triggers careful review, not compulsory agreement.
+
+**Unsupported, refuted and deliberately deceptive** are different findings. A missing derivation or a withdrawn source does not prove the opposite of a claim. Even a demonstrated false statement does not by itself establish an intention to deceive; attributing that intention requires separate, checkable grounds. Apply the same scrutiny to Vera's highest-level rules and to the claim that Vera works. A rule's current authority does not answer an objection to its justification or effects. Changes still follow the documented editorial process.
 
 **Evidence, agreement and decisions.** Ask separately: what is supported, who agrees to which version, and what is decided for which reasons? Voting does not establish an effect; a scientific finding alone does not justify an obligation. Data must fit the question and be analysed transparently. One person can present a sound finding or communicate an already examined result. More agreement does not strengthen it; new observations or a demonstrated analysis error can change it. Scientific examination remains distinct from majority rule, while democratic participation and public criticism may uncover relevant information.
 
