@@ -1,6 +1,6 @@
 # META-01 · Das selbstkorrigierende Regelwerk / The self-correcting rule
 
-**Verfahrensentwurf 0.1 · 7. November 2026 · öffentlich anfechtbar / openly contestable**
+**Verfahrensentwurf 0.1.2 · 30. November 2026 · öffentlich anfechtbar / openly contestable**
 
 > **Wir bauen kein System, das recht behalten soll. Wir bauen ein System, das aus seinen Irrtümern lernen muss.**
 >
@@ -30,6 +30,21 @@ Dies ist die **leitende Auslegungsregel für die Arbeitsweise** von Vera – kei
 Eine veröffentlichte Antwort kann **beibehalten, eingegrenzt, korrigiert, zurückgezogen oder offen gelassen** werden. Im letzten Fall benennen wir, was fehlt. Ein Review ist kein Beweis. Eine hohe Reifestufe bleibt rückstufbar. Wir suchen Gemeinsamkeiten, aber erzwingen keine Einigkeit.
 
 Wer einer gemeinsamen Regel widersprechen möchte, kann im Projekt einen Einwand einreichen, ohne eine eigene Fassung von Vera zu pflegen. Im lokalen Modell lassen sich zwei Einwände zum selben Satz einzeln verfolgen, auch wenn nur einer zu einer Änderung führt. [Einwand einbringen](../CONTRIBUTING.md) · [Modell und Gegenprobe](entitaet.md#einwände-über-fassungen-verfolgen)
+
+### Erkenntnisse dürfen andocken
+
+**An Vera dürfen Erkenntnisse und Wahrheitsansprüche andocken. Sie bleiben mit ihren Gründen, ihrem Geltungsbereich und ihrem Prüfstand nachvollziehbar erhalten. Neue Gründe können sie stärken, einschränken, widerlegen oder anders einordnen. Das gilt auch für Veras eigene Aussagen und Grundannahmen.**
+
+**Aufnahme ist keine Bestätigung. Bloßes Nichtwiderlegtsein ist kein Wahrheitsbeleg.** Auch ein unfertiger Gedanke darf als offener Entwurf aufgenommen werden. Fehlende Belege oder Voraussetzungen bleiben sichtbar; wer eine Bestätigung beansprucht, muss passende Gründe vorlegen. Ein Gegenüber muss nicht erst das Gegenteil beweisen.
+
+- **Den jeweiligen Stand bewahren.** Wortlaut, Herkunft, Aussageart, Voraussetzungen, zeitlicher Bezug, Belege und Einwände gehören zur Fassung. Alter, Schweigen, Wiederholung und Zustimmung erhöhen ihren Prüfstand nicht. Eine gut begründete Aussage darf Bestand haben; neue Umstände oder veraltete Belege können eine erneute Prüfung nötig machen.
+- **Begründungsverlust und Widerlegung trennen.** Fällt eine Stütze weg, wird die Aussage erneut geprüft. Ohne verbleibende Gründe kann sie offen sein; daraus folgt noch nicht ihr Gegenteil. Ein Einwand ist zunächst ein Prüfauftrag. Unaufgelöste Gegenbefunde bleiben als Konflikt sichtbar. Erkenntnisreife, Begründungslage und redaktionelle Entscheidung bleiben getrennt.
+- **Umordnung begründen.** Eine Aussage kann in eine passendere Domäne, einen engeren Geltungsbereich oder andere Beziehungen eingeordnet werden. Ändert sich ihr Sinn oder Geltungsbereich, erhält sie eine verknüpfte neue Fassung. Frühere Einwände und Widerlegungen bleiben bei der betroffenen Fassung. Der Wechsel von einer Tatsachenbehauptung zu einer Metapher rehabilitiert die Tatsachenbehauptung nicht. Umordnung allein erhöht keine Erkenntnisreife.
+- **Folgerungen erneut prüfen.** Ändern sich Voraussetzungen oder Beziehungen, werden betroffene Anwendungen und Schlüsse überprüft. Eine unabhängige Begründung kann einen Schluss weiter tragen. Es werden weder alle Folgerungen automatisch verworfen noch alte Prüfvermerke ungeprüft auf eine neue Fassung übertragen. [Modell und Grenzen der Korrekturwelle](gehoer-und-korrekturwelle.md)
+
+**Gedachte Gegenprobe.** „Alle Räume dieses Gebäudes haben einen stufenlosen Zugang.“ Ein überprüfter Raum, der ausschließlich über Stufen erreichbar ist, widerlegt diese Allaussage. „Die Räume A und B haben einen stufenlosen Zugang“ kann eine eigene, enger gefasste Aussage sein, braucht aber eigene Belege. Fehlen diese, bleibt sie offen. Die ursprüngliche Widerlegung bleibt auffindbar. Wird dagegen nur ein alter Lageplan unzuverlässig, ist damit noch kein Raum als nicht stufenlos erreichbar erwiesen.
+
+Dies konkretisiert den bestehenden Regelkreis, die [Erkenntnisreife](erkenntnisreife.md) und ihr menschlich verantwortetes Änderungsverfahren. Es beschreibt eine Anforderung, keinen bereits vollständigen automatischen Aufnahmedienst. Nachvollziehbarkeit folgt den Grenzen von [ERHALT-01](erhalt-01.md#3-mensch-vor-projekt--humans-before-preservation); sie verlangt keine öffentliche Bewahrung privater oder schädlicher Inhalte.
 
 ### Was wir bei einem −1 tun
 
@@ -104,6 +119,21 @@ Maschinenlesbare, unverbindliche Darstellung: [self-correction.v1.json](../publi
 **Frame → Classify → Challenge → Examine → Decide → Record → Repeat.** Outcomes may be *retain, narrow, correct, withdraw or leave open*. Genuine disagreement can remain unresolved. A newly discovered objection can reopen even a highly reviewed claim.
 
 You can challenge a shared rule without maintaining your own version of Vera. The local model tracks two objections to one statement separately, even when only one leads to a revision. [How to contribute](../CONTRIBUTING.md) · [Model and countertest](entitaet.md#tracking-objections-across-revisions)
+
+### Knowledge claims may find a place
+
+**Vera welcomes findings and claims to truth. Their reasons, scope and review status remain traceable. New reasons may strengthen, narrow, refute or reclassify them. This applies to Vera's own claims and assumptions as well.**
+
+**Admission is not confirmation. Lack of refutation alone is not evidence of truth.** An unfinished idea may enter as an open draft. Missing evidence or premises stay visible; anyone seeking confirmation must provide suitable reasons. Others do not first have to prove the opposite.
+
+- **Preserve the recorded state.** Wording, provenance, claim type, premises, time context, evidence and objections belong to the version. Age, silence, repetition and agreement do not raise its review status. A well-supported claim may stand; changed circumstances or outdated evidence can warrant renewed examination.
+- **Separate loss of support from refutation.** Reassess a claim when support is withdrawn. Without remaining reasons it may be open; its opposite does not follow. An objection initially calls for examination. Unresolved counterevidence remains visible as a conflict. Evidence maturity, evidential support and editorial decisions remain separate.
+- **Give reasons for reclassification.** A claim may belong in another domain, a narrower scope or different relationships. Changed meaning or scope requires a linked new version. Earlier objections and refutations remain attached to the version they concern. Recasting a factual claim as a metaphor does not rehabilitate the factual claim. Reclassification alone never raises evidence maturity.
+- **Recheck consequences.** Changes to premises or relationships require reassessing affected applications and conclusions. An independent justification may still support a conclusion. Neither discard every consequence automatically nor carry old review records over to a new version without examination. [Correction-wave model and limits](gehoer-und-korrekturwelle.md#english)
+
+**Hypothetical countercheck.** “Every room in this building has step-free access.” A verified room that can only be reached by using steps refutes that universal claim. “Rooms A and B have step-free access” may be a separate, narrower claim, but needs its own evidence. Without it, the narrower claim stays open. The original refutation remains traceable. Conversely, an outdated floor plan becoming unreliable does not by itself establish that any room lacks step-free access.
+
+This clarifies the existing correction loop, [evidence maturity](erkenntnisreife.md) and human-led revision process. It specifies a requirement, not an already complete automated intake service. Traceability follows [ERHALT-01's limits](erhalt-01.md#3-mensch-vor-projekt--humans-before-preservation); it does not require public retention of private or harmful material.
 
 #### What we do when we find a −1
 
