@@ -1,4 +1,4 @@
-import {copy} from '../lib/symbol-math-copy.mjs';
+import {copy, patternLabel} from '../lib/symbol-math-copy.mjs';
 import {binaryWord, flipLine, hammingDistance, binomialUpperTail, createWorksheet, worksheetKeys} from '../lib/symbol-math.mjs';
 
 export function initSymbolMathLab() {
@@ -10,10 +10,11 @@ export function initSymbolMathLab() {
   const find = selector => root.querySelector(selector);
   const all = selector => [...root.querySelectorAll(selector)];
   const number = value => value.toLocaleString(lang, {maximumSignificantDigits: 6});
-  const probability = logP => {
+  const probability = (logP, strictlyBelowOne = false) => {
     if (logP < Math.log(1e-300)) return '< 1e-300';
     const p = Math.exp(logP);
-    return p > 0 && p < .0001 ? p.toExponential(4) : number(p);
+    const label = p > 0 && p < .0001 ? p.toExponential(4) : number(p);
+    return strictlyBelowOne && label === '1' ? '≈ 1' : label;
   };
 
   const form = find('[data-worksheet]');
@@ -21,16 +22,27 @@ export function initSymbolMathLab() {
   const worksheetStatus = find('[data-worksheet-status]');
   let sheet = null;
   let renderedSheet = '';
+  const missingFields = new Set();
   function invalidateWorksheet() {
+    for (const field of missingFields) {
+      if (field.value.trim()) {
+        field.removeAttribute('aria-invalid');
+        missingFields.delete(field);
+      }
+    }
     sheet = null;
     renderedSheet = '';
     worksheetResult.hidden = true;
     worksheetStatus.textContent = t.changed;
   }
-  form.addEventListener('input', invalidateWorksheet);
-  form.addEventListener('change', invalidateWorksheet);
+  const templateSelect = find('[data-template]');
+  function onWorksheetEdit(event) {
+    if (event.target !== templateSelect) invalidateWorksheet();
+  }
+  form.addEventListener('input', onWorksheetEdit);
+  form.addEventListener('change', onWorksheetEdit);
   find('[data-load-template]').addEventListener('click', () => {
-    const example = t.templates[Number(find('[data-template]').value)];
+    const example = t.templates[Number(templateSelect.value)];
     if (!example) return;
     for (const key of ['claimType', ...worksheetKeys]) form.elements.namedItem(key).value = example[key];
     invalidateWorksheet();
@@ -48,8 +60,22 @@ export function initSymbolMathLab() {
       find('[data-worksheet-preview]').textContent = renderedSheet;
       worksheetResult.hidden = false;
       worksheetStatus.textContent = t.ready;
-    } catch {
+    } catch (error) {
       sheet = null;
+      if (error instanceof RangeError && error.message === 'fields') {
+        const missing = t.fields.filter(([key]) => !form.elements.namedItem(key).value.trim());
+        for (const [key] of missing) {
+          const field = form.elements.namedItem(key);
+          field.setAttribute('aria-invalid', 'true');
+          missingFields.add(field);
+        }
+        if (missing.length) {
+          const [key, label] = missing[0];
+          worksheetStatus.textContent = t.missingField + label;
+          form.elements.namedItem(key).focus();
+          return;
+        }
+      }
       worksheetStatus.textContent = t.invalid;
       form.reportValidity();
     }
@@ -91,8 +117,7 @@ export function initSymbolMathLab() {
       button.classList.toggle('is-reference', pinned);
       button.classList.toggle('is-neighbour', neighbour);
       button.setAttribute('aria-pressed', String(selected));
-      const labels = [`ID ${value}: ${binaryWord(value)}`, selected ? t.current : '', pinned ? t.reference : '', neighbour ? t.neighbour : ''].filter(Boolean);
-      button.setAttribute('aria-label', labels.join('; '));
+      button.setAttribute('aria-label', patternLabel(value, current, reference, t));
       button.querySelector('[data-marker]').textContent = [selected ? t.currentShort : '', pinned ? t.referenceShort : '', neighbour ? '•' : ''].filter(Boolean).join(' ');
     });
   }
@@ -103,6 +128,12 @@ export function initSymbolMathLab() {
   find('[data-reset-binary]').addEventListener('click', () => {current = 42; reference = 0; renderBinary();});
 
   const statForm = find('[data-statistics]');
+  const baseline = statForm.elements.namedItem('p0');
+  function validateBaseline() {
+    const value = baseline.valueAsNumber;
+    baseline.setCustomValidity(value === 0 || value === 1 ? t.baselineRange : '');
+  }
+  baseline.addEventListener('input', validateBaseline);
   const statResult = find('[data-stat-result]');
   const statStatus = find('[data-stats-status]');
   statForm.addEventListener('input', () => {
@@ -116,14 +147,17 @@ export function initSymbolMathLab() {
     event.preventDefault();
     statResult.hidden = true;
     try {
+      validateBaseline();
       if (!statForm.checkValidity()) throw new RangeError('input');
       const values = ['n','k','p0','m'].map(key => statForm.elements.namedItem(key).valueAsNumber);
       const result = binomialUpperTail(...values);
       find('[data-expected]').textContent = number(result.expected);
       find('[data-observed]').textContent = `${number(result.observed * 100)} %`;
       find('[data-delta]').textContent = `${result.difference > 0 ? '+' : ''}${number(result.difference * 100)} ${t.points}`;
-      find('[data-tail]').textContent = probability(result.logTail);
-      find('[data-adjusted]').textContent = probability(result.logAdjusted);
+      // For k > 0 the raw tail excludes zero hits, even if logTail rounded to zero.
+      const raw = probability(result.logTail, result.k > 0);
+      find('[data-tail]').textContent = raw;
+      find('[data-adjusted]').textContent = result.comparisons === 1 ? raw : probability(result.logAdjusted);
       statResult.hidden = false;
       statStatus.textContent = '';
     } catch {

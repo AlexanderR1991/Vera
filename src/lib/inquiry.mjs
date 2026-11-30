@@ -34,11 +34,21 @@ export function createInquiry(values = {}, lang = "de") {
   return note;
 }
 
+export class NewerInquiryVersionError extends Error {
+  constructor(version) {
+    super("Unsupported inquiry format: " + version);
+    this.version = version;
+  }
+}
+
 export function parseInquiry(raw) {
   if (typeof raw !== "string" || raw.length > maxInquiryFileSize) throw new Error("Invalid or oversized file");
   // Bound decoded JSON by its UTF-8 size; field limits remain UTF-16 code units.
   if (new Blob([raw]).size > maxInquiryFileSize) throw new Error("Invalid or oversized file");
   const data = JSON.parse(raw);
+  if (data?.kind === "inquiry_note" && Number.isSafeInteger(data.schema_version) && data.schema_version > inquirySchema) {
+    throw new NewerInquiryVersionError(data.schema_version);
+  }
   if (!data || Array.isArray(data) || ![1, 2, inquirySchema].includes(data.schema_version) || data.kind !== "inquiry_note") throw new Error("Unsupported inquiry format");
   if (!["de", "en"].includes(data.lang)) throw new Error("Unsupported language");
   if (!inquiryTypes.includes(data.type)) throw new Error("Unknown claim type");
@@ -91,7 +101,11 @@ export function inquiryMarkdown(note) {
   const header = en ? `# ${project.english_name} · Inquiry worksheet` : `# ${project.name} · Prüfblatt`;
   const status = en ? "Unreviewed personal draft. Completeness does not establish truth, expert review or agreement." : "Ungeprüfter eigener Entwurf. Vollständigkeit belegt weder Wahrheit noch Fachprüfung oder Zustimmung.";
   const type = typeLabels[clean.lang][inquiryTypes.indexOf(clean.type)];
-  const sections = inquiryFields.map(key => `## ${labels[clean.lang][key]}\n\n${clean[key] || (en ? "[Open]" : "[Offen]")}`);
+  const sections = inquiryFields.map(key => {
+    const heading = `## ${labels[clean.lang][key]}`;
+    if (!clean[key]) return `${heading} — ${en ? "No entry" : "Keine Eingabe"}`;
+    return `${heading}\n\n${clean[key]}`;
+  });
   if (clean.direction) {
     const copy = directionCopy[clean.lang];
     const checks = directionChecks.map(key => `- ${copy.questions[key]} ${copy.states[clean.direction[key]]}`);

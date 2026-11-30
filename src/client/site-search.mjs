@@ -75,7 +75,14 @@ if (header) {
     try {
       const entries = await index();
       if (query !== input.value.trim()) return;
-      const matches = searchEntries(entries, query, 6);
+      const matches = [];
+      const seen = new Set();
+      for (const hit of searchEntries(entries, query, entries.length, header.dataset.lang)) {
+        if (seen.has(hit.href)) continue;
+        seen.add(hit.href);
+        matches.push(hit);
+        if (matches.length === 6) break;
+      }
       list.replaceChildren(...matches.map(hit => result(hit, true)));
       status.textContent = matches.length
         ? t("Passende Einträge", "Matching entries")
@@ -85,10 +92,16 @@ if (header) {
         : t("Suche vorübergehend nicht verfügbar.", "Search temporarily unavailable.");
     }
   }
+  let returningFocus = false;
   input.addEventListener("input", suggest);
-  input.addEventListener("focus", () => {if (input.value.trim().length > 1) void suggest();});
+  input.addEventListener("focus", () => {if (!returningFocus && input.value.trim().length > 1) void suggest();});
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && !panel.hidden) {hide();input.focus();}
+    if (event.key === "Escape" && !panel.hidden) {
+      hide();
+      // Returning focus dismisses suggestions; it is not another search request.
+      returningFocus = true;
+      try { input.focus(); } finally { returningFocus = false; }
+    }
     if (event.key === "ArrowDown" && document.activeElement === input && !panel.hidden) {
       const first = list.querySelector("a");
       if (first) {event.preventDefault();first.focus();}
@@ -110,7 +123,7 @@ if (header) {
     } else {
       pageStatus.textContent = t("Suche läuft…","Searching…");
       void index().then(entries => {
-        const matches = searchEntries(entries, query, 60);
+        const matches = searchEntries(entries, query, 60, header.dataset.lang);
         pageResults.replaceChildren(...matches.map(hit => result(hit, false)));
         pageStatus.textContent = matches.length
           ? (matches.length === 60

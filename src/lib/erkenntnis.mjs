@@ -33,5 +33,21 @@ export function assessErkenntnis(observations) {
   }
 
   const status = possible.length === 0 ? "conflict" : possible.length === 1 ? "resolved" : "open";
-  return { status, possible: possible.map(state => state.id), comparison, next };
+  const report = { status, possible: possible.map(state => state.id), comparison, next };
+  if (status === "conflict") {
+    // In this release chain, a completed stage requires every earlier stage.
+    let earliestNo = tests.length;
+    let latestYes = -1;
+    for (const { index, value } of evidence) {
+      if (value) latestYes = Math.max(latestYes, index);
+      else earliestNo = Math.min(earliestNo, index);
+    }
+    if (earliestNo <= latestYes) {
+      report.conflictPair = [
+        { test: tests[earliestNo], value: false },
+        { test: tests[latestYes], value: true }
+      ];
+    }
+  }
+  return report;
 }

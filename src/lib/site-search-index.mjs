@@ -94,6 +94,7 @@ export function extractMainText(html) {
         const number = key[1].toLowerCase() === "x" ? parseInt(key.slice(2), 16) : Number(key.slice(1));
         return number > 0 && number <= 0x10ffff ? String.fromCodePoint(number) : " ";
       }
+      if (/^[AaOoUu]uml$/.test(key)) return (key[0] + "\u0308").normalize("NFC");
       return entities[key.toLowerCase()] ?? " ";
     })
     .replace(/\s+/g, " ").trim().slice(0, 35000);

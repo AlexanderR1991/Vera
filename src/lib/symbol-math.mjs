@@ -23,7 +23,13 @@ export function binomialUpperTail(n, k, p0, comparisons = 1) {
   if (!Number.isFinite(p0) || p0 <= 0 || p0 >= 1) throw new RangeError('p0');
   if (!Number.isInteger(comparisons) || comparisons < 1 || comparisons > 1000000) throw new RangeError('m');
   let logTail = 0;
-  if (k > 0) {
+  let oneHitTail;
+  if (k === 1) {
+    const logNoHits = n * Math.log1p(-p0);
+    oneHitTail = n === 1 ? p0 : -Math.expm1(logNoHits);
+    // When the tail rounds to one, the log can still retain the missing probability.
+    logTail = logNoHits < -Math.LN2 ? Math.log1p(-Math.exp(logNoHits)) : Math.log(oneHitTail);
+  } else if (k > 1) {
     let logChoose = 0;
     for (let i = 1; i <= Math.min(k, n - k); i++) logChoose += Math.log(n - i + 1) - Math.log(i);
     let term = logChoose + k * Math.log(p0) + (n - k) * Math.log1p(-p0);
@@ -41,7 +47,8 @@ export function binomialUpperTail(n, k, p0, comparisons = 1) {
   const logAdjusted = Math.min(0, logTail + Math.log(comparisons));
   return {n, k, p0, comparisons, expected: n * p0, observed: k / n,
     difference: k / n - p0, logTail, logAdjusted,
-    tail: Math.exp(logTail), adjusted: Math.exp(logAdjusted)};
+    tail: oneHitTail ?? Math.exp(logTail),
+    adjusted: k === 1 ? Math.min(1, comparisons * oneHitTail) : Math.exp(logAdjusted)};
 }
 
 export const worksheetKeys = ['symbol', 'meaning', 'variables', 'rule', 'prediction', 'alternative', 'test', 'revision', 'source'];

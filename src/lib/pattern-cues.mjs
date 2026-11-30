@@ -1,7 +1,10 @@
 // Two independent phrases can suggest an editorial card. They do not establish
 // that the premises hold, that the author agrees, or that the phrases are causal.
 function phrase(expression) {
-  const words = expression.source.replaceAll(" ", "\\s+");
+  // Match literal umlauts in either spelling so exec returns the original cue.
+  const words = expression.source
+    .replace(/[äöü]/gu, vowel => `(?:${vowel}|${vowel.normalize("NFD")})`)
+    .replaceAll(" ", "\\s+");
   const wordChar = "[\\p{L}\\p{M}\\p{N}_]";
   return new RegExp(`(?<!${wordChar})(?:${words})(?!${wordChar})`, "iu");
 }
@@ -55,7 +58,15 @@ const rules = {
 
 export function detectPatternCues(query, lang = "de") {
   if (typeof query !== "string") return [];
-  const paragraphs = query.slice(0, 6000).split(/\n\s*\n/u);
+  let end = Math.min(query.length, 6000);
+  // Keep original code-point boundaries when the UTF-16 budget splits a pair.
+  if (end < query.length && /[\uD800-\uDBFF]/u.test(query[end - 1]) && /[\uDC00-\uDFFF]/u.test(query[end])) end--;
+  let bounded = query.slice(0, end);
+  if (end < query.length && /[\p{L}\p{M}\p{N}_]/u.test(String.fromCodePoint(query.codePointAt(end)))) {
+    // A cut word cannot acquire a new right boundary just because input ends.
+    bounded = bounded.replace(/[\p{L}\p{M}\p{N}_]+$/u, "");
+  }
+  const paragraphs = bounded.split(/\n\s*\n/u);
   const matches = [];
   for (const [id, pair] of Object.entries(rules[lang === "en" ? "en" : "de"])) {
     for (const paragraph of paragraphs) {

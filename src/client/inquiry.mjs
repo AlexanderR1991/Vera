@@ -1,4 +1,4 @@
-import {createInquiry, parseInquiry, inquiryFields, inquiryMarkdown, maxInquiryFileSize, nextInquiryQuestion} from "../lib/inquiry.mjs";
+import {createInquiry, parseInquiry, inquirySchema, NewerInquiryVersionError, inquiryFields, inquiryMarkdown, maxInquiryFileSize, nextInquiryQuestion} from "../lib/inquiry.mjs";
 import {assessDirection, directionChecks, directionCopy} from "../lib/inquiry-direction.mjs";
 
 const root = document.querySelector("[data-inquiry-workbench]");
@@ -25,7 +25,8 @@ if (root) {
       if (hadChecks) report(t("Der nächste Schritt hat sich geändert. Prüfe ihn erneut.", "The next step changed. Review it again."));
     }
     const direction = Object.fromEntries(directionInputs.map(([key, input]) => [key, input.value]));
-    const note = createInquiry({...Object.fromEntries(new FormData(form)), direction}, lang);
+    const values = Object.fromEntries(inquiryFields.map(key => [key, form.elements.namedItem(key).value]));
+    const note = createInquiry({...values, type: form.elements.namedItem("type").value, direction}, lang);
     const message = action ? directionCopy[lang].results[assessDirection(note.direction)] :
       t("Trage zuerst oben einen nächsten Schritt ein.", "Enter a next step above first.");
     directionInputs.forEach(([, input]) => { input.disabled = !action; });
@@ -86,6 +87,16 @@ if (root) {
     try { localStorage.setItem(storeKey, JSON.stringify(update())); report(t("Entwurf in diesem Browser gespeichert. Du kannst ihn löschen oder als Datei exportieren.", "Draft saved in this browser. You can delete it or export a file.")); }
     catch { report(t("Speichern im Browser ist nicht möglich. Nutze den Dateiexport.", "Browser storage is unavailable. Use the file export.")); }
   });
+  function reportOpenError(error, fallback) {
+    if (error instanceof NewerInquiryVersionError) {
+      report(t(
+        `Das Prüfblatt gibt Formatversion ${error.version} an. Diese Werkstatt liest bis Version ${inquirySchema}. Behalte das Original für eine Werkstatt, die Version ${error.version} unterstützt.`,
+        `The worksheet declares format version ${error.version}. This workshop reads up to version ${inquirySchema}. Keep the original for a workshop that supports version ${error.version}.`
+      ));
+    } else {
+      report(fallback);
+    }
+  }
   let importRevision = 0;
   root.querySelector("[data-local-load]").addEventListener("click", () => {
     try {
@@ -96,7 +107,7 @@ if (root) {
       root.querySelector("[data-import]").value = "";
       write(note);
       report(t("Gespeicherten Entwurf geöffnet.", "Saved draft opened."));
-    } catch { report(t("Dieser Entwurf konnte nicht geöffnet werden. Versuche einen JSON-Import.", "This draft could not be opened. Try importing a JSON file.")); }
+    } catch (error) { reportOpenError(error, t("Dieser Entwurf konnte nicht geöffnet werden. Versuche einen JSON-Import.", "This draft could not be opened. Try importing a JSON file.")); }
   });
   root.querySelector("[data-local-clear]").addEventListener("click", () => {
     try {
@@ -124,9 +135,9 @@ if (root) {
       const note = parseInquiry(raw);
       write(note);
       report(t("Prüfblatt importiert. Eigene Prüfung und öffentliche Einreichung bleiben getrennte Schritte.", "Worksheet imported. Your review and public submission remain separate steps."));
-    } catch {
+    } catch (error) {
       if (revision !== importRevision) return;
-      report(t("Import nicht möglich: Verwende einen Vera-JSON-Export in UTF-8 bis 1 MiB. Dein bisheriger Entwurf bleibt erhalten.", "Use a worksheet exported as JSON in UTF-8, up to 1 MiB. Your existing draft is preserved."));
+      reportOpenError(error, t("Import nicht möglich: Verwende einen Vera-JSON-Export in UTF-8 bis 1 MiB. Dein bisheriger Entwurf bleibt erhalten.", "Use a worksheet exported as JSON in UTF-8, up to 1 MiB. Your existing draft is preserved."));
     }
     event.target.value = "";
   });

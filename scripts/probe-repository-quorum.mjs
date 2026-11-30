@@ -11,6 +11,9 @@ if (!["de", "en"].includes(language) || process.argv.length > 3) {
   const label = value => value ? (en ? "yes" : "ja") : (en ? "no" : "nein");
   console.log(en ? "Local quorum countercheck — threshold analysis only" : "Lokale Quorumsgegenprobe — ausschließlich Schwellenanalyse");
   console.log(protocol.quorum_model.limitations[language]);
+  console.log(en
+    ? "Both groups are drawn from the same set of eligible participants. If D is replaced by E in the 4/1/3 example, {A,B,D} and {A,C,E} share only A, who could be the one faulty participant."
+    : "Für beide Gruppen gilt derselbe Kreis von Berechtigten. Ersetzt E im Beispiel 4/1/3 das Mitglied D, haben {A,B,D} und {A,C,E} nur A gemeinsam. A könnte die einzige Ausnahme im Modell sein.");
   for (const example of protocol.quorum_model.examples) {
     const result = analyzeRepositoryQuorum(example);
     console.log(`\nn=${result.n}, f=${result.f}, q=${result.q}`);

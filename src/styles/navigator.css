@@ -19,6 +19,8 @@
 .navigator button:not(.button){border:1px solid #81755e;color:var(--gold-bright);background:transparent;min-height:44px;padding:.7rem 1rem;text-align:left;font-size:.9rem}
 .navigator button:not(.button):hover{background:#c2a67e10}
 .navigator .navigator-text-button{border-color:transparent;padding-left:0;text-decoration:underline;text-underline-offset:.23em}
+.navigator-search-actions [data-nav-all]:disabled,
+.navigator-search-actions [data-nav-all]:enabled + .navigator-catalogue-link{display:none}
 .navigator-search-actions,.navigator-export-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.5rem;margin-top:1.1rem}
 .navigator-note{font-size:.85rem;line-height:1.7;color:#b5b6aa;max-width:850px}
 [data-nav-case-wording]{overflow-wrap:anywhere}

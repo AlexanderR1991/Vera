@@ -1,11 +1,15 @@
 // Deterministic lexical ranking. Matches indicate word overlap, not semantic
 // agreement, truth, quality of evidence or human endorsement.
-const stop = new Set(("der die das den dem des ein eine einer einem eines einen und oder aber " +
+const wordSet = words => new Set(words.split(/\s+/).map(normalizeSearch));
+const germanStop = wordSet("der die das den dem des ein eine einer einem eines einen und oder aber " +
   "mit für auf im in am von vom zu zum zur bei als so ist sind war werden wird " +
   "ich du wir ihr sie er es was wie wer wo wenn warum welche welcher welches " +
-  "kann können sollte soll muss man mir mich uns sich meine meine dein ihre " +
-  "the a an and or but with for to of in on at by is are was were it its " +
-  "i you he she we they what why where which who when how should would could").split(/\s+/).map(normalizeSearch));
+  "kann können sollte soll muss man mir mich uns sich meine dein ihre");
+const englishStop = wordSet("the a an and or but with for to of in on at by is are was were it its " +
+  "i you he she we they what why where which who when how should would could");
+// Keep the bilingual filter for callers without an index language.
+const bilingualStop = new Set([...germanStop, ...englishStop]);
+const stopByLanguage = new Map([["de", germanStop], ["en", englishStop]]);
 
 export function normalizeSearch(value) {
   return String(value ?? "").toLowerCase().normalize("NFC")
@@ -23,12 +27,22 @@ export function prepareSearchEntries(entries) {
   }));
 }
 
-export function searchEntries(entries, query, limit=8) {
-  const phrase = normalizeSearch(String(query ?? "").slice(0, 120));
+export function searchEntries(entries, query, limit=8, language) {
+  const stop = stopByLanguage.get(language) ?? bilingualStop;
+  const input = String(query ?? "").slice(0, 120).trim();
+  const phrase = normalizeSearch(input);
+  // Preserve both parts of a standalone editorial ID, including one-letter prefixes.
+  const identifier = /^[a-z]+-[0-9]{3}$/i.test(input)
+    ? new RegExp(`(?:^|[^\\p{L}\\p{M}\\p{N}_-])${input}(?![\\p{L}\\p{M}\\p{N}_-])`, "iu")
+    : null;
   if (phrase.length < 2) return [];
-  const tokens = [...new Set(phrase.split(" ").filter(token => token.length >= 2 && !stop.has(token)))].slice(0, 12);
+  const tokens = [...new Set(phrase.split(" ").filter(token => token.length >= 2 && !stop.has(token)))];
   if (!tokens.length) return [];
+  const targetId = identifier ? input.toLowerCase() : "";
   return entries.map((entry, index) => {
+    if (identifier && ![entry.title, entry.description, entry.search].some(field => identifier.test(field ?? ""))) {
+      return null;
+    }
     const title = entry._title ?? normalizeSearch(entry.title);
     const desc = entry._description ?? normalizeSearch(entry.description);
     const content = entry._search ?? normalizeSearch(entry.search);
@@ -43,8 +57,15 @@ export function searchEntries(entries, query, limit=8) {
     else if (title.startsWith(phrase)) score += 30;
     else if (title.includes(phrase)) score += 14;
     if (entry.type === "page") score += 2;
-    return {entry, index, score};
+    // These fragment formats are assigned by buildSiteSearchIndex to the owning entries.
+    let target = false;
+    if (targetId && typeof entry.href === "string") {
+      const href = entry.href.toLowerCase();
+      if (entry.type === "question") target = href.endsWith("#frage-" + targetId);
+      else if (entry.type === "claim" || entry.type === "universal") target = href.endsWith("#" + targetId);
+    }
+    return {entry, index, score, target};
   }).filter(Boolean)
-    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .sort((a, b) => Number(b.target) - Number(a.target) || b.score - a.score || a.index - b.index)
     .slice(0, Math.max(0, limit)).map(hit => hit.entry);
 }

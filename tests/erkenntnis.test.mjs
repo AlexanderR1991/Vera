@@ -27,12 +27,24 @@ test("conflict preserves opposing observations and reversal restores possibiliti
 test("all 64 observation sets agree with the truth table and each chosen test guarantees progress", () => {
   const table = ["000", "100", "110", "111"];
   const literals = tests.flatMap(name => [observation(name, false), observation(name, true)]);
+  const matches = (row, { test, value }) => (row[tests.indexOf(test)] === "1") === value;
   for (let mask = 0; mask < 2 ** literals.length; mask++) {
     const input = literals.filter((_, index) => mask & (1 << index));
-    const expected = table.filter(row => input.every(({ test, value }) => Number(row[tests.indexOf(test)]) === Number(value)));
+    const expected = table.filter(row => input.every(member => matches(row, member)));
     const report = assessErkenntnis(input);
     assert.equal(report.possible.length, expected.length);
     assert.equal(report.status, expected.length === 0 ? "conflict" : expected.length === 1 ? "resolved" : "open");
+    if (expected.length === 0) {
+      const pair = report.conflictPair;
+      assert.equal(pair.length, 2);
+      for (const member of pair) {
+        assert.ok(input.some(({ test, value }) => test === member.test && value === member.value));
+        assert.ok(table.some(row => matches(row, member)));
+      }
+      assert.ok(table.every(row => pair.some(member => !matches(row, member))));
+    } else {
+      assert.equal(report.conflictPair, undefined);
+    }
     if (expected.length <= 1) {
       assert.equal(report.next, null);
       continue;
@@ -52,8 +64,11 @@ test("terminal entry returns a report, a conflict or an input error", () => {
   const result = run("publication=no");
   assert.equal(result.status, 0);
   assert.equal(JSON.parse(result.stdout).next.test, "build");
-  const conflict = run("publication=no", "live=yes");
+  const conflict = run("build=no", "publication=yes", "live=no");
   assert.equal(conflict.status, 1);
-  assert.equal(JSON.parse(conflict.stdout).status, "conflict");
+  const report = JSON.parse(conflict.stdout);
+  assert.equal(report.status, "conflict");
+  assert.deepEqual(report.conflictPair, [observation("build", false), observation("publication", true)]);
+  assert.equal(report.observations.length, 3);
   assert.equal(run("build=unknown").status, 2);
 });

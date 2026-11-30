@@ -24,21 +24,24 @@ const states = {
 };
 const copy = {
   labels,
+  testNames,
   yes: t("Ja", "Yes"),
   no: t("Nein", "No"),
   next: t("Veras nächster Test · {test}", "Vera’s next test · {test}"),
+  unanswered: t("Fragen ohne Eingabe", "Questions without an answer"),
   reason: t(
     "Verbleibende Zustände je Antwort · Ja {yes} · Nein {no}.",
     "Remaining states by answer · Yes {yes} · No {no}."
   ),
   conflict: t(
-    "Konflikt. Kein Zustand passt zu allen Beobachtungen. Prüfe die Eingaben oder die Annahmen des Modells.",
-    "Conflict. No state fits every observation. Check the inputs or the model assumptions."
+    "Kein Modellzustand passt. Beziehen sich diese Angaben auf denselben Versuch zum selben Zeitpunkt?",
+    "No model state fits. Do these observations describe the same attempt at the same moment?"
   ),
   resolved: t(
     "Ein Zustand passt zu den Beobachtungen. Das Ergebnis gilt innerhalb dieses Modells.",
     "One state fits the observations. The conclusion holds within this model."
   ),
+  withdraw: t("Eingabe zurücknehmen", "Remove observation"),
   open: t("Die Frage bleibt offen.", "The question remains open.")
 };
 const initialDecision = copy.next.replace("{test}", labels[initial.next.test]);
@@ -129,8 +132,19 @@ const initialReason = copy.reason.replace("{yes}", String(initial.next.yes)).rep
       if (next) select.value = next.test;
       result.textContent = next ? copy.next.replace("{test}", copy.labels[next.test]) : copy[report.status];
       reason.textContent = next ? copy.reason.replace("{yes}", String(next.yes)).replace("{no}", String(next.no)) : "";
+      if (report.conflictPair) {
+        reason.textContent = report.conflictPair.map(({ test, value }) =>
+          copy.testNames[test] + " · " + (value ? copy.yes : copy.no)
+        ).join(" / ");
+      }
       states.hidden = report.possible.length === 0;
       for (const item of stateItems) item.hidden = !report.possible.includes(item.dataset.state!);
+      if (report.status === "resolved") {
+        const unanswered = report.comparison
+          .filter(({ test }) => !observations.some(observation => observation.test === test))
+          .map(({ test }) => copy.labels[test]);
+        if (unanswered.length) reason.textContent = copy.unanswered + " · " + unanswered.join(" ");
+      }
       for (const row of comparisons) {
         const comparison = report.comparison.find(entry => entry.test === row.dataset.knowledgeComparison)!;
         row.toggleAttribute("data-chosen", next?.test === comparison.test);
@@ -139,9 +153,18 @@ const initialReason = copy.reason.replace("{yes}", String(initial.next.yes)).rep
         row.cells[3].textContent = String(comparison.worst);
       }
       undo.disabled = observations.length === 0;
-      history.replaceChildren(...observations.map(({ test, value }) => {
+      history.replaceChildren(...observations.map(({ test, value }, index) => {
         const entry = document.createElement("li");
-        entry.textContent = copy.labels[test] + " " + (value ? copy.yes : copy.no);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = copy.withdraw + " · " + copy.labels[test] + " " + (value ? copy.yes : copy.no);
+        button.addEventListener("click", () => {
+          observations.splice(index, 1);
+          render();
+          const buttons = history.querySelectorAll("button");
+          (buttons[Math.min(index, buttons.length - 1)] ?? select).focus();
+        });
+        entry.append(button);
         return entry;
       }));
     }
@@ -187,7 +210,7 @@ const initialReason = copy.reason.replace("{yes}", String(initial.next.yes)).rep
   .knowledge-gateway__case ul:empty {margin:0}
   .knowledge-gateway__controls {border-top:1px solid var(--line);padding-block-start:.85rem}
   .knowledge-gateway label {display:block;font-weight:700}
-  .knowledge-gateway select,.knowledge-gateway button {
+  .knowledge-gateway select,.knowledge-gateway button,[data-knowledge-history] :global(button) {
     min-height:44px;border:1px solid var(--muted);border-radius:4px;background:var(--ink);color:var(--text);
     padding:.5rem .75rem;font:inherit;
   }

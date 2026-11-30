@@ -107,6 +107,9 @@ export function createCorrectionWave({ facts = [], rules = [] } = {}) {
     for (const claim of addedFacts) {
       if (removedFacts.has(claim)) throw new Error(`Conflicting fact update: ${claim}`);
     }
+    if (typeof addRules === 'string') {
+      throw new TypeError('Expected a list of rules for addRules. Use [] when adding no rules.');
+    }
     for (const input of addRules) {
       const rule = normalizeRule(input);
       if (addedRules.has(rule.id)) throw new Error(`Duplicate rule ID: ${rule.id}`);
