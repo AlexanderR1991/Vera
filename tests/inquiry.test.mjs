@@ -38,6 +38,14 @@ test("import rejects foreign schemas, unknown types, invalid language and malfor
   assert.throws(()=>parseInquiry("{oops"));
 });
 
+test("only worksheet headers with a newer integer version identify a newer format", () => {
+  const header = {kind: "inquiry_note", schema_version: inquirySchema + 1};
+  assert.throws(() => parseInquiry(JSON.stringify(header)), error => error.version === header.schema_version);
+  for (const other of [{...header, kind: "other"}, ...["4", 3.5, 0, 2 ** 53].map(schema_version => ({...header, schema_version}))]) {
+    assert.throws(() => parseInquiry(JSON.stringify(other)), error => error.version === undefined);
+  }
+});
+
 test("field and file limits fail before replacing an existing note", () => {
   const current = createInquiry({question:"Keep this note"});
   const tooLong = {...current,claim:"x".repeat(maxFieldLength+1)};
@@ -190,4 +198,16 @@ test("older notes and unopened direction checks stay optional; malformed checks 
     assert.throws(() => parseInquiry(JSON.stringify({...note, direction})), /Invalid direction check/);
   }
   assert.throws(() => createInquiry({direction:{...open, agency:"yes"}}), /needs a next step/);
+});
+
+test("an empty field and a literal open marker produce different worksheet text", () => {
+  for (const [lang, marker] of [["de", "[Offen]"], ["en", "[Open]"]]) {
+    const blank = inquiryMarkdown(createInquiry({}, lang));
+    for (const field of inquiryFields) {
+      const note = createInquiry({[field]: marker}, lang);
+      const written = inquiryMarkdown(parseInquiry(JSON.stringify(note)));
+      assert.notEqual(written, blank, lang + "/" + field);
+      assert.ok(written.includes("\n\n" + marker + "\n"));
+    }
+  }
 });

@@ -71,6 +71,7 @@ test("countercheck runs in both languages from outside the repository", () => {
   const script = new URL("../scripts/probe-repository-quorum.mjs", import.meta.url);
   for (const language of ["de", "en"]) {
     const output = execFileSync(process.execPath, [fileURLToPath(script), language], {encoding: "utf8", cwd: new URL("../../", import.meta.url)});
+    assert.match(output, language === "de" ? /derselbe Kreis von Berechtigten/ : /same set of eligible participants/);
     assert.match(output, /n=3, f=1, q=2/);
     assert.match(output, /n=4, f=1, q=3/);
     assert.match(output, /\{A,X\}.*\{B,X\}/);

@@ -71,3 +71,16 @@ test('worksheet retains draft status, explicit assumptions and unverified timest
   assert.throws(() => createWorksheet({...values, test: ' '}, 'de', sheet.createdAt), RangeError);
   assert.throws(() => createWorksheet({...values, claimType: 'proven'}, 'de', sheet.createdAt), RangeError);
 });
+
+test('one or more hits retains representable gaps near one and small positive tails', () => {
+  for (const n of [52, 53, 54, 60]) {
+    const gap = 2 ** -n;
+    const result = binomialUpperTail(n, 1, .5);
+    assert.equal(result.tail, 1 - gap);
+    assert.equal(result.adjusted, result.tail);
+    near(result.logTail, Math.log1p(-gap), gap * 1e-13);
+  }
+  const p = 2 ** -40;
+  near(binomialUpperTail(2, 1, p).tail, 2 * p - p * p, p * 1e-13);
+  assert.equal(binomialUpperTail(1, 1, Number.MIN_VALUE).tail, Number.MIN_VALUE);
+});

@@ -20,8 +20,8 @@ const de=lang==="de";
           :"AUTOMATICALLY FOUND ≠ SCIENTIFICALLY VERIFIED"}
       </div>
       <p>{de
-        ?"Quellenkanäle: Crossref in sieben Themenfeldern einschließlich Kunst; arXiv für Kunst, Bewusstsein und KI. Kleine, thematische Stichproben aus den letzten 45 Tagen, keine systematische Gesamtsuche."
-        :"Source channels: Crossref across seven topics including art; arXiv for art, consciousness and AI. Small topic samples from the past 45 days, not a systematic search."}</p>
+        ?"Vera sucht bei Crossref in sieben Themenfeldern einschließlich Kunst, bei arXiv zu Kunst, Bewusstsein und KI. Bei jeder Abfrage reicht der Datumsfilter 45 Tage zurück. Bei Crossref zählt das Publikationsdatum, bei arXiv das Einreichungsdatum. Die Liste kann ältere Treffer aus früheren Suchläufen enthalten. Die Auswahl ist keine systematische Literaturübersicht."
+        :"Vera searches Crossref across seven topics including art, and arXiv for art, consciousness and AI. Each query looks back 45 days. Crossref uses the publication date and arXiv uses the submission date. The list can include older results from earlier searches. The selection is not a systematic literature review."}</p>
       <a class="subtle-link" href={pathFor(lang,"kunst-und-erkenntnis")+"#netz"}>{de?"Kunst und weitere Netzquellen einbringen →":"Contribute art and other web sources →"}</a>
     </div>
   </section>
@@ -35,8 +35,8 @@ const de=lang==="de";
         <a href={pathFor(lang,"pruefstand")} class="subtle-link">{de?"Zum Prüfstand":"To the examination"} →</a>
       </div>
       <p>{de
-        ?"Alle Einträge sind zunächst ungeprüfte Literaturhinweise. Die KI-Rollen sehen bisher nur Titel und bibliografische Metadaten, keine vollständigen Studien."
-        :"Every entry starts as an unreviewed literature lead. AI roles currently see titles and bibliographic metadata, not full papers."}</p>
+        ?"Alle Einträge sind zunächst ungeprüfte Literaturhinweise. Die KI-Rollen sehen bisher nur Titel und bibliografische Metadaten, keine vollständigen Studien. Pro Treffer übernimmt Vera bis zu fünf Autorennamen aus den Quellenmetadaten."
+        :"Every entry starts as an unreviewed literature lead. AI roles currently see titles and bibliographic metadata, not full papers. Vera imports up to five author names per record from the source metadata."}</p>
       <div id="research-live" class="stream" data-lang={lang} aria-live="polite">
         <p id="stream-status">{de?"Forschungsdaten werden geladen …":"Loading research signals …"}</p>
         <div id="stream-meta"></div>
@@ -58,6 +58,15 @@ const de=lang==="de";
       const node = document.getElementById("research-live");
       if (!node) return;
       const de = node.dataset.lang === "de";
+      const searchTopics = new Map([
+        ["wirklichkeit", de ? "Wirklichkeit" : "Reality"],
+        ["leben", de ? "Leben" : "Life"],
+        ["bewusstsein", de ? "Bewusstsein" : "Consciousness"],
+        ["liebe", de ? "Liebe" : "Love"],
+        ["gesellschaft", de ? "Gesellschaft" : "Society"],
+        ["ki", de ? "KI" : "AI"],
+        ["kunst", de ? "Kunst" : "Art"],
+      ]);
       const status = document.getElementById("stream-status");
       const meta = document.getElementById("stream-meta");
       const list = document.getElementById("stream-items");
@@ -77,10 +86,19 @@ const de=lang==="de";
         if (item.date_precision === "day") return value;
         return value + (de?" (Genauigkeit nicht dokumentiert)":" (precision not recorded)");
       };
-      const labels = {
-        methodologist: de ? "Methodenfrage" : "Method question",
-        skeptic: de ? "Gegenhypothese" : "Counterhypothesis",
-        synthesizer: de ? "Nächster Schritt" : "Next verification",
+      const roles = {
+        methodologist: {
+          title: de ? "Methodik" : "Methodology",
+          fields: {question: de ? "Methodenfrage" : "Method question", limitation: de ? "Datengrenze" : "Data limitation"},
+        },
+        skeptic: {
+          title: de ? "Kritische Prüfung" : "Critical examination",
+          fields: {counterhypothesis: de ? "Gegenhypothese" : "Counterhypothesis", test: de ? "Widerlegungsprobe" : "Falsification test"},
+        },
+        synthesizer: {
+          title: de ? "Einordnung" : "Synthesis",
+          fields: {relevance: de ? "Relevanz" : "Relevance", next_step: de ? "Nächster Prüfschritt" : "Next verification step"},
+        },
       };
       // Bound this display attempt, including the response body, not source truth.
       const controller = typeof AbortController === "function" ? new AbortController() : null;
@@ -100,17 +118,23 @@ const de=lang==="de";
         .then(data => {
           if (!Array.isArray(data.items)) throw Error("Invalid data");
           const when = data.updated_at
-            ? new Date(data.updated_at).toLocaleString(de?"de-DE":"en-GB")
+            ? new Date(data.updated_at).toLocaleString(de?"de-DE":"en-GB", {timeZone:"UTC", timeZoneName:"short"})
             : (de?"nicht dokumentiert":"not recorded");
           status.textContent = de
             ? "Status: automatisierte Quellensuche – nicht fachlich überprüft"
             : "Status: automated discovery – not scientifically reviewed";
-          meta.textContent = (de?"Letzte Abfrage: ":"Last run: ") + when +
+          meta.textContent = (de?"Datenstand: ":"Snapshot time: ") + when +
             " · " + data.items.length + (de?" Hinweise":" leads") +
             " · " + (data.agents_enabled ? (de?"KI-Rollen für diesen Datenstand aktiviert":"AI roles enabled for this snapshot")
                                          : (de?"KI-Rollen für diesen Datenstand deaktiviert":"AI roles disabled for this snapshot"));
           if (data.source_queries) {
-            const sources = ["Crossref", "arXiv"].map(name => name + ": " + (data.source_queries[name] || 0));
+            const sources = ["Crossref", "arXiv"].map(name => {
+              const count = data.source_queries[name];
+              const label = Number.isSafeInteger(count) && count >= 0
+                ? count
+                : (de ? "nicht dokumentiert" : "not recorded");
+              return name + ": " + label;
+            });
             meta.append(txt("p", (de?"Erfolgreiche Quellenabfragen: ":"Successful source queries: ") + sources.join(" · ")));
           } else {
             meta.append(txt("p", de?"Dieser Datenstand weist noch keine getrennten Quellenkanäle aus.":"This dataset does not yet report separate source channels."));
@@ -122,16 +146,18 @@ const de=lang==="de";
           if (!data.items.length) {
             list.append(txt("p", data.updated_at
               ? (de?"Derzeit sind keine passenden Literaturhinweise gespeichert.":"No matching literature leads are currently stored.")
-              : (de?"Dieser Datenstand enthält weder Literaturhinweise noch einen Zeitpunkt für die letzte Abfrage.":"This snapshot contains no literature leads or timestamp for the last search.")));
+              : (de?"Dieser Datenstand enthält weder Literaturhinweise noch eine Zeitangabe.":"This snapshot contains no literature leads or timestamp.")));
           }
           for (const item of data.items.slice(0, 80)) {
             const card = document.createElement("article");
             card.className = "stream-card";
-            card.append(txt("p", (item.topic || "?").toUpperCase() +
+            const topic = typeof item.topic === "string" ? item.topic.trim() : "";
+            const topicName = searchTopics.get(topic) || topic || (de ? "nicht dokumentiert" : "not recorded");
+            card.append(txt("p", (de ? "Suchfeld: " : "Search topic: ") + topicName +
               " / " + (de?"UNGEPRÜFT":"UNREVIEWED"), "stream-tag"));
             const heading = txt("h3", item.title || (de?"Ohne Titel":"Untitled"));
             card.append(heading);
-            const info = [dateLabel(item),item.venue,(item.authors||[]).slice(0,3).join(", ")].filter(Boolean).join(" · ");
+            const info = [dateLabel(item),item.venue,(item.authors||[]).join(", ")].filter(Boolean).join(" · ");
             card.append(txt("p", info, "stream-detail"));
             card.append(txt("p", item.source || (de?"Quelle nicht ausgewiesen":"Source unspecified"), "stream-detail"));
             const arxiv = typeof item.url === "string" && /^https:\/\/arxiv\.org\/abs\/(?:\d{4}\.\d{4,5}|[a-z][a-z.\-]+\/\d{7})v[1-9]\d*$/i.test(item.url);
@@ -140,20 +166,28 @@ const de=lang==="de";
               if (item.related_doi) card.append(txt("p", (de?"Verknüpfte DOI (keine unabhängige Bestätigung): ":"Related DOI (not independent confirmation): ") + item.related_doi, "stream-detail"));
             }
             if (arxiv || (typeof item.url === "string" && item.url.startsWith("https://doi.org/"))) {
-              const a = txt("a", arxiv ? (de?"arXiv / genaue Fassung ↗":"arXiv / exact version ↗") : (de?"DOI / Originalnachweis ↗":"DOI / Source record ↗"));
+              const identifier = item.url.slice(arxiv ? "https://arxiv.org/abs/".length : "https://doi.org/".length);
+              const label = arxiv ? (de ? "arXiv / genaue Fassung" : "arXiv / exact version")
+                                  : (de ? "DOI / Originalnachweis" : "DOI / Source record");
+              const a = txt("a", label + " · " + identifier + " ↗");
               a.href = item.url;
               a.target = "_blank";
               a.rel = "noopener noreferrer";
               card.append(a);
             }
             const notes = item.agent_notes || {};
-            for (const [role, title] of Object.entries(labels)) {
+            for (const [role, {title, fields}] of Object.entries(roles)) {
               const entries = notes[role];
               if (!entries || typeof entries !== "object") continue;
-              const body = Object.values(entries).filter(v=>typeof v==="string" && v);
-              if (!body.length) continue;
+              const additional = de ? "Weitere Notiz" : "Additional note";
+              const lines = [
+                ...Object.entries(fields).map(([key, label]) => [label, entries[key]]),
+                ...Object.entries(entries).filter(([key]) => !Object.prototype.hasOwnProperty.call(fields, key))
+                  .map(([, value]) => [additional, value]),
+              ].filter(([, value]) => typeof value === "string" && value);
+              if (!lines.length) continue;
               card.append(txt("h4", title + " · " + (de?"Metadatenanalyse":"Metadata analysis")));
-              for (const line of body) card.append(txt("p", line, "stream-note"));
+              for (const [label, value] of lines) card.append(txt("p", label + ": " + value, "stream-note"));
             }
             list.append(card);
           }
@@ -182,7 +216,7 @@ const de=lang==="de";
   .stream-card{padding:1.6rem;border:1px solid currentColor;border-color:rgba(130,116,92,.35);background:rgba(100,90,72,.045)}
   .stream-card h3{font-size:1.25rem;line-height:1.25;overflow-wrap:anywhere;margin:.4rem 0 1rem}
   .stream-tag{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
-  .stream-detail{font-size:.88rem;opacity:.8;line-height:1.6}
+  .stream-detail{overflow-wrap:anywhere;font-size:.88rem;opacity:.8;line-height:1.6}
   .stream-card h4{margin-top:1.3rem;font-size:.9rem}
   .stream-note{font-size:.9rem;margin:.25rem 0;line-height:1.55}
   .stream-card a{display:inline-block;margin-top:.5rem;overflow-wrap:anywhere}

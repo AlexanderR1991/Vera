@@ -45,7 +45,9 @@ const reflectionFields = [
         <label id="navigator-question-label" for="navigator-question">{t("Welche Frage oder welchen Begriff möchtest du erkunden?", "What question or term would you like to explore?")}</label>
         <p id="navigator-question-hint">{t("Ein Wort wie „Fürsorge“ reicht. Du kannst auch in deinen eigenen Worten fragen.", "One word, such as “care”, is enough. You can also ask in your own words.")}</p>
         <textarea id="navigator-question" rows="3" maxlength="6000" aria-describedby="navigator-question-hint navigator-local-note" placeholder={t("Zusammen reicht es. Bekommt deshalb jeder genug?", "Does everyone get enough if there is enough in total?")} data-nav-question></textarea>
-        <div class="navigator-search-actions"><button class="button button--gold" type="submit" disabled data-nav-js>{t("Erkunden", "Explore")} <span aria-hidden="true">→</span></button><button type="button" class="navigator-text-button" disabled data-nav-js data-nav-all>{t("Alle Muster ansehen", "Browse all patterns")}</button></div>
+        <div class="navigator-search-actions"><button class="button button--gold" type="submit" disabled data-nav-js>{t("Erkunden", "Explore")} <span aria-hidden="true">→</span></button><button type="button" class="navigator-text-button" disabled data-nav-js data-nav-all>{t("Alle Muster ansehen", "Browse all patterns")}</button>
+          <a class="navigator-catalogue-link" href="#navigator-catalogue-summary">{t("Musterkarten zum Nachlesen", "Read the pattern cards")}</a>
+        </div>
       </form>
       <p class="navigator-note" id="navigator-local-note">{t("Die Suche vergleicht deine Wörter mit Themen und Musterkarten. Deine Frage bleibt in diesem Browserfenster.", "The search matches your words to topics and pattern cards. Your question stays in this browser window.")}</p>
       <details>
@@ -130,7 +132,7 @@ const reflectionFields = [
     </section>
 
     <details class="navigator-catalogue">
-      <summary>{t("Die Musterkarten zum Nachlesen", "Read the pattern cards")}</summary>
+      <summary id="navigator-catalogue-summary">{t("Die Musterkarten zum Nachlesen", "Read the pattern cards")}</summary>
       <p>{t("Alle Karten sind Arbeitsentwürfe. Eine abgeschlossene unabhängige Fachprüfung und ein Nutzennachweis für den Navigator liegen nicht vor.", "All cards are working drafts. Independent expert review and evidence that this navigator is useful are still pending.")}</p>
       <noscript><p class="navigator-note">{t("Suche, Bedingungsprüfung und Export benötigen JavaScript. Die Karten, Voraussetzungen und Quellen kannst du hier ohne JavaScript lesen und selbst prüfen.", "Search, condition checks and export require JavaScript. You can read and examine the cards, conditions and sources here without JavaScript.")}</p></noscript>
       {connections.map(connection => <article class="navigator-reading-card" id={"verbindung-"+connection.id}>

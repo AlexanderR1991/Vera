@@ -62,6 +62,15 @@ Bei gleichbleibenden Fragen, Bedeutungen, Antwortkonventionen und Referenzantwor
 
 **Gegenprobe mit wandernder Referenz.** A und B antworten zuerst jeweils 0 und danach jeweils 4. Beide schätzen das Gegenüber durchgängig auf 4. Die einfache Differenz der Momentaufnahmen ergibt in beiden Richtungen +1, obwohl die Schätzungen gleich geblieben sind. Die Vergleichsfunktion lässt deshalb die betroffene Richtung offen (`null`), sobald sich dort eine Referenzantwort ändert. Wenn nur A die eigene Antwort ändert, bleibt die Richtung A→B auswertbar, sofern Bs Antworten und die Fragen stabil sind. Gleiche Vektorlängen garantieren weder gleiche Fragen noch gleiche Bedeutungen. Wer die Messung durchführt, muss beides vorab absichern.
 
+**Wie viel hängt von den Stufenabständen ab?** A antwortet beide Male mit Stufe 2. B schätzt A zuerst auf Stufe 0, später auf Stufe 3. Beide Kodierungen in der Tabelle erhalten die Reihenfolge der fünf Antworten und haben dieselbe Spannweite. Die zweite dient einer Sensitivitätsprüfung.
+
+| Zahlenwerte der Stufen 0 bis 4 | Abstand vorher → nachher | V vorher → nachher | ΔV |
+| --- | --- | --- | --- |
+| 0 · 1 · 2 · 3 · 4 | 2 → 1 | 0,50 → 0,75 | +0,25 |
+| 0 · 0,5 · 1 · 3 · 4 | 1 → 2 | 0,75 → 0,50 | −0,25 |
+
+Wann genügt die Reihenfolge allein? Zähle für jede der vier Stufengrenzen, bei wie vielen Fragen Schätzung und Referenz auf verschiedenen Seiten liegen. Bei stabilen Referenzen, gleich gewichteten Fragen und einer gemeinsamen Kodierung ist ΔV für **jede** streng steigende Kodierung genau dann positiv, wenn keine dieser vier Anzahlen wächst und mindestens eine sinkt. Denn jeder Abstand ist die Summe der überschrittenen Stufenbreiten. Sinkt eine Anzahl und wächst eine andere, kann die Wahl der breiteren Stufe das Vorzeichen umkehren.
+
 ## 3. Messgrenzen und Gegenmodelle
 
 - **Ordinale Antwortstufen:** `0…4` haben nicht automatisch gleiche psychologische Abstände. Unsere Abstandsfunktion ist nur unter einer expliziten Intervallannahme sinnvoll; alternativ vorab eine kategoriale Trefferquote, paarweise Ordnung oder geeignetes ordinales Maß untersuchen.
@@ -87,6 +96,28 @@ Ein nachträglich veränderter Fragekatalog macht Vorher/Nachher-Scores ohne ver
 4. Vorher/nachher: Jede Person nennt die eigene Position und schätzt die Antwort der anderen; mit stabilen Ankerfragen. Zusätzlich getrennt erheben: subjektives Gefühl des Verstandenwerdens, wahrgenommener Druck, Wohlbefinden, Gesprächsqualität und offene Einwände.
 5. Primär: Veränderung in **beiden** gerichteten V-Werten gegenüber Kontrolle, mit Vertrauensintervallen und vorab definiertem statistischem Modell. Lege vorab fest, wie wechselnde Referenzantworten behandelt werden, und berichte ihre Häufigkeit pro Gruppe. Die Gesprächsbedingung kann beeinflussen, wer seine Antwort ändert. Eine Auswertung nur stabiler Fälle könnte dadurch die Vergleichbarkeit der Gruppen verlieren. **Sekundär:** Veränderung von K, Eskalationsindikatoren, Fairness, mögliche Schäden, Abbruch.
 6. Auswertung nach dokumentiertem Protokoll, möglichst verblindete qualitative Kodierung; Ergebnisse einschließlich Nullbefunden veröffentlichen. Keine KI-Ratings als alleinige Referenz für subjektives Verständnis.
+
+**Verbessern sich beide Richtungen im selben Paar?** H-M02 fragt nach zwei Gruppenmitteln. Die folgende Gegenprobe zeigt zwei mögliche Ergebnisse für je zwei Paare mit stabilen Referenzantworten. Die Klammern enthalten die Änderungen in der Reihenfolge A→B, B→A.
+
+| Synthetisches Ergebnis | Paar 1 | Paar 2 | Mittel je Richtung | Beide Richtungen verbessert |
+| --- | --- | --- | --- | --- |
+| Die Gewinne verteilen sich | (+0,50; −0,25) | (−0,25; +0,50) | +0,125 | 0 von 2 Paaren |
+| Die Gewinne fallen zusammen | (+0,50; +0,50) | (−0,25; −0,25) | +0,125 | 1 von 2 Paaren |
+
+In beiden Beispielen gewinnt je Richtung ein Paar 0,50 und eines verliert 0,25. Für eine Aussage über Gegenseitigkeit im selben Gespräch muss die Zuordnung zum Paar erhalten bleiben. Dafür kann der Pilot ergänzend je Versuchsbedingung berichten, in wie vielen Paaren beide Veränderungen positiv waren, wie viele Paare in beiden Richtungen auswertbar waren und wie viele wegen fehlender oder veränderter Referenzen offenbleiben. Vorab festlegen, welche Veränderung als Verbesserung zählt.
+
+*English:* Both directional means can increase even if no pair improves in both directions. To examine reciprocity within a conversation, keep the two changes paired. For each study arm, report the count improving in both directions under a prespecified criterion, the number evaluable in both directions, and the number left unresolved.
+
+**Wenn nur eine Richtung vergleichbar ist.** Für dieses Beispiel zählt jede strikt positive Änderung als Verbesserung. Ändert A die eigene Referenzantwort, gibt die Funktion für B→A `null` zurück. Bleibt Bs Referenz stabil, lässt sich A→B weiterhin beurteilen.
+
+| Beobachtete Änderung A→B | Änderung B→A | Was folgt für das Kriterium „beide positiv“? |
+| --- | --- | --- |
+| +0,25 | nicht vergleichbar | Der Gewinn in A→B ist belegt. Ob beide Richtungen gewinnen, bleibt offen. |
+| 0 oder −0,25 | nicht vergleichbar | Schon A→B verfehlt das Kriterium. Für B→A bleibt die Änderung unbestimmt. |
+
+Für den Anteil **unter vollständig vergleichbaren Paaren** zählen beide Beispiele weder im Zähler noch im Nenner. Weise den Referenzwechsel gesondert aus. Auch bei lückenlosen Antworten fehlt hier der gemeinsame Bezugspunkt für B→A. Fehlt dagegen bei stabilem Bezugspunkt eine Beobachtung, kann ein definierter Wert unbekannt sein. Eine Änderung der eigenen Position kann im Gespräch sinnvoll sein.
+
+*English:* If one reference changes, report the change in the other direction whenever its reference remains stable. A positive value there leaves a joint gain open. A zero or negative value already rules out two strict gains. Both examples fall outside a denominator restricted to fully comparable pairs. Record why a direction is unavailable: even complete observations cannot supply a stable reference once that reference has changed.
 
 **Alternative Erklärungen:** zusätzliche Gesprächszeit, Höflichkeit, sozial erwünschte Antworten, Vertrautheit mit der Aufgabenart, bloße Wiederholung, Gruppeneffekte. Diese müssen gegenüber der „Brückenhypothese“ ausdrücklich geprüft werden.
 
@@ -117,5 +148,7 @@ Verwandte Forschung, ohne direkte Bestätigung unseres Modells:
 **M-02: Mathematics Between Minds** separates *directed accuracy of restatement* (`V(B→A)`, `V(A→B)`) from *agreement* (`K(A,B)`). Given `m` pre-agreed 0–4 item responses and each participant's estimate of the other's responses, normalized absolute disagreement `d` yields `V=1-d` and `K=1-d` on different input pairs. The elementary counterexamples show that perfect accuracy can coexist with complete disagreement, and agreement can coexist with inaccurate interpretations. This is an **internal implication of the chosen definitions**, not a discovered law of human relationships.
 
 The three scores have joint constraints. With one item, zero accuracy in both directions forces both self-answers to be endpoints, so agreement can only be 0 or 1. Before/after comparison requires identical anchored items and stable reference responses for the direction being scored. If both self-answers move from 0 to 4 while both estimates stay at 4, the snapshot scores rise by 1 in each direction. The comparison instead returns `null` in each affected direction and reports the change in agreement separately.
+
+Even with a stable reference, the sign of a change can depend on how far apart the response levels are placed. With reference level 2 and estimates moving from level 0 to level 3, equal spacing gives ΔV = +0.25. Coding the same five levels as (0, 0.5, 1, 3, 4) gives ΔV = −0.25. For equally weighted items under a common strictly increasing coding, an improvement holds for every such coding exactly when the number of estimate–reference pairs crossing each threshold never increases and decreases for at least one threshold.
 
 The **untested empirical hypothesis** is that voluntary, reciprocal restatement with a chance to correct misunderstandings improves *both* directed accuracy measures more than a time-matched neutral conversation. Prespecify how to handle moving reference responses and report their frequency by group. Restricting the analysis to stable responses could compromise comparability if the intervention affects who changes their mind. The website offers a toy demonstration only. No score identifies moral truth, inner experience, dignity or suitability for contact; no valid clinical or social metric is claimed. Research must address ordinal scales, measurement invariance, self-report limits, coercion, Goodhart effects and independent human review. Null results and legitimate dissent remain valid outcomes.

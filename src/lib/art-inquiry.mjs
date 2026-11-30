@@ -2,6 +2,7 @@ export const artSubmission = "https://github.com/AlexanderR1991/Vera/issues/new?
 
 export const artInquiry = {
   de: {
+    sourceUsed: "Meine Quelle, Fassung und genaue Stelle",
     steps: [
       "Begegne dem Werk. Halte Quelle, Fassung und die genaue Stelle fest, die du gesehen, gelesen oder gehört hast.",
       "Beschreibe ein Detail. Schreibe dein persönliches Erleben getrennt davon auf.",
@@ -19,10 +20,12 @@ export const artInquiry = {
     },
     proposal: "Werk, Urheberschaft, Fassung und Fundstelle",
     experience: "Persönliches Erleben",
-    rights: "Rechte und genauer Umfang der Nutzung",
+    imageCredit: "Bildnachweis aus dem Katalog",
+    rights: "Geplante Nutzung und Rechtehinweis",
     draft: "Redaktioneller Entwurf. Einwände und Prüfung vor der Übernahme dokumentieren."
   },
   en: {
+    sourceUsed: "Source, version and exact part I used",
     steps: [
       "Encounter the work. Record the source, version and exact part you saw, read or heard.",
       "Describe a detail. Record your personal experience separately.",
@@ -40,7 +43,8 @@ export const artInquiry = {
     },
     proposal: "Work, creator, version and exact source",
     experience: "Personal experience",
-    rights: "Rights and exact scope of use",
+    imageCredit: "Image credit from the catalog",
+    rights: "Proposed use and rights information",
     draft: "Editorial draft. Record objections and the review before adoption."
   }
 };
@@ -48,7 +52,12 @@ export const artInquiry = {
 export function artWorksheet(lang, work) {
   const copy = artInquiry[lang];
   const detail = work
-    ? [work.id + " · " + work.title[lang], work.credit[lang], ...work.sources.map(source => source.label[lang] + " — " + source.url)]
+    ? [
+        work.id + " · " + work.title[lang],
+        work.credit[lang],
+        ...work.sources.map(source => source.label[lang] + " — " + source.url),
+        copy.sourceUsed + " …"
+      ]
     : [copy.proposal + " …"];
   const fields = Object.entries(copy.fields).map(([key, label]) =>
     label + " — " + (work?.[key][lang] ?? "…")
@@ -62,7 +71,8 @@ export function artWorksheet(lang, work) {
     ...detail,
     copy.experience + " …",
     ...fields,
-    copy.rights + " — " + (work?.image?.credit ?? "…"),
+    ...(work?.image?.credit ? [copy.imageCredit + " — " + work.image.credit] : []),
+    copy.rights + " — …",
     "",
     artSubmission
   ].join("\n");

@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/SiteLayout.astro';
 import {pathFor} from '../lib/paths.mjs';
-import {copy} from '../lib/symbol-math-copy.mjs';
+import {copy, patternLabel} from '../lib/symbol-math-copy.mjs';
 import {binaryWord, linesBottomUp, hammingDistance, binomialUpperTail} from '../lib/symbol-math.mjs';
 import '../styles/symbol-math.css';
 const {lang = 'de'} = Astro.props;
@@ -97,7 +97,7 @@ const sections = ['symbol-modell', 'binaerraum', 'zufallsmodell'];
       <fieldset disabled data-interactive>
         <legend class="lab-sr-only">{t.mapTitle}</legend>
         <div class="lab-pattern-grid" aria-describedby="lab-map-hint">
-          {Array.from({length: 64}, (_, value) => <button type="button" class:list={['lab-pattern', {'is-current': value === initial, 'is-reference': value === reference, 'is-neighbour': hammingDistance(value, initial) === 1}]} data-state={value} aria-pressed={value === initial} aria-label={`ID ${value}: ${binaryWord(value)}`}>
+          {Array.from({length: 64}, (_, value) => <button type="button" class:list={['lab-pattern', {'is-current': value === initial, 'is-reference': value === reference, 'is-neighbour': hammingDistance(value, initial) === 1}]} data-state={value} aria-pressed={value === initial} aria-label={patternLabel(value, initial, reference, t)}>
             <span class="lab-mini-lines" aria-hidden="true">{linesBottomUp(value).reverse().map(bit => <span class:list={['lab-line', {'is-solid': !!bit}]}><i></i><i></i></span>)}</span>
             <span class="lab-pattern-id">{value}<small data-marker>{value === initial ? t.currentShort : value === reference ? t.referenceShort : hammingDistance(value, initial) === 1 ? '•' : ''}</small></span>
           </button>)}

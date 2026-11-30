@@ -27,6 +27,18 @@ test("each editorial card has two distinct, verbatim cues in each language", () 
   }
 });
 
+test("German cue pairs preserve original umlauts in composed and decomposed text", () => {
+  const first = "FÜR SIE ENTSCHEIDEN";
+  const second = "was sie möchte";
+  for (const formA of ["NFC", "NFD"]) {
+    for (const formB of ["NFC", "NFD"]) {
+      const cues = [first.normalize(formA), second.normalize(formB)];
+      assert.deepEqual(detectPatternCues(cues.join(". ")), [{id: "help", cues}]);
+    }
+  }
+  assert.deepEqual(detectPatternCues("Fur sie entscheiden. Was sie möchte?"), []);
+});
+
 test("cue order, punctuation and spacing do not change the suggested card", () => {
   assert.deepEqual(detectPatternCues("Haben alle gleich viel? Im   Schnitt reicht es ja."), [
     {id: "distribution", cues: ["Im   Schnitt", "alle gleich viel"]}
@@ -50,4 +62,22 @@ test("a rejected interpretation remains only a pair of textual cues", () => {
   assert.deepEqual(detectPatternCues("He stayed silent. That doesn't mean he must be angry.", "en"), [
     {id: "interpretation", cues: ["stayed silent", "must be angry"]}
   ]);
+});
+
+test("the input budget preserves original Unicode word boundaries", () => {
+  for (const [lang, id, first, last] of [
+    ["de", "distribution", "Zusammen reicht es. ", "jeder genug"],
+    ["en", "interpretation", "He stayed silent. ", "must be angry"]
+  ]) {
+    const at = end => first + " ".repeat(end - first.length - last.length) + last;
+    for (const continuation of ["x", "\u0301", "2", "_", "\u{10400}"]) {
+      assert.deepEqual(detectPatternCues(at(6000) + continuation, lang), []);
+    }
+    assert.deepEqual(detectPatternCues(at(5999) + "\u{10400}", lang), []);
+    for (const ending of ["", ".", " ", "\u{1F642}"]) {
+      const end = ending === "\u{1F642}" ? 5999 : 6000;
+      assert.deepEqual(detectPatternCues(at(end) + ending, lang), [{id, cues: [first.trim().replace(/\.$/, "").replace(/^He /, ""), last]}]);
+    }
+    assert.deepEqual(detectPatternCues(at(6001) + ".", lang), []);
+  }
 });

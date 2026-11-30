@@ -116,6 +116,17 @@ test("a cycle becomes grounded from outside and retracts when that ground is wit
   assert.deepEqual(graph.explain("b"), {fact: false, rules: []});
 });
 
+test("an empty string as the replacement rule list leaves the existing support intact", () => {
+  const original = rule("r", ["p"], "h");
+  const graph = createCorrectionWave({facts: ["p"], rules: [original]});
+
+  assert.throws(() => graph.revise({removeRules: ["r"], addRules: ""}), TypeError);
+  assert.equal(graph.has("h"), true);
+  assert.deepEqual(graph.explain("h"), {fact: false, rules: [original]});
+
+  assert.deepEqual(graph.revise({removeRules: ["r"], addRules: []}).lost, ["h"]);
+});
+
 test("an invalid rule replacement leaves the previous closure intact", () => {
   const original = rule("basis", ["first"], "result");
   const graph = createCorrectionWave({facts: ["first"], rules: [original]});

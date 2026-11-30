@@ -1,4 +1,14 @@
 // Original editorial wording: CC BY-SA 4.0. English is a translation draft.
+import {binaryWord, hammingDistance} from './symbol-math.mjs';
+
+export function patternLabel(value, current, reference, t) {
+  const labels = [`ID ${value}: ${binaryWord(value)}`];
+  if (value === current) labels.push(t.current);
+  if (value === reference) labels.push(t.reference);
+  if (hammingDistance(value, current) === 1) labels.push(t.neighbour);
+  return labels.join('; ');
+}
+
 export const copy = {
   de: {
     kicker: 'WERKSTATT 01 · ESOTERIK & MATHEMATIK',
@@ -31,6 +41,7 @@ export const copy = {
     worksheetTitle: 'Dein Prüfblatt', draft: 'Ungeprüfter Entwurf · keine Vorregistrierung',
     worksheetHint: 'Ein Download und die Uhrzeit deines Geräts belegen keine Vorregistrierung. Für einen bestätigenden Versuch muss der Plan vor Einsicht in die Ergebnisse unabhängig dokumentiert werden.',
     created: 'Erstellt nach Geräteuhr (unbestätigt)', changed: 'Geändert: Prüfblatt neu erstellen, damit der Export deine aktuellen Angaben enthält.',
+    missingField: 'Hier fehlt eine Angabe: ',
     ready: 'Prüfblatt erstellt. Inhalt und Zeitstempel bleiben ungeprüft.', invalid: 'Bitte fülle alle Felder aus und prüfe die Eingaben.',
     binaryTitle: 'Sechs Linien. 64 Möglichkeiten.',
     binaryIntro: 'Die durchgezogene und die geteilte Linie lassen sich hier als 1 und 0 codieren. Sechs unabhängige Stellen ergeben 2⁶ = 64 mögliche Muster. „Unabhängig“ meint hier: Jede Stelle kann frei gewählt werden; es ist keine Aussage über reale Ziehungen.',
@@ -47,7 +58,7 @@ export const copy = {
     statsIntro: 'Untersuche eine vorab präzise festgelegte Vorhersage mit zwei Ausgängen: Treffer oder kein Treffer. Das Werkzeug berechnet einen einseitigen Binomialtest auf mehr Treffer als im angegebenen Grundmodell erwartet.',
     sample: 'Fiktives Rechenbeispiel · 15 Treffer bei 20 Versuchen, Grundchance 0,5.',
     custom: 'Eigene Eingabe · Daten und Annahmen ungeprüft.',
-    statLabels: ['Versuche n (1–10.000)', 'Treffer k (0–n)', 'Grundchance p₀ (zwischen 0 und 1)', 'Geplante Tests m (1–1.000.000)'],
+    statLabels: ['Versuche n (1–10.000)', 'Treffer k (0–n)', 'Grundchance p₀ (größer als 0 und kleiner als 1)', 'Geplante Tests m (1–1.000.000)'],
     statHelp: 'p₀ ist die vorher begründete Trefferchance des Grundmodells. m zählt alle Tests derselben geplanten Testfamilie. Wähle die Werte nicht nach dem gewünschten Ergebnis.',
     calculate: 'Zufallsmodell berechnen', expected: 'Erwartete Treffer n × p₀', observed: 'Beobachtete Trefferquote',
     delta: 'Abweichung vom Grundmodell', points: 'Prozentpunkte', rawP: 'Einseitiger p-Wert', adjustedP: 'Mit Bonferroni-Korrektur',
@@ -61,6 +72,7 @@ export const copy = {
       'Die Bewertung ist eindeutig; Verblindung und ein geeignetes Kontrollverfahren verhindern Hinweise oder nachträgliche Umdeutung.',
       'Ein auffälliges Ergebnis braucht Fehlersuche, Gegenmodelle und unabhängige Wiederholung. Ein unauffälliges Ergebnis beweist keine Wirkungslosigkeit.'
     ],
+    baselineRange: 'Gib für die Grundchance einen Wert größer als 0 und kleiner als 1 ein.',
     statInvalid: 'Ungültige Eingabe: n und m müssen ganze Zahlen in den angegebenen Grenzen sein, k ganzzahlig zwischen 0 und n, p₀ strikt zwischen 0 und 1. Das alte Ergebnis wurde ausgeblendet.',
     statChanged: 'Eingaben geändert. Bitte neu berechnen; das vorherige Ergebnis ist ausgeblendet.',
     modelOnly: 'Modellrechnung · keine Bestätigung einer esoterischen Erklärung',
@@ -108,6 +120,7 @@ export const copy = {
     worksheetTitle: 'Your worksheet', draft: 'Unreviewed draft · not a preregistration',
     worksheetHint: 'A download and your device time do not establish preregistration. For a confirmatory study, the plan must be independently documented before inspecting outcomes.',
     created: 'Created according to device clock (unverified)', changed: 'Edited: create the worksheet again to include your current entries in the export.',
+    missingField: 'Please complete this field: ',
     ready: 'Worksheet created. Its contents and timestamp remain unverified.', invalid: 'Please complete every field and check your entries.',
     binaryTitle: 'Six lines. 64 possibilities.',
     binaryIntro: 'Here a solid and a broken line are encoded as 1 and 0. Six independent positions give 2⁶ = 64 patterns. “Independent” here means each position may be freely chosen; it makes no claim about actual casting procedures.',
@@ -124,7 +137,7 @@ export const copy = {
     statsIntro: 'Examine a precisely specified prediction with two outcomes: hit or miss. This tool computes a one-sided binomial test for more hits than expected under the stated baseline model.',
     sample: 'Fictional calculation example · 15 hits in 20 trials, baseline probability 0.5.',
     custom: 'User input · data and assumptions unverified.',
-    statLabels: ['Trials n (1–10,000)', 'Hits k (0–n)', 'Baseline p₀ (between 0 and 1)', 'Planned tests m (1–1,000,000)'],
+    statLabels: ['Trials n (1–10,000)', 'Hits k (0–n)', 'Baseline p₀ (greater than 0 and less than 1)', 'Planned tests m (1–1,000,000)'],
     statHelp: 'p₀ is the justified baseline hit probability specified in advance. m counts all tests in the planned test family. Do not choose values to obtain a desired result.',
     calculate: 'Calculate chance model', expected: 'Expected hits n × p₀', observed: 'Observed hit rate',
     delta: 'Difference from baseline', points: 'percentage points', rawP: 'One-sided p-value', adjustedP: 'With Bonferroni correction',
@@ -138,6 +151,7 @@ export const copy = {
       'Scoring is unambiguous; blinding and a suitable control procedure prevent cues and post hoc reinterpretation.',
       'An unusual result requires error checks, alternative models and independent replication. An unremarkable result does not prove the absence of an effect.'
     ],
+    baselineRange: 'Enter a baseline probability greater than 0 and less than 1.',
     statInvalid: 'Invalid input: n and m must be integers within the stated limits, k an integer from 0 to n, and p₀ strictly between 0 and 1. The previous result has been hidden.',
     statChanged: 'Inputs changed. Please recalculate; the previous result is hidden.',
     modelOnly: 'Model calculation · not confirmation of an esoteric explanation',

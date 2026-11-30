@@ -92,6 +92,10 @@ Für jeden zugelassenen Test $t$ berechnet Vera $M(t)=\max_{x\in\{0,1\}}|\{h\in 
 
 `node scripts/vera-erkenntnis.mjs publication=no live=yes` zeigt eine Gegenprobe. Keine Zeile im Modell verbindet ein Nein zur Veröffentlichung mit einer sichtbaren Zielrevision. Der Bericht legt den Konflikt offen. In der Website kannst du eine Eingabe zurücknehmen und siehst, welche Möglichkeiten zurückkehren.
 
+Ein angezeigtes Konfliktpaar enthält zwei eingegebene Angaben, die bereits zusammen unvereinbar sind. Weitere Konflikte können bestehen bleiben, wenn du eine davon zurücknimmst. Jede Eingabe lässt sich einzeln zurücknehmen; die übrigen Beobachtungen bleiben erhalten. Bei einem eindeutigen Modellzustand zeigt die Oberfläche außerdem, welche Fragen noch keine eigene Eingabe haben. Du kannst sie freiwillig prüfen: Zwei Antworten reichen im empfohlenen Pfad für einen Modellzustand, erkennen aber keinen Zustand außerhalb der vier Modellzeilen zuverlässig.
+
+Die Gruppenregel minimiert weder allgemein die erwarteten Gesamtkosten noch prüft sie die Richtigkeit einer Beobachtung. Beispiel mit gleich wahrscheinlichen Modellzuständen und konstanten Testkosten Build 1, Veröffentlichung 10, Abruf 1: Der empfohlene Pfad kostet immer 11. Build zuerst, dann bei Bedarf Abruf und zuletzt Veröffentlichung kostet je Zustand 1, 12, 12 und 2, im Mittel 6,75 bei einem Maximum von 12. Das Ziel einer realen Prüfung muss deshalb vorab geklärt werden. Auch vollständige Eingaben können falsch sein und trotzdem zu einer Modellzeile passen: Von zwölf möglichen einzelnen Bitfehlern aus den vier Zeilen führen sechs in einen anderen gültigen Zustand, sechs in einen Konflikt. Für echte Statusentscheidungen braucht es getrennt überprüfte Primärbeobachtungen derselben Revision und desselben Zeitpunkts.
+
 Der Entscheidungsspielraum umfasst die Wahl des nächsten Tests in diesem Fall. Die Beobachtungen kommen von der Person, die das Modell ausprobiert. Echte Freigaben und Veröffentlichungen folgen der menschlich verantworteten Projektprüfung.
 
 ### Kunst als Gegenprobe
@@ -196,6 +200,10 @@ The homepage and `node scripts/vera-erkenntnis.mjs` use the [same checker](../sr
 When several states remain, Vera compares the yes and no groups for each available test and minimizes the size of the larger group. Equal tests are ordered build, publication, public endpoint. Either modeled outcome leaves no more states than that larger group. This is a bound on group size within the model. Real release claims require independently checked observations.
 
 Try `node scripts/vera-erkenntnis.mjs publication=no live=yes` for a conflict. The browser allows you to undo an observation and recover the states it ruled out. Vera chooses the next test in this exercise. People provide the observations and remain responsible for real releases.
+
+A displayed conflict pair contains two entered observations that are already incompatible together. Removing one may leave other conflicts. Each observation can be removed individually while retaining the others. When one model state remains, the interface also lists questions without their own answer. Checking them is optional: the recommended path needs two answers to identify a model state, but cannot reliably detect states outside the four modeled rows.
+
+The group rule does not generally minimize expected total cost or verify whether an observation is correct. With equally likely model states and fixed costs of build 1, publication 10 and endpoint 1, the recommended path always costs 11. Checking build first, then the endpoint if needed and publication last if needed costs 1, 12, 12 and 2 across the states: a mean of 6.75 and a maximum of 12. A real investigation therefore needs an agreed objective. Even complete inputs may be wrong yet match a model row: of twelve possible single-bit errors from the four rows, six reach another valid state and six cause a conflict. Real status decisions require separately checked primary observations for the same revision and moment.
 
 ### Use art as a challenge
 

@@ -13,13 +13,13 @@ const en = lang === "en";
     <label for="site-search-input" class="site-search-visually-hidden">{en ? "Search for topics and questions" : "Themen und Fragen suchen"}</label>
     <input id="site-search-input" name="q" type="search" autocomplete="off" maxlength="120" data-site-search-input
       placeholder={en ? "Search Vera…" : "Vera durchsuchen…"} />
-    <button type="submit" aria-label={en ? "Show all search results" : "Alle Suchergebnisse anzeigen"} title={en ? "Search" : "Suchen"}>↵</button>
+    <button type="submit" aria-label={en ? "View search results" : "Suchergebnisse anzeigen"} title={en ? "Search" : "Suchen"}>↵</button>
   </form>
   <div class="header-search__panel" data-site-search-panel hidden>
     <p class="header-search__status" data-site-search-status role="status"></p>
     <ul class="header-search__results" data-site-search-results></ul>
     <a class="header-search__all" data-site-search-all href={pathFor(lang, "suche")}>
-      {en ? "Show all results" : "Alle Ergebnisse anzeigen"} →
+      {en ? "View search results" : "Suchergebnisse anzeigen"} →
     </a>
   </div>
   </div>

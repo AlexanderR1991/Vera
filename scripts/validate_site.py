@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Check the deployed Pages paths offline, including every generated fragment link."""
-from collections import defaultdict
+from collections import Counter, defaultdict
 from html import unescape
 from html.parser import HTMLParser
 import json
@@ -140,8 +140,11 @@ def check():
                 errors.append(f"{file.relative_to(DIST)}: unreachable from the {lang} homepage")
 
     sitemap = ElementTree.parse(DIST / "sitemap.xml")
-    listed_urls = {loc.text for loc in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
-    for url in sorted(listed_urls ^ canonical_urls):
+    listed_urls = Counter(loc.text for loc in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc"))
+    for url, count in listed_urls.items():
+        if count > 1:
+            errors.append(f"Duplicate sitemap URL: {url}")
+    for url in sorted(listed_urls.keys() ^ canonical_urls):
         errors.append(f"Sitemap and canonical pages disagree: {url}")
     if errors:
         sys.exit("\n".join(errors))

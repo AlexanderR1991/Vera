@@ -56,7 +56,9 @@ const t = (de, en) => lang === "en" ? en : de;
       previous: assessOption("", "", "open", null)
     }));
     let note = "";
+    let composing: HTMLInputElement | null = null;
     function update() {
+      if (composing) return;
       const options = rows.map(row => {
         const option = assessOption(criterion.value, row.name.value, row.answer.value, row.previous);
         row.answer.value = option.answer;
@@ -70,12 +72,27 @@ const t = (de, en) => lang === "en" ? en : de;
       button.disabled = !note;
       status.textContent = "";
     }
-    criterion.addEventListener("input", update);
-    for (const row of rows) {
-      row.name.addEventListener("input", update);
-      row.answer.addEventListener("change", update);
+    for (const field of [criterion, ...rows.map(row => row.name)]) {
+      field.addEventListener("compositionstart", () => {
+        composing = field;
+        note = "";
+        button.disabled = true;
+        status.textContent = "";
+        for (const row of rows) {
+          row.answer.disabled = true;
+          row.result.textContent = "";
+        }
+      });
+      field.addEventListener("input", update);
+      field.addEventListener("compositionend", () => {
+        if (composing !== field) return;
+        composing = null;
+        update();
+      });
     }
+    for (const row of rows) row.answer.addEventListener("change", update);
     sheet.addEventListener("inquiry-sheet-change", () => {
+      composing = null;
       criterion.value = "";
       for (const row of rows) row.name.value = "";
       update();

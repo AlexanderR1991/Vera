@@ -61,6 +61,33 @@ test("short canonical queries and index fields preserve the same lexical hits an
   }
 });
 
+test("German umlaut references preserve visible text and search results", () => {
+  const text = word => extractMainText('<main id="inhalt"><p>' + word + '</p></main>');
+  for (const [letter, name] of Object.entries({Ä: "Auml", ä: "auml", Ö: "Ouml", ö: "ouml", Ü: "Uuml", ü: "uuml"})) {
+    const word = "X" + letter + "rz";
+    for (const spelling of [letter, "&" + name + ";", "&#" + letter.codePointAt(0) + ";",
+      "&#x" + letter.codePointAt(0).toString(16) + ";"]) {
+      const entry = {title: "Atlas", search: text("X" + spelling + "rz")};
+      assert.equal(entry.search, word);
+      assert.deepEqual(searchEntries([entry], word), [entry]);
+    }
+  }
+  assert.equal(text("&amp;uuml;"), "&uuml;");
+  assert.notEqual(text("&UuMl;"), "Ü");
+});
+
+test("search uses the index language to distinguish English war from a German filler word", () => {
+  const entries = [{title: "War ethics"}, {title: "Ethics"}];
+  for (const data of [entries, prepareSearchEntries(entries)]) {
+    const titles = (query, language) => searchEntries(data, query, 8, language).map(hit => hit.title);
+    assert.deepEqual(titles("war", "en"), ["War ethics"]);
+    assert.deepEqual(titles("the war ethics", "en"), ["War ethics"]);
+    assert.deepEqual(titles("war", "de"), []);
+    assert.deepEqual(titles("war ethics", "de"), ["War ethics", "Ethics"]);
+    assert.deepEqual(titles("war"), []);
+  }
+});
+
 test("main-text enrichment excludes script, navigation and escaped markup", () => {
   const html = '<nav>menu</nav><main id="inhalt"><h1>Liebe &amp; Wahrheit</h1><script>secret()</script><p>Ein &quot;Test&quot; &#8211; heute</p></main><footer>exclude</footer>';
   const text = extractMainText(html);
@@ -121,5 +148,56 @@ test("DE/EN search retains canonical I-word hits across host process locales", (
     assert.deepEqual(result.normalized,["identitaet","identitaet"],environment);
     assert.equal(result.hits.length,8);
     for (const hits of result.hits) assert.deepEqual(hits,["title","description","body"],environment);
+  }
+});
+
+test("standalone editorial IDs match their title and literal mentions across search fields", () => {
+  const entries = [
+    {id: "target", title: "U-001 · Question"},
+    {id: "mention", description: "See (u-001)."},
+    {id: "body", search: "Compare U-001 and Q-001."},
+    {id: "other", title: "Q-001"},
+    {id: "separate", search: "U-002 and Q-001"},
+    {id: "prefix", title: "AU-001"},
+    {id: "suffix", title: "U-0010"},
+    {id: "extended", title: "U-001-A"}
+  ];
+  for (const index of [entries, prepareSearchEntries(entries)]) {
+    assert.deepEqual(searchEntries(index, " u-001 ").map(row => row.id), ["target", "mention", "body"]);
+    assert.ok(searchEntries(index, "001").some(row => row.id === "other"));
+  }
+});
+
+test("an exact ID ranks its editorial target ahead of literal mentions", () => {
+  for (const [type, id, href] of [
+    ["claim", "G-005", "/Vera/de/aussagen/#G-005"],
+    ["question", "Q-001", "/Vera/de/forum/#frage-Q-001"],
+    ["universal", "U-001", "/Vera/de/grundfragen/#u-001"]
+  ]) {
+    const target = {type, title: id + " · Original", href};
+    const page = {type: "page", title: id, href: "/Vera/de/methode/"};
+    const note = {type, title: id + " · Querverweis", href: href.replace(/001|005/, "999")};
+    for (const rows of [[page, note, target], [target, note, page]]) {
+      for (const index of [rows, prepareSearchEntries(rows)]) {
+        const query = id.toLowerCase();
+        assert.deepEqual(searchEntries(index, query).map(row => row.href), [href, page.href, note.href]);
+        assert.equal(searchEntries(index, query, 1)[0].href, href);
+        assert.equal(searchEntries(index, id + " Original", 1)[0].href, href);
+      }
+    }
+  }
+});
+
+test("all distinct content terms inside the search field constrain the results", () => {
+  const shared = "Wald Baum Moos Pfad Wind Tal See Bach Berg Fels Sand Ufer";
+  const entries = [
+    {id: "ufer", title: shared},
+    {id: "insel", title: shared, description: "Insel"}
+  ];
+  for (const data of [entries, prepareSearchEntries(entries)]) {
+    assert.deepEqual(searchEntries(data, shared).map(hit => hit.id), ["ufer", "insel"]);
+    for (const query of [shared + " Insel", "Insel " + shared]) {
+      assert.deepEqual(searchEntries(data, query).map(hit => hit.id), ["insel"]);
+    }
   }
 });

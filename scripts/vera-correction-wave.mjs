@@ -11,6 +11,9 @@ function snapshot(wave, inspect) {
 }
 
 function runScenario({ initial, revisions, inspect = [] }) {
+  if (!Array.isArray(inspect) || inspect.some(id => typeof id !== 'string' || !id.trim())) {
+    throw new TypeError('inspect must be an array of non-empty claim IDs (strings).');
+  }
   const wave = createCorrectionWave(initial);
   return {
     before: snapshot(wave, inspect),
