@@ -1,20 +1,17 @@
 {
   "schema": 1,
-  "updated_at": "2026-11-29T20:31:59+00:00",
+  "updated_at": "2026-11-30T08:24:44+00:00",
   "status": "automatic_discovery_not_fact_checked",
   "analysis": "metadata_only",
   "source": "Crossref + arXiv",
   "source_queries": {
-    "Crossref": 5,
+    "Crossref": 7,
     "arXiv": 3
   },
-  "source_queries_succeeded": 8,
-  "new_items": 1,
+  "source_queries_succeeded": 10,
+  "new_items": 2,
   "agents_enabled": false,
-  "errors": [
-    "Crossref/bewusstsein: HTTPError: HTTP Error 429: Too Many Requests",
-    "Crossref/kunst: HTTPError: HTTP Error 429: Too Many Requests"
-  ],
+  "errors": [],
   "items": [
     {
       "id": "10.1111/ejn.70764",
@@ -28,6 +25,30 @@
       "venue": "European Journal of Neuroscience",
       "url": "https://doi.org/10.1111/ejn.70764",
       "source": "Crossref bibliographic metadata",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "arxiv:2611.35868v1",
+      "topic": "ki",
+      "title": "DeltaScience: Benchmarking AI Agents on Real Scientific Problems",
+      "date": "2026-11-26",
+      "date_precision": "day",
+      "authors": [
+        "Mingjun Xu",
+        "Xinyu Shen",
+        "Shigang Ou",
+        "Chenyu Xie",
+        "Shuang Wu"
+      ],
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2611.35868v1",
+      "source": "arXiv bibliographic metadata",
+      "source_type": "repository_manuscript",
+      "peer_review": "not_verified",
+      "version": "1",
+      "related_doi": "",
       "status": "unreviewed",
       "source_examined": "metadata_only",
       "agent_notes": {}
@@ -1244,6 +1265,20 @@
       "agent_notes": {}
     },
     {
+      "id": "10.25258/ijddt.16.76s.156",
+      "topic": "ki",
+      "title": "ARTIFICIAL INTELLIGENCE-ASSISTED SCIENTIFIC COMMUNICATION IN DRUG DELIVERY RESEARCH: A LINGUISTIC EVALUATION OF TERMINOLOGY, CLARITY AND TECHNICAL CONSISTENCY",
+      "date": "2026-10-22",
+      "date_precision": "day",
+      "authors": [],
+      "venue": "International Journal of Drug Delivery Technology",
+      "url": "https://doi.org/10.25258/ijddt.16.76s.156",
+      "source": "Crossref bibliographic metadata",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
       "id": "10.1111/ejop.70130",
       "topic": "wirklichkeit",
       "title": "Realism, Idealism, and the Paradox of Subjectivity in Transcendental Phenomenology",
@@ -1455,44 +1490,6 @@
       "venue": "Frontiers in Neuroscience",
       "url": "https://doi.org/10.3389/fnins.2026.1642963",
       "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.1038/s42003-026-11161-4",
-      "topic": "leben",
-      "title": "Self-regulated emergence of heavy-tailed weight distributions in evolving complex network architectures",
-      "date": "2026-10-12",
-      "authors": [
-        "Jia Li",
-        "Cees van Leeuwen",
-        "Roman Bauer",
-        "Ilias Rentzeperis"
-      ],
-      "venue": "Communications Biology",
-      "url": "https://doi.org/10.1038/s42003-026-11161-4",
-      "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "arxiv:2610.12845v1",
-      "topic": "kunst",
-      "title": "Towards Defining, Measuring, and Leveraging Creativity in AI Applications",
-      "date": "2026-10-09",
-      "authors": [
-        "Jingyi Yang",
-        "Alexander Tuzhilin"
-      ],
-      "venue": "arXiv",
-      "url": "https://arxiv.org/abs/2610.12845v1",
-      "source": "arXiv bibliographic metadata",
-      "source_type": "repository_manuscript",
-      "peer_review": "not_verified",
-      "version": "1",
-      "related_doi": "10.24963/ijcai.2026/412",
       "status": "unreviewed",
       "source_examined": "metadata_only",
       "agent_notes": {}
