@@ -1,18 +1,57 @@
 {
   "schema": 1,
-  "updated_at": "2026-11-30T08:24:44+00:00",
+  "updated_at": "2026-12-01T02:05:47+00:00",
   "status": "automatic_discovery_not_fact_checked",
   "analysis": "metadata_only",
   "source": "Crossref + arXiv",
   "source_queries": {
-    "Crossref": 7,
+    "Crossref": 4,
     "arXiv": 3
   },
-  "source_queries_succeeded": 10,
+  "source_queries_succeeded": 7,
   "new_items": 2,
   "agents_enabled": false,
-  "errors": [],
+  "errors": [
+    "Crossref/bewusstsein: HTTPError: HTTP Error 429: Too Many Requests",
+    "Crossref/liebe: HTTPError: HTTP Error 429: Too Many Requests",
+    "Crossref/gesellschaft: HTTPError: HTTP Error 429: Too Many Requests"
+  ],
   "items": [
+    {
+      "id": "10.1016/j.shpsa.2026.102228",
+      "topic": "wirklichkeit",
+      "title": "Can structural realism leave the comfort zone?",
+      "date": "2026-12-01",
+      "date_precision": "month",
+      "authors": [
+        "Michele Pizzochero",
+        "Andrea Oldofredi"
+      ],
+      "venue": "Studies in History and Philosophy of Science",
+      "url": "https://doi.org/10.1016/j.shpsa.2026.102228",
+      "source": "Crossref bibliographic metadata",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "10.1016/j.ailsci.2026.100187",
+      "topic": "ki",
+      "title": "Designing an LLM-based evaluation system for agentic AI in drug discovery through human alignment",
+      "date": "2026-12-01",
+      "date_precision": "month",
+      "authors": [
+        "Emma Granqvist",
+        "Rocío Mercado",
+        "Samuel Genheden"
+      ],
+      "venue": "Artificial Intelligence in the Life Sciences",
+      "url": "https://doi.org/10.1016/j.ailsci.2026.100187",
+      "source": "Crossref bibliographic metadata",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
     {
       "id": "10.1111/ejn.70764",
       "topic": "bewusstsein",
@@ -1456,39 +1495,6 @@
       ],
       "venue": "Language, Cognition and Neuroscience",
       "url": "https://doi.org/10.1080/23273798.2026.2744291",
-      "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.1038/s41598-026-75939-6",
-      "topic": "ki",
-      "title": "Development of ethical evaluation indicators for educational artificial intelligence based on the “Life-Practice” pedagogy",
-      "date": "2026-10-14",
-      "authors": [
-        "Qianqian Chen",
-        "Hui Jing",
-        "Ruijun Zhao"
-      ],
-      "venue": "Scientific Reports",
-      "url": "https://doi.org/10.1038/s41598-026-75939-6",
-      "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.3389/fnins.2026.1642963",
-      "topic": "bewusstsein",
-      "title": "Synchrony in neural and visceral systems: a bioelectric basis of consciousness",
-      "date": "2026-10-12",
-      "authors": [
-        "Ravinder Jerath",
-        "Varsha Malani"
-      ],
-      "venue": "Frontiers in Neuroscience",
-      "url": "https://doi.org/10.3389/fnins.2026.1642963",
       "source": "Crossref bibliographic metadata",
       "status": "unreviewed",
       "source_examined": "metadata_only",
