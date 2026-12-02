@@ -1,20 +1,20 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-01T02:05:47+00:00",
+  "updated_at": "2026-12-02T02:32:55+00:00",
   "status": "automatic_discovery_not_fact_checked",
   "analysis": "metadata_only",
   "source": "Crossref + arXiv",
   "source_queries": {
-    "Crossref": 4,
-    "arXiv": 3
+    "Crossref": 7,
+    "arXiv": 0
   },
   "source_queries_succeeded": 7,
-  "new_items": 2,
+  "new_items": 1,
   "agents_enabled": false,
   "errors": [
-    "Crossref/bewusstsein: HTTPError: HTTP Error 429: Too Many Requests",
-    "Crossref/liebe: HTTPError: HTTP Error 429: Too Many Requests",
-    "Crossref/gesellschaft: HTTPError: HTTP Error 429: Too Many Requests"
+    "arXiv/kunst: HTTPError: HTTP Error 403: Forbidden",
+    "arXiv/bewusstsein: HTTPError: HTTP Error 403: Forbidden",
+    "arXiv/ki: HTTPError: HTTP Error 403: Forbidden"
   ],
   "items": [
     {
@@ -47,6 +47,24 @@
       ],
       "venue": "Artificial Intelligence in the Life Sciences",
       "url": "https://doi.org/10.1016/j.ailsci.2026.100187",
+      "source": "Crossref bibliographic metadata",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "10.20935/mhealthwellb8669",
+      "topic": "liebe",
+      "title": "Resilience, well-being, and positive psychiatry in Mexico",
+      "date": "2026-11-30",
+      "date_precision": "day",
+      "authors": [
+        "Ingrid Vargas-Huicochea",
+        "Kelvin Martinez",
+        "Bernardo Ng"
+      ],
+      "venue": "Academia Mental Health and Well-Being",
+      "url": "https://doi.org/10.20935/mhealthwellb8669",
       "source": "Crossref bibliographic metadata",
       "status": "unreviewed",
       "source_examined": "metadata_only",
@@ -1478,23 +1496,6 @@
       ],
       "venue": "The Canadian Review of Art Education",
       "url": "https://doi.org/10.26443/crae.v52i1.2509",
-      "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.1080/23273798.2026.2744291",
-      "topic": "bewusstsein",
-      "title": "Weak links between speech perception and speech production at the subphonemic level",
-      "date": "2026-10-14",
-      "authors": [
-        "Brian W. L. Wong",
-        "Arthur G. Samuel",
-        "Efthymia C. Kapnoula"
-      ],
-      "venue": "Language, Cognition and Neuroscience",
-      "url": "https://doi.org/10.1080/23273798.2026.2744291",
       "source": "Crossref bibliographic metadata",
       "status": "unreviewed",
       "source_examined": "metadata_only",
