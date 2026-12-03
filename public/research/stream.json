@@ -1,22 +1,131 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-02T02:32:55+00:00",
+  "updated_at": "2026-12-03T07:22:58+00:00",
   "status": "automatic_discovery_not_fact_checked",
   "analysis": "metadata_only",
   "source": "Crossref + arXiv",
   "source_queries": {
     "Crossref": 7,
-    "arXiv": 0
+    "arXiv": 3
   },
-  "source_queries_succeeded": 7,
-  "new_items": 1,
+  "source_queries_succeeded": 10,
+  "new_items": 8,
   "agents_enabled": false,
-  "errors": [
-    "arXiv/kunst: HTTPError: HTTP Error 403: Forbidden",
-    "arXiv/bewusstsein: HTTPError: HTTP Error 403: Forbidden",
-    "arXiv/ki: HTTPError: HTTP Error 403: Forbidden"
-  ],
+  "errors": [],
   "items": [
+    {
+      "id": "10.70767/jmec.v3i9.1403",
+      "topic": "kunst",
+      "title": "The Interpretation of “Spirit Resonance and Life Movement” in Chinese Painting from the Perspective of Classical Chinese Aesthetics",
+      "date": "2026-12-03",
+      "date_precision": "day",
+      "authors": [
+        "Tengfei Ma"
+      ],
+      "venue": "Journal of Modern Education and Culture",
+      "url": "https://doi.org/10.70767/jmec.v3i9.1403",
+      "source": "Crossref bibliographic metadata",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "arxiv:2612.02922v1",
+      "topic": "kunst",
+      "title": "Remember Me: Enhancing Long-term Character Persistence in LLM-Generated Stories using Knowledge Graphs",
+      "date": "2026-12-02",
+      "date_precision": "day",
+      "authors": [
+        "Alvin Tan",
+        "Jay Campanell",
+        "Richa Misra",
+        "Naina Panjwani",
+        "Jessica Fu"
+      ],
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2612.02922v1",
+      "source": "arXiv bibliographic metadata",
+      "source_type": "repository_manuscript",
+      "peer_review": "not_verified",
+      "version": "1",
+      "related_doi": "",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "10.3389/fpubh.2026.2009198",
+      "topic": "liebe",
+      "title": "From relational substitution to relational amplification: how generative AI can shape agency, social connection, and mental well-being in higher education",
+      "date": "2026-12-02",
+      "date_precision": "day",
+      "authors": [
+        "Yinyao Hu",
+        "Chee-Seng Tan"
+      ],
+      "venue": "Frontiers in Public Health",
+      "url": "https://doi.org/10.3389/fpubh.2026.2009198",
+      "source": "Crossref bibliographic metadata",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "10.1111/papa.70040",
+      "topic": "wirklichkeit",
+      "title": "Level Separation: From Ethics to Epistemology",
+      "date": "2026-12-02",
+      "date_precision": "day",
+      "authors": [
+        "David Thorstad"
+      ],
+      "venue": "Philosophy & Public Affairs",
+      "url": "https://doi.org/10.1111/papa.70040",
+      "source": "Crossref bibliographic metadata",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "arxiv:2612.00750v1",
+      "topic": "ki",
+      "title": "Agentic Group Evolution For Frontier Scientific Discovery",
+      "date": "2026-12-01",
+      "date_precision": "day",
+      "authors": [
+        "Sixue Xing",
+        "Kerui Wu",
+        "Haoyu He",
+        "Yipin Guo",
+        "Yiyu Shi"
+      ],
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2612.00750v1",
+      "source": "arXiv bibliographic metadata",
+      "source_type": "repository_manuscript",
+      "peer_review": "not_verified",
+      "version": "1",
+      "related_doi": "",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "10.1080/20004214.2026.2718633",
+      "topic": "kunst",
+      "title": "Art in the everyday: aesthetic pantheism in Broby-Johansen",
+      "date": "2026-12-01",
+      "date_precision": "day",
+      "authors": [
+        "Joachim Wiewiura"
+      ],
+      "venue": "Journal of Aesthetics & Culture",
+      "url": "https://doi.org/10.1080/20004214.2026.2718633",
+      "source": "Crossref bibliographic metadata",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
     {
       "id": "10.1016/j.shpsa.2026.102228",
       "topic": "wirklichkeit",
@@ -53,6 +162,30 @@
       "agent_notes": {}
     },
     {
+      "id": "arxiv:2611.40962v1",
+      "topic": "ki",
+      "title": "InsightPro: Condensed Domain Knowledge as a First Step toward Autonomous Research",
+      "date": "2026-11-30",
+      "date_precision": "day",
+      "authors": [
+        "Hanzuo Liu",
+        "Kaicheng Yang",
+        "Junfeng Tian",
+        "Defeng Zhou",
+        "Zhihan Shan"
+      ],
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2611.40962v1",
+      "source": "arXiv bibliographic metadata",
+      "source_type": "repository_manuscript",
+      "peer_review": "not_verified",
+      "version": "1",
+      "related_doi": "",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
       "id": "10.20935/mhealthwellb8669",
       "topic": "liebe",
       "title": "Resilience, well-being, and positive psychiatry in Mexico",
@@ -82,6 +215,30 @@
       "venue": "European Journal of Neuroscience",
       "url": "https://doi.org/10.1111/ejn.70764",
       "source": "Crossref bibliographic metadata",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "arxiv:2611.35868v2",
+      "topic": "ki",
+      "title": "DeltaScience: Benchmarking AI Agents on Real Scientific Problems",
+      "date": "2026-11-26",
+      "date_precision": "day",
+      "authors": [
+        "Mingjun Xu",
+        "Xinyu Shen",
+        "Shigang Ou",
+        "Chenyu Xie",
+        "Shuang Wu"
+      ],
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2611.35868v2",
+      "source": "arXiv bibliographic metadata",
+      "source_type": "repository_manuscript",
+      "peer_review": "not_verified",
+      "version": "2",
+      "related_doi": "",
       "status": "unreviewed",
       "source_examined": "metadata_only",
       "agent_notes": {}
@@ -1360,142 +1517,6 @@
       ],
       "venue": "Mental Health and Social Inclusion",
       "url": "https://doi.org/10.1108/mhsi-10-2026-0412",
-      "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.1080/13674676.2026.2745868",
-      "topic": "liebe",
-      "title": "Religiosity as compensatory capital in shaping the connection between income and well-being: a study using world values survey data",
-      "date": "2026-10-22",
-      "date_precision": "day",
-      "authors": [
-        "Ângela Leite",
-        "Catarina Vieira da Silva",
-        "Paulo César Dias"
-      ],
-      "venue": "Mental Health, Religion & Culture",
-      "url": "https://doi.org/10.1080/13674676.2026.2745868",
-      "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.12688/f1000research.184528.2",
-      "topic": "liebe",
-      "title": "Adolescent Digital Engagement and Well-being Patterns Among Spanish Youth: A Data Note on Social Media Use, Mental Health Perceptions, and Digital Well-being (SMARS, 2024)",
-      "date": "2026-10-21",
-      "authors": [
-        "Mireia Montaña-Blasco",
-        "Mònika Jiménez-Morales"
-      ],
-      "venue": "F1000Research",
-      "url": "https://doi.org/10.12688/f1000research.184528.2",
-      "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.1007/s10516-026-09819-z",
-      "topic": "wirklichkeit",
-      "title": "When “Human” Stops Tracking: An Epistemology of Boundary-Eroding Biotechnology",
-      "date": "2026-10-20",
-      "authors": [
-        "Xufeng Zhang",
-        "Shenghui Bao",
-        "Han Li"
-      ],
-      "venue": "Global Philosophy",
-      "url": "https://doi.org/10.1007/s10516-026-09819-z",
-      "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.1093/jaac/kpag040",
-      "topic": "kunst",
-      "title": "Kant and Bad Art",
-      "date": "2026-10-16",
-      "authors": [
-        "João Lemos"
-      ],
-      "venue": "The Journal of Aesthetics and Art Criticism",
-      "url": "https://doi.org/10.1093/jaac/kpag040",
-      "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.3923/jai.2026.94.99",
-      "topic": "ki",
-      "title": "Generative Artificial Intelligence in Scientific Research and Scholarly Communication: A PRISMA-Compliant Systematic Review",
-      "date": "2026-10-15",
-      "authors": [
-        "Muhammad Imran Pasha"
-      ],
-      "venue": "Journal of Artificial Intelligence",
-      "url": "https://doi.org/10.3923/jai.2026.94.99",
-      "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "arxiv:2610.20856v1",
-      "topic": "bewusstsein",
-      "title": "Awakening as a Trait-Level Transformation of Consciousness",
-      "date": "2026-10-14",
-      "authors": [
-        "Riku Ihalainen",
-        "Victor Oswald",
-        "Gulshan Kumar",
-        "Genevieve Major",
-        "Balachundhar Subramaniam"
-      ],
-      "venue": "arXiv",
-      "url": "https://arxiv.org/abs/2610.20856v1",
-      "source": "arXiv bibliographic metadata",
-      "source_type": "repository_manuscript",
-      "peer_review": "not_verified",
-      "version": "1",
-      "related_doi": "",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.3389/fcpxs.2026.1868587",
-      "topic": "leben",
-      "title": "Detecting historical turning points in Italian media: a complex systems approach to a diachronic news corpus",
-      "date": "2026-10-14",
-      "authors": [
-        "Dario Zarcone",
-        "Salvatore Miccichè",
-        "David Sánchez"
-      ],
-      "venue": "Frontiers in Complex Systems",
-      "url": "https://doi.org/10.3389/fcpxs.2026.1868587",
-      "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.26443/crae.v52i1.2509",
-      "topic": "kunst",
-      "title": "Ethical Dialogue in Art Education: Immanence, Aesthetics, and Appearances in the Middle Ground",
-      "date": "2026-10-14",
-      "authors": [
-        "Matthew Isherwood"
-      ],
-      "venue": "The Canadian Review of Art Education",
-      "url": "https://doi.org/10.26443/crae.v52i1.2509",
       "source": "Crossref bibliographic metadata",
       "status": "unreviewed",
       "source_examined": "metadata_only",
