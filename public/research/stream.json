@@ -1,17 +1,21 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-03T07:22:58+00:00",
+  "updated_at": "2026-12-04T07:56:36+00:00",
   "status": "automatic_discovery_not_fact_checked",
   "analysis": "metadata_only",
   "source": "Crossref + arXiv",
   "source_queries": {
     "Crossref": 7,
-    "arXiv": 3
+    "arXiv": 0
   },
-  "source_queries_succeeded": 10,
-  "new_items": 8,
+  "source_queries_succeeded": 7,
+  "new_items": 4,
   "agents_enabled": false,
-  "errors": [],
+  "errors": [
+    "arXiv/kunst: TimeoutError: The read operation timed out",
+    "arXiv/bewusstsein: TimeoutError: The read operation timed out",
+    "arXiv/ki: HTTPError: HTTP Error 429: Unknown Error"
+  ],
   "items": [
     {
       "id": "10.70767/jmec.v3i9.1403",
@@ -24,6 +28,41 @@
       ],
       "venue": "Journal of Modern Education and Culture",
       "url": "https://doi.org/10.70767/jmec.v3i9.1403",
+      "source": "Crossref bibliographic metadata",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "10.3998/ergo.12726",
+      "topic": "wirklichkeit",
+      "title": "Susan Stebbing against Scientific Anti-Realism",
+      "date": "2026-12-03",
+      "date_precision": "day",
+      "authors": [
+        "Andreas Vrahimis"
+      ],
+      "venue": "Ergo an Open Access Journal of Philosophy",
+      "url": "https://doi.org/10.3998/ergo.12726",
+      "source": "Crossref bibliographic metadata",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "10.1007/s12264-026-01762-8",
+      "topic": "bewusstsein",
+      "title": "Brain-Computer Interfaces in Disorders of Consciousness: Neural Biomarkers, Covert Consciousness Assessment, and Emerging Neuromodulation",
+      "date": "2026-12-03",
+      "date_precision": "day",
+      "authors": [
+        "Banghua Yang",
+        "Xingbin Shi",
+        "Fenqi Rong",
+        "Xuehai Wu"
+      ],
+      "venue": "Neuroscience Bulletin",
+      "url": "https://doi.org/10.1007/s12264-026-01762-8",
       "source": "Crossref bibliographic metadata",
       "status": "unreviewed",
       "source_examined": "metadata_only",
@@ -49,6 +88,22 @@
       "peer_review": "not_verified",
       "version": "1",
       "related_doi": "",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "10.65849/agrc.issue.02.2026.11024",
+      "topic": "ki",
+      "title": "Artificial Intelligence as a New Participant in Scientific Discovery",
+      "date": "2026-12-02",
+      "date_precision": "day",
+      "authors": [
+        "Taliy Shkurupiy"
+      ],
+      "venue": "ALLATRA Natural Science Review",
+      "url": "https://doi.org/10.65849/agrc.issue.02.2026.11024",
+      "source": "Crossref bibliographic metadata",
       "status": "unreviewed",
       "source_examined": "metadata_only",
       "agent_notes": {}
@@ -1473,50 +1528,6 @@
       ],
       "venue": "PLOS Complex Systems",
       "url": "https://doi.org/10.1371/journal.pcsy.0000122",
-      "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.25258/ijddt.16.76s.156",
-      "topic": "ki",
-      "title": "ARTIFICIAL INTELLIGENCE-ASSISTED SCIENTIFIC COMMUNICATION IN DRUG DELIVERY RESEARCH: A LINGUISTIC EVALUATION OF TERMINOLOGY, CLARITY AND TECHNICAL CONSISTENCY",
-      "date": "2026-10-22",
-      "date_precision": "day",
-      "authors": [],
-      "venue": "International Journal of Drug Delivery Technology",
-      "url": "https://doi.org/10.25258/ijddt.16.76s.156",
-      "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.1111/ejop.70130",
-      "topic": "wirklichkeit",
-      "title": "Realism, Idealism, and the Paradox of Subjectivity in Transcendental Phenomenology",
-      "date": "2026-10-22",
-      "authors": [
-        "Tyeson Davies‐Barton"
-      ],
-      "venue": "European Journal of Philosophy",
-      "url": "https://doi.org/10.1111/ejop.70130",
-      "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.1108/mhsi-10-2026-0412",
-      "topic": "liebe",
-      "title": "Mental health support during ongoing substance use: are people being asked to get well before they can access help?",
-      "date": "2026-10-22",
-      "authors": [
-        "Lisa Ogilvie"
-      ],
-      "venue": "Mental Health and Social Inclusion",
-      "url": "https://doi.org/10.1108/mhsi-10-2026-0412",
       "source": "Crossref bibliographic metadata",
       "status": "unreviewed",
       "source_examined": "metadata_only",
