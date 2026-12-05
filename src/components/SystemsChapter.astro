@@ -1,0 +1,56 @@
+---
+import Layout from "../layouts/SiteLayout.astro";
+import {pathFor} from "../lib/paths.mjs";
+const {lang = "de"} = Astro.props;
+const de = lang === "de";
+const t = (german, english) => de ? german : english;
+const heading = t("Wann bringt schneller wirklich mehr?", "When does faster really mean more?");
+const description = t("Teste an einem Kaffeestand, warum eine schnellere erste Lieferung nicht immer mehr Durchsatz bedeutet.", "Use a coffee stall to see why a faster first batch doesn’t always mean higher throughput.");
+const cases = [[1,12,10,5,6],[2,12,10,10,10]];
+---
+<Layout lang={lang} slug="systemdenken-im-alltag" theme="light" pageTitle={heading} description={description}>
+  <article class="container systems-chapter">
+    <a class="subtle-link" href={pathFor(lang, "index", de ? "leben" : "life")}><span aria-hidden="true">←</span> {t("Zur Pinnwand", "Back to the pinboard")}</a>
+    <header>
+      <p class="section-kicker">{t("Alltag & Arbeit · Denkexperiment", "Everyday life & work · Thought experiment")}</p>
+      <h1>{heading}</h1>
+      <p>{t("Ihr betreibt einen Kaffeestand. Ein Helfer halbiert die Vorbereitungszeit. Gibt es jetzt mehr Kaffee pro Stunde oder kommt nur die erste Kanne früher?", "You run a coffee stall. A helper halves prep time. Do you serve more coffee per hour, or does only the first pot arrive sooner?")}</p>
+    </header>
+    <section aria-labelledby="ablauf">
+      <h2 id="ablauf">{t("Drei Schritte, eine Entscheidung", "Three steps, one decision")}</h2>
+      <ol class="systems-flow">
+        <li>{t("Vorbereiten", "Prepare")} <strong>{t("4 → 2 Minuten", "4 → 2 minutes")}</strong></li>
+        <li>{t("Brühen", "Brew")} <strong>{t("6 Minuten", "6 minutes")}</strong></li>
+        <li>{t("Ausgeben", "Serve")} <strong>{t("2 Minuten", "2 minutes")}</strong></li>
+      </ol>
+      <p>{t("Mit einer Kanne muss jeder Schritt warten, bis sie wieder frei ist. Mit zwei Kannen könnt ihr an verschiedenen Schritten gleichzeitig arbeiten. Die Maschine brüht trotzdem nur eine Kanne auf einmal. Was ändert sich in beiden Fällen?", "With one pot, each step waits for the pot to come back. With two pots, you can work at different steps at the same time. The machine still brews only one pot at a time. What changes in each case?")}</p>
+      <details>
+        <summary>{t("Meine Vermutung prüfen", "Check my prediction")}</summary>
+        <dl class="systems-results">
+          {cases.map(([pots, firstBefore, firstAfter, hourlyBefore, hourlyAfter])=><div>
+            <dt>{pots===1 ? t("Eine Kanne", "One pot") : t("Zwei Kannen", "Two pots")}</dt>
+            <dd>{t("Erste fertige Kanne", "First pot served")}: <strong>{firstBefore} → {firstAfter} min</strong></dd>
+            <dd>{t("Kannen pro Stunde im laufenden Betrieb", "Pots per hour once up and running")}: <strong>{hourlyBefore} → {hourlyAfter}</strong></dd>
+          </div>)}
+        </dl>
+        <p>{t("Bei zwei Kannen ist die erste früher fertig. Danach bleibt die Brühmaschine der Engpass: Sie schafft alle sechs Minuten eine Kanne. Bei einer einzigen Kanne profitiert dagegen jeder Umlauf von der kürzeren Vorbereitung.", "With two pots, the first is ready sooner. After that, the brewer is still the bottleneck: it finishes one pot every six minutes. With just one pot, every full cycle benefits from the shorter prep time.")}</p>
+        <p>{t("Das ist ein Modell: Es gibt genug Nachfrage und Personal, jeder Schritt bearbeitet eine Kanne gleichzeitig, und für Übergabe, Rückweg und Reinigung fällt keine zusätzliche Zeit an. Im echten Betrieb können solche Zeiten das Ergebnis ändern.", "This is a model: there’s enough demand and staff, each step handles one pot at a time, and handoffs, returns and cleaning take no additional time. In real life those times can change the result.")}</p>
+      </details>
+    </section>
+    <section aria-labelledby="weiterdenken">
+      <h2 id="weiterdenken">{t("Woran würdest du die Verbesserung merken?", "How would you notice the improvement?")}</h2>
+      <p>{t("Wenn Kunden auf die erste Kanne warten, zählen die zwei Minuten. Wenn den ganzen Vormittag mehr Menschen Kaffee wollen, zählt die Menge pro Stunde. Frag bei deinem nächsten Ablauf: Was soll sich für wen verbessern, und woran würden wir es sehen?", "If customers are waiting for the first pot, those two minutes matter. If more people want coffee all morning, hourly output matters. Next time you improve a process, ask what should improve for whom, and what would show that it has.")}</p>
+      <a class="subtle-link" href={pathFor(lang,"werkstatt")}>{t("Einen eigenen Ablauf im privaten Prüfblatt prüfen", "Try it with your own process in the private worksheet")} <span aria-hidden="true">→</span></a>
+    </section>
+  </article>
+</Layout>
+<style>
+  .systems-chapter{max-width:48rem;padding-block:2.5rem 4rem}
+  header,section{margin-block:2rem}
+  .systems-flow,.systems-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.75rem;padding:0}
+  .systems-flow li,.systems-results div{list-style:none;padding:.75rem;border:1px solid currentColor}
+  .systems-flow strong{display:block}
+  .systems-results dt{font-weight:bold}
+  .systems-results dd{margin:.25rem 0 0}
+  summary{cursor:pointer}
+</style>

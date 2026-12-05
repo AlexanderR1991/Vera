@@ -79,15 +79,19 @@ if (board) {
  const format = new Intl.NumberFormat(document.documentElement.lang);
  const clean = value => value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replaceAll("ß", "ss");
  const now = Date.now();
- const pinned = [...board.querySelectorAll("[data-board-trend-rank]")]
+ const editorialCards = [...board.querySelectorAll("[data-board-card]")];
+ const starters = editorialCards.slice(0, 3);
+ const trends = editorialCards.filter(card => card.dataset.boardTrendRank !== undefined)
   .filter(card => Number(card.dataset.boardTrendExpires) > now)
   .sort((a, b) => Number(a.dataset.boardTrendRank) - Number(b.dataset.boardTrendRank));
- for (const card of pinned) {
+ for (const card of trends) {
   const badge = card.querySelector("[data-board-trend]");
   badge.hidden = false;
   card.setAttribute("aria-describedby", `${card.getAttribute("aria-describedby")} ${badge.id}`);
  }
- if (pinned.length) board.prepend(...pinned);
+ // Keep the editorial entry points in place; trends only reorder the cards below them.
+ const promoted = trends.filter(card => !starters.includes(card)).slice(0, 2);
+ if (promoted.length) starters.at(-1).after(...promoted);
  const entries = [...board.querySelectorAll("[data-board-card]")].map(card => ({
   card,
   topic: card.dataset.boardTopic,
