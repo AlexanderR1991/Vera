@@ -1,23 +1,34 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-04T20:52:11+00:00",
+  "updated_at": "2026-12-05T07:47:49+00:00",
   "status": "automatic_discovery_not_fact_checked",
   "analysis": "metadata_only",
   "source": "Crossref + arXiv",
   "source_queries": {
-    "Crossref": 3,
+    "Crossref": 7,
     "arXiv": 3
   },
-  "source_queries_succeeded": 6,
-  "new_items": 4,
+  "source_queries_succeeded": 10,
+  "new_items": 6,
   "agents_enabled": false,
-  "errors": [
-    "Crossref/bewusstsein: HTTPError: HTTP Error 429: Too Many Requests",
-    "Crossref/liebe: HTTPError: HTTP Error 429: Too Many Requests",
-    "Crossref/ki: HTTPError: HTTP Error 429: Too Many Requests",
-    "Crossref/kunst: HTTPError: HTTP Error 429: Too Many Requests"
-  ],
+  "errors": [],
   "items": [
+    {
+      "id": "10.1177/03010066261514729",
+      "topic": "bewusstsein",
+      "title": "Capturing consciousness",
+      "date": "2026-12-04",
+      "date_precision": "day",
+      "authors": [
+        "Gerald Westheimer"
+      ],
+      "venue": "Perception",
+      "url": "https://doi.org/10.1177/03010066261514729",
+      "source": "Crossref bibliographic metadata",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
     {
       "id": "arxiv:2612.06262v1",
       "topic": "bewusstsein",
@@ -230,6 +241,22 @@
       "peer_review": "not_verified",
       "version": "1",
       "related_doi": "",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "10.11648/j.sdai.20260104.13",
+      "topic": "ki",
+      "title": "Artificial Intelligence Must Never Replace Judicial Reasoning",
+      "date": "2026-12-01",
+      "date_precision": "day",
+      "authors": [
+        "Husnain Qamar"
+      ],
+      "venue": "Science Discovery Artificial Intelligence",
+      "url": "https://doi.org/10.11648/j.sdai.20260104.13",
+      "source": "Crossref bibliographic metadata",
       "status": "unreviewed",
       "source_examined": "metadata_only",
       "agent_notes": {}
@@ -1518,38 +1545,6 @@
       ],
       "venue": "Frontiers in Neuroscience",
       "url": "https://doi.org/10.3389/fnins.2026.1879145",
-      "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.20318/eunomia.2026.10855",
-      "topic": "gesellschaft",
-      "title": "Democracia deliberativa",
-      "date": "2026-10-28",
-      "authors": [
-        "Cicerón Muro Cabral"
-      ],
-      "venue": "EUNOMÍA. Revista en Cultura de la Legalidad",
-      "url": "https://doi.org/10.20318/eunomia.2026.10855",
-      "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.68854/rccqng25",
-      "topic": "ki",
-      "title": "Artificial Intelligence and the Scientific Method: A Theoretical Examination of Discovery, Explanation and Reproducibility in AI-Driven Science",
-      "date": "2026-10-27",
-      "authors": [
-        "NWOGBOJI Emmanuel Usulor",
-        "Atolagbe Umar Kawu",
-        "Igwe Emmanuel Sunday"
-      ],
-      "venue": "IIAR Journal of Artificial Intelligence and Emerging Technologies",
-      "url": "https://doi.org/10.68854/rccqng25",
       "source": "Crossref bibliographic metadata",
       "status": "unreviewed",
       "source_examined": "metadata_only",
