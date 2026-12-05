@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<rect width="240" height="240" fill="#19201d"/>
+<path d="M24 64v132h192M24 155h192M24 114h192M24 73h192" fill="none" stroke="#516257"/>
+<path d="M26 73h184" fill="none" stroke="#bce0c4" stroke-width="4" stroke-linecap="square"/>
+<path d="M26 73h36v41h36v41h36v41h76" fill="none" stroke="#efc68b" stroke-width="3"/>
+<circle cx="26" cy="73" r="6" fill="#e9f4e9"/>
+<text x="24" y="46" fill="#d0dfd4" font-family="monospace" font-size="12">PULSE / TRACE 01</text>
+<text x="25" y="219" fill="#d0dfd4" font-family="monospace" font-size="10">ACTIVITY → STEP</text>
+</svg>

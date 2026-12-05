@@ -1,0 +1,88 @@
+---
+import Layout from "../layouts/SiteLayout.astro";
+import ForumSectionLink from "./ForumSectionLink.astro";
+import {pathFor} from "../lib/paths.mjs";
+import {signalTrace} from "../lib/synthetic-neurology.mjs";
+const {lang="de"}=Astro.props;
+const t=(de,en)=>lang==="de"?de:en;
+const title=t("Synthetische Neurologie: Wann bleibt ein Signal hängen?","Synthetic neurology: When does a signal linger?");
+const description=t("Teste in einem künstlichen Signalmodell, wann Rückkopplung Aktivität erhält und wann Hemmung sie abklingen lässt.","Test when feedback sustains activity and when inhibition lets it fade in a synthetic signal model.");
+const cases=[
+  {label:t("Ohne Rückkopplung und Hemmung","Without feedback or inhibition"),values:signalTrace()},
+  {label:t("Nur mit Rückkopplung","With feedback only"),values:signalTrace({feedback:true})},
+  {label:t("Mit Rückkopplung und Hemmung","With feedback and inhibition"),values:signalTrace({feedback:true,inhibition:true})},
+];
+---
+<Layout lang={lang} slug="synthetische-neurologie" theme="light" pageTitle={title} description={description}>
+  <article class="container neuro" data-neuro>
+    <a class="subtle-link" href={pathFor(lang,"index",lang==="de"?"leben":"life")}>← {t("Zur Pinnwand","Back to the pinboard")}</a>
+    <header>
+      <p class="section-kicker">{t("Vera · Synthetisches Labor 01","Vera · Synthetic lab 01")}</p>
+      <h1>{title}</h1>
+      <p>{t("Stell dir ein kurzes Echo vor. Die Quelle ist längst still, aber das Signal ist noch da. Welche Regel könnte das erklären?","Imagine a brief echo. The source has gone quiet, but the signal is still there. What rule could explain that?")}</p>
+    </header>
+    <section aria-labelledby="neuro-prediction">
+      <h2 id="neuro-prediction">{t("Ein Impuls, danach Stille","One pulse, then silence")}</h2>
+      <p>{t("Der Impuls setzt die Aktivität auf 3. Danach gibt es keinen neuen Input. Wird die Aktivität nach drei Schritten noch da sein, wenn du Rückkopplung einschaltest? Was ändert zusätzliche Hemmung?","The pulse sets activity to 3. There is no new input after that. Will activity remain after three steps if you turn on feedback? What changes if you add inhibition?")}</p>
+      <div data-neuro-controls hidden>
+        <fieldset>
+          <legend>{t("Eine Bedingung ändern","Change one condition")}</legend>
+          <label><input type="checkbox" data-neuro-feedback> {t("Rückkopplung","Feedback")}</label>
+          <label><input type="checkbox" data-neuro-inhibition> {t("Hemmung","Inhibition")}</label>
+        </fieldset>
+        <p data-neuro-status role="status" data-label={t("Aktivität von Schritt 0 bis 6:","Activity from step 0 through step 6:")}></p>
+        <ol class="neuro-bars" aria-hidden="true">
+          {cases[0].values.map((value,step)=><li><span data-neuro-bar style={`--activity:${value}`}>{value}</span><small>{step}</small></li>)}
+        </ol>
+      </div>
+      <details>
+        <summary>{t("Drei Modellverläufe vergleichen","Compare three model traces")}</summary>
+        <dl>{cases.map(({label,values})=><div><dt>{label}</dt><dd>{values.join(" → ")}</dd></div>)}</dl>
+        <p>{t("Gegenprobe: Schalte bei aktiver Rückkopplung die Hemmung hinzu. Im Modell nimmt das Signal dann wieder ab. „Rückkopplung hält ein Signal immer aufrecht“ wäre also zu stark.","Countercheck: Add inhibition with feedback on. Activity now fades again in the model. So “feedback always sustains a signal” would be too strong.")}</p>
+      </details>
+    </section>
+    <section aria-labelledby="neuro-model">
+      <h2 id="neuro-model">{t("Welche Regel steckt dahinter?","What rule is behind it?")}</h2>
+      <ForumSectionLink lang={lang} place="synthetische-neurologie" section="neuro-model" />
+      <p>{t("Pro Schritt geht eine Einheit verloren. Rückkopplung gibt eine zurück, solange das Signal aktiv ist. Hemmung zieht eine zusätzliche Einheit ab. Unter null fällt die Aktivität nicht.","One unit is lost per step. Feedback returns one while the signal is active. Inhibition removes an extra unit. Activity cannot fall below zero.")}</p>
+      <p><strong>{t("Grenze des Modells:","Model limit:")}</strong> {t("Die Zahlen sind erfunden und haben keine biologischen Einheiten. Das ist ein Rechenmodell, kein nachgebautes Gehirn und keine Aussage über Bewusstsein, Krankheiten oder Behandlung.","The numbers are invented and have no biological units. This is a computational model, not a reconstruction of a brain or a claim about consciousness, disease or treatment.")}</p>
+      <a class="subtle-link" href={pathFor(lang,"welt-mathematisch-abbilden")}>{t("Wie Vera Grenzen von Modellen prüft","How Vera checks where models stop working")} →</a>
+    </section>
+  </article>
+</Layout>
+<script>
+  import {signalTrace} from "../lib/synthetic-neurology.mjs";
+  for (const lab of document.querySelectorAll("[data-neuro]")) {
+    const controls = lab.querySelector<HTMLElement>("[data-neuro-controls]");
+    const feedback = lab.querySelector<HTMLInputElement>("[data-neuro-feedback]");
+    const inhibition = lab.querySelector<HTMLInputElement>("[data-neuro-inhibition]");
+    const status = lab.querySelector<HTMLElement>("[data-neuro-status]");
+    const bars = lab.querySelectorAll<HTMLElement>("[data-neuro-bar]");
+    if (!controls || !feedback || !inhibition || !status || bars.length !== 7) continue;
+    const render = () => {
+      const values = signalTrace({feedback:feedback.checked, inhibition:inhibition.checked});
+      status.textContent = `${status.dataset.label} ${values.join(" → ")}`;
+      bars.forEach((bar, i) => {
+        bar.style.setProperty("--activity", String(values[i]));
+        bar.textContent = String(values[i]);
+      });
+    };
+    feedback.addEventListener("change", render);
+    inhibition.addEventListener("change", render);
+    render();
+    controls.hidden = false;
+  }
+</script>
+<style>
+.neuro{max-width:48rem;padding-block:2.5rem 4rem}
+.neuro header,.neuro section{margin-block:2rem}
+.neuro fieldset,.neuro details{border:1px solid currentColor;padding:.75rem 1rem;margin-block:1rem}
+.neuro label{display:inline-flex;align-items:center;gap:.45rem;margin-inline-end:1rem;min-height:44px}
+.neuro label input{width:1.15rem;height:1.15rem}
+.neuro summary{cursor:pointer;padding-block:.3rem}
+.neuro-bars{padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.3rem;list-style:none}
+.neuro-bars li{height:5rem;display:flex;flex-direction:column;justify-content:end;text-align:center;border-bottom:1px solid currentColor}
+.neuro-bars span{min-height:1.4rem;height:calc(1.4rem + var(--activity)*.8rem);display:grid;place-items:center;background:#284f3b;color:white;font-variant-numeric:tabular-nums}
+.neuro-bars small{margin-block:.15rem}
+.neuro dt{font-weight:bold}.neuro dd{margin:0 0 .55rem}
+</style>

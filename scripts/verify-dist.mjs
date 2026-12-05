@@ -286,9 +286,23 @@ for(const lang of ["de","en"]){
   "conversation-mirror":"gespraechsspiegel/",
   military:"militaer-und-verantwortung/", society:"politik-die-dem-menschen-dient/#garten", bridge:"die-bruecke/",
   atlas:"atlas/", counterexample:"gegenprobe-01/", parenting:"kindererziehung/", justice:"justiz/",
-  "world-model":"welt-mathematisch-abbilden/", obsidian:"obsidian/", disagreement:"streiten/", bottleneck:"systemdenken-im-alltag/"
+  "world-model":"welt-mathematisch-abbilden/", obsidian:"obsidian/", disagreement:"streiten/", bottleneck:"systemdenken-im-alltag/", neurology:"synthetische-neurologie/"
  };
- const boardArt=["gespraechsspiegel","table","graph","wave","custodiae","atlas","bridge","nutrition","politics","medicine","religions","symbols","dialogue","rules","parenting","justice","world-model","obsidian","disagreement"];
+ const coffeeTag=cardTags.find(([, ,id])=>id==="bottleneck")?.[0]??"";
+ const coffee=await readFile(join(out,lang,"systemdenken-im-alltag","index.html"),"utf8");
+ const counterexample=coffee.match(/<h2[^>]*id="gegenversuch"[^>]*>[\s\S]*?<\/section>/)?.[0]??"";
+ const revealLabel=lang==="de"?"Gegenversuch auflösen":"Reveal the counterexample";
+ if(!coffeeTag.includes("erste fertige kanne first pot served")||
+    !counterexample.includes("<details")||
+    /<details[^>]*\sopen(?:[\s=>]|$)/.test(counterexample)||
+    !counterexample.includes(revealLabel))
+   errors.push("Missing remembered search words or a closed coffee counterexample for "+lang);
+ const neuro=await readFile(join(out,lang,"synthetische-neurologie/index.html"),"utf8");
+ if(!neuro.includes("data-neuro-feedback")||!neuro.includes("data-neuro-inhibition")||
+    !neuro.includes('role="status"')||!neuro.includes("3 → 3 → 3")||
+    !home.includes(lang==="de"?'href="#hypothesen"':'href="#hypotheses"'))
+  errors.push("Missing synthetic lab controls, script-free trace or research-cover entry for "+lang);
+ const boardArt=["gespraechsspiegel","table","graph","wave","custodiae","atlas","bridge","nutrition","politics","medicine","religions","symbols","dialogue","rules","parenting","justice","world-model","obsidian","disagreement","neurology"];
  if(cards.size!==Object.keys(boardRoutes).length+1||
     Object.entries(boardRoutes).some(([id,route])=>cards.get(id)!==`/Vera/${lang}/${route}`)||
     cards.get("first-step")!==(lang==="de"?"#erkenntnis":"#insight")||
