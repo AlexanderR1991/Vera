@@ -181,6 +181,13 @@
         "source_commit": null,
         "review_url": null
       },
+      "synthetische-neurologie": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed_at": null,
+        "source_commit": null,
+        "review_url": null
+      },
       "systemdenken-im-alltag": {
         "status": "draft",
         "reviewer": null,
@@ -991,6 +998,15 @@
       "status": "draft",
       "priority": "core",
       "target": "docs/en/philosophical-motor-mathematics.md",
+      "reviewer": null,
+      "reviewed_at": null,
+      "source_commit": null,
+      "review_url": null
+    },
+    "forschungsstart.md": {
+      "status": "shared_bilingual",
+      "priority": "support",
+      "target": null,
       "reviewer": null,
       "reviewed_at": null,
       "source_commit": null,

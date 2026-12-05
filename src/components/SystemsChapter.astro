@@ -37,7 +37,17 @@ const cases = [[1,12,10,5,6],[2,12,10,10,10]];
         <p>{t("Das ist ein Modell: Es gibt genug Nachfrage und Personal, jeder Schritt bearbeitet eine Kanne gleichzeitig, und für Übergabe, Rückweg und Reinigung fällt keine zusätzliche Zeit an. Im echten Betrieb können solche Zeiten das Ergebnis ändern.", "This is a model: there’s enough demand and staff, each step handles one pot at a time, and handoffs, returns and cleaning take no additional time. In real life those times can change the result.")}</p>
       </details>
     </section>
-    <section aria-labelledby="weiterdenken">
+    <section aria-labelledby="gegenversuch">
+    <h2 id="gegenversuch">{t("Gegenversuch: Was ändert eine zweite Maschine?", "Counterexample: What changes with a second brewer?")}</h2>
+    <p>{t("Bleib bei zwei Kannen. Ändere nur eines: Zwei Maschinen können jetzt parallel brühen. Die Brühzeit pro Kanne bleibt bei sechs Minuten. Bringt die schnellere Vorbereitung jetzt mehr Kannen pro Stunde?", "Keep both pots. Change one thing: a second brewer can now work in parallel. Each pot still takes six minutes to brew. Does faster prep now increase output per hour?")}</p>
+    <details>
+      <summary>{t("Gegenversuch auflösen", "Reveal the counterexample")}</summary>
+      <p>{t("Mit einer Maschine bleiben es 10 Kannen pro Stunde. Mit zwei Maschinen steigt die Menge von 10 auf 12. Die erste Kanne ist in beiden Fällen nach 10 statt nach 12 Minuten fertig.", "With one brewer, output stays at 10 pots per hour. With two, it rises from 10 to 12. In both cases the first pot is ready after 10 rather than 12 minutes.")}</p>
+      <p>{t("Warum? Jede der zwei Kannen ist für Vorbereitung, Brühen und Ausgabe mindestens 12 Minuten gebunden, nach der Verbesserung nur noch 10. Mit zwei Maschinen sind Startabstände von 6 beziehungsweise 5 Minuten möglich. Daraus folgen im laufenden Betrieb 10 beziehungsweise 12 Kannen pro Stunde.", "Why? Each of the two pots is tied up for at least 12 minutes across prep, brewing and serving, or 10 after the improvement. With two brewers, starts can be spaced 6 or 5 minutes apart, respectively. That gives steady-state rates of 10 or 12 pots per hour.")}</p>
+      <p>{t("Das ist ein Modell, keine Messung. Es setzt unter anderem voraus, dass die zweite Maschine gleichzeitig bedient werden kann und Reinigung und Rückweg keine zusätzliche Zeit kosten.", "This is a model, not a measurement. It assumes, among other things, that both brewers can be operated at once and that cleaning and returns take no extra time.")}</p>
+    </details>
+  </section>
+  <section aria-labelledby="weiterdenken">
       <h2 id="weiterdenken">{t("Woran würdest du die Verbesserung merken?", "How would you notice the improvement?")}</h2>
       <p>{t("Wenn Kunden auf die erste Kanne warten, zählen die zwei Minuten. Wenn den ganzen Vormittag mehr Menschen Kaffee wollen, zählt die Menge pro Stunde. Frag bei deinem nächsten Ablauf: Was soll sich für wen verbessern, und woran würden wir es sehen?", "If customers are waiting for the first pot, those two minutes matter. If more people want coffee all morning, hourly output matters. Next time you improve a process, ask what should improve for whom, and what would show that it has.")}</p>
       <a class="subtle-link" href={pathFor(lang,"werkstatt")}>{t("Einen eigenen Ablauf im privaten Prüfblatt prüfen", "Try it with your own process in the private worksheet")} <span aria-hidden="true">→</span></a>

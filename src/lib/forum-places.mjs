@@ -148,6 +148,9 @@ const sections = {
       prompt: review.questions[0], thread: Number(review.url.split("/").at(-1))
     }))
   ],
+  "synthetische-neurologie": [
+    section("neuro-model", "Grenzen des Signalmodells", "Limits of the signal model")
+  ],
   "esoterik-katalog": [
     section("pruefwege", "Prüfwege", "Ways to examine claims"),
     ...esoterik.branches.flatMap(branch => [branch, ...branch.children]).map(entry => {
@@ -194,6 +197,7 @@ const groups = {
     ["methode", "Welcher Prüfschritt fehlt für deinen Fall?", "Which step is missing for your case?"],
     ["aussagen", "Bei welcher Aussage möchtest du eine Voraussetzung oder einen Beleg prüfen?", "Which claim has a premise or a piece of evidence you want to examine?"],
     ["pruefstand", "Welches Beispiel würde einen vorgeschlagenen Test an seine Grenze bringen?", "What example would expose a limit of a proposed test?"],
+    ["synthetische-neurologie", "Welche Annahme hält das Signal aufrecht und was würde den Verlauf ändern?", "Which assumption keeps the signal going, and what would change the trace?"],
     ["systemdenken-im-alltag", "Wann hat ein schnellerer Schritt am Ergebnis wenig geändert?", "When did speeding up one step make little difference to the result?"],
     ["werkstatt", "An welcher Stelle hilft dir das Prüfblatt weiter, und wo bleibst du hängen?", "Where does the worksheet help you, and where do you get stuck?"],
     ["welt-mathematisch-abbilden", "Wann hat dir ein Modell geholfen, etwas zu sehen, das du vorher übersehen hast?", "When has a model helped you see something you had missed?", pair("Mathematik im Alltag", "Everyday mathematics")],

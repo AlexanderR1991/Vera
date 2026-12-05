@@ -2,6 +2,7 @@
 import ForumSectionLink from "./ForumSectionLink.astro";
 import Layout from "../layouts/SiteLayout.astro";
 import IndustrialBoard from "./IndustrialBoard.astro";
+import ResearchCover from "./ResearchCover.astro";
 import FirstAnswer from "./FirstAnswer.astro";
 import VeraEntity from "./VeraEntity.astro";
 import VeraErkenntnis from "./VeraErkenntnis.astro";
@@ -61,6 +62,9 @@ const paperWind = Array.from({length:72}, (_, index) => {
           <a class="home-link" href={pathFor(lang,"methode","erkenntnismotor")}>
             {t.opening.rules} <span aria-hidden="true">↗</span>
           </a>
+          <a class="home-link" href={lang==="de"?"#hypothesen":"#hypotheses"}>
+            {lang==="de"?"Offene Hypothesen":"Open hypotheses"} <span aria-hidden="true">↓</span>
+          </a>
           <a class="home-link" href={readingsUrl}>
             <span>{t.opening.paper}&nbsp;<span aria-hidden="true">↗</span></span>
           </a>
@@ -78,6 +82,7 @@ const paperWind = Array.from({length:72}, (_, index) => {
     </button>
   </section>
 
+  <ResearchCover lang={lang}/>
   <IndustrialBoard lang={lang}/>
   <div class="container"><ForumSectionLink lang={lang} place="index" section="pinnwand" /></div>
 

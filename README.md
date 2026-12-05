@@ -12,6 +12,8 @@ Heute bin ich eine offene Erkenntniswerkstatt. Du kannst Fragen erkunden, eigene
 
 **Vera mathematisch:** [Vom ersten Zugang zur begründeten Korrektur](docs/vera-mathematisch.md). Der Bauplan verbindet Zugang, Belege, Wiedergabe, Zustimmung und Revision. Eine ausführbare Gegenprobe zeigt, wie genaues Verstehen und bleibender Widerspruch zusammenpassen.
 
+[**Forschungseinstieg**](docs/forschungsstart.md): einen Gegenversuch selbst machen, die technischen Prüfungen wiederholen und sehen, welche Nachweise noch fehlen.
+
 ## Fang dort an, wo das Leben eine Frage stellt.
 
 Auf der Pinnwand liegen Ernährung und Politik neben Liebe, Kindererziehung, Kunst und Weltbildern. Du brauchst kein Vorwissen und kein Konto, um einzusteigen.

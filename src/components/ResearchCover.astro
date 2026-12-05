@@ -1,0 +1,70 @@
+---
+import {pathFor} from "../lib/paths.mjs";
+const {lang="de"}=Astro.props;
+const de=lang==="de";
+const t=(german,english)=>de?german:english;
+const cards=[
+  {
+    no:"01",type:t("Mathe","Mathematics"),mark:"3n + 1",kind:"math",
+    question:t("Endet jede Zahl bei 1?","Does every starting number reach 1?"),
+    claim:t("Die Collatz-Vermutung: Jede positive ganze Zahl erreicht mit derselben Rechenregel irgendwann die 1.", "The Collatz conjecture: Every positive integer eventually reaches 1 under the same rule."),
+    experiment:t("Starte bei 6: gerade Zahlen halbieren, ungerade verdreifachen und 1 addieren. Dann probier 27. Ein einzelner nachgewiesener Kreislauf ohne 1 würde die Vermutung widerlegen. Viele Treffer sind noch kein Beweis.", "Start at 6: halve even numbers; triple odd numbers and add 1. Then try 27. One demonstrated loop that avoids 1 would refute the conjecture. Many successes still do not prove it."),
+    href:"https://doi.org/10.1017/fmp.2022.8",link:t("Tao: Was bisher gezeigt wurde","Tao: What has been shown"),
+  },{
+    no:"02",type:t("Kunst","Art"),mark:"◫",kind:"art",
+    question:t("Was übersehen wir im ersten Blick?", "What do we miss on the first look?"),
+    claim:t("Wer bei Hokusais Welle gezielt auf die Boote schaut, entdeckt beim zweiten Blick mehr neue Bilddetails als jemand, der einfach noch einmal hinschaut.", "Looking specifically at the boats on a second viewing of Hokusai’s wave reveals more new details than simply looking again."),
+    experiment:t("Zwei Gruppen sehen denselben Abzug gleich lang. Nur eine bekommt beim zweiten Blick den Hinweis auf die Boote. Vergleiche neue, tatsächlich sichtbare Details; der Hinweis selbst zählt nicht. Ein präziser Vergleich ohne nennenswerten Vorteil spräche gegen die Vermutung.", "Two groups see the same print for equal amounts of time. Only one gets the boats cue on the second look. Compare new details that are actually visible; the cue itself does not count. A precise comparison showing no meaningful advantage would count against the hypothesis."),
+    href:pathFor(lang,"kunst-und-erkenntnis","sammlung"),link:t("Hokusais Holzschnitt ansehen","See Hokusai’s woodblock print"),
+  },{
+    no:"03",type:t("Liebe","Love"),mark:"♡",kind:"love",
+    question:t("Fühlst du dich verstanden, bevor wir uns einigen?", "Can you feel heard before we agree?"),
+    claim:t("Bei einer kleinen Meinungsverschiedenheit fühlt sich jemand eher verstanden, wenn die andere Person erst wiedergibt, was sie gehört hat, statt sofort eine Lösung vorzuschlagen.", "In a minor disagreement, people are more likely to feel understood when the other person first says what they heard instead of suggesting a solution right away."),
+    experiment:t("Vergleiche freiwillige Gespräche mit beiden Einstiegen. Lass die betroffene Person selbst sagen, ob sie sich verstanden fühlt. Zustimmung bleibt eine separate Frage. Ein präziser Vergleich ohne nennenswerten Vorteil spräche gegen die Vermutung. Das prüft einen Umgang miteinander, nicht die Liebe selbst.", "Compare voluntary conversations using both openings. Let the person say whether they felt understood. Agreement remains a separate question. A precise comparison showing no meaningful advantage would count against the hypothesis. This tests a way of treating each other, not love itself."),
+    href:pathFor(lang,"schnittmengen","sprachprobe"),link:t("Freiwillig zu zweit ausprobieren","Try it together, if you both want to"),
+  },
+];
+---
+<section class="research-cover" id={de?"hypothesen":"hypotheses"} aria-labelledby="research-cover-heading">
+  <div class="container">
+    <div class="research-cover__top">
+      <p>{t("Vera · Offene Forschung","Vera · Open research")}</p>
+      <a href={de?"#leben":"#life"}>{t("Direkt zur Pinnwand","Skip to the pinboard")} <span aria-hidden="true">↓</span></a>
+    </div>
+    <h2 id="research-cover-heading">{t("Unbewiesene, überprüfbare Hypothesen","Unproven, testable hypotheses")}</h2>
+    <p class="research-cover__intro">{t("Drei Vermutungen. Drei Arten, sich irren zu können.", "Three conjectures. Three ways to be wrong.")}</p>
+    <div class="research-cover__grid">
+      {cards.map(card=>(
+        <article class:list={["research-cover__card",card.kind]} aria-labelledby={"research-title-"+card.kind}>
+          <div class="research-cover__index"><span>{card.no} / {card.type}</span><span class="research-cover__mark" aria-hidden="true">{card.mark}</span></div>
+          <h3 id={"research-title-"+card.kind}>{card.question}</h3>
+          <p>{card.claim}</p>
+          <details>
+            <summary>{t("Wie prüfen?","How could we test it?")}</summary>
+            <p>{card.experiment}</p>
+            <a href={card.href}>{card.link} <span aria-hidden="true">→</span></a>
+          </details>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+.research-cover{background:#121313;color:#f4f0e9;padding-block:clamp(2rem,7vw,5rem);border-block:1px solid #444740}
+.research-cover__top{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap}
+.research-cover__top p,.research-cover__index{font-family:ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em;font-size:.81rem}
+.research-cover h2{max-width:19ch;font-size:clamp(2rem,6.6vw,4.6rem);line-height:1.04;margin:.65rem 0 1rem;overflow-wrap:anywhere}
+.research-cover__intro{color:#d4d1c9;font-size:clamp(1rem,2.1vw,1.3rem);margin-bottom:1.7rem}
+.research-cover__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#5d5e59;border:1px solid #5d5e59;align-items:stretch}
+.research-cover__card{background:#1b1d1c;padding:clamp(1rem,2.3vw,1.7rem);overflow-wrap:anywhere}
+.research-cover__index{display:flex;justify-content:space-between;align-items:center;gap:.4rem;border-bottom:1px solid #575a55;padding-bottom:.6rem;color:#c9cebf}
+.research-cover__mark{font-size:1.35rem;line-height:1;color:#aeceb3}
+.art .research-cover__mark{color:#edce9b}.love .research-cover__mark{color:#ebc0c6}
+.research-cover h3{font-size:clamp(1.15rem,2vw,1.58rem);line-height:1.25;margin:.9rem 0 .65rem}
+.research-cover__card p{color:#dedbd4}
+.research-cover details{margin-top:1rem}
+.research-cover summary{cursor:pointer;padding-block:.4rem;font-weight:650}
+.research-cover a{color:inherit;text-underline-offset:.2em}
+.research-cover :is(a,summary):focus-visible{outline:2px solid #f4cb82;outline-offset:3px}
+@media (max-width:47rem){.research-cover__grid{grid-template-columns:minmax(0,1fr)}}
+</style>
