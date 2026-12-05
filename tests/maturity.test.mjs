@@ -197,3 +197,76 @@ test("review and consensus URL fields require strings without changing HTTPS str
   }
  }
 });
+
+const consensusFixture=(status,stances)=>{
+ const {data,claim}=example("G-005");
+ claim.consensus={
+  status,
+  note:{de:"Nur synthetische Positionen, kein realer Konsens",en:"Synthetic positions only, no real consensus"},
+  records:stances.map((stance,index)=>({
+   stance,url:"https://example.invalid/synthetic-position-"+index,
+   context:{de:"Fiktive Position: "+stance,en:"Fictional position: "+stance}
+  }))
+ };
+ // Exercise the same JSON-compatible shape as the published registry.
+ return JSON.parse(JSON.stringify(data));
+};
+
+test("opposing documented positions cannot retain a one-sided consensus label",()=>{
+ const orderings=[
+  ["agree","disagree"],
+  ["disagree","agree"],
+  ["agree","agree","disagree"],
+  ["disagree","disagree","agree"],
+  ["conditional","disagree","agree"]
+ ];
+ for(const status of ["documented_agreement","documented_dissent"])for(const stances of orderings){
+  const data=consensusFixture(status,stances),before=structuredClone(data);
+  const claim=data.claims.find(c=>c.id==="G-005");
+  const label=JSON.stringify({status,stances});
+  assert.ok(maturityErrors(claim).some(error=>error.includes("mixed")),label);
+  assert.ok(validateRegister(data).some(error=>error.includes("mixed")),label);
+  assert.deepEqual(data,before,label+": validation must not rewrite the positions or status");
+ }
+});
+
+test("mixed records and qualified positions remain valid without inventing a missing side",()=>{
+ const cases=[
+  ["documented_agreement",["agree","conditional"]],
+  ["documented_dissent",["conditional","disagree"]],
+  ["mixed",["agree","disagree"]],
+  ["mixed",["disagree","agree"]],
+  ["mixed",["agree","agree","disagree"]],
+  ["mixed",["disagree","disagree","agree"]],
+  ["mixed",["conditional","disagree","agree"]]
+ ];
+ for(const [status,stances]of cases){
+  const data=consensusFixture(status,stances),before=structuredClone(data);
+  const claim=data.claims.find(c=>c.id==="G-005");
+  assert.deepEqual(maturityErrors(claim),[],JSON.stringify({status,stances}));
+  assert.deepEqual(validateRegister(data),[],JSON.stringify({status,stances}));
+  assert.deepEqual(data,before);
+ }
+ const before=structuredClone(original);
+ assert.deepEqual(validateRegister(original),[]);
+ assert.deepEqual(original,before);
+});
+
+test("a conditional position cannot substitute for explicit agreement or dissent",()=>{
+ const cases=[
+  ["documented_agreement",["disagree","conditional"],"agreeing position"],
+  ["documented_dissent",["agree","conditional"],"dissenting position"],
+  ["mixed",["agree","conditional"],"mixed consensus requires"],
+  ["mixed",["disagree","conditional"],"mixed consensus requires"],
+  ["documented_agreement",["conditional"],"agreeing position"],
+  ["documented_dissent",["conditional"],"dissenting position"],
+  ["mixed",["conditional"],"mixed consensus requires"]
+ ];
+ for(const [status,stances,expected]of cases){
+  const data=consensusFixture(status,stances),before=structuredClone(data);
+  const claim=data.claims.find(c=>c.id==="G-005");
+  assert.ok(maturityErrors(claim).some(error=>error.includes(expected)),JSON.stringify({status,stances}));
+  assert.ok(validateRegister(data).some(error=>error.includes(expected)),JSON.stringify({status,stances}));
+  assert.deepEqual(data,before);
+ }
+});
