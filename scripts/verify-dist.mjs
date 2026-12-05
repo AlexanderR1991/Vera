@@ -286,7 +286,7 @@ for(const lang of ["de","en"]){
   "conversation-mirror":"gespraechsspiegel/",
   military:"militaer-und-verantwortung/", society:"politik-die-dem-menschen-dient/#garten", bridge:"die-bruecke/",
   atlas:"atlas/", counterexample:"gegenprobe-01/", parenting:"kindererziehung/", justice:"justiz/",
-  "world-model":"welt-mathematisch-abbilden/", obsidian:"obsidian/", disagreement:"streiten/"
+  "world-model":"welt-mathematisch-abbilden/", obsidian:"obsidian/", disagreement:"streiten/", bottleneck:"systemdenken-im-alltag/"
  };
  const boardArt=["gespraechsspiegel","table","graph","wave","custodiae","atlas","bridge","nutrition","politics","medicine","religions","symbols","dialogue","rules","parenting","justice","world-model","obsidian","disagreement"];
  if(cards.size!==Object.keys(boardRoutes).length+1||
