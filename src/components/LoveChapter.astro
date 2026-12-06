@@ -3,6 +3,7 @@ import Layout from "../layouts/SiteLayout.astro";
 import ForumSectionLink from "./ForumSectionLink.astro";
 import {forumPlacePath} from "../lib/forum-places.mjs";
 import Diagram from "./LoveDiagram.astro";
+import HarmTransmissionInquiry from "./HarmTransmissionInquiry.astro";
 import content from "../lib/love-copy.json";
 import {pathFor} from "../lib/paths.mjs";
 const {lang="de"}=Astro.props;
@@ -16,6 +17,7 @@ const url="https://github.com/AlexanderR1991/Vera";
 <h1>{t.titleA}<br/><em>{t.titleB}</em></h1>
 <p class="love-hero__lead">{t.lead}</p>
 <div class="love-tags">{t.status.map(label=><span>{label}</span>)}</div>
+<p><a class="subtle-link" href="#leid-und-handeln">{lang==="de"?"Forschungsnotiz: Warum verletzen Menschen andere?":"Research note: Why do people hurt others?"} →</a></p>
 </div>
 </section>
 <section class="section section--paper love-concept">
@@ -43,6 +45,7 @@ const url="https://github.com/AlexanderR1991/Vera";
 <a href={e.url} target="_blank" rel="noopener noreferrer">{e.source} ↗</a>
 </div></article>)}</div>
 </div></section>
+<HarmTransmissionInquiry lang={lang}/>
 <section class="section section--paper love-hypotheses" id="hypothesen"><div class="container">
 <p class="section-kicker">{t.hypLabel}</p><h2 class="love-section-title">{t.hypTitle}</h2><ForumSectionLink lang={lang} place="warum-liebe-wirkt" section="hypothesen" /><p class="love-section-lead">{t.hypIntro}</p>
 <div class="love-hypothesis-grid">{t.hypotheses.map(h=><article id={h.code.toLowerCase()}>

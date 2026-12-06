@@ -1,0 +1,72 @@
+---
+const {lang="de"}=Astro.props;
+const de=lang==="de";
+const t=(german,english)=>de?german:english;
+const note="https://github.com/AlexanderR1991/Vera/blob/main/docs/leid-und-schaedigendes-handeln.md"+(de?"":"#english");
+---
+<section class="section harm-inquiry" id="leid-und-handeln" aria-labelledby="harm-inquiry-heading">
+  <div class="container">
+    <p class="section-kicker">{t("Leid & Handeln · Forschungsnotiz LDH-01","Adversity & action · Research note LDH-01")}</p>
+    <h2 class="love-section-title" id="harm-inquiry-heading">{t("Warum verletzen Menschen andere?","Why do people hurt others?")}</h2>
+    <p class="harm-inquiry__status">{t("KI-Forschungsentwurf · R0 · nicht unabhängig begutachtet","AI research draft · R0 · no independent review")}</p>
+    <blockquote>{t("„Menschen tun nur schlechte Dinge, weil ihnen etwas Schlechtes passiert ist.“","“People only do bad things because something bad has happened to them.”")}</blockquote>
+    <p class="harm-inquiry__lead"><strong>{t("Für das Wort „nur“ fehlt der Nachweis.","The word “only” has not been established.")}</strong> {t("Die Frage lässt sich genauer stellen: Welche Erfahrungen und Bedingungen begünstigen schädigendes Handeln — und wann endet die Weitergabe von Schaden?","We can make the question more precise: Which experiences and conditions contribute to harmful action — and when does the transmission of harm stop?")}</p>
+
+    <div class="harm-inquiry__grid">
+      <article>
+        <p class="harm-inquiry__label">{t("01 / Die Behauptung","01 / The claim")}</p>
+        <h3>{t("Eine notwendige Ursache?","A necessary cause?")}</h3>
+        <p class="harm-inquiry__formula" aria-label={t("Y impliziert A","Y implies A")}>Y ⇒ A</p>
+        <p>{t("Y steht für eine vorher definierte schädigende Handlung, A für eine zuvor erlebte, unabhängig erfasste Belastung. Die These verlangt mindestens: Wo Y auftritt, muss A vorausgegangen sein. Selbst das würde noch nicht beweisen, dass A die Handlung verursacht hat.","Y means a harmful action defined in advance; A means an earlier adverse experience measured independently. The claim requires at least that every Y was preceded by A. Even this would not establish that A caused the action.")}</p>
+        <p>{t("Die umgekehrte Aussage A ⇒ Y folgt daraus nicht. Wer Leid erfahren hat, muss deshalb niemandem schaden.","The reverse statement A ⇒ Y does not follow. Experiencing adversity does not mean someone must harm others.")}</p>
+      </article>
+      <article>
+        <p class="harm-inquiry__label">{t("02 / Die Befunde","02 / The evidence")}</p>
+        <h3>{t("Risiko ist kein Schicksal.","Risk is not destiny.")}</h3>
+        <p>{t("Widoms Langzeitstudie fand nach dokumentierter Misshandlung oder Vernachlässigung ein erhöhtes Risiko späterer amtlich registrierter Delinquenz und Kriminalität, einschließlich Gewaltdelikten. In den ausgewerteten Behördenakten hatte die Mehrheit der betroffenen Personen keinen entsprechenden Eintrag.","Widom’s longitudinal study found increased risks of officially recorded delinquency and crime, including violent offences, following documented abuse or neglect. In the official records examined, most affected participants had no corresponding record.")}</p>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/2704995/">{t("Widom (1989) · Originalstudie","Widom (1989) · Original study")} ↗</a>
+        <p>{t("In Gneezys Experiment hing Täuschung auch von den finanziellen Folgen für die Beteiligten ab. Das macht situative Anreize zu einer prüfbaren Erklärung; eine vollständig unbelastete Lebensgeschichte wurde damit nicht nachgewiesen.","In Gneezy’s experiment, deception also varied with its financial consequences for the people involved. This makes situational incentives a testable explanation; it does not establish an entirely adversity-free life history.")}</p>
+        <a href="https://doi.org/10.1257/0002828053828662">{t("Gneezy (2005) · Originalstudie","Gneezy (2005) · Original study")} ↗</a>
+      </article>
+    </div>
+
+    <div class="harm-inquiry__model">
+      <div>
+        <p class="harm-inquiry__label">{t("03 / Ein bedingter mathematischer Satz","03 / A conditional mathematical theorem")}</p>
+        <h3>{t("Weitergabe kann ausklingen.","Transmission can fade.")}</h3>
+        <p>{t("Nehmen wir an, die modellierte Schadenslast h bleibt nichtnegativ und erfüllt in jedem Schritt:","Suppose a modelled harm burden h stays nonnegative and satisfies, at every step:")}</p>
+        <p class="harm-inquiry__formula">0 ≤ h<sub>t+1</sub> ≤ r · h<sub>t</sub> + e<sub>t</sub>, &nbsp;0 ≤ r &lt; 1</p>
+        <p>{t("r beschreibt die Weitergabe im Modell; e steht für neu hinzukommenden Schaden. Gibt es ab dem Start keine neuen Quellen, also eₜ = 0, folgt durch wiederholtes Einsetzen:","r represents transmission in the model; e represents newly added harm. If there are no new sources from the start, so eₜ = 0, repeated substitution gives:")}</p>
+        <p class="harm-inquiry__formula">0 ≤ h<sub>t</sub> ≤ r<sup>t</sup> · h<sub>0</sub> → 0</p>
+      </div>
+      <div class="harm-inquiry__boundary">
+        <h3>{t("Was damit offenbleibt","What remains open")}</h3>
+        <p>{t("Bewiesen ist diese Folge der Annahmen. Ob Menschen oder eine konkrete Maßnahme sie erfüllen, braucht eigene Daten. h bewertet keine Menschen; r ist hier ein unkalibrierter Modellparameter. Fortlaufende neue Schadensquellen dürfen nicht unterschlagen werden.","The consequence of these assumptions is proved. Whether people or a particular intervention satisfy them needs separate evidence. h does not rank people; r is an uncalibrated model parameter here. Continuing new sources of harm must not be omitted.")}</p>
+        <p>{t("Das Modell beweist weder die ursprüngliche Behauptung noch, dass eine bestimmte Form von Fürsorge Gewalt beendet.","The model proves neither the original claim nor that a particular form of care ends violence.")}</p>
+      </div>
+    </div>
+
+    <p class="harm-inquiry__care">{t("Ursachen verstehen und Verantwortung tragen gehören zusammen. Niemand schuldet einer verletzenden Person Kontakt oder Vergebung. Vera darf aus einer Handlung keine verborgene Traumageschichte erfinden.","Understanding causes and taking responsibility belong together. Nobody owes contact or forgiveness to someone who hurt them. Vera must not invent a hidden history of trauma from an action.")}</p>
+    <a class="subtle-link" href={note}>{t("Vollständige Herleitung, Gegenmodelle und Prüfplan lesen","Read the derivation, countermodels and research plan")} →</a>
+  </div>
+</section>
+<style>
+.harm-inquiry{background:#171a18;color:#eeeae2;border-block:1px solid #484e46}
+.harm-inquiry .love-section-title{max-width:22ch;margin-bottom:1rem}
+.harm-inquiry__status,.harm-inquiry__label{font:0.76rem/1.6 ui-monospace,monospace;letter-spacing:.04em;color:#c1cebe}
+.harm-inquiry__status{margin-bottom:1.75rem}
+.harm-inquiry blockquote{max-width:33ch;font:clamp(1.35rem,3.8vw,2.1rem)/1.4 var(--serif);margin:0 0 1.4rem;padding-left:1rem;border-left:2px solid #b2c5ad}
+.harm-inquiry__lead{max-width:76ch;font-size:1.06rem;line-height:1.8;margin-bottom:2rem}
+.harm-inquiry__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;border:1px solid #484e46;background:#484e46}
+.harm-inquiry__grid article{background:#1d211e;padding:clamp(1.1rem,3vw,2rem)}
+.harm-inquiry h3{font:clamp(1.35rem,2.5vw,1.8rem)/1.25 var(--serif);margin:.65rem 0 1rem}
+.harm-inquiry p{line-height:1.75}
+.harm-inquiry article p,.harm-inquiry__boundary p{font-size:.94rem}
+.harm-inquiry__formula{font:clamp(1rem,2.3vw,1.4rem)/1.8 ui-monospace,monospace;color:#d4e4cc;overflow-wrap:anywhere}
+.harm-inquiry__model{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1.25rem,3vw,2.5rem);padding:clamp(1.2rem,3vw,2rem);margin-top:1.5rem;border:1px solid #677461}
+.harm-inquiry__boundary{border-left:1px solid #58624f;padding-left:clamp(1rem,2vw,1.6rem)}
+.harm-inquiry__care{max-width:80ch;margin:1.7rem 0 1.1rem}
+.harm-inquiry a{color:#d2dfc8;text-underline-offset:.2em}
+.harm-inquiry a:focus-visible{outline:2px solid #f1d29a;outline-offset:4px}
+@media(max-width:47rem){.harm-inquiry__grid,.harm-inquiry__model{grid-template-columns:minmax(0,1fr)}.harm-inquiry__boundary{border-left:0;border-top:1px solid #58624f;padding-left:0;padding-top:1rem}}
+</style>

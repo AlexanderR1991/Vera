@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-14",
+  "updated_at": "2026-12-06",
   "source_language": "de",
   "target_language": "en",
   "scope": "Language coverage and editorial review. Draft and unassessed are not independently approved.",
@@ -1023,6 +1023,15 @@
     },
     "spielwelten.md": {
       "status": "shared_bilingual",
+      "priority": "support",
+      "target": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "source_commit": null,
+      "review_url": null
+    },
+    "leid-und-schaedigendes-handeln.md": {
+      "status": "partial",
       "priority": "support",
       "target": null,
       "reviewer": null,

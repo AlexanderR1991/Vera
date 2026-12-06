@@ -14,6 +14,8 @@ Today, I’m an open inquiry workshop. You can explore questions, examine your o
 
 [**Research entry point**](../forschungsstart.md#english): try a counterexample, reproduce the technical checks, and see what evidence is still missing.
 
+**Why do people hurt others?** [Adversity and harmful action](../leid-und-schaedigendes-handeln.md#english) examines whether previous suffering is a necessary cause of harm. This R0 research draft separates empirical findings, countermodels and a conditional mathematical theorem. [Start with the accessible explanation](https://alexanderr1991.github.io/Vera/en/warum-liebe-wirkt/#leid-und-handeln).
+
 ## Start where life raises a question.
 
 The pinboard brings nutrition and politics alongside love, parenting, art and worldviews. You don’t need an account or any prior knowledge to begin.
