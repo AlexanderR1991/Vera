@@ -1,17 +1,20 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-06T07:35:11+00:00",
+  "updated_at": "2026-12-06T20:32:20+00:00",
   "status": "automatic_discovery_not_fact_checked",
   "analysis": "metadata_only",
   "source": "Crossref + arXiv",
   "source_queries": {
-    "Crossref": 7,
+    "Crossref": 5,
     "arXiv": 3
   },
-  "source_queries_succeeded": 10,
-  "new_items": 7,
+  "source_queries_succeeded": 8,
+  "new_items": 5,
   "agents_enabled": false,
-  "errors": [],
+  "errors": [
+    "Crossref/gesellschaft: HTTPError: HTTP Error 429: Too Many Requests",
+    "Crossref/kunst: HTTPError: HTTP Error 429: Too Many Requests"
+  ],
   "items": [
     {
       "id": "10.1177/03010066261514729",
