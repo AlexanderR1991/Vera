@@ -1,12 +1,16 @@
 # Warum Liebe wirkt – Forschungsprogramm / Why Love Works
 
-**Status:** Öffentliche Forschungsagenda, Version 0.5, 2026-11-05. **Keine systematische Review, keine abgeschlossene experimentelle Studie, keine Vorregistrierung und keine unabhängige Begutachtung.**
+**Status:** Öffentliche Forschungsagenda, Version 0.6, 2026-12-06. **Keine systematische Review, keine abgeschlossene experimentelle Studie, keine Vorregistrierung und keine unabhängige Begutachtung.**
 
 ## Leitfrage / Central question
 
 Unter welchen Bedingungen fördern zwischenmenschliche Fürsorge, verlässliche Bindung und freiwillige Nähe das Wohlergehen, die Selbstbestimmung und die Kooperation von Menschen? Welche Mechanismen, Grenzen und Gegenbeispiele kennen wir?
 
 *Under which conditions do care, reliable attachment, and freely chosen closeness support well-being, autonomy, and cooperation? Which mechanisms, limits, and counterexamples matter?*
+
+**Neue Teilfrage · LDH-01:** [Leid und schädigendes Handeln](leid-und-schaedigendes-handeln.md) prüft, ob frühere eigene Schädigung eine notwendige Ursache jeder schädigenden Handlung ist. Die R0-Notiz trennt empirische Befunde, kausale Gegenmodelle und einen bedingten Satz zum Abklingen von Schadensketten. Die universelle Ursprungsthese bleibt unbewiesen. Version 0.6 ergänzt diesen Forschungszweig; die bisherigen Hypothesen und ihr Prüfstatus bleiben bestehen.
+
+**New subquestion · LDH-01:** [Adversity and harmful action](leid-und-schaedigendes-handeln.md#english) examines whether previous harm is necessary for every harmful action. The R0 note separates evidence, causal countermodels and a conditional decay theorem. The universal claim remains unproven; version 0.6 adds this inquiry without changing the existing hypotheses or their review status.
 
 ## Begriffliche Trennung / Conceptual distinctions
 
