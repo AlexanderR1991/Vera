@@ -1,0 +1,9 @@
+name = "vera-math"
+version = "0.1.0"
+defaultTargets = ["VeraMath"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "VeraMath"
