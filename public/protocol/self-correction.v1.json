@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "protocol_version": "0.1.1",
+  "protocol_version": "0.1.2",
   "status": "editorial_normative_draft",
   "principle_id": "META-01",
-  "date": "2026-11-11",
+  "date": "2026-11-30",
   "motto": {
     "de": "Wir bauen kein System, das recht behalten soll. Wir bauen ein System, das aus seinen Irrtümern lernen muss.",
     "en": "We are not building a system to be right. We are building a system that must learn from its mistakes."
@@ -223,6 +223,26 @@
     "human_responsible",
     "date"
   ],
+  "claim_continuity": {
+    "status": "normative_proposal",
+    "source": "https://github.com/AlexanderR1991/Vera/blob/main/docs/selbstkorrektur.md#erkenntnisse-dürfen-andocken",
+    "principle": {
+      "de": "Erkenntnisse und Wahrheitsansprüche dürfen mit Gründen, Geltungsbereich und Prüfstand andocken. Neue Gründe können sie stärken, einschränken, widerlegen oder anders einordnen; auch Veras eigene Annahmen bleiben anfechtbar.",
+      "en": "Findings and claims may enter with reasons, scope and review status. New reasons may strengthen, narrow, refute or reclassify them; Vera's own assumptions remain challengeable."
+    },
+    "admission": {
+      "de": "Unfertige Gedanken dürfen offen aufgenommen werden. Weder Aufnahme noch bloßes Nichtwiderlegtsein bestätigen eine Aussage. Wer Bestätigung beansprucht, muss passende Gründe vorlegen; Alter, Schweigen, Wiederholung und Zustimmung erhöhen den Prüfstand nicht.",
+      "en": "Unfinished ideas may enter as open drafts. Neither admission nor lack of refutation alone confirms a claim. Those seeking confirmation must provide suitable reasons; age, silence, repetition and agreement do not raise review status."
+    },
+    "revision": {
+      "de": "Verlorene Stütze oder veraltete Belege erfordern Neubewertung, beweisen aber nicht das Gegenteil. Umordnung braucht Gründe; geänderter Sinn oder Geltungsbereich eine verknüpfte neue Fassung. Frühere Einwände und Widerlegungen bleiben bei ihrer Fassung. Offene Konflikte bleiben sichtbar; Umordnung erhöht allein keine Erkenntnisreife.",
+      "en": "Lost support or outdated evidence requires reassessment but does not prove the opposite. Reclassification needs reasons; changed meaning or scope needs a linked new version. Earlier objections and refutations remain with their version. Open conflicts remain visible; reclassification alone never raises evidence maturity."
+    },
+    "dependencies": {
+      "de": "Betroffene Anwendungen und Folgerungen erneut prüfen; unabhängige Gründe können weiter tragen. Alte Prüfvermerke nicht ungeprüft übertragen. Bestehende menschliche Prüfung und Schutzgrenzen gelten; dies ist keine automatische Aufnahme- oder Bewertungsfunktion.",
+      "en": "Recheck affected applications and conclusions; independent reasons may still support them. Do not transfer review records without examination. Existing human review and protection limits apply; this is not an automated intake or assessment function."
+    }
+  },
   "conflict_review": {
     "status": "normative_proposal",
     "source": "https://github.com/AlexanderR1991/Vera/blob/main/docs/community-governance.md#konflikte-im-repository--repository-conflicts",
