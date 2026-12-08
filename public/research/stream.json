@@ -1,17 +1,19 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-07T08:13:59+00:00",
+  "updated_at": "2026-12-08T02:00:37+00:00",
   "status": "automatic_discovery_not_fact_checked",
   "analysis": "metadata_only",
   "source": "Crossref + arXiv",
   "source_queries": {
-    "Crossref": 7,
+    "Crossref": 6,
     "arXiv": 3
   },
-  "source_queries_succeeded": 10,
-  "new_items": 8,
+  "source_queries_succeeded": 9,
+  "new_items": 7,
   "agents_enabled": false,
-  "errors": [],
+  "errors": [
+    "Crossref/liebe: HTTPError: HTTP Error 429: Too Many Requests"
+  ],
   "items": [
     {
       "id": "arxiv:2612.07744v1",
@@ -332,6 +334,24 @@
       ],
       "venue": "Studies in History and Philosophy of Science",
       "url": "https://doi.org/10.1016/j.shpsa.2026.102228",
+      "source": "Crossref bibliographic metadata",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "10.1016/j.coisb.2026.100604",
+      "topic": "leben",
+      "title": "The evolution of standards in systems biology: From metabolic and multi-scale to whole-cell models",
+      "date": "2026-12-01",
+      "date_precision": "month",
+      "authors": [
+        "Dario Eltzner",
+        "Lea Morschel",
+        "Andreas Dräger"
+      ],
+      "venue": "Current Opinion in Systems Biology",
+      "url": "https://doi.org/10.1016/j.coisb.2026.100604",
       "source": "Crossref bibliographic metadata",
       "status": "unreviewed",
       "source_examined": "metadata_only",
@@ -1541,21 +1561,6 @@
       ],
       "venue": "Journal of Clinical Neuroscience",
       "url": "https://doi.org/10.1016/j.jocn.2026.112222",
-      "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.1016/j.ailsci.2026.100194",
-      "topic": "ki",
-      "title": "Evaluating the ultimate impact of artificial intelligence on drug discovery",
-      "date": "2026-11-01",
-      "authors": [
-        "Jürgen Bajorath"
-      ],
-      "venue": "Artificial Intelligence in the Life Sciences",
-      "url": "https://doi.org/10.1016/j.ailsci.2026.100194",
       "source": "Crossref bibliographic metadata",
       "status": "unreviewed",
       "source_examined": "metadata_only",
