@@ -69,6 +69,16 @@ Alle vier Hypothesen sind **vorläufig und nicht vorregistriert**. Eine gute emp
 
 ## Nächste Forschungsarbeit / Next steps
 
+### Begrenzter Prüfentwurf vom 30. November 2026 / Bounded research draft
+
+Der [Forschungsdurchgang „Fürsorge prüfen“](../research/care-evidence/README.md) ergänzt diese Agenda um drei konkrete Gegenproben: zirkuläre Definitionen von erfolgreicher Fürsorge, Scheinsicherheit durch die Auswahl günstiger Agentenbefunde und die Grenze eines Neins zwischen getrennten Einladungen. Die beiden ausführbaren Programme verwenden ausschließlich synthetische Angaben beziehungsweise den vorhandenen lokalen Zustandskern. Der Vergleich mit Menschen ist ein **noch nicht durchgeführter und nicht vorregistrierter Pilotentwurf**; sämtliche Beiträge bleiben unbegutachtete KI-Entwürfe auf R0.
+
+**Prüfregel des Entwurfs:** Vorgehensweise und Erfolgskriterien vor den Ergebnissen festlegen. Auch eine regelkonforme Anwendung kann schaden oder wirkungslos sein. Solche Gegenbefunde dürfen nicht nachträglich als „keine echte Fürsorge“ aus der Auswertung verschwinden. Eine Änderung am Verfahren bekommt eine neue Fassung und eine neue Prüfung.
+
+The [care-evidence research draft](../research/care-evidence/README.md) adds reproducible, synthetic counterexamples and an unrun pilot proposal. Fix the intervention and evaluation criteria before outcomes are known. A protocol-compliant intervention can still fail or cause harm; retain that result instead of defining it out of the category of care. These AI-generated R0 drafts do not establish human benefit or prove love.
+
+### Weitere Arbeiten / Further work
+
 1. Präzise Einschluss- und Ausschlusskriterien für Studien definieren (Art der Beziehung, Unterstützung, Population, Outcomes).
 2. Einen transparenten Suchplan für Literaturdatenbanken und Veröffentlichungsjahre erstellen.
 3. Primärquellen und Gegenbefunde mit Evidenzqualität erfassen.
