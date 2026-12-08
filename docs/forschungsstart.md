@@ -7,6 +7,7 @@ Beginne mit einem Fall, den du selbst prüfen kannst. Die Frage ist nicht, ob Ve
 | [Kaffeestand: eine zweite Maschine](https://alexanderr1991.github.io/Vera/de/systemdenken-im-alltag/#gegenversuch) | Eine geänderte Modellannahme verändert den Effekt auf den Durchsatz. | Keine Messung eines echten Betriebs. |
 | [Ein prüfbarer Einwand](https://alexanderr1991.github.io/Vera/de/regelkreis/#korrektur) | Du kannst einen Einwand formulieren und ihn erst einmal privat halten. | Das Projekt hat ihm damit noch nicht zugestimmt. |
 | [Vergleich P-02](../evals/README.md) | Bewertungsablauf und öffentliche synthetische Entwicklungsfälle lassen sich technisch prüfen. | Kein Nachweis, dass Vera dem einfacheren Vergleich überlegen ist. |
+| [Collatz in Lean](../research/lean/README.md) | Für jede vorgegebene Frist lässt sich eine Startzahl angeben, die bis dahin nie unter ihren Startwert fällt. | Ob jede positive Startzahl irgendwann die 1 erreicht, bleibt offen. |
 
 ## Im Repository nachprüfen
 
@@ -34,6 +35,7 @@ Start with something you can check yourself. The question is not whether Vera so
 | [Coffee stall: a second brewer](https://alexanderr1991.github.io/Vera/en/systemdenken-im-alltag/#gegenversuch) | Changing an assumption changes the effect on throughput. | It is not a measurement of a real operation. |
 | [A concrete objection](https://alexanderr1991.github.io/Vera/en/regelkreis/#korrektur) | You can formulate an objection without making it public. | This does not mean the project accepted the objection. |
 | [P-02 comparison](../evals/README.md#english) | The evaluation workflow and public synthetic development cases can be checked. | This is not evidence that Vera beats the simpler comparison. |
+| [Collatz in Lean](../research/lean/README.md#english) | Every proposed deadline for a first strict descent has a counterexample. | Whether every positive start eventually reaches 1 remains open. |
 
 The commands above use a full checkout, Node.js 22.12 or later and Python 3.12. The local entry check reads static pages, not actual interaction; the last two commands call no model. Independent cases and exact input counting for the bundled adapter are still missing. The outcome remains open.
 
