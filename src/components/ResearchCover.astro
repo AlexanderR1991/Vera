@@ -1,5 +1,6 @@
 ---
 import {pathFor} from "../lib/paths.mjs";
+import project from "../../public/project.json" with {type: "json"};
 const {lang="de"}=Astro.props;
 const de=lang==="de";
 const t=(german,english)=>de?german:english;
@@ -9,6 +10,11 @@ const cards=[
     question:t("Endet jede Zahl bei 1?","Does every starting number reach 1?"),
     claim:t("Die Collatz-Vermutung: Jede positive ganze Zahl erreicht mit derselben Rechenregel irgendwann die 1.", "The Collatz conjecture: Every positive integer eventually reaches 1 under the same rule."),
     experiment:t("Starte bei 6: gerade Zahlen halbieren, ungerade verdreifachen und 1 addieren. Dann probier 27. Ein einzelner nachgewiesener Kreislauf ohne 1 würde die Vermutung widerlegen. Viele Treffer sind noch kein Beweis.", "Start at 6: halve even numbers; triple odd numbers and add 1. Then try 27. One demonstrated loop that avoids 1 would refute the conjecture. Many successes still do not prove it."),
+    proof:{
+      description:t("Ein Teilbeweis zeigt: Für jede feste Frist gibt es einen Start, der bis dahin nicht unter seinen Anfangswert fällt. Ob jede Bahn später die 1 erreicht, bleibt offen.", "One partial result shows: for every fixed deadline, there is a start that has not fallen below its initial value by then. Whether every orbit eventually reaches 1 remains open."),
+      href:project.repository+"/blob/main/research/lean/README.md"+(de?"":"#english"),
+      label:t("Veras Teilbeweise und offene Frage", "Vera’s partial proofs and open question"),
+    },
     href:"https://doi.org/10.1017/fmp.2022.8",link:t("Tao: Was bisher gezeigt wurde","Tao: What has been shown"),
   },{
     no:"02",type:t("Kunst","Art"),mark:"◫",kind:"art",
@@ -42,6 +48,10 @@ const cards=[
           <details>
             <summary>{t("Wie prüfen?","How could we test it?")}</summary>
             <p>{card.experiment}</p>
+            {card.proof&&<>
+              <p>{card.proof.description}</p>
+              <p><a href={card.proof.href}>{card.proof.label} <span aria-hidden="true">→</span></a></p>
+            </>}
             <a href={card.href}>{card.link} <span aria-hidden="true">→</span></a>
           </details>
         </article>
