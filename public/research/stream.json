@@ -1,20 +1,150 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-08T02:00:37+00:00",
+  "updated_at": "2026-12-08T18:28:22+00:00",
   "status": "automatic_discovery_not_fact_checked",
   "analysis": "metadata_only",
   "source": "Crossref + arXiv",
   "source_queries": {
-    "Crossref": 6,
+    "Crossref": 7,
     "arXiv": 3
   },
-  "source_queries_succeeded": 9,
-  "new_items": 7,
+  "source_queries_succeeded": 10,
+  "new_items": 12,
   "agents_enabled": false,
-  "errors": [
-    "Crossref/liebe: HTTPError: HTTP Error 429: Too Many Requests"
-  ],
+  "errors": [],
   "items": [
+    {
+      "id": "10.1080/09515089.2026.2776175",
+      "topic": "bewusstsein",
+      "title": "Consciousness, Vision and Memory precis of Natural Kinds and the Science of Perception carving the Mind at the Joints",
+      "date": "2026-12-08",
+      "date_precision": "day",
+      "authors": [
+        "Henry Taylor"
+      ],
+      "venue": "Philosophical Psychology",
+      "url": "https://doi.org/10.1080/09515089.2026.2776175",
+      "source": "Crossref bibliographic metadata",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "arxiv:2612.11203v1",
+      "topic": "ki",
+      "title": "Terminal-Bench-Science: A Task-Level Analysis",
+      "date": "2026-12-07",
+      "date_precision": "day",
+      "authors": [
+        "Jiahao Zhao",
+        "Fengwei Teng",
+        "Haoran Zhang",
+        "Jinyi Bai",
+        "Chenwei He"
+      ],
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2612.11203v1",
+      "source": "arXiv bibliographic metadata",
+      "source_type": "repository_manuscript",
+      "peer_review": "not_verified",
+      "version": "1",
+      "related_doi": "",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "arxiv:2612.09490v1",
+      "topic": "ki",
+      "title": "AI Scientists' Last Exam: Nature as the Last Verifier Towards Closed-Loop Discovery",
+      "date": "2026-12-06",
+      "date_precision": "day",
+      "authors": [
+        "Gan Zhang",
+        "Xu Huang",
+        "Hubert He",
+        "JiaEn Yee",
+        "Taoyuze Lv"
+      ],
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2612.09490v1",
+      "source": "arXiv bibliographic metadata",
+      "source_type": "repository_manuscript",
+      "peer_review": "not_verified",
+      "version": "1",
+      "related_doi": "",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "arxiv:2612.09258v1",
+      "topic": "bewusstsein",
+      "title": "Capturing and Assessing Experimentally Altered States of Consciousness With Conversational Agents in Cognitive Neuroscience",
+      "date": "2026-12-06",
+      "date_precision": "day",
+      "authors": [
+        "Juan Carlos Farah",
+        "Louis Albert",
+        "Fosco Bernasconi",
+        "Unnat Antani",
+        "Lucas Burget"
+      ],
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2612.09258v1",
+      "source": "arXiv bibliographic metadata",
+      "source_type": "repository_manuscript",
+      "peer_review": "not_verified",
+      "version": "1",
+      "related_doi": "",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "arxiv:2612.09154v1",
+      "topic": "ki",
+      "title": "Evolutionary Search Beyond the Training Distribution: The Role of Genotype Spaces on Discovering Optimal Processing Histories",
+      "date": "2026-12-05",
+      "date_precision": "day",
+      "authors": [
+        "Sergei V. Kalinin",
+        "Richard Yu Liu",
+        "Aditya Raghavan"
+      ],
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2612.09154v1",
+      "source": "arXiv bibliographic metadata",
+      "source_type": "repository_manuscript",
+      "peer_review": "not_verified",
+      "version": "1",
+      "related_doi": "",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "arxiv:2612.08735v1",
+      "topic": "ki",
+      "title": "When to Trust Your AI Co-Scientist? Learning Prior Reliability in Closed-Loop Bayesian Optimization",
+      "date": "2026-12-05",
+      "date_precision": "day",
+      "authors": [
+        "Sukwon Yun",
+        "Xiaojian Chen",
+        "Su-In Lee"
+      ],
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2612.08735v1",
+      "source": "arXiv bibliographic metadata",
+      "source_type": "repository_manuscript",
+      "peer_review": "not_verified",
+      "version": "1",
+      "related_doi": "",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
     {
       "id": "arxiv:2612.07744v1",
       "topic": "ki",
@@ -1444,123 +1574,6 @@
       ],
       "venue": "Lecture Notes in Education Psychology and Public Media",
       "url": "https://doi.org/10.54254/2753-7048/2027.kl38541",
-      "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "arxiv:2611.04087v1",
-      "topic": "ki",
-      "title": "ScienceVision: Can AI Observe and Reason Like a Scientist?",
-      "date": "2026-11-02",
-      "authors": [
-        "Tianyi Ma",
-        "Jing Gu",
-        "Haozhe Zhao",
-        "Liang Chen",
-        "Yunfan Zhang"
-      ],
-      "venue": "arXiv",
-      "url": "https://arxiv.org/abs/2611.04087v1",
-      "source": "arXiv bibliographic metadata",
-      "source_type": "repository_manuscript",
-      "peer_review": "not_verified",
-      "version": "1",
-      "related_doi": "",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "arxiv:2611.01626v1",
-      "topic": "kunst",
-      "title": "Special and General Computational Aesthetics",
-      "date": "2026-11-01",
-      "authors": [
-        "Ganqing Luo",
-        "Chuan Li",
-        "Liaoruxing Zhang",
-        "Xin Jin"
-      ],
-      "venue": "arXiv",
-      "url": "https://arxiv.org/abs/2611.01626v1",
-      "source": "arXiv bibliographic metadata",
-      "source_type": "repository_manuscript",
-      "peer_review": "not_verified",
-      "version": "1",
-      "related_doi": "",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.3390/philosophies11060203",
-      "topic": "wirklichkeit",
-      "title": "Predictive Epistemology: Complexity, Evolutionary Epistemology, and the Anticipation of Scientific Change",
-      "date": "2026-11-01",
-      "authors": [
-        "Miguel Fuentes"
-      ],
-      "venue": "Philosophies",
-      "url": "https://doi.org/10.3390/philosophies11060203",
-      "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.1016/j.socscimed.2026.119869",
-      "topic": "liebe",
-      "title": "Workplace discrimination in relation to mental well-being and suicidal ideation",
-      "date": "2026-11-01",
-      "date_precision": "month",
-      "authors": [
-        "Tobias Weinmann",
-        "Britta Herbig",
-        "Philipp Sischka"
-      ],
-      "venue": "Social Science & Medicine",
-      "url": "https://doi.org/10.1016/j.socscimed.2026.119869",
-      "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.1016/j.neures.2026.105158",
-      "topic": "bewusstsein",
-      "title": "Serial dependence in haptic perception during active manual exploration",
-      "date": "2026-11-01",
-      "date_precision": "month",
-      "authors": [
-        "Yunshan Zhang",
-        "Tatsuhiro Nakamura",
-        "Takashi Hanakawa",
-        "Tatsuya Umeda"
-      ],
-      "venue": "Neuroscience Research",
-      "url": "https://doi.org/10.1016/j.neures.2026.105158",
-      "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.1016/j.jocn.2026.112222",
-      "topic": "bewusstsein",
-      "title": "Domain-specific recovery profiles of consciousness after surgically treated intracerebral hemorrhage: A multicenter analysis of the six CRS-R subscales",
-      "date": "2026-11-01",
-      "date_precision": "month",
-      "authors": [
-        "Kaiwen Wang",
-        "Yinghe Feng",
-        "Kaige Zheng",
-        "Qingyuan Liu",
-        "Shuo Wang"
-      ],
-      "venue": "Journal of Clinical Neuroscience",
-      "url": "https://doi.org/10.1016/j.jocn.2026.112222",
       "source": "Crossref bibliographic metadata",
       "status": "unreviewed",
       "source_examined": "metadata_only",
