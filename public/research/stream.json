@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-08T18:28:22+00:00",
+  "updated_at": "2026-12-09T11:24:31+00:00",
   "status": "automatic_discovery_not_fact_checked",
   "analysis": "metadata_only",
   "source": "Crossref + arXiv",
@@ -9,10 +9,90 @@
     "arXiv": 3
   },
   "source_queries_succeeded": 10,
-  "new_items": 12,
+  "new_items": 14,
   "agents_enabled": false,
   "errors": [],
   "items": [
+    {
+      "id": "10.1007/s11424-026-6154-z",
+      "topic": "leben",
+      "title": "Emergence of Multi-Cluster Collision Avoidance Flocking for the Cucker-Smale System with External Perturbation",
+      "date": "2026-12-09",
+      "date_precision": "day",
+      "authors": [
+        "Jianlong Ren",
+        "Yongrui Liu",
+        "Qiming Liu",
+        "Tao Li"
+      ],
+      "venue": "Journal of Systems Science and Complexity",
+      "url": "https://doi.org/10.1007/s11424-026-6154-z",
+      "source": "Crossref bibliographic metadata",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "arxiv:2612.12955v1",
+      "topic": "kunst",
+      "title": "Artists' Strategies to Circumvent Representational Biases and Censorship in Text-to-Image Generation",
+      "date": "2026-12-08",
+      "date_precision": "day",
+      "authors": [
+        "Mijntje de Groote",
+        "Piera Riccio"
+      ],
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2612.12955v1",
+      "source": "arXiv bibliographic metadata",
+      "source_type": "repository_manuscript",
+      "peer_review": "not_verified",
+      "version": "1",
+      "related_doi": "",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "arxiv:2612.12532v1",
+      "topic": "ki",
+      "title": "MOSAIC: Mars-Oriented Semantic Adaptive Image Compression Transmission via Feature Calibration",
+      "date": "2026-12-08",
+      "date_precision": "day",
+      "authors": [
+        "Junjie Li",
+        "Miyu Li",
+        "Jiawei Wang",
+        "Yu Liu",
+        "Yumei Wang"
+      ],
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2612.12532v1",
+      "source": "arXiv bibliographic metadata",
+      "source_type": "repository_manuscript",
+      "peer_review": "not_verified",
+      "version": "1",
+      "related_doi": "",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "10.1093/jaac/kpag048",
+      "topic": "kunst",
+      "title": "Parthood and Composition: A Mereological Approach to Installation Art",
+      "date": "2026-12-08",
+      "date_precision": "day",
+      "authors": [
+        "Jason Gaiger"
+      ],
+      "venue": "The Journal of Aesthetics and Art Criticism",
+      "url": "https://doi.org/10.1093/jaac/kpag048",
+      "source": "Crossref bibliographic metadata",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
     {
       "id": "10.1080/09515089.2026.2776175",
       "topic": "bewusstsein",
@@ -25,6 +105,30 @@
       "venue": "Philosophical Psychology",
       "url": "https://doi.org/10.1080/09515089.2026.2776175",
       "source": "Crossref bibliographic metadata",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "arxiv:2612.11203v2",
+      "topic": "ki",
+      "title": "A Task-Level Analysis of Terminal-Bench-Science",
+      "date": "2026-12-07",
+      "date_precision": "day",
+      "authors": [
+        "Jiahao Zhao",
+        "Fengwei Teng",
+        "Haoran Zhang",
+        "Jinyi Bai",
+        "Chenwei He"
+      ],
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2612.11203v2",
+      "source": "arXiv bibliographic metadata",
+      "source_type": "repository_manuscript",
+      "peer_review": "not_verified",
+      "version": "2",
+      "related_doi": "",
       "status": "unreviewed",
       "source_examined": "metadata_only",
       "agent_notes": {}
@@ -1470,110 +1574,6 @@
       ],
       "venue": "Mental Health and Social Inclusion",
       "url": "https://doi.org/10.1108/mhsi-10-2026-0413",
-      "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "arxiv:2611.05439v1",
-      "topic": "ki",
-      "title": "Learning Implicit Solves for Dynamic Simulations",
-      "date": "2026-11-03",
-      "authors": [
-        "Chawit Kaewnuratchadasorn",
-        "Jiaji Wang",
-        "Xin Nie"
-      ],
-      "venue": "arXiv",
-      "url": "https://arxiv.org/abs/2611.05439v1",
-      "source": "arXiv bibliographic metadata",
-      "source_type": "repository_manuscript",
-      "peer_review": "not_verified",
-      "version": "1",
-      "related_doi": "",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "arxiv:2611.05207v1",
-      "topic": "ki",
-      "title": "Multi-Objective Generative Optimization via Expected Hypervolume Fine-Tuning",
-      "date": "2026-11-03",
-      "authors": [
-        "Juan Guevara",
-        "Riccardo De Santi",
-        "Andreas Krause",
-        "Raul Astudillo"
-      ],
-      "venue": "arXiv",
-      "url": "https://arxiv.org/abs/2611.05207v1",
-      "source": "arXiv bibliographic metadata",
-      "source_type": "repository_manuscript",
-      "peer_review": "not_verified",
-      "version": "1",
-      "related_doi": "",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "arxiv:2611.04809v1",
-      "topic": "ki",
-      "title": "RAHC: Rule-Augmented Hyper-Relational Knowledge Graph Completion for Materials Synthesis",
-      "date": "2026-11-03",
-      "authors": [
-        "Jiawei Sun",
-        "Sijia Xu",
-        "Zihan Chen",
-        "Zhengyi Yang"
-      ],
-      "venue": "arXiv",
-      "url": "https://arxiv.org/abs/2611.04809v1",
-      "source": "arXiv bibliographic metadata",
-      "source_type": "repository_manuscript",
-      "peer_review": "not_verified",
-      "version": "1",
-      "related_doi": "",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "arxiv:2611.04371v1",
-      "topic": "ki",
-      "title": "Embodied AI for Scientific Discovery: From Physical Action to Scientific Evidence",
-      "date": "2026-11-03",
-      "authors": [
-        "Wenhao Xu",
-        "Changwei Wang",
-        "Shunpeng Chen",
-        "Yukun Song",
-        "Sifan Zhou"
-      ],
-      "venue": "arXiv",
-      "url": "https://arxiv.org/abs/2611.04371v1",
-      "source": "arXiv bibliographic metadata",
-      "source_type": "repository_manuscript",
-      "peer_review": "not_verified",
-      "version": "1",
-      "related_doi": "",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.54254/2753-7048/2027.kl38541",
-      "topic": "bewusstsein",
-      "title": "Neuroscience of Consciousness: What Lucid Dreaming Can—and Cannot—Tell Us",
-      "date": "2026-11-03",
-      "date_precision": "day",
-      "authors": [
-        "Elliot Dumont"
-      ],
-      "venue": "Lecture Notes in Education Psychology and Public Media",
-      "url": "https://doi.org/10.54254/2753-7048/2027.kl38541",
       "source": "Crossref bibliographic metadata",
       "status": "unreviewed",
       "source_examined": "metadata_only",
