@@ -1,9 +1,17 @@
 name = "vera-math"
 version = "0.1.0"
-defaultTargets = ["VeraMath"]
+defaultTargets = ["VeraMath", "vera_motor", "vera_motor_export"]
 
 [leanOptions]
 warningAsError = true
 
 [[lean_lib]]
 name = "VeraMath"
+
+[[lean_exe]]
+name = "vera_motor"
+root = "Main"
+
+[[lean_exe]]
+name = "vera_motor_export"
+root = "Export"

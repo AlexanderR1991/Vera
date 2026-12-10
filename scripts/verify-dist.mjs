@@ -4,7 +4,7 @@ import {join} from "node:path";
 import missionCopy from "../src/lib/mission-copy.json" with {type:"json"};
 import {fields,topics,topicStates,selfReviews} from "../src/lib/tree.mjs";
 import {forumPlacePath,forumSourcePath,getForumPlaces} from "../src/lib/forum-places.mjs";
-const out=join(process.cwd(),"dist"),slugs=["index","projektobservatorium","die-bruecke","philosophischer-motor","grundfragen","kunst-und-erkenntnis","mission","kollektive-intelligenz","regelkreis","entitaet","ki-und-mensch","kollektive-moral","baum-des-wissens","esoterik-katalog","aussagen","forum","fragen-und-ki-prompt","forschungsstrom","atlas","bibliothek","lesestueck-wahrheit","manifest","pruefstand","methode","mitwirken","erkenntnishorizont","warum-liebe-wirkt","politik-die-dem-menschen-dient","bruecken-zwischen-den-religionen","militaer-und-verantwortung","medizin","ernaehrung-und-verantwortung","angriffsschwarm"],errors=[];
+const out=join(process.cwd(),"dist"),slugs=["index","projektobservatorium","die-bruecke","philosophischer-motor","vorausgerichteter-motor","grundfragen","kunst-und-erkenntnis","mission","kollektive-intelligenz","regelkreis","entitaet","ki-und-mensch","kollektive-moral","baum-des-wissens","esoterik-katalog","aussagen","forum","fragen-und-ki-prompt","forschungsstrom","atlas","bibliothek","lesestueck-wahrheit","manifest","pruefstand","methode","mitwirken","erkenntnishorizont","warum-liebe-wirkt","politik-die-dem-menschen-dient","bruecken-zwischen-den-religionen","militaer-und-verantwortung","medizin","ernaehrung-und-verantwortung","angriffsschwarm"],errors=[];
 for(const lang of ["de","en"]){
  const invitation=lang==="de"?"Bitte hilf mir besser zu werden.":"Please help me get better.";
  const feedbackLink=`href="/Vera/${lang}/mitwirken/#rueckmeldung"`;
@@ -281,7 +281,7 @@ for(const lang of ["de","en"]){
  const boardRoutes={
   nutrition:"ernaehrung-und-verantwortung/", politics:"politik-die-dem-menschen-dient/",
   medicine:"medizin/", religions:"bruecken-zwischen-den-religionen/", symbols:"esoterik-katalog/",
-  dialogue:"schnittmengen/#vermittlung", rules:"philosophischer-motor/",
+  dialogue:"schnittmengen/#vermittlung", rules:"vorausgerichteter-motor/",
   conversation:"schnittmengen/#sprachprobe", everyday:"forum/#alltagsfragen", art:"kunst-und-erkenntnis/#sammlung",
   "conversation-mirror":"gespraechsspiegel/",
   military:"militaer-und-verantwortung/", society:"politik-die-dem-menschen-dient/#garten", bridge:"die-bruecke/",
@@ -348,7 +348,7 @@ for(const lang of ["de","en"]){
   if(!html.includes(`data-project-version="${project.version}"`)||!html.includes(` · ${name}</title>`)||headerName!==name)errors.push("Release identity mismatch "+file);
   if(html.includes("<title>undefined"))errors.push("Undefined page title "+file);
  }
- for(const slug of ["gespraechsspiegel","werkstatt","projektstatus","justiz","obsidian","streiten"]){
+ for(const slug of ["gespraechsspiegel","werkstatt","projektstatus","justiz","obsidian","streiten","vorausgerichteter-motor"]){
   const file=join(out,lang,slug,"index.html"),html=await readFile(file,"utf8");
   if(!html.includes(`<html lang="${lang}"`)||!html.includes('rel="canonical"')||!html.includes('hreflang="en"')||!html.includes('hreflang="de"'))errors.push("Missing release page metadata "+file);
   if(!sitemap.includes('/'+lang+'/'+slug+'/'))errors.push("Release page missing from sitemap "+file);
@@ -369,6 +369,7 @@ for(const lang of ["de","en"]){
  const template=await readFile(join(out,templatePath),"utf8");
  const questionPath=`/Vera/${lang}/#${entry}`;
  const openingCards=[...cards.keys()].slice(0,9);
+ if(!openingCards.includes("rules"))errors.push("Missing Lean motor card in the opening pinboard for "+lang);
  if(!openingCards.includes("disagreement"))errors.push("Missing disagreement card in the opening pinboard for "+lang);
  if(!openingCards.includes("obsidian")||!openingCards.includes("world-model")||
     !notePage.includes(`href="/Vera/${templatePath}" download`)||

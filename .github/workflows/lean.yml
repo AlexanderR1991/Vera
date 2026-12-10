@@ -3,11 +3,13 @@ on:
   pull_request:
     paths:
       - 'research/lean/**'
+      - 'public/research/forward-motor.v1.json'
       - '.github/workflows/lean.yml'
   push:
     branches: [main]
     paths:
       - 'research/lean/**'
+      - 'public/research/forward-motor.v1.json'
       - '.github/workflows/lean.yml'
 permissions:
   contents: read
@@ -22,3 +24,10 @@ jobs:
           auto-config: 'false'
           build: 'true'
           use-github-cache: 'false'
+      - name: Run forward motor counterchecks
+        working-directory: research/lean
+        run: lake exe vera_motor --check
+      - name: Verify generated forward motor website data
+        run: |
+          (cd research/lean && lake exe vera_motor_export) > public/research/forward-motor.v1.json
+          git diff --exit-code -- public/research/forward-motor.v1.json

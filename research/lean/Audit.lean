@@ -1,0 +1,35 @@
+import VeraMath
+
+/-!
+Inspect the logical dependencies of the engine's central guarantees.
+Run with `lake env lean Audit.lean`. Standard logical axioms are distinct from
+assumptions supplied as theorem parameters; no world model is asserted here.
+-/
+#print axioms VeraMath.Selection.choose_spec
+#print axioms VeraMath.Selection.choose_none_iff
+#print axioms VeraMath.Selection.choose_exists
+#print axioms VeraMath.Selection.choose_head_of_minimal
+#print axioms VeraMath.Direction.classify_toward_iff
+#print axioms VeraMath.Direction.classify_conflict_iff
+#print axioms VeraMath.Pareto.no_exact_total_score
+#print axioms VeraMath.Forward.eligible_iff
+#print axioms VeraMath.Forward.recommend_spec
+#print axioms VeraMath.Forward.recommend_none_iff
+#print axioms VeraMath.Forward.recommend_exists
+#print axioms VeraMath.Forward.mem_alternatives_iff
+#print axioms VeraMath.Forward.no_empty_forecast
+#print axioms VeraMath.Forward.recommended_horizon_positive
+#print axioms VeraMath.Forward.observed_guarantee
+#print axioms VeraMath.Forward.unsafe_forecast_blocks
+#print axioms VeraMath.Forward.not_permitted_blocks
+#print axioms VeraMath.Revision.review_blocks_plan
+#print axioms VeraMath.Revision.revise_clears_pending
+#print axioms VeraMath.Revision.revise_history_prefix
+#print axioms VeraMath.Revision.observe_spec
+#print axioms VeraMath.Revision.observe_clears_pending
+#print axioms VeraMath.Revision.observe_history_prefix
+#print axioms VeraMath.Revision.observe_failed_check_requires_review
+#print axioms VeraMath.Revision.observe_miss_blocks_replan
+#print axioms VeraMath.Revision.planned_covered_guarantee
+#print axioms VeraMath.ForwardExamples.all_cases_pass
+#print axioms VeraMath.ForwardExamples.correction_changes_next_proposal

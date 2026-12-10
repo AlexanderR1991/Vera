@@ -1,4 +1,38 @@
-# Was muss eine Collatz-Bahn versprechen?
+# Vera in Lean · Motor und mathematische Forschung
+
+## Der vorausgerichtete Motor
+
+Der erste ausführbare Kern übersetzt [FWD-01](../../docs/vorwaertsgerichtete-entitaet.md)
+in eine überprüfbare Auswahlregel: **Unter ausdrücklich gewählten Kriterien den
+kleinsten ausreichenden Schritt vorschlagen, die beobachteten Folgen prüfen und
+bei einem Gegenbefund die Empfehlung bis zur ausdrücklichen Neubewertung aussetzen.**
+
+Der Kern hält Prognose und Regelwerk getrennt. Er berücksichtigt jede enthaltene
+Zukunftsspur über einen benannten Horizont, wahrt die modellierten Grenzen auch
+an Zwischenzuständen und lässt Unwissenheit sowie Zielkonflikte sichtbar. Ein
+Beweis über diese Rechnung bestätigt weder die Prognosen noch eine universelle
+Moral. Die Demonstration verwendet ausschließlich erfundene Daten.
+
+```sh
+cd research/lean
+lake build
+lake exe vera_motor
+lake exe vera_motor --check
+```
+
+[Modell, Beweise, Gegenproben und Grenzen](FORWARD_MOTOR.md) ·
+[Auswahl](VeraMath/Selection.lean) · [Richtung](VeraMath/Direction.lean) ·
+[Folgenprüfung](VeraMath/Forward.lean) · [Korrektur](VeraMath/Revision.lean) ·
+[Ausführbare Beispiele](VeraMath/ForwardExamples.lean)
+
+**English:** The forward engine proposes a least-cost sufficient action under
+explicit criteria and finite forecasts. It checks every modeled intermediate
+state, keeps uncertainty and conflicting goals visible, and pauses recommendations
+after a counterfinding until an explicit reassessment. Its proofs establish the
+algorithm's conditional guarantees, not the truth of its input assumptions.
+Run the commands above; see the [English specification](FORWARD_MOTOR.md#english).
+
+## Was muss eine Collatz-Bahn versprechen?
 
 Wenn ein Weg irgendwann ans Ziel führen soll, wie viel muss ich von ihm kennen? Bei Collatz darf die nächste Zahl größer werden. Es genügt dennoch, für jeden Start über 1 **irgendeinen** späteren Wert unter diesem Start zu finden. Die Anzahl der Schritte darf vom Start abhängen.
 
