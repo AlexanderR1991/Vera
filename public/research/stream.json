@@ -1,25 +1,102 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-10T03:02:42+00:00",
+  "updated_at": "2026-12-10T22:45:27+00:00",
   "status": "automatic_discovery_not_fact_checked",
   "analysis": "metadata_only",
   "source": "Crossref + arXiv",
   "source_queries": {
-    "Crossref": 4,
-    "arXiv": 0
+    "Crossref": 7,
+    "arXiv": 3
   },
-  "source_queries_succeeded": 4,
-  "new_items": 5,
+  "source_queries_succeeded": 10,
+  "new_items": 15,
   "agents_enabled": false,
-  "errors": [
-    "Crossref/bewusstsein: HTTPError: HTTP Error 429: Too Many Requests",
-    "Crossref/liebe: HTTPError: HTTP Error 429: Too Many Requests",
-    "Crossref/gesellschaft: HTTPError: HTTP Error 429: Too Many Requests",
-    "arXiv/kunst: TimeoutError: The read operation timed out",
-    "arXiv/bewusstsein: HTTPError: HTTP Error 429: Unknown Error",
-    "arXiv/ki: HTTPError: HTTP Error 429: Unknown Error"
-  ],
+  "errors": [],
   "items": [
+    {
+      "id": "10.69598/decjournalartanddesign.5.42-61",
+      "topic": "kunst",
+      "title": "Digital Memorial Platform Design Aesthetics and Cultural Semiotics",
+      "date": "2026-12-10",
+      "date_precision": "day",
+      "authors": [
+        "Zhou Yang",
+        "Watanapun Krutasaen"
+      ],
+      "venue": "DEC Journal : Art and Design",
+      "url": "https://doi.org/10.69598/decjournalartanddesign.5.42-61",
+      "source": "Crossref bibliographic metadata",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "arxiv:2612.15328v1",
+      "topic": "ki",
+      "title": "AI as an epistemic enhancer and its role in scientific understanding",
+      "date": "2026-12-09",
+      "date_precision": "day",
+      "authors": [
+        "Iulia Georgescu"
+      ],
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2612.15328v1",
+      "source": "arXiv bibliographic metadata",
+      "source_type": "repository_manuscript",
+      "peer_review": "not_verified",
+      "version": "1",
+      "related_doi": "",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "arxiv:2612.14701v1",
+      "topic": "ki",
+      "title": "From AI-ready to Agent-ready: Towards New Paradigm of Scientific Data Sharing in Agentic AI Era",
+      "date": "2026-12-09",
+      "date_precision": "day",
+      "authors": [
+        "Yuanchun Zhou",
+        "Hengshu Zhu",
+        "Hao Wang",
+        "Qingqing Long"
+      ],
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2612.14701v1",
+      "source": "arXiv bibliographic metadata",
+      "source_type": "repository_manuscript",
+      "peer_review": "not_verified",
+      "version": "1",
+      "related_doi": "10.3724/j.issn.1000-3045.20260718001",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "arxiv:2612.14331v1",
+      "topic": "ki",
+      "title": "Towards Autonomous Scientific Intelligence",
+      "date": "2026-12-09",
+      "date_precision": "day",
+      "authors": [
+        "Siqi Zhang",
+        "Xiaohong Liu",
+        "Zongbo Han",
+        "Yong Li",
+        "Jiangning Song"
+      ],
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2612.14331v1",
+      "source": "arXiv bibliographic metadata",
+      "source_type": "repository_manuscript",
+      "peer_review": "not_verified",
+      "version": "1",
+      "related_doi": "",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
     {
       "id": "10.1007/s11424-026-6154-z",
       "topic": "leben",
@@ -112,6 +189,30 @@
       "venue": "Philosophical Psychology",
       "url": "https://doi.org/10.1080/09515089.2026.2776175",
       "source": "Crossref bibliographic metadata",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "arxiv:2612.11203v3",
+      "topic": "ki",
+      "title": "A Task-Level Analysis of Terminal-Bench-Science",
+      "date": "2026-12-07",
+      "date_precision": "day",
+      "authors": [
+        "Jiahao Zhao",
+        "Fengwei Teng",
+        "Haoran Zhang",
+        "Jinyi Bai",
+        "Chenwei He"
+      ],
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2612.11203v3",
+      "source": "arXiv bibliographic metadata",
+      "source_type": "repository_manuscript",
+      "peer_review": "not_verified",
+      "version": "3",
+      "related_doi": "",
       "status": "unreviewed",
       "source_examined": "metadata_only",
       "agent_notes": {}
@@ -575,6 +676,20 @@
       ],
       "venue": "Studies in History and Philosophy of Science",
       "url": "https://doi.org/10.1016/j.shpsa.2026.102228",
+      "source": "Crossref bibliographic metadata",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "10.1016/j.coisb.2026.100616",
+      "topic": "leben",
+      "title": "Editorial Board Page",
+      "date": "2026-12-01",
+      "date_precision": "month",
+      "authors": [],
+      "venue": "Current Opinion in Systems Biology",
+      "url": "https://doi.org/10.1016/j.coisb.2026.100616",
       "source": "Crossref bibliographic metadata",
       "status": "unreviewed",
       "source_examined": "metadata_only",
@@ -1469,118 +1584,6 @@
       "peer_review": "not_verified",
       "version": "1",
       "related_doi": "",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "arxiv:2611.08922v1",
-      "topic": "ki",
-      "title": "Glyph: An Interpretability Engine for AI-Driven Scientific Discovery in Clinical Data",
-      "date": "2026-11-06",
-      "authors": [
-        "Robbie Holland",
-        "Ashwin Kumar",
-        "Mateus A. Esmeraldo",
-        "David Le",
-        "Andrea Fisher"
-      ],
-      "venue": "arXiv",
-      "url": "https://arxiv.org/abs/2611.08922v1",
-      "source": "arXiv bibliographic metadata",
-      "source_type": "repository_manuscript",
-      "peer_review": "not_verified",
-      "version": "1",
-      "related_doi": "",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "arxiv:2611.08767v1",
-      "topic": "ki",
-      "title": "MEDALLION: Manifold Embedding Distillation and Attributions for Low-dimensional Latent InterpretatiON",
-      "date": "2026-11-05",
-      "authors": [
-        "Vicky Jung",
-        "Claire M. He",
-        "Irene Chang",
-        "Genevera I. Allen"
-      ],
-      "venue": "arXiv",
-      "url": "https://arxiv.org/abs/2611.08767v1",
-      "source": "arXiv bibliographic metadata",
-      "source_type": "repository_manuscript",
-      "peer_review": "not_verified",
-      "version": "1",
-      "related_doi": "",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "arxiv:2611.07529v1",
-      "topic": "ki",
-      "title": "Adaptive Experimentation Can Hide Model Error:Detection Limits and Falsification Budget",
-      "date": "2026-11-05",
-      "authors": [
-        "Ramnarayan Choudhary"
-      ],
-      "venue": "arXiv",
-      "url": "https://arxiv.org/abs/2611.07529v1",
-      "source": "arXiv bibliographic metadata",
-      "source_type": "repository_manuscript",
-      "peer_review": "not_verified",
-      "version": "1",
-      "related_doi": "",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.16997/jdd.2205",
-      "topic": "gesellschaft",
-      "title": "Beyond Speech: Deliberating Energy Justice Using Visual Artifacts",
-      "date": "2026-11-05",
-      "authors": [
-        "Simone Haarbosch",
-        "Tamara Metze",
-        "Bas van Vliet"
-      ],
-      "venue": "Journal of Deliberative Democracy",
-      "url": "https://doi.org/10.16997/jdd.2205",
-      "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.3389/fnhum.2026.2006518",
-      "topic": "bewusstsein",
-      "title": "Editorial: Understanding consciousness: neural, cognitive, and philosophical perspectives",
-      "date": "2026-11-04",
-      "authors": [
-        "Vignayanandam Ravindernath Muddapu",
-        "Joachim Keppler"
-      ],
-      "venue": "Frontiers in Human Neuroscience",
-      "url": "https://doi.org/10.3389/fnhum.2026.2006518",
-      "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.1177/14789299261502662",
-      "topic": "gesellschaft",
-      "title": "Rationality and pluralism in deliberative democracy: What about a deliberative pluralism?",
-      "date": "2026-11-04",
-      "authors": [
-        "Plamen Makariev"
-      ],
-      "venue": "Political Studies Review",
-      "url": "https://doi.org/10.1177/14789299261502662",
-      "source": "Crossref bibliographic metadata",
       "status": "unreviewed",
       "source_examined": "metadata_only",
       "agent_notes": {}
