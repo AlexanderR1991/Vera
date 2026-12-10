@@ -149,7 +149,7 @@ const proofSnippet = `theorem not_permitted_blocks (p : Problem State Action)
     </header>
 
     <section class="motor-section motor-wrap" id="warum-lean" aria-labelledby="why-lean-title">
-      <div class="section-heading">
+      <div class="motor-section-heading">
         <p class="motor-kicker">01 / {t("Vom Gedanken zum Beweis", "From thought to proof")}</p>
         <h2 id="why-lean-title">{t("Jeder Übergang braucht einen Grund.", "Every step needs a reason.")}</h2>
       </div>
@@ -171,7 +171,7 @@ const proofSnippet = `theorem not_permitted_blocks (p : Problem State Action)
 
     <section class="motor-experiment" id="versuch" aria-labelledby="experiment-title">
       <div class="motor-wrap">
-        <div class="section-heading">
+        <div class="motor-section-heading">
           <p class="motor-kicker">02 / {t("Ein Motor, der sich korrigieren lässt", "An engine open to correction")}</p>
           <h2 id="experiment-title">{t("Von der Empfehlung zur Neubewertung.", "From recommendation to reassessment.")}</h2>
           <p class="experiment-disclosure">{t("Erfundener Fall. Hier siehst du die vorab berechnete Ausgabe des Lean-Beispiels.", "An invented case. You are viewing the precomputed output of the Lean example.")}</p>
@@ -204,7 +204,7 @@ const proofSnippet = `theorem not_permitted_blocks (p : Problem State Action)
     </section>
 
     <section class="motor-section motor-wrap" aria-labelledby="directions-title">
-      <div class="section-heading">
+      <div class="motor-section-heading">
         <p class="motor-kicker">03 / {t("Richtung mit Bezugspunkt", "Direction with a reference point")}</p>
         <h2 id="directions-title">{t("Vorwärts hat Voraussetzungen.", "Forward depends on what we mean.")}</h2>
         <p>{t("Eine Veränderung bekommt ihre Richtung erst durch benannte Kriterien. Unser kleines Zwei-Kriterien-Modell lässt fünf Ergebnisse zu. Ein Zielkonflikt wird dabei nicht in einer Gesamtzahl versteckt.", "A change acquires direction through explicitly named criteria. Our small two-criterion model allows five outcomes. A conflict between goals remains visible.")}</p>
@@ -216,7 +216,7 @@ const proofSnippet = `theorem not_permitted_blocks (p : Problem State Action)
     </section>
 
     <section class="motor-guarantees motor-wrap" aria-labelledby="guarantees-title">
-      <div class="section-heading">
+      <div class="motor-section-heading">
         <p class="motor-kicker">04 / {t("Was der Code halten muss", "What the code must uphold")}</p>
         <h2 id="guarantees-title">{t("Vier überprüfte Zusagen.", "Four checked commitments.")}</h2>
         <p>{t("Diese Eigenschaften sind über das formale Modell bewiesen. Ihre Anwendung auf die Welt verlangt zusätzlich passende Daten, vollständige Prognosen und begründete Regeln.", "These properties are proved about the formal model. Applying them to the world additionally requires appropriate data, adequate forecast coverage and justified rules.")}</p>
@@ -318,9 +318,9 @@ const proofSnippet = `theorem not_permitted_blocks (p : Problem State Action)
   .motor-art figcaption{display:grid;grid-template-columns:1fr 2fr;gap:2rem;padding:1rem 0 0;color:var(--motor-muted);font-size:.75rem;line-height:1.6}
   .motor-art figcaption span{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.05rem;color:var(--motor-ink)}
   .motor-section{padding-block:clamp(3.6rem,7vw,6.6rem)}
-  .section-heading{max-width:48rem;margin-bottom:2.5rem}
+  .motor-section-heading{max-width:48rem;margin-bottom:2.5rem}
   .motor-page h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,4.2vw,3.55rem);font-weight:400;line-height:1.12;letter-spacing:-.035em;margin-bottom:1.3rem}
-  .section-heading>p:last-child{color:var(--motor-muted);margin-bottom:0;max-width:44rem}
+  .motor-section-heading>p:last-child{color:var(--motor-muted);margin-bottom:0;max-width:44rem}
   .motor-columns{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,6vw,5rem)}
   .motor-body-lead{font-family:Georgia,"Times New Roman",serif;font-size:1.55rem;line-height:1.5}
   .motor-prose p{font-size:1rem;color:var(--motor-muted);margin-bottom:1.15rem}
@@ -426,7 +426,7 @@ const proofSnippet = `theorem not_permitted_blocks (p : Problem State Action)
     .motor-text-link{font-size:.87rem}
     .motor-art img{min-height:250px;object-fit:cover}
     .motor-art figcaption{font-size:.69rem}
-    .section-heading{margin-bottom:1.8rem}
+    .motor-section-heading{margin-bottom:1.8rem}
     .motor-page h2{font-size:2rem}
     .motor-body-lead{font-size:1.3rem;margin-bottom:0}
     .proof-chain{grid-template-columns:1fr;gap:.7rem}
