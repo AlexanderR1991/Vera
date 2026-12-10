@@ -128,16 +128,16 @@ const cards=[
     keywords:"streit konflikt gespräch zuhören disagreement conflict dialogue listening"
   },
   {
-    id:"rules", topic:"vera", art:"rules", route:"philosophischer-motor",
-    category:{de:"Philosophischer Motor",en:"Philosophical engine"},
-    title:{de:"Welche Gründe tragen deine Entscheidung?",en:"What reasons support your decision?"},
-    description:{de:"Schau dir an, wie Vera Aussagen, Werte und Einwände auseinanderhält.",en:"See how Vera distinguishes claims, values and objections."},
-    keywords:"regeln methode mathematik entscheidung models mathematics method rules"
+    id:"rules", topic:"vera", art:"rules", route:"vorausgerichteter-motor",
+    category:{de:"Der Motor · Philosophie in Lean",en:"The engine · Philosophy in Lean"},
+    title:{de:"Wann reicht ein kleiner Schritt?",en:"When is a small step enough?"},
+    description:{de:"Erst prüfen oder gleich umbauen? Ein erster Motor in Lean prüft mögliche Folgen und hält inne, wenn seine Annahmen nicht tragen.",en:"Inspect first or rebuild at once? A first engine in Lean checks possible outcomes and pauses when its assumptions fail."},
+    keywords:"regeln methode mathematik entscheidung lean vorausgerichtet regelwerk richtung folgen korrektur beweis kleinster schritt models mathematics method rules engine forward direction consequences correction proof smallest step"
   },
 ] as const;
 const word=(v)=>v[lang];
 type CardId = typeof cards[number]["id"];
-const opening: CardId[] = ["conversation", "art", "parenting", "disagreement", "nutrition", "politics", "bottleneck", "world-model", "obsidian", "neurology", "conversation-mirror", "first-step", "dialogue", "religions"];
+const opening: CardId[] = ["conversation", "art", "rules", "parenting", "disagreement", "nutrition", "bottleneck", "world-model", "obsidian", "politics", "neurology", "conversation-mirror", "first-step", "dialogue", "religions"];
 const orderedCards = [...opening.map(id => cards.find(card => card.id === id)!), ...cards.filter(card => !opening.includes(card.id))];
 const trendCards = orderedCards.map(card => ({
   id: card.id,

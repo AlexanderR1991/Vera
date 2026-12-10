@@ -1,0 +1,459 @@
+---
+import Layout from "../layouts/SiteLayout.astro";
+import ForumSectionLink from "./ForumSectionLink.astro";
+import {base, pathFor} from "../lib/paths.mjs";
+import snapshot from "../../public/research/forward-motor.v1.json";
+
+const {lang = "de", ogImage, ogImageAlt} = Astro.props;
+const de = lang === "de";
+const t = (german, english) => de ? german : english;
+const repo = "https://github.com/AlexanderR1991/Vera";
+const leanRoot = repo + "/tree/main/research/lean";
+const source = name => repo + "/blob/main/research/lean/" + name;
+if (snapshot.schemaVersion !== 1 || snapshot.execution !== "precomputed-lean-export") {
+  throw new Error("ForwardMotor requires the versioned Lean export.");
+}
+const actionNames = {
+  inspect: t("Kleine Prüfung", "Small inspection"),
+  overhaul: t("Größerer Umbau", "Larger overhaul"),
+  alternative: t("Zweite kleine Prüfung", "Another small inspection")
+};
+const actionName = id => id === null || id === undefined
+  ? t("Kein Vorschlag", "No proposal") : actionNames[id] ?? id;
+const answer = value => value === true ? t("Ja", "Yes")
+  : value === false ? t("Nein", "No") : t("Offen", "Unknown");
+const shown = value => value === null || value === undefined ? t("Offen", "Unknown") : String(value);
+const checkNamesEn = [
+  "Smallest sufficient step", "No sufficient option", "Empty forecast", "Zero horizon",
+  "Wrong forecast horizon", "Refusal despite high benefit", "Harm in an intermediate state",
+  "Delayed loss", "Conflicting goals remain visible", "One adverse possibility is enough",
+  "Waiting is not assumed to be progress", "Stop signal", "Input order resolves a cost tie",
+  "Equal-cost alternatives remain visible", "Covered observation", "Unknown is distinct from harmful",
+  "An observation needs a pending proposal", "Harm is recorded", "The old forecast is retained",
+  "Observation clears the proposal", "Unexpected harm requires review", "A harmless surprise requires review",
+  "A contradicted forecast blocks replanning", "A covered observation leaves planning available",
+  "Revision retains the history", "Explicit reassessment clears the review flag",
+  "Correction changes the next proposal", "Replanning retains the history"
+];
+const steps = [
+  {
+    id: "forecast", button: t("Vorhersage", "Forecast"),
+    title: t("Der kleine Schritt reicht.", "The small step is enough."),
+    text: t(
+      "Zwei Wege sind im erfundenen Modell ausreichend: eine kleine Prüfung und ein größerer Umbau. Beide halten die gesetzten Grenzen ein. Der Motor schlägt die kleinere ausreichende Intervention vor.",
+      "In this invented model, a small inspection and a larger overhaul both meet the goals and respect the stated boundaries. The engine proposes the smaller sufficient intervention."),
+    result: actionName(snapshot.initialRecommendation),
+    resultLabel: t("Erste Empfehlung", "First recommendation"),
+    fields: [
+      [t("Aufwand · kleine Prüfung", "Cost · small inspection"), shown(snapshot.initialCosts.inspect)],
+      [t("Aufwand · größerer Umbau", "Cost · larger overhaul"), shown(snapshot.initialCosts.overhaul)],
+      [t("Gleich kleine Alternativen", "Equal-cost alternatives"), snapshot.equalAlternatives.map(actionName).join(" · ")]
+    ],
+    note: t("1 und 4 sind gewählte Modellkosten. Sie messen keinen Menschen und kein universelles Gut.", "1 and 4 are stipulated model costs. They measure neither a person nor universal goodness.")
+  },
+  {
+    id: "observation", button: t("Beobachtung", "Observation"),
+    title: t("Die Wirklichkeit darf widersprechen.", "Reality can contradict the forecast."),
+    text: t(
+      "Wir geben dem Beispiel eine unerwartete schädliche Folge. Sie lag außerhalb der vorherigen Prognose. Der Motor hält die Abweichung und die verletzte Grenze getrennt fest und zieht die ausstehende Empfehlung zurück.",
+      "We give the example an unexpected harmful outcome. It was outside the earlier forecast. The engine records the prediction miss and the boundary violation separately, then clears the pending proposal."),
+    result: actionName(snapshot.afterObservation?.pending),
+    resultLabel: t("Nach der Beobachtung", "After the observation"),
+    fields: [
+      [t("Von der Prognose erfasst", "Covered by the forecast"), answer(snapshot.observation?.covered)],
+      [t("Grenzen eingehalten", "Boundaries respected"), answer(snapshot.observation?.boundariesHold)],
+      [t("Erneute Prüfung nötig", "Review required"), answer(snapshot.afterObservation?.needsReview)]
+    ],
+    note: t("Die Beobachtung ist hier eingegebenes Beispieldatum. Ob eine echte Beobachtung verlässlich ist, braucht eine eigene Prüfung.", "This observation is supplied example data. The reliability of a real observation needs its own assessment.")
+  },
+  {
+    id: "pause", button: t("Halt", "Pause"),
+    title: t("Ein Widerspruch bleibt wirksam.", "A contradiction keeps its force."),
+    text: t(
+      "Ein erneuter Aufruf genügt nicht, um einfach weiterzumachen. Solange die offene Prüfung besteht, erzeugt der Motor keinen neuen Vorschlag. Die ursprüngliche Prognose und der beobachtete Fehler bleiben erhalten.",
+      "Calling the planner again cannot simply restart it. While review is required, the engine produces no new proposal. The original forecast and the observed failure remain in the history."),
+    result: actionName(snapshot.blockedReplan?.pending),
+    resultLabel: t("Erneuter Planungsversuch", "Attempt to plan again"),
+    fields: [
+      [t("Prüfbedarf bleibt bestehen", "Review remains required"), answer(snapshot.blockedReplan?.needsReview)],
+      [t("Dokumentierte Revision", "Recorded revision"), shown(snapshot.blockedReplan?.revision)],
+      [t("Erhaltene Ereignisse", "Retained events"), shown(snapshot.blockedReplan?.historyLength)]
+    ],
+    note: t("Auch eine harmlose Überraschung verlangt Modellprüfung. Unbekannt und schädlich bleiben verschiedene Befunde.", "Even a harmless surprise requires model review. Unknown and harmful remain different findings.")
+  },
+  {
+    id: "revision", button: t("Neubewertung", "Reassessment"),
+    title: t("Korrigieren verändert den nächsten Schritt.", "Correction changes the next step."),
+    text: t(
+      "Jetzt wird das Prognosemodell ausdrücklich neu bewertet. Es enthält die mögliche schädliche Folge der kleinen Prüfung. Nach erneuter Auswahl fällt der Vorschlag auf den größeren Umbau. Die alte Fassung und der Grund der Änderung bleiben nachvollziehbar.",
+      "The forecast model is explicitly reassessed. It now includes a possible harmful outcome of the small inspection. Planning again selects the larger overhaul. The earlier version and the reason for the change remain traceable."),
+    result: actionName(snapshot.replanned?.pending),
+    resultLabel: t("Vorschlag nach neuem Plan", "Proposal after replanning"),
+    fields: [
+      [t("Direkt nach Neubewertung", "Immediately after reassessment"), actionName(snapshot.afterRevision?.pending)],
+      [t("Offener Prüfbedarf", "Outstanding review"), answer(snapshot.replanned?.needsReview)],
+      [t("Erhaltene Ereignisse", "Retained events"), shown(snapshot.historyCount)]
+    ],
+    note: t("Eine neue Modellfassung ist noch kein Beleg ihrer Richtigkeit. Auch sie kann an der nächsten Beobachtung scheitern.", "A new model version is not evidence that it is correct. The next observation can challenge it again.")
+  }
+];
+const directionCopy = {
+  toward: ["↗", t("Hin zum Ziel", "Toward the goal"), t("Kein Kriterium schlechter; wenigstens eines besser.", "No criterion worsens; at least one improves.")],
+  away: ["↘", t("Vom Ziel weg", "Away from the goal"), t("Kein Kriterium besser; wenigstens eines schlechter.", "No criterion improves; at least one worsens.")],
+  unchanged: ["=", t("Unverändert", "Unchanged"), t("Die betrachteten Werte bleiben gleich.", "The considered values remain equal.")],
+  conflict: ["↔", t("Zielkonflikt", "Conflicting goals"), t("Ein Kriterium gewinnt, ein anderes verliert.", "One criterion gains while another loses.")],
+  unknown: ["?", t("Offen", "Unknown"), t("Ein benötigter Wert fehlt.", "A required value is missing.")]
+};
+const pair = value => value === null ? "?" : "(" + value.join(", ") + ")";
+const guarantees = [
+  ["01", t("Ein Nein bleibt wirksam.", "A refusal remains effective."),
+    t("Ist eine Handlung im gesetzten Erlaubnismodell ausgeschlossen, kann ein erwarteter Vorteil sie nicht freischalten.", "If an action is excluded by the supplied permission model, a predicted benefit cannot admit it."), "Forward.lean", "not_permitted_blocks"],
+  ["02", t("Der kleinste ausreichende Schritt.", "The smallest sufficient step."),
+    t("Eine Empfehlung gehört zu den angebotenen zulässigen Kandidaten und hat unter ihnen minimale Eingriffskosten. Gleichstände bleiben sichtbar.", "A recommendation is one of the supplied eligible candidates and has minimum intervention cost among them. Tied alternatives remain visible."), "Forward.lean", "recommend_spec"],
+  ["03", t("Keine Sicherheit aus einer Lücke.", "A gap cannot certify safety."),
+    t("Eine leere Prognose liefert keine Empfehlung. Auch ein schädlicher Zwischenzustand sperrt die betroffene Handlung.", "An empty forecast produces no recommendation. A harmful intermediate state also blocks the affected action."), "Forward.lean", "no_empty_forecast"],
+  ["04", t("Korrektur hat Folgen.", "Correction has consequences."),
+    t("Eine nicht abgedeckte Beobachtung sperrt neue Vorschläge bis zur ausdrücklichen Neubewertung. Die bisherigen Ereignisse bleiben erhalten.", "An uncovered observation blocks new proposals until explicit reassessment. Earlier events remain in the history."), "Revision.lean", "observe_miss_blocks_replan"]
+];
+const proofSnippet = `theorem not_permitted_blocks (p : Problem State Action)
+    (s : State) (a : Action)
+    (refused : p.rules.permitted s a = false) :
+    recommend p s ≠ some a := by
+  intro h
+  have hp := (recommend_spec p s h).2.1.1
+  simp [refused] at hp`;
+---
+<Layout lang={lang} slug="vorausgerichteter-motor" theme="light" ogImage={ogImage} ogImageAlt={ogImageAlt}
+  pageTitle={t("Der vorausgerichtete Motor · Lean 4", "The forward engine · Lean 4")}
+  description={t("Warum Lean Veras Philosophie überprüfbar macht: Ein kleiner Motor mit bewiesenen Eigenschaften, sichtbaren Grenzen und einer Korrektur zum Ausprobieren.", "How Lean makes Vera’s philosophy checkable: a small engine with proved properties, visible limits and a correction you can explore.")}>
+  <div class="motor-page">
+    <header class="motor-hero motor-wrap">
+      <p class="motor-kicker">{t("Der vorausgerichtete Motor", "The forward engine")} <span>· LEAN 4</span></p>
+      <h1>{t("Ein Gedanke", "A thought")}<br/><em>{t("muss tragen.", "has to hold.")}</em></h1>
+      <div class="hero-introduction">
+        <p class="motor-lead">{t("Wir geben unserer Philosophie eine überprüfbare Form. Damit eine gute Idee auch dann trägt, wenn wir sie beim Wort nehmen.", "We are giving our philosophy a checkable form, so a good idea can hold up when we take it at its word.")}</p>
+        <div class="hero-aside">
+          <p>{t("Was setzen wir voraus? Was folgt daraus? Und welche neue Beobachtung verpflichtet uns zur Korrektur?", "What do we assume? What follows? And which new observation requires us to revise?")}</p>
+          <div class="motor-actions">
+            <a class="motor-button" href="#versuch">{t("Korrektur ausprobieren", "Explore a correction")} <span aria-hidden="true">↓</span></a>
+            <a class="motor-text-link" href="#warum-lean">{t("Warum Lean?", "Why Lean?")} <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+      <figure class="motor-art">
+        <img src={base + "images/motor/lean-proof-bridge.webp"} width="1536" height="1024"
+          alt={t("Künstlerische Darstellung einer steinernen Brücke auf warmem Papier.", "An artistic depiction of a stone bridge on warm paper.")}
+          fetchpriority="high" decoding="async" />
+        <figcaption><span>{t("Die Brücke der Gründe", "The bridge of reasons")}</span>{t("Eigenes KI-generiertes Bildmotiv. Eine Metapher für tragende Begründungen; kein statischer Nachweis.", "Original AI-generated artwork. A metaphor for supporting reasons; not a structural engineering proof.")}</figcaption>
+      </figure>
+    </header>
+
+    <section class="motor-section motor-wrap" id="warum-lean" aria-labelledby="why-lean-title">
+      <div class="section-heading">
+        <p class="motor-kicker">01 / {t("Vom Gedanken zum Beweis", "From thought to proof")}</p>
+        <h2 id="why-lean-title">{t("Jeder Übergang braucht einen Grund.", "Every step needs a reason.")}</h2>
+      </div>
+      <div class="motor-columns">
+        <p class="motor-body-lead">{t("Eine Formulierung kann einleuchten und trotzdem eine Lücke enthalten. Lean hilft uns, genau diese Lücke zu suchen.", "An explanation can sound convincing and still contain a gap. Lean helps us look for that gap.")}</p>
+        <div class="motor-prose">
+          <p>{t("Lean ist eine Programmiersprache und ein Beweisassistent. Wir schreiben Begriffe, Voraussetzungen und Behauptungen präzise auf. Dann prüft sein kleiner logischer Kern, ob der Beweis die Behauptung tatsächlich aus diesen Voraussetzungen ableitet.", "Lean is a programming language and a proof assistant. We state definitions, assumptions and claims precisely. Its small logical kernel then checks whether the proof actually derives the claim from those assumptions.")} <a href="https://lean-lang.org/doc/reference/latest/ValidatingProofs/">{t("So beschreibt Lean die Prüfung", "How Lean describes proof checking")} ↗</a></p>
+          <p>{t("Das ist stark, weil ein Beweis für alle Fälle seiner Aussage gelten kann. Unser Motor muss zum Beispiel für jede endliche Kandidatenliste seinen Auswahlvertrag erfüllen; eine Handvoll gelungener Vorführungen würde dafür nicht reichen.", "This is powerful because a proof can cover every case in its statement. Our engine must satisfy its selection contract for every finite candidate list; a handful of successful demonstrations would not establish that.")}</p>
+        </div>
+      </div>
+      <ol class="proof-chain" aria-label={t("Drei Bausteine eines überprüften Beweises", "Three parts of a checked proof")}>
+        <li><span class="proof-number">I</span><h3>{t("Benennen", "State")}</h3><p>{t("Definitionen und Annahmen", "Definitions and assumptions")}</p><small>{t("Was heißt hier „zulässig“?", "What does “eligible” mean here?")}</small><span class="proof-arrow" aria-hidden="true">→</span></li>
+        <li><span class="proof-number">II</span><h3>{t("Ableiten", "Derive")}</h3><p>{t("Lückenlose Beweisschritte", "A complete chain of proof steps")}</p><small>{t("Was folgt nach den Regeln?", "What follows under the rules?")}</small><span class="proof-arrow" aria-hidden="true">→</span></li>
+        <li><span class="proof-number">III</span><h3>{t("Prüfen", "Check")}</h3><p>{t("Vom Lean-Kern geprüfte Folgerung", "A conclusion checked by Lean’s kernel")}</p><small>{t("Unter genau diesen Voraussetzungen.", "Under these exact assumptions.")}</small></li>
+      </ol>
+      <p class="motor-boundary">{t("Die Grenze bleibt sichtbar: Eine falsche Annahme über die Welt wird durch einen korrekten Beweis nicht wahr. Ob Prognosen stimmen und Ziele angemessen sind, müssen wir weiter an der Wirklichkeit prüfen.", "The limit remains visible: a correct proof cannot make a false assumption about the world true. We still have to test predictions and examine whether the chosen goals are appropriate.")}</p>
+      <ForumSectionLink lang={lang} place="vorausgerichteter-motor" section="warum-lean" />
+    </section>
+
+    <section class="motor-experiment" id="versuch" aria-labelledby="experiment-title">
+      <div class="motor-wrap">
+        <div class="section-heading">
+          <p class="motor-kicker">02 / {t("Ein Motor, der sich korrigieren lässt", "An engine open to correction")}</p>
+          <h2 id="experiment-title">{t("Von der Empfehlung zur Neubewertung.", "From recommendation to reassessment.")}</h2>
+          <p class="experiment-disclosure">{t("Erfundener Fall. Hier siehst du die vorab berechnete Ausgabe des Lean-Beispiels.", "An invented case. You are viewing the precomputed output of the Lean example.")}</p>
+          <p class="experiment-context">{t("Für diesen Versuch wählen wir zwei Ziele: mehr Klarheit und mehr Handlungsspielraum. Ihre Modellwerte dürfen nicht sinken; wenigstens einer soll steigen. Die gesetzten Grenzen gelten zusätzlich. Wir betrachten zwei modellierte Folgezustände; spätere oder ausgelassene Folgen werden damit nicht mitgeprüft.", "For this example we choose two goals: more clarity and more agency. Neither model value may fall; at least one must increase. The stated boundaries apply as an additional requirement. We consider two modeled future states; this does not check later or omitted consequences.")}</p>
+        </div>
+        <div class="motor-demo" data-motor-demo>
+          <div class="step-buttons" data-motor-controls hidden role="group" aria-label={t("Schritt im Beispiel auswählen", "Choose a step in the example")}>
+            {steps.map((step, index) => <button type="button" data-motor-step={step.id} aria-controls={"motor-" + step.id} aria-pressed="false"><span>{"0" + (index + 1)}</span>{step.button}</button>)}
+          </div>
+          <p class="motor-sr-only" aria-live="polite" aria-atomic="true" data-motor-status></p>
+          <div class="step-panels">
+            {steps.map((step, index) => <article class="step-panel" id={"motor-" + step.id} data-motor-panel={step.id} data-motor-announcement={step.title + " " + step.resultLabel + ": " + step.result} aria-labelledby={"motor-" + step.id + "-title"}>
+              <div class="step-explanation">
+                <p class="step-number">{t("Schritt", "Step")} {"0" + (index + 1)}</p>
+                <h3 id={"motor-" + step.id + "-title"}>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+              <div class="step-result">
+                <p class="result-label">{step.resultLabel}</p>
+                <p class="result-value">{step.result}</p>
+                <dl>{step.fields.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+              </div>
+              <p class="step-note">{step.note}</p>
+            </article>)}
+          </div>
+        </div>
+        <p class="experiment-source">{t("Die Schaltflächen wechseln zwischen gespeicherten Ergebnissen. Sie starten keine Handlung und führen Lean nicht im Browser aus.", "The buttons switch between recorded results. They execute no action and do not run Lean in your browser.")} <a href={base + "research/forward-motor.v1.json"}>{t("Berechnete Daten ansehen", "Inspect the computed data")} ↗</a></p>
+        <ForumSectionLink lang={lang} place="vorausgerichteter-motor" section="versuch" />
+      </div>
+    </section>
+
+    <section class="motor-section motor-wrap" aria-labelledby="directions-title">
+      <div class="section-heading">
+        <p class="motor-kicker">03 / {t("Richtung mit Bezugspunkt", "Direction with a reference point")}</p>
+        <h2 id="directions-title">{t("Vorwärts hat Voraussetzungen.", "Forward depends on what we mean.")}</h2>
+        <p>{t("Eine Veränderung bekommt ihre Richtung erst durch benannte Kriterien. Unser kleines Zwei-Kriterien-Modell lässt fünf Ergebnisse zu. Ein Zielkonflikt wird dabei nicht in einer Gesamtzahl versteckt.", "A change acquires direction through explicitly named criteria. Our small two-criterion model allows five outcomes. A conflict between goals remains visible.")}</p>
+      </div>
+      <ul class="direction-list">
+        {snapshot.directions.map(direction => { const [symbol, title, explanation] = directionCopy[direction.id]; return <li><span class="direction-symbol" aria-hidden="true">{symbol}</span><div><h3>{title}</h3><p>{explanation}</p></div><code aria-label={t("Berechnetes Beispiel", "Computed example")}>{pair(direction.before)} → {pair(direction.after)}</code></li>; })}
+      </ul>
+      <p class="motor-small">{t("Die Zahlen illustrieren eine gewählte Vergleichsregel. Sie bewerten keine Menschen und begründen keine universelle Moral.", "The numbers illustrate a chosen comparison rule. They neither rank people nor establish a universal morality.")}</p>
+    </section>
+
+    <section class="motor-guarantees motor-wrap" aria-labelledby="guarantees-title">
+      <div class="section-heading">
+        <p class="motor-kicker">04 / {t("Was der Code halten muss", "What the code must uphold")}</p>
+        <h2 id="guarantees-title">{t("Vier überprüfte Zusagen.", "Four checked commitments.")}</h2>
+        <p>{t("Diese Eigenschaften sind über das formale Modell bewiesen. Ihre Anwendung auf die Welt verlangt zusätzlich passende Daten, vollständige Prognosen und begründete Regeln.", "These properties are proved about the formal model. Applying them to the world additionally requires appropriate data, adequate forecast coverage and justified rules.")}</p>
+      </div>
+      <div class="guarantee-grid">
+        {guarantees.map(([number, title, text, file, theorem]) => <article><span>{number}</span><h3>{title}</h3><p>{text}</p><a href={source("VeraMath/" + file)}>{t("Beweis lesen", "Read the proof")} <code>{theorem}</code> ↗</a></article>)}
+      </div>
+      <div class="counterchecks">
+        <div class="check-count"><strong>{snapshot.passedCount}<span>/{snapshot.checkCount}</span></strong><p>{t("synthetische Gegenproben bestanden", "synthetic counterchecks passed")}</p></div>
+        <div>
+          <h3>{t("Wir prüfen auch, wo der Motor Nein sagen muss.", "We also test where the engine must say no.")}</h3>
+          <p>{t("Leere Prognosen, schädliche Umwege, ein übergangenes Nein, ein unklarer Horizont und erneutes Planen nach einem Widerspruch. Diese Fälle ergänzen die allgemeinen Beweise um konkrete, nachrechenbare Beispiele.", "Empty forecasts, harmful detours, an ignored refusal, an incorrect horizon and replanning after a contradiction. These cases supplement the general proofs with concrete, reproducible examples.")}</p>
+          <details class="motor-details"><summary>{t("Alle Gegenproben ansehen", "View every countercheck")}</summary><ul class="check-list">{snapshot.checks.map((check, index) => <li><span class:list={["check-mark", !check.passed && "check-mark--failed"]} aria-label={check.passed ? t("Bestanden", "Passed") : t("Fehlgeschlagen", "Failed")}>{check.passed ? "✓" : "×"}</span><span>{de ? check.nameDe : checkNamesEn[index] ?? check.nameDe}</span></li>)}</ul></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="motor-section motor-wrap" aria-labelledby="objection-title">
+      <div class="objection-block">
+        <p class="motor-kicker">{t("Der stärkste Einwand", "The strongest objection")}</p>
+        <h2 id="objection-title">{t("Was, wenn wir das Falsche präzise beweisen?", "What if we precisely prove the wrong thing?")}</h2>
+        <p>{t("Dann ist das unser Fehler. Wenn wir einen wichtigen Menschen übersehen, einen Schaden aus der Prognose auslassen oder „Fortschritt“ unpassend definieren, kann die Rechnung korrekt sein und die Empfehlung trotzdem schlecht. Lean nimmt uns die Verantwortung für die Voraussetzungen nicht ab.", "Then the mistake is ours. If we overlook someone affected, omit a harm from the forecast or define “progress” poorly, the calculation can be correct while the recommendation is still bad. Lean does not remove our responsibility for the assumptions.")}</p>
+        <p>{t("Deshalb gehören zum Motor auch die Gegenfrage, die dokumentierte Korrektur und das Recht, eine Regel selbst zu verwerfen. Ein formaler Beweis trägt genau so weit, wie seine Aussage reicht.", "That is why the engine also needs a counterquestion, a documented correction and the possibility of rejecting a rule itself. A formal proof supports exactly the statement it proves.")}</p>
+        <a class="motor-text-link" href={pathFor(lang, "mitwirken", "rueckmeldung")}>{t("Zeig uns eine übersehene Voraussetzung", "Show us an assumption we have missed")} <span aria-hidden="true">→</span></a>
+        <ForumSectionLink lang={lang} place="vorausgerichteter-motor" section="objection-title" />
+      </div>
+      <details class="motor-details technical-details">
+        <summary>{t("Den Beweis und die technischen Grenzen öffnen", "Open the proof and technical limits")}</summary>
+        <div class="technical-inner">
+          <h3>{t("Ein tatsächlicher Satz aus dem Motor", "An actual theorem from the engine")}</h3>
+          <p>{t("Wenn das Erlaubnismodell eine Handlung verweigert, kann sie nicht als Empfehlung zurückkommen. Die Bedeutung und die zuverlässige Feststellung einer Erlaubnis bleiben Aufgaben außerhalb dieses Satzes.", "If the permission model refuses an action, that action cannot be returned as the recommendation. The meaning and reliable verification of permission remain outside this theorem.")}</p>
+          <pre><code>{proofSnippet}</code></pre>
+          <p><a href={source("VeraMath/Forward.lean")}>Forward.lean ↗</a> · {t("Geprüft mit Lean", "Checked with Lean")} {snapshot.leanVersion}. {t("Die neuen Beweise enthalten keine offenen Beweislücken. Standardaxiome wie propext und Quot.sound werden in der Annahmenprüfung sichtbar.", "The new proofs contain no admitted proof gaps. Standard axioms such as propext and Quot.sound remain visible in the axiom audit.")}</p>
+          <h3>{t("Selbst nachprüfen", "Check it yourself")}</h3>
+          <p>{t("Aus einem Checkout des Repositorys mit installierter Lean-Toolchain:", "From a repository checkout with the Lean toolchain installed:")}</p>
+          <pre><code>{"cd research/lean\nlake build\nlake exe vera_motor --check\nlake env lean Audit.lean\nlake exe vera_motor"}</code></pre>
+          <p>{t("Die Sitzung ist eine lokale Datenstruktur. Sie authentifiziert keine Beobachtungen, erteilt keine echten Berechtigungen und steuert keine externen Werkzeuge. Eine eingegebene Neubewertung kann gut oder schlecht sein. Diese Grenzen sind Teil der Dokumentation.", "A session is a local data structure. It authenticates no observations, grants no real permissions and controls no external tools. A supplied reassessment can be sound or mistaken. These limits are part of the documentation.")}</p>
+        </div>
+      </details>
+      <nav class="motor-sources" aria-label={t("Quellen und Vertiefung", "Sources and further reading")}>
+        <h3>{t("Offen zum Nachlesen und Weiterbauen", "Open to reading and further work")}</h3>
+        <ul>
+          <li><a href={leanRoot}>{t("Der vollständige Lean-Kern", "The complete Lean core")} ↗</a></li>
+          <li><a href={source("VeraMath/ForwardExamples.lean")}>{t("Beispiele und Gegenproben", "Examples and counterchecks")} ↗</a></li>
+          <li><a href={source("Export.lean")}>{t("Wie diese Seite ihre Daten erhält", "How this page gets its data")} ↗</a></li>
+          <li><a href={source("Audit.lean")}>{t("Die Annahmen der Beweise prüfen", "Audit the assumptions of the proofs")} ↗</a></li>
+          <li><a href="https://lean-lang.org/doc/reference/latest/ValidatingProofs/">{t("Lean: Was ein geprüfter Beweis bedeutet", "Lean: what a checked proof means")} ↗</a></li>
+          <li><a href="https://lean-lang.org/theorem_proving_in_lean4/">{t("Theorem Proving in Lean 4 · Einführung", "Theorem Proving in Lean 4 · introduction")} ↗</a></li>
+          <li><a href={pathFor(lang, "philosophischer-motor")}>{t("M-03: Die mathematischen Vorarbeiten", "M-03: the mathematical groundwork")} →</a></li>
+        </ul>
+      </nav>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  for (const demo of document.querySelectorAll<HTMLElement>("[data-motor-demo]")) {
+    const controls = demo.querySelector<HTMLElement>("[data-motor-controls]");
+    const buttons = Array.from(demo.querySelectorAll<HTMLButtonElement>("[data-motor-step]"));
+    const panels = Array.from(demo.querySelectorAll<HTMLElement>("[data-motor-panel]"));
+    const status = demo.querySelector<HTMLElement>("[data-motor-status]");
+    if (!controls || !buttons.length || panels.length !== buttons.length) continue;
+    const reveal = (id: string, announce = true) => {
+      const selected = panels.find(panel => panel.dataset.motorPanel === id);
+      if (!selected) return;
+      for (const panel of panels) panel.hidden = panel !== selected;
+      for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.motorStep === id));
+      if (announce && status) status.textContent = selected.dataset.motorAnnouncement ?? "";
+    };
+    for (const button of buttons) button.addEventListener("click", () => reveal(button.dataset.motorStep ?? ""));
+    reveal(buttons[0].dataset.motorStep ?? "", false);
+    controls.hidden = false;
+  }
+</script>
+
+<style>
+  .motor-page{--motor-ink:#292c25;--motor-muted:#5b5c51;--motor-line:#d8d0bf;--motor-rust:#8a452e;--motor-green:#3d5a44;--motor-paper:#f7f3e9;color:var(--motor-ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.7;overflow-wrap:break-word}
+  .motor-wrap{width:min(1120px,calc(100% - 3.5rem));margin-inline:auto}
+  .motor-page :is(h1,h2,h3,p,figure,ul,ol,dl){margin-top:0}
+  .motor-page :is(h1,h2,h3){color:var(--motor-ink)}
+  .motor-page a{color:inherit;text-underline-offset:.2em}
+  .motor-page a:hover{text-decoration-thickness:2px}
+  .motor-page :is(a,button,summary):focus-visible{outline:3px solid var(--motor-rust);outline-offset:5px}
+  .motor-page [id]{scroll-margin-top:6rem}
+  .motor-hero{padding-top:clamp(2.5rem,6vw,5.5rem)}
+  .motor-kicker{font-size:.72rem;font-weight:650;letter-spacing:.13em;line-height:1.5;text-transform:uppercase;color:var(--motor-rust);margin-bottom:1.35rem}
+  .motor-kicker span{color:var(--motor-muted);white-space:nowrap}
+  .motor-hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(3.2rem,7.8vw,7.5rem);font-weight:400;line-height:1.01;letter-spacing:-.05em;margin:0 0 2.4rem;max-width:13ch}
+  .motor-hero h1 em{font-weight:400;color:var(--motor-rust)}
+  .hero-introduction{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,6vw,7rem);margin-bottom:3rem}
+  .motor-lead{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.48;letter-spacing:-.012em;margin-bottom:0}
+  .hero-aside>p{margin:0 0 1.4rem;color:var(--motor-muted);font-size:1.04rem}
+  .motor-actions{display:flex;align-items:center;gap:1.2rem 1.6rem;flex-wrap:wrap}
+  .motor-button{display:inline-flex;align-items:center;justify-content:space-between;gap:1.6rem;padding:.8rem 1.15rem;background:var(--motor-green);color:#fff!important;font-size:.95rem;line-height:1.4;font-weight:600;text-decoration:none;border:1px solid var(--motor-green);transition:background .15s}
+  .motor-button:hover{background:#2c4433}
+  .motor-text-link{font-weight:600;font-size:.94rem}
+  .motor-art{margin:0}
+  .motor-art img{width:100%;height:auto;max-height:660px;object-fit:cover;display:block;background:#e8dfcb}
+  .motor-art figcaption{display:grid;grid-template-columns:1fr 2fr;gap:2rem;padding:1rem 0 0;color:var(--motor-muted);font-size:.75rem;line-height:1.6}
+  .motor-art figcaption span{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.05rem;color:var(--motor-ink)}
+  .motor-section{padding-block:clamp(3.6rem,7vw,6.6rem)}
+  .section-heading{max-width:48rem;margin-bottom:2.5rem}
+  .motor-page h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,4.2vw,3.55rem);font-weight:400;line-height:1.12;letter-spacing:-.035em;margin-bottom:1.3rem}
+  .section-heading>p:last-child{color:var(--motor-muted);margin-bottom:0;max-width:44rem}
+  .motor-columns{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,6vw,5rem)}
+  .motor-body-lead{font-family:Georgia,"Times New Roman",serif;font-size:1.55rem;line-height:1.5}
+  .motor-prose p{font-size:1rem;color:var(--motor-muted);margin-bottom:1.15rem}
+  .motor-prose a{font-size:.87rem}
+  .proof-chain{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin:2.5rem 0 2rem}
+  .proof-chain li{position:relative;padding:1.6rem 1.5rem 1.3rem;border:1px solid var(--motor-line);border-bottom:4px solid #b0ab93;background:#fbf8ef;min-width:0}
+  .proof-number{font-family:Georgia,"Times New Roman",serif;color:var(--motor-rust);font-size:1rem}
+  .proof-chain h3{font-family:Georgia,"Times New Roman",serif;font-size:1.6rem;font-weight:400;margin:.3rem 0 .6rem}
+  .proof-chain p{font-size:.92rem;margin:0 0 .4rem;line-height:1.5}
+  .proof-chain small{font-size:.8rem;color:var(--motor-muted)}
+  .proof-arrow{position:absolute;right:-1.55rem;top:45%;font-size:1.3rem;color:var(--motor-muted)}
+  .motor-boundary{border-left:3px solid var(--motor-rust);padding-left:1.3rem;margin:2.2rem 0 0;font-size:.97rem;color:var(--motor-muted);max-width:60rem}
+  .motor-experiment{background:#eee8da;border-block:1px solid var(--motor-line);padding-block:clamp(3.6rem,7vw,6rem)}
+  .experiment-disclosure{font-weight:650;color:var(--motor-ink)!important;font-size:.92rem}
+  .experiment-context{font-size:.98rem;margin-top:1rem}
+  .step-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--motor-line);margin-bottom:1.3rem}
+  .step-buttons[hidden],.step-panel[hidden]{display:none}
+  .step-buttons button{font:600 .93rem/1.4 "Segoe UI",Arial,sans-serif;text-align:left;background:#f8f4eb;color:var(--motor-ink);cursor:pointer;padding:1rem;border:0;min-height:4rem;border-right:1px solid var(--motor-line);transition:background .15s,color .15s}
+  .step-buttons button:last-child{border-right:0}
+  .step-buttons button span{font-size:.72rem;font-weight:400;display:block;margin-bottom:.3rem;letter-spacing:.07em}
+  .step-buttons button[aria-pressed=true]{background:var(--motor-green);color:#fff}
+  .step-buttons button:hover:not([aria-pressed=true]){background:#e2dac8}
+  .step-panel{display:grid;grid-template-columns:1.05fr 1fr;gap:1.5rem 4rem;padding:clamp(1.3rem,3.7vw,3rem);background:#fcf9f1;border:1px solid var(--motor-line);margin-bottom:1rem}
+  .step-number{text-transform:uppercase;letter-spacing:.12em;font-size:.7rem;color:var(--motor-rust);margin-bottom:1rem}
+  .step-explanation h3{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.7rem,2.7vw,2.4rem);font-weight:400;line-height:1.2;letter-spacing:-.025em;margin-bottom:1.1rem}
+  .step-explanation>p:last-child{color:var(--motor-muted);font-size:.98rem;line-height:1.75;margin-bottom:0}
+  .step-result{padding:1.6rem;background:#efefdf;align-self:start;min-width:0}
+  .result-label{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--motor-muted);margin-bottom:.4rem}
+  .result-value{font-family:Georgia,"Times New Roman",serif;font-size:1.8rem;line-height:1.25;color:var(--motor-green);margin-bottom:1.2rem}
+  .step-result dl{margin:0}
+  .step-result dl>div{border-top:1px solid #cdd1bd;padding:.65rem 0;display:grid;grid-template-columns:1fr 1fr;gap:.8rem;font-size:.83rem;line-height:1.45}
+  .step-result dl>div:last-child{padding-bottom:0}
+  .step-result dt{color:var(--motor-muted)}
+  .step-result dd{margin:0;text-align:right;font-weight:600}
+  .step-note{grid-column:1/-1;font-size:.8rem;line-height:1.65;color:var(--motor-muted);margin:0;padding-top:1rem;border-top:1px solid var(--motor-line)}
+  .experiment-source{font-size:.79rem;color:var(--motor-muted);max-width:55rem;margin:1.3rem 0 0}
+  .motor-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .direction-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--motor-line)}
+  .direction-list li{display:grid;grid-template-columns:3rem 1fr auto;align-items:center;gap:1rem;border-bottom:1px solid var(--motor-line);padding:1.2rem .2rem}
+  .direction-symbol{font-family:Georgia,"Times New Roman",serif;font-size:1.8rem;color:var(--motor-rust)}
+  .direction-list h3{font-size:.98rem;font-weight:650;margin-bottom:.15rem}
+  .direction-list p{font-size:.87rem;line-height:1.5;color:var(--motor-muted);margin:0}
+  .direction-list code{font-size:.8rem;white-space:nowrap;color:var(--motor-muted);background:transparent;padding:0}
+  .motor-small{font-size:.82rem;color:var(--motor-muted);margin:1rem 0 0}
+  .motor-guarantees{padding-block:0 clamp(3.6rem,7vw,6rem)}
+  .guarantee-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.7rem 3.4rem;margin-bottom:3.5rem}
+  .guarantee-grid article{border-top:1px solid var(--motor-line);padding-top:1.1rem;min-width:0}
+  .guarantee-grid article>span{font-size:.7rem;color:var(--motor-rust);letter-spacing:.08em}
+  .guarantee-grid h3{font-family:Georgia,"Times New Roman",serif;font-size:1.55rem;font-weight:400;line-height:1.25;margin:.6rem 0 .8rem}
+  .guarantee-grid p{font-size:.95rem;color:var(--motor-muted);margin-bottom:.8rem}
+  .guarantee-grid a{font-size:.8rem}
+  .guarantee-grid code{font-size:.72rem;overflow-wrap:anywhere;background:transparent;padding:0}
+  .counterchecks{padding:2rem;background:#e9ecdf;display:grid;grid-template-columns:.6fr 1.4fr;gap:3rem}
+  .check-count strong{font-family:Georgia,"Times New Roman",serif;font-size:4.7rem;font-weight:400;line-height:1.1;color:var(--motor-green);white-space:nowrap}
+  .check-count strong span{font-size:2rem;color:var(--motor-muted)}
+  .check-count p{font-size:.85rem;max-width:12rem;color:var(--motor-muted);margin:.65rem 0 0}
+  .counterchecks h3{font-family:Georgia,"Times New Roman",serif;font-size:1.5rem;font-weight:400;line-height:1.3;margin:0 0 .75rem}
+  .counterchecks>div>p{font-size:.9rem;color:var(--motor-muted)}
+  .motor-details{border-top:1px solid var(--motor-line);padding-top:.85rem}
+  .motor-details summary{cursor:pointer;font-size:.94rem;font-weight:600;line-height:1.5;padding:.3rem .1rem}
+  .check-list{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1.4rem;list-style:none;padding:1.2rem 0 0;margin:0}
+  .check-list li{display:flex;align-items:flex-start;gap:.6rem;font-size:.8rem;line-height:1.5}
+  .check-mark{color:var(--motor-green);font-weight:700}
+  .check-mark--failed{color:#8c302c}
+  .objection-block{border-top:1px solid var(--motor-line);padding-top:2.7rem;max-width:52rem}
+  .objection-block p:not(.motor-kicker){color:var(--motor-muted);font-size:1.02rem}
+  .technical-details{margin-top:3rem;padding-block:1.1rem;border-bottom:1px solid var(--motor-line)}
+  .technical-inner{padding:1.5rem 0 .5rem;max-width:54rem}
+  .technical-inner h3{font-family:Georgia,"Times New Roman",serif;font-size:1.45rem;font-weight:400;margin:1rem 0 .75rem}
+  .technical-inner p{font-size:.9rem;color:var(--motor-muted)}
+  .technical-inner pre{background:#eee8da;border:1px solid var(--motor-line);padding:1.25rem;overflow-x:auto;margin:1.2rem 0;font-size:.81rem;line-height:1.7;max-width:100%}
+  .technical-inner pre code{font-family:"SFMono-Regular",Consolas,monospace;color:var(--motor-ink);background:transparent;padding:0}
+  .motor-sources{margin-top:3rem}
+  .motor-sources h3{font-size:.95rem;font-weight:650;margin-bottom:1rem}
+  .motor-sources ul{display:grid;grid-template-columns:1fr 1fr;gap:.65rem 2rem;list-style:none;padding:0;margin:0}
+  .motor-sources a{font-size:.85rem;color:var(--motor-muted)}
+  @media(max-width:780px){
+    .hero-introduction,.motor-columns{grid-template-columns:1fr;gap:1.6rem}
+    .motor-hero h1{font-size:clamp(3.4rem,10vw,6rem)}
+    .motor-lead{max-width:28rem}
+    .hero-aside{max-width:34rem}
+    .motor-art figcaption{grid-template-columns:1fr;gap:.25rem}
+    .proof-chain{gap:1rem}
+    .proof-chain li{padding:1.2rem .9rem}
+    .proof-arrow{right:-.9rem;font-size:1rem}
+    .proof-chain h3{font-size:1.3rem}
+    .proof-chain p{font-size:.83rem}
+    .step-panel{gap:1.5rem 2rem}
+    .step-result{padding:1.2rem}
+    .counterchecks{grid-template-columns:.5fr 1.5fr;gap:2rem;padding:1.5rem}
+    .check-list{grid-template-columns:1fr}
+    .guarantee-grid{gap:2rem}
+  }
+  @media(max-width:560px){
+    .motor-wrap{width:calc(100% - 2.25rem)}
+    .motor-hero{padding-top:2.5rem}
+    .motor-hero h1{font-size:clamp(3.1rem,12.5vw,4.5rem);margin-bottom:1.8rem}
+    .motor-kicker{font-size:.65rem;letter-spacing:.1em}
+    .motor-lead{font-size:1.4rem}
+    .hero-aside>p{font-size:.97rem}
+    .motor-actions{gap:1rem 1.4rem}
+    .motor-button{padding:.75rem .9rem;font-size:.89rem;gap:1rem}
+    .motor-text-link{font-size:.87rem}
+    .motor-art img{min-height:250px;object-fit:cover}
+    .motor-art figcaption{font-size:.69rem}
+    .section-heading{margin-bottom:1.8rem}
+    .motor-page h2{font-size:2rem}
+    .motor-body-lead{font-size:1.3rem;margin-bottom:0}
+    .proof-chain{grid-template-columns:1fr;gap:.7rem}
+    .proof-chain li{padding:1rem 1.2rem}
+    .proof-number{float:right}
+    .proof-chain h3{font-size:1.45rem;margin-top:0}
+    .proof-chain p{font-size:.9rem}
+    .proof-arrow{display:none}
+    .motor-boundary{font-size:.9rem;padding-left:1rem}
+    .step-buttons{grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--motor-line)}
+    .step-buttons button{border:0;font-size:.85rem;padding:.8rem;min-height:3.7rem}
+    .step-panel{grid-template-columns:1fr;padding:1.2rem;gap:1.4rem}
+    .step-note{font-size:.74rem}
+    .step-explanation h3{font-size:1.8rem}
+    .step-explanation>p:last-child{font-size:.92rem}
+    .direction-list li{grid-template-columns:2rem 1fr;gap:.5rem .7rem;padding-block:1rem}
+    .direction-list code{grid-column:2;font-size:.75rem}
+    .direction-symbol{align-self:start;font-size:1.5rem}
+    .direction-list p{font-size:.83rem}
+    .guarantee-grid{grid-template-columns:1fr}
+    .counterchecks{grid-template-columns:1fr;gap:1.5rem;padding:1.3rem}
+    .check-count{display:flex;align-items:center;gap:1.5rem}
+    .check-count strong{font-size:3.8rem}
+    .check-count p{margin:0;max-width:12rem}
+    .motor-sources ul{grid-template-columns:1fr}
+    .technical-inner pre{font-size:.72rem;padding:1rem}
+  }
+  @media(prefers-reduced-motion:reduce){.motor-page *, .motor-page *::before,.motor-page *::after{transition:none!important;scroll-behavior:auto!important}}
+  @media print{.step-buttons{display:none!important}.step-panel[hidden]{display:grid!important}.motor-art img{max-height:300px;object-fit:contain}}
+</style>

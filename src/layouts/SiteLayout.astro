@@ -29,6 +29,7 @@ const description = Astro.props.description ?? t.description;
 const title = Astro.props.pageTitle ?? (root ? "Choose your language / Sprache wählen" : t.titles[slug]);
 const siteRoot="https://alexanderr1991.github.io"+base;
 const canonical=root?siteRoot:absoluteFor(lang,slug);
+const socialImage=Astro.props.ogImage?new URL(Astro.props.ogImage,siteRoot).href:null;
 // Content-derived stamps avoid stale shared assets after a Pages deployment.
 const assetRevision=file=>createHash("sha256").update(readFileSync("public/assets/"+file)).digest("hex").slice(0,12);
 const cssRevision=assetRevision("style.css");
@@ -48,6 +49,12 @@ const jsRevision=assetRevision("site.js");
 <meta property="og:url" content={canonical} />
 <meta name="application-name" content={t.name} />
 <meta property="og:locale" content={lang==="de"?"de_DE":"en_GB"} />
+{socialImage&&<>
+ <meta property="og:image" content={socialImage} />
+ <meta property="og:image:alt" content={Astro.props.ogImageAlt??title} />
+ <meta name="twitter:card" content="summary_large_image" />
+ <meta name="twitter:image" content={socialImage} />
+</>}
 <link rel="canonical" href={canonical} />
 <link rel="alternate" hreflang="de" href={absoluteFor("de",slug)} />
 <link rel="alternate" hreflang="en" href={absoluteFor("en",slug)} />

@@ -125,6 +125,11 @@ const sections = {
     section("rechenbeispiele", "Fiktive Rechenbeispiele", "Fictional worked examples"),
     section("innere-wege", "Die Mathematik der inneren Wege", "The mathematics of the paths we see")
   ],
+  "vorausgerichteter-motor": [
+    section("warum-lean", "Was ein Beweis trägt", "What a proof supports"),
+    section("versuch", "Eine Prognose korrigieren", "Correcting a forecast"),
+    section("objection-title", "Die Voraussetzungen prüfen", "Examining the assumptions")
+  ],
   "die-bruecke": [
     section("experiment", "Verstehen und Zustimmung", "Understanding and agreement"),
     section("forschungsfrage", "Nachfragen oder Überreden?", "Asking or persuading?")
@@ -204,6 +209,7 @@ const groups = {
     ["erkenntnisnavigator", "Welche Verbindung würdest du beim Erkunden gern finden?", "Which connection would you like to find as you explore?"],
     ["gegenprobe-01", "Wann kann es fürsorglich sein, für jemanden zu entscheiden?", "When could deciding for someone be an act of care?"],
     ["philosophischer-motor", "Welche Annahme im Modell verändert das Ergebnis am stärksten?", "Which assumption changes the model’s result the most?"],
+    ["vorausgerichteter-motor", "Welche übersehene Folge müsste den nächsten Vorschlag des Motors verändern?", "Which overlooked consequence should change the engine’s next proposal?"],
     ["die-bruecke", "Woran merkst du, dass dich jemand versteht, obwohl ihr euch nicht einig seid?", "How can you tell someone understands you even if you disagree?"],
     ["regelkreis", "Welcher Einwand sollte eine bereits veröffentlichte Aussage ändern?", "What kind of objection should change a published statement?"],
     ["kollektive-intelligenz", "Wann hilft gemeinsames Prüfen mehr als eine einzelne Prüfung?", "When does examining something together help more than one person examining it?"],

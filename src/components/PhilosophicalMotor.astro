@@ -53,10 +53,12 @@ const innerPaths = [
     <p class="motor-lead">{t("Nicht jede Frage hat eine Zahl als Antwort. Unser Motor soll nachvollziehbar erklären, was wir wissen, worüber wir streiten und wann eine Richtung begründbar ist.","Not every question has a numerical answer. Our engine aims to show what we know, where we disagree, and when a direction could be justified.")}</p>
     <p class="motor-status">{t("FORMALER FORSCHUNGSENTWURF · NICHT EMPIRISCH VALIDIERT · KEIN LIVE-KI-SYSTEM","FORMAL RESEARCH DRAFT · NOT EMPIRICALLY VALIDATED · NO LIVE AI SYSTEM")}</p>
     <div class="button-row">
+     <a class="button button--gold" href={pathFor(lang,"vorausgerichteter-motor")}>{t("Neu: den Lean-Motor kennenlernen","New: explore the Lean engine")} →</a>
      <a class="button button--gold" href="#rechenbeispiele">{t("Fiktive Rechenbeispiele ansehen","Explore fictional examples")} ↓</a>
      <a class="button button--ghost" href="#innere-wege">{t("Fünf Gedankenexperimente","Five thought experiments")} ↓</a>
      <a class="button button--ghost" href={pathFor(lang,"die-bruecke")}>{t("M-02: Die Brücke","M-02: The Bridge")} ↗</a>
     </div>
+    <p class="motor-caption">{t("Ein erster Teil läuft jetzt in Lean: Der vorausgerichtete Motor wählt einen kleinsten ausreichenden Schritt unter ausdrücklich gesetzten Voraussetzungen. Ein Beispiel zeigt, wie ein Gegenbefund die weitere Planung anhält.","A first part now runs in Lean: the forward-looking engine selects a least-cost sufficient step under explicit assumptions. A worked example shows how a counterfinding pauses further planning.")}</p>
    </div>
   </header>
 
