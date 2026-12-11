@@ -3,6 +3,7 @@ import {execFileSync} from "node:child_process";
 import {readFileSync} from "node:fs";
 import Layout from "../layouts/SiteLayout.astro";
 import ForumSectionLink from "./ForumSectionLink.astro";
+import PublicReasonArrow from "./PublicReasonArrow.astro";
 import {pathFor} from "../lib/paths.mjs";
 import {publicReasonCards} from "../lib/public-reason-cards.mjs";
 import "../styles/public-reason.css";
@@ -63,7 +64,7 @@ const reproduction = `git clone ${repo}.git\ncd Vera\ngit checkout ${revision}\n
           <a href={`#${card.id}`} data-reason-jump={card.id}>
             <span class="reason-index__number">{card.number}</span>
             <span class="reason-index__text"><small>{word(card.topic)}</small><strong>{word(card.title)}</strong></span>
-            <span class="reason-index__arrow" aria-hidden="true">↘</span>
+            <span class="reason-index__arrow"><PublicReasonArrow down /></span>
           </a>
         </li>)}
       </ol>
@@ -101,7 +102,7 @@ const reproduction = `git clone ${repo}.git\ncd Vera\ngit checkout ${revision}\n
             <div class="reason-proof__sources">
               <p>{t("In Lean nachprüfen", "Check it in Lean")}</p>
               {card.theorem.names.map(name => <a href={sourceUrl(card.theorem.module, name)} data-reason-source>
-                <code>{name}</code> <span aria-hidden="true">↗</span>
+                <code>{name}</code> <PublicReasonArrow />
               </a>)}
             </div>
             <div class="reason-boundary" data-reason-boundary>
@@ -124,13 +125,13 @@ const reproduction = `git clone ${repo}.git\ncd Vera\ngit checkout ${revision}\n
           <summary><span>{t("Quellen zum gesellschaftlichen Kontext", "Sources for the social context")}</span><span class="reason-details-sign" aria-hidden="true"></span></summary>
           <div class="reason-context__body">
             <p>{t("Diese Quellen erläutern den realen Kontext. Sie ersetzen weder den Modellsatz noch den Nachweis, dass er auf einen konkreten Fall passt.", "These sources explain the real context. They do not replace the model statement or establish that it fits a particular case.")}</p>
-            <ul>{card.sources.map(item => <li><a href={item.url}>{word(item.title)} <span aria-hidden="true">↗</span></a></li>)}</ul>
+            <ul>{card.sources.map(item => <li><a href={item.url}>{word(item.title)} <PublicReasonArrow /></a></li>)}</ul>
           </div>
         </details>}
 
         <footer class="reason-card__footer">
           <ForumSectionLink lang={lang} place="streitfragen" section={card.id}/>
-          <a href={pathFor(lang, "mitwirken", "rueckmeldung")}>{t("Einen konkreten Fehler zeigen", "Point out a specific error")} <span aria-hidden="true">↗</span></a>
+          <a href={pathFor(lang, "mitwirken", "rueckmeldung")}>{t("Einen konkreten Fehler zeigen", "Point out a specific error")} <PublicReasonArrow /></a>
           <a href="#inhalt">{t("Zur Übersicht", "Back to overview")} <span aria-hidden="true">↑</span></a>
         </footer>
       </article>)}
