@@ -8,6 +8,7 @@ import artworks from "../../public/knowledge/art-works.v1.json" with {type:"json
 import {cards} from "./play-cards.mjs";
 import {selfReviews, topics} from "./tree.mjs";
 import {ui} from "./ui.mjs";
+import {publicReasonCards} from "./public-reason-cards.mjs";
 
 const pair = (de, en) => ({de, en});
 const section = (id, de, en, context) => ({
@@ -27,6 +28,9 @@ export const forumGroups = {
 const threadByClaim = new Map(claimThreads.threads.map(({claim_id, issue_number}) => [claim_id, issue_number]));
 const esotericAnchor = id => "ast-" + id.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const sections = {
+  streitfragen: publicReasonCards.map(card => section(card.id, card.title.de, card.title.en, {
+    prompt: card.objection
+  })),
   index: [
     section("fragen", "Eine eigene Frage", "A question of your own", {anchors: pair("frag-mich", "ask-me")}),
     section("pinnwand", "Die Fragen auf der Pinnwand", "The questions on the pinboard", {anchors: pair("leben", "life")})
@@ -199,6 +203,7 @@ const groups = {
     ["esoterik-und-mathematik", "Wann hilft ein formales Muster beim Deuten eines Symbols?", "When does a formal pattern help you interpret a symbol?"]
   ],
   method: [
+    ["streitfragen", "Wo geht eine unserer Überschriften über den bewiesenen Satz hinaus?", "Where does one of our headlines go beyond the proved statement?"],
     ["methode", "Welcher Prüfschritt fehlt für deinen Fall?", "Which step is missing for your case?"],
     ["aussagen", "Bei welcher Aussage möchtest du eine Voraussetzung oder einen Beleg prüfen?", "Which claim has a premise or a piece of evidence you want to examine?"],
     ["pruefstand", "Welches Beispiel würde einen vorgeschlagenen Test an seine Grenze bringen?", "What example would expose a limit of a proposed test?"],

@@ -1,0 +1,44 @@
+---
+const {id,number}=Astro.props;
+---
+<svg class="board-tile__art board-tile__art--drafting" data-board-art={"reason-"+id}
+  viewBox="0 0 280 180" aria-hidden="true" focusable="false">
+  <rect width="280" height="180" fill="#eee5d5"/>
+  <path d="M22 30h236M22 150h236" stroke="#344e49" stroke-width=".6" opacity=".35"/>
+  <text x="24" y="23" fill="#344e49" font-family="monospace" font-size="9">VERA / {number}</text>
+  {id==="migration"&&<>
+    <path d="M135 51v75" stroke="#344e49" stroke-dasharray="3 5" opacity=".4"/>
+    <circle cx="72" cy="72" r="13" fill="#a1543c"/><circle cx="107" cy="107" r="13" fill="none" stroke="#344e49" stroke-width="1.7"/>
+    <circle cx="173" cy="72" r="13" fill="none" stroke="#344e49" stroke-width="1.7"/><circle cx="208" cy="107" r="13" fill="#a1543c"/>
+    <text x="70" y="137" fill="#344e49" font-family="monospace" font-size="12">1/2 = 1/2</text>
+  </>}
+  {id==="pay-gap"&&<>
+    <path d="M65 120V62h35v58m12 0V74h35v46" fill="none" stroke="#344e49" stroke-width="2"/>
+    <path d="M171 62h45m-45 12h45m-45 46h45M193 75v45" fill="none" stroke="#a1543c" stroke-width="2"/>
+    <text x="61" y="140" fill="#344e49" font-family="monospace" font-size="10">20 / 16</text>
+    <text x="171" y="140" fill="#a1543c" font-family="monospace" font-size="10">20 − 4</text>
+  </>}
+  {id==="climate"&&<>
+    <path d="M68 120h148M68 120V45" fill="none" stroke="#344e49" stroke-width="1.5"/>
+    <path d="m94 64 101 40" stroke="#a1543c" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <circle cx="94" cy="64" r="7" fill="#a1543c"/><circle cx="195" cy="104" r="7" fill="#344e49"/>
+    <text x="106" y="61" fill="#344e49" font-family="monospace" font-size="10">(0,1)</text>
+    <text x="165" y="138" fill="#344e49" font-family="monospace" font-size="10">(1,0)</text>
+  </>}
+  {id==="speech"&&<>
+    <path d="M45 62h70v44H74l-17 15v-15H45zm120 0h70v44h-41l-17 15v-15h-12z" fill="none" stroke="#344e49" stroke-width="1.7"/>
+    <circle cx="80" cy="84" r="8" fill="#a1543c"/><circle cx="200" cy="84" r="8" fill="#344e49"/>
+    <path d="M127 77h26m-26 10h26" stroke="#a1543c" stroke-width="2"/>
+  </>}
+  {id==="majority"&&<>
+    {Array.from({length:10},(_,i)=><circle cx={66+(i%5)*23} cy={68+Math.floor(i/5)*30} r="6" fill={i===9?"none":"#344e49"} stroke="#344e49" stroke-width="1.5"/>)}
+    <path d="M185 55v65" stroke="#a1543c" stroke-dasharray="3 5"/>
+    <text x="206" y="105" fill="#a1543c" font-family="Georgia,serif" font-size="46">?</text>
+  </>}
+  {id==="ai-choice"&&<>
+    <path d="M47 54h112v76H47z" fill="none" stroke="#344e49" stroke-width="1.5"/>
+    <text x="65" y="100" fill="#344e49" font-family="Georgia,serif" font-size="28">10 20</text>
+    <text x="208" y="103" fill="#a1543c" font-family="Georgia,serif" font-size="42">1</text>
+    <path d="M169 91h25m-6-5 6 5-6 5" fill="none" stroke="#a1543c" stroke-width="1.5"/>
+  </>}
+</svg>
