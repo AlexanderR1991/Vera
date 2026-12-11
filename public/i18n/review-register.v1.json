@@ -702,6 +702,15 @@
       "source_commit": null,
       "review_url": null
     },
+    "mathematik-sichtbar-machen.md": {
+      "status": "shared_bilingual",
+      "priority": "support",
+      "target": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "source_commit": null,
+      "review_url": null
+    },
     "methode.md": {
       "status": "partial",
       "priority": "core",
