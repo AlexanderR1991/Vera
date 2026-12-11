@@ -1,0 +1,157 @@
+---
+import {execFileSync} from "node:child_process";
+import {readFileSync} from "node:fs";
+import Layout from "../layouts/SiteLayout.astro";
+import ForumSectionLink from "./ForumSectionLink.astro";
+import {pathFor} from "../lib/paths.mjs";
+import {publicReasonCards} from "../lib/public-reason-cards.mjs";
+import "../styles/public-reason.css";
+
+const {lang = "de"} = Astro.props;
+const de = lang === "de";
+const t = (german, english) => de ? german : english;
+const word = value => value[lang];
+const repo = "https://github.com/AlexanderR1991/Vera";
+// Published evidence links refer to the exact source used by this site build.
+const revision = execFileSync("git", ["rev-parse", "HEAD"], {encoding: "utf8"}).trim();
+if (!/^[a-f0-9]{40}$/.test(revision)) throw new Error("A source revision is required for the public reasoning page.");
+const sourceFile = module => `research/lean/VeraMath/${module}.lean`;
+const sourceUrl = (module, theorem) => {
+  const file = sourceFile(module);
+  const lines = readFileSync(file, "utf8").split("\n");
+  const line = lines.findIndex(text => new RegExp(`^theorem\\s+${theorem}\\b`).test(text));
+  if (line < 0) throw new Error(`Missing public reasoning theorem: ${module}.${theorem}`);
+  return `${repo}/blob/${revision}/${file}#L${line + 1}`;
+};
+const auditUrl = `${repo}/blob/${revision}/research/lean/Audit.lean`;
+const toolchainUrl = `${repo}/blob/${revision}/research/lean/lean-toolchain`;
+const reproduction = `git clone ${repo}.git\ncd Vera\ngit checkout ${revision}\ncd research/lean\nlake build\nlake env lean Audit.lean`;
+---
+<Layout lang={lang} slug="streitfragen" theme="light"
+  pageTitle={t("Streitfragen · Dann zeig den Beweis", "Hard questions · Show the proof")}
+  description={t("Migration, Lohnlücke, Klimapolitik, Meinungsfreiheit, Mehrheiten und KI: sechs einfache Beispiele mit genau benannten Lean-Beweisen und sichtbaren Grenzen.", "Migration, pay gaps, climate policy, free speech, majorities and AI: six simple examples with precise Lean proofs and visible limits.")}>
+  <div class="reason-page" data-public-reason-page>
+    <header class="reason-hero reason-wrap">
+      <a class="reason-back" href={pathFor(lang, "index", de ? "leben" : "life")}>
+        <span aria-hidden="true">←</span> {t("Zur Pinnwand", "Back to the pinboard")}
+      </a>
+      <div class="reason-hero__row">
+        <div>
+          <p class="reason-kicker">{t("Streitfragen", "Hard questions")} <span>· {t("Philosophie in Lean", "Philosophy in Lean")}</span></p>
+          <h1>{t("Dann zeig", "Show us")}<br/><em>{t("den Beweis.", "the proof.")}</em></h1>
+        </div>
+        <div class="reason-hero__aside">
+          <svg class="reason-mark" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+            <path d="M59 20C30 31 16 62 25 91s39 46 69 38 49-36 44-65" fill="none" stroke="currentColor" stroke-width="1"/>
+            <path d="M106 27h27v27M132 28 85 75M49 105h31M49 112h20" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="78" cy="82" r="11" fill="none" stroke="currentColor" stroke-width="1"/>
+            <circle cx="33" cy="36" r="3" fill="currentColor"/>
+          </svg>
+          <p class="reason-hero__lead">{t("Sechs aufgeheizte Debatten. Sechs Stellen, an denen ein Schluss zu weit geht.", "Six heated debates. Six places where a conclusion goes too far.")}</p>
+          <p>{t("Du darfst widersprechen. Schau zuerst auf den genauen Satz — und darauf, was er offenlässt.", "You can disagree. Look at the exact claim first — and at what it leaves open.")}</p>
+        </div>
+      </div>
+      <div class="reason-scope" role="note">
+        <span class="reason-scope__label">{t("Was hier geprüft wird", "What is checked here")}</span>
+        <p>{t("Lean prüft den genau benannten mathematischen Satz. Die Beispiele sind erfunden. Ob ein Modell einen realen Fall trifft, braucht zusätzliche Belege. Damit ist keine politische Position als Ganzes bewiesen.", "Lean checks the exact mathematical statement. The examples are invented. Applying a model to a real case requires further evidence. A proof does not automatically vindicate a political position.")}</p>
+      </div>
+    </header>
+
+    <nav class="reason-index reason-wrap" aria-label={t("Sechs Streitfragen auswählen", "Choose one of six questions")}>
+      <ol>
+        {publicReasonCards.map(card => <li>
+          <a href={`#${card.id}`} data-reason-jump={card.id}>
+            <span class="reason-index__number">{card.number}</span>
+            <span class="reason-index__text"><small>{word(card.topic)}</small><strong>{word(card.title)}</strong></span>
+            <span class="reason-index__arrow" aria-hidden="true">↘</span>
+          </a>
+        </li>)}
+      </ol>
+    </nav>
+
+    <div class="reason-articles reason-wrap">
+      {publicReasonCards.map(card => <article class="reason-card" id={card.id} aria-labelledby={`${card.id}-title`} data-reason-card={card.id}>
+        <header class="reason-card__header">
+          <div class="reason-card__identity">
+            <span class="reason-card__number" aria-hidden="true">{card.number}</span>
+            <p class="reason-kicker">{word(card.topic)}</p>
+          </div>
+          <h2 id={`${card.id}-title`}>{word(card.title)}</h2>
+          <p class="reason-card__lead">{word(card.lead)}</p>
+        </header>
+
+        <div class="reason-card__body">
+          <section class="reason-example" aria-labelledby={`${card.id}-example`}>
+            <h3 id={`${card.id}-example`}>{t("Ein erfundenes Beispiel", "An invented example")}</h3>
+            <p>{word(card.example)}</p>
+            {card.comparison && <div class="reason-table-wrap" tabindex="0" role="region" aria-label={t("Beispielvergleich", "Example comparison")}>
+              <table>
+                <caption>{t("Gewählte Werte im Gedankenbeispiel", "Stipulated values in the thought experiment")}</caption>
+                <thead><tr>{card.comparison.headers[lang].map(label => <th scope="col">{label}</th>)}</tr></thead>
+                <tbody>{card.comparison.rows.map(row => <tr>{row.map((cell, index) => index === 0
+                  ? <th scope="row">{typeof cell === "object" ? word(cell) : cell}</th>
+                  : <td>{typeof cell === "object" ? word(cell) : cell}</td>)}</tr>)}</tbody>
+              </table>
+            </div>}
+          </section>
+
+          <section class="reason-proof" aria-labelledby={`${card.id}-proof`}>
+            <h3 id={`${card.id}-proof`}><span aria-hidden="true">∴</span> {t("Der genaue Modellsatz", "The exact model statement")}</h3>
+            <p class="reason-proof__statement" data-reason-formal>{word(card.formal)}</p>
+            <div class="reason-proof__sources">
+              <p>{t("In Lean nachprüfen", "Check it in Lean")}</p>
+              {card.theorem.names.map(name => <a href={sourceUrl(card.theorem.module, name)} data-reason-source>
+                <code>{name}</code> <span aria-hidden="true">↗</span>
+              </a>)}
+            </div>
+            <div class="reason-boundary" data-reason-boundary>
+              <h4>{t("Was daraus nicht folgt", "What does not follow")}</h4>
+              <p>{word(card.boundary)}</p>
+            </div>
+          </section>
+        </div>
+
+        <details class="reason-objection" data-reason-objection>
+          <summary><span>{t("Der stärkste Einwand", "The strongest objection")}</span><span class="reason-details-sign" aria-hidden="true"></span></summary>
+          <div class="reason-objection__body">
+            <blockquote>{word(card.objection)}</blockquote>
+            <div><h3>{t("Unsere Antwort", "Our answer")}</h3><p>{word(card.answer)}</p></div>
+            <div class="reason-revision"><h3>{t("Woran wir uns korrigieren lassen", "What would make us revise")}</h3><p>{word(card.revision)}</p></div>
+          </div>
+        </details>
+
+        {card.sources.length > 0 && <details class="reason-context">
+          <summary><span>{t("Quellen zum gesellschaftlichen Kontext", "Sources for the social context")}</span><span class="reason-details-sign" aria-hidden="true"></span></summary>
+          <div class="reason-context__body">
+            <p>{t("Diese Quellen erläutern den realen Kontext. Sie ersetzen weder den Modellsatz noch den Nachweis, dass er auf einen konkreten Fall passt.", "These sources explain the real context. They do not replace the model statement or establish that it fits a particular case.")}</p>
+            <ul>{card.sources.map(item => <li><a href={item.url}>{word(item.title)} <span aria-hidden="true">↗</span></a></li>)}</ul>
+          </div>
+        </details>}
+
+        <footer class="reason-card__footer">
+          <ForumSectionLink lang={lang} place="streitfragen" section={card.id}/>
+          <a href={pathFor(lang, "mitwirken", "rueckmeldung")}>{t("Einen konkreten Fehler zeigen", "Point out a specific error")} <span aria-hidden="true">↗</span></a>
+          <a href="#inhalt">{t("Zur Übersicht", "Back to overview")} <span aria-hidden="true">↑</span></a>
+        </footer>
+      </article>)}
+    </div>
+
+    <section class="reason-method reason-wrap" aria-labelledby="reason-method-title">
+      <div>
+        <p class="reason-kicker">{t("Auch Vera muss sich prüfen lassen", "Vera must face scrutiny too")}</p>
+        <h2 id="reason-method-title">{t("Der Satz bleibt angreifbar.", "The claim stays open to challenge.")}</h2>
+        <p>{t("Prüfe die Begriffe, die Voraussetzungen und die Verbindung zum Beispiel. Wenn dort ein Fehler liegt, muss unsere Aussage enger werden oder weichen. Ein mathematischer Beweis bestätigt genau den formulierten Satz; die Überschrift muss ihm gerecht werden.", "Check the definitions, assumptions and link to the example. If they fail, our claim needs to be narrowed or withdrawn. A mathematical proof establishes the exact statement; the headline must match it.")}</p>
+        <a class="reason-text-link" href={pathFor(lang, "vorausgerichteter-motor")}>{t("Wie Veras Lean-Motor arbeitet", "How Vera’s Lean engine works")} <span aria-hidden="true">→</span></a>
+      </div>
+      <details class="reason-reproduce">
+        <summary><span>{t("Beweise selbst nachprüfen", "Recheck the proofs yourself")}</span><span class="reason-details-sign" aria-hidden="true"></span></summary>
+        <div>
+          <p>{t("Mit Git und der offiziellen Lean-Installation lässt sich genau dieser Quellstand bauen. Die Versionsdatei legt die verwendete Lean-Version fest.", "With Git and the official Lean installation, you can build this exact source revision. The toolchain file specifies the Lean version.")}</p>
+          <pre><code>{reproduction}</code></pre>
+          <p><a href={toolchainUrl}>{t("Lean-Version", "Lean version")}</a> · <a href={auditUrl}>{t("Logische Abhängigkeiten prüfen", "Inspect logical dependencies")}</a></p>
+          <p class="reason-reproduce__note">{t("Eine erfolgreiche Prüfung belegt keine unabhängige fachliche Begutachtung der gesellschaftlichen Deutung. Diese bleibt offen für Kritik.", "A successful check is not independent expert review of the social interpretation. That interpretation remains open to criticism.")}</p>
+        </div>
+      </details>
+    </section>
+  </div>
+</Layout>

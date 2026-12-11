@@ -5,6 +5,8 @@ import {getForumPlaceForSource} from "../lib/forum-places.mjs";
 import {selectBoardTrends} from "../lib/forum-trends.mjs";
 import {ui} from "../lib/ui.mjs";
 import BoardArtwork from "./BoardArtwork.astro";
+import PublicReasonMark from "./PublicReasonMark.astro";
+import {publicReasonCards} from "../lib/public-reason-cards.mjs";
 import artWorks from "../../public/knowledge/art-works.v1.json";
 const {lang="de"}=Astro.props;
 const de=lang==="de";
@@ -19,7 +21,16 @@ const topics = {
   vera: {de:"Vera & Methode", en:"Vera & method"},
 } as const;
 const wave=artWorks.works.find(work=>work.id==="art-01");
+const reasonCards=publicReasonCards.map(card=>({
+  id:"reason-"+card.id, topic:"society" as const, proofMark:card.id,
+  number:card.number, route:"streitfragen",
+  anchor:{de:card.id,en:card.id},
+  category:{de:card.topic.de+" · Lean",en:card.topic.en+" · Lean"},
+  title:card.title, description:card.lead,
+  keywords:card.keywords+" streitfragen lean beweis gegenbeispiel proof counterexample"
+}));
 const cards=[
+  ...reasonCards,
   {
     id:"nutrition", topic:"everyday", photo:"nutrition", route:"ernaehrung-und-verantwortung",
     category:{de:"Ernährung",en:"Nutrition"},
@@ -137,7 +148,7 @@ const cards=[
 ] as const;
 const word=(v)=>v[lang];
 type CardId = typeof cards[number]["id"];
-const opening: CardId[] = ["conversation", "art", "rules", "parenting", "disagreement", "nutrition", "bottleneck", "world-model", "obsidian", "politics", "neurology", "conversation-mirror", "first-step", "dialogue", "religions"];
+const opening: CardId[] = ["conversation", "art", ...reasonCards.map(card=>card.id), "rules", "parenting", "disagreement", "nutrition", "bottleneck", "world-model", "obsidian", "politics", "neurology", "conversation-mirror", "first-step", "dialogue", "religions"];
 const orderedCards = [...opening.map(id => cards.find(card => card.id === id)!), ...cards.filter(card => !opening.includes(card.id))];
 const trendCards = orderedCards.map(card => ({
   id: card.id,
@@ -196,6 +207,7 @@ const sketches: Partial<Record<CardId, string>> = {
         data-board-feature={card.id==="conversation"?true:undefined}
         data-board-keywords={[word(topics[card.topic]),word(card.category),word(card.title),word(card.description),"action" in card?word(card.action):"",card.keywords].join(" ")}>
         <div class="board-tile__media">
+          {"proofMark" in card&&<PublicReasonMark id={card.proofMark} number={card.number}/>}
           {"art" in card&&<BoardArtwork id={card.art}/>}
           {"drafting" in card&&
             <img class="board-tile__art board-tile__art--drafting" data-board-art={card.drafting}

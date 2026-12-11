@@ -5,12 +5,18 @@ on:
       - 'research/lean/**'
       - 'public/research/forward-motor.v1.json'
       - '.github/workflows/lean.yml'
+      - 'scripts/audit-lean.py'
+      - 'tests/test_lean_axioms.py'
+      - 'src/lib/public-reason-cards.mjs'
   push:
     branches: [main]
     paths:
       - 'research/lean/**'
       - 'public/research/forward-motor.v1.json'
       - '.github/workflows/lean.yml'
+      - 'scripts/audit-lean.py'
+      - 'tests/test_lean_axioms.py'
+      - 'src/lib/public-reason-cards.mjs'
 permissions:
   contents: read
 jobs:
@@ -24,6 +30,8 @@ jobs:
           auto-config: 'false'
           build: 'true'
           use-github-cache: 'false'
+      - name: Audit the declared theorem dependencies
+        run: python3 scripts/audit-lean.py
       - name: Run forward motor counterchecks
         working-directory: research/lean
         run: lake exe vera_motor --check

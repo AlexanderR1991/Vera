@@ -68,6 +68,9 @@ const paperWind = Array.from({length:72}, (_, index) => {
           <a class="home-link" href={readingsUrl}>
             <span>{t.opening.paper}&nbsp;<span aria-hidden="true">↗</span></span>
           </a>
+          <a class="home-link" href={pathFor(lang,"streitfragen")}>
+            {de?"Streitfragen · Beweise in Lean":"Contested questions · Proofs in Lean"} <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
     </div>

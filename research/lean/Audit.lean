@@ -12,6 +12,7 @@ assumptions supplied as theorem parameters; no world model is asserted here.
 #print axioms VeraMath.Direction.classify_toward_iff
 #print axioms VeraMath.Direction.classify_conflict_iff
 #print axioms VeraMath.Pareto.no_exact_total_score
+#print axioms VeraMath.Pareto.sum_preserves_dominance
 #print axioms VeraMath.Forward.eligible_iff
 #print axioms VeraMath.Forward.recommend_spec
 #print axioms VeraMath.Forward.recommend_none_iff
@@ -33,3 +34,13 @@ assumptions supplied as theorem parameters; no world model is asserted here.
 #print axioms VeraMath.Revision.planned_covered_guarantee
 #print axioms VeraMath.ForwardExamples.all_cases_pass
 #print axioms VeraMath.ForwardExamples.correction_changes_next_proposal
+#print axioms VeraMath.PublicReason.aggregate_does_not_determine_individual
+#print axioms VeraMath.PublicReason.no_individual_decoder
+#print axioms VeraMath.PublicReason.same_pay_different_direct_deduction
+#print axioms VeraMath.PublicReason.no_pay_only_deduction_decoder
+#print axioms VeraMath.PublicReason.restricted_optimum_misses_better
+#print axioms VeraMath.PublicReason.same_rule_same_relevant_facts
+#print axioms VeraMath.PublicReason.camp_swap_preserves_rule
+#print axioms VeraMath.PublicReason.camp_only_rule_changes_answer
+#print axioms VeraMath.PublicReason.votes_do_not_determine_truth
+#print axioms VeraMath.PublicReason.no_vote_only_truth_decoder

@@ -1,5 +1,33 @@
 # Vera in Lean · Motor und mathematische Forschung
 
+## Streitfragen: Was folgt wirklich?
+
+Die [sechs öffentlichen Streitfragen](https://alexanderr1991.github.io/Vera/de/streitfragen/)
+zeigen an ausdrücklich erfundenen Beispielen, welche Schlussfolgerung zu weit
+geht. [PublicReason.lean](VeraMath/PublicReason.lean) enthält zehn neue Sätze:
+Gruppenanzahl und Einzelmerkmal, beobachtete Löhne und unmittelbarer Abzug,
+Auswahl innerhalb einer Liste, Gleichbehandlung unter einer gewählten Regel sowie
+Abstimmungsdaten und eine äußere Tatsache. Die Klimakachel verwendet den bestehenden
+[Pareto-Beweis](VeraMath/Pareto.lean).
+
+Die Gegenmodelle beweisen begrenzte Nichtableitbarkeit. Sie schätzen keine realen
+Quoten, stellen keine tatsächliche Diskriminierung fest und entscheiden keine
+politische Streitfrage. Zusätzliche belegte Annahmen können ein Gegenmodell
+ausschließen. Die Karte nennt deshalb Satz, Geltungsbereich und stärksten Einwand.
+
+Nach `lake build` prüft `python3 ../../scripts/audit-lean.py` im Lean-Verzeichnis
+die in `Audit.lean` aufgeführten Sätze. Der CI-Schritt verlangt einen Bericht für
+jeden aufgeführten Satz und akzeptiert nur die Standardaxiome `propext`,
+`Classical.choice` und `Quot.sound`. Das prüft logische Abhängigkeiten; die
+Übersetzung einer gesellschaftlichen Aussage bleibt zusätzlich zu prüfen.
+
+**English:** The [six contested questions](https://alexanderr1991.github.io/Vera/en/streitfragen/)
+use fictional examples and ten small formal results to expose limited
+non-entailments. They do not establish population statistics, causes of real pay
+differences, universal speech rules or policy choices. Additional justified
+assumptions may exclude a countermodel. Run the package build and
+`python3 ../../scripts/audit-lean.py` to check the declared proof dependencies.
+
 ## Der vorausgerichtete Motor
 
 Der erste ausführbare Kern übersetzt [FWD-01](../../docs/vorwaertsgerichtete-entitaet.md)

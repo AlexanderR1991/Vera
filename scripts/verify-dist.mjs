@@ -4,7 +4,8 @@ import {join} from "node:path";
 import missionCopy from "../src/lib/mission-copy.json" with {type:"json"};
 import {fields,topics,topicStates,selfReviews} from "../src/lib/tree.mjs";
 import {forumPlacePath,forumSourcePath,getForumPlaces} from "../src/lib/forum-places.mjs";
-const out=join(process.cwd(),"dist"),slugs=["index","projektobservatorium","die-bruecke","philosophischer-motor","vorausgerichteter-motor","grundfragen","kunst-und-erkenntnis","mission","kollektive-intelligenz","regelkreis","entitaet","ki-und-mensch","kollektive-moral","baum-des-wissens","esoterik-katalog","aussagen","forum","fragen-und-ki-prompt","forschungsstrom","atlas","bibliothek","lesestueck-wahrheit","manifest","pruefstand","methode","mitwirken","erkenntnishorizont","warum-liebe-wirkt","politik-die-dem-menschen-dient","bruecken-zwischen-den-religionen","militaer-und-verantwortung","medizin","ernaehrung-und-verantwortung","angriffsschwarm"],errors=[];
+import {publicReasonCards} from "../src/lib/public-reason-cards.mjs";
+const out=join(process.cwd(),"dist"),slugs=["index","projektobservatorium","die-bruecke","philosophischer-motor","vorausgerichteter-motor","streitfragen","grundfragen","kunst-und-erkenntnis","mission","kollektive-intelligenz","regelkreis","entitaet","ki-und-mensch","kollektive-moral","baum-des-wissens","esoterik-katalog","aussagen","forum","fragen-und-ki-prompt","forschungsstrom","atlas","bibliothek","lesestueck-wahrheit","manifest","pruefstand","methode","mitwirken","erkenntnishorizont","warum-liebe-wirkt","politik-die-dem-menschen-dient","bruecken-zwischen-den-religionen","militaer-und-verantwortung","medizin","ernaehrung-und-verantwortung","angriffsschwarm"],errors=[];
 for(const lang of ["de","en"]){
  const invitation=lang==="de"?"Bitte hilf mir besser zu werden.":"Please help me get better.";
  const feedbackLink=`href="/Vera/${lang}/mitwirken/#rueckmeldung"`;
@@ -288,6 +289,7 @@ for(const lang of ["de","en"]){
   atlas:"atlas/", counterexample:"gegenprobe-01/", parenting:"kindererziehung/", justice:"justiz/",
   "world-model":"welt-mathematisch-abbilden/", obsidian:"obsidian/", disagreement:"streiten/", bottleneck:"systemdenken-im-alltag/", neurology:"synthetische-neurologie/"
  };
+ for(const card of publicReasonCards)boardRoutes["reason-"+card.id]="streitfragen/#"+card.id;
  const coffeeTag=cardTags.find(([, ,id])=>id==="bottleneck")?.[0]??"";
  const coffee=await readFile(join(out,lang,"systemdenken-im-alltag","index.html"),"utf8");
  const counterexample=coffee.match(/<h2[^>]*id="gegenversuch"[^>]*>[\s\S]*?<\/section>/)?.[0]??"";
@@ -348,7 +350,7 @@ for(const lang of ["de","en"]){
   if(!html.includes(`data-project-version="${project.version}"`)||!html.includes(` · ${name}</title>`)||headerName!==name)errors.push("Release identity mismatch "+file);
   if(html.includes("<title>undefined"))errors.push("Undefined page title "+file);
  }
- for(const slug of ["gespraechsspiegel","werkstatt","projektstatus","justiz","obsidian","streiten","vorausgerichteter-motor"]){
+ for(const slug of ["gespraechsspiegel","werkstatt","projektstatus","justiz","obsidian","streiten","vorausgerichteter-motor","streitfragen"]){
   const file=join(out,lang,slug,"index.html"),html=await readFile(file,"utf8");
   if(!html.includes(`<html lang="${lang}"`)||!html.includes('rel="canonical"')||!html.includes('hreflang="en"')||!html.includes('hreflang="de"'))errors.push("Missing release page metadata "+file);
   if(!sitemap.includes('/'+lang+'/'+slug+'/'))errors.push("Release page missing from sitemap "+file);
@@ -369,9 +371,21 @@ for(const lang of ["de","en"]){
  const template=await readFile(join(out,templatePath),"utf8");
  const questionPath=`/Vera/${lang}/#${entry}`;
  const openingCards=[...cards.keys()].slice(0,9);
+ const reasoning=await readFile(join(out,lang,"streitfragen/index.html"),"utf8");
+ const proofRevision=execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim();
+ for(const card of publicReasonCards){
+   if(!openingCards.includes("reason-"+card.id))errors.push("Missing contested question in opening pinboard: "+lang+"/"+card.id);
+   const article=reasoning.match(new RegExp(`<article[^>]*id="${card.id}"[\\s\\S]*?</article>`))?.[0]??"";
+   if(!article.includes("data-reason-formal")||!article.includes("data-reason-boundary")||!article.includes("data-reason-objection"))
+     errors.push("Missing model scope or objection: "+lang+"/"+card.id);
+   for(const name of card.theorem.names){
+     if(!article.includes(name)||!article.includes(`/blob/${proofRevision}/research/lean/VeraMath/${card.theorem.module}.lean#L`))
+       errors.push("Missing revision-bound proof: "+lang+"/"+card.id+"/"+name);
+   }
+ }
  if(!openingCards.includes("rules"))errors.push("Missing Lean motor card in the opening pinboard for "+lang);
- if(!openingCards.includes("disagreement"))errors.push("Missing disagreement card in the opening pinboard for "+lang);
- if(!openingCards.includes("obsidian")||!openingCards.includes("world-model")||
+ if(!cards.has("disagreement"))errors.push("Missing disagreement card in the pinboard for "+lang);
+ if(!cards.has("obsidian")||!cards.has("world-model")||
     !notePage.includes(`href="/Vera/${templatePath}" download`)||
     !notePage.includes(`href="${questionPath}"`)||
     !template.includes(`(https://alexanderr1991.github.io${questionPath})`))
