@@ -378,6 +378,8 @@ for(const lang of ["de","en"]){
    const article=reasoning.match(new RegExp(`<article[^>]*id="${card.id}"[\\s\\S]*?</article>`))?.[0]??"";
    if(!article.includes("data-reason-formal")||!article.includes("data-reason-boundary")||!article.includes("data-reason-objection"))
      errors.push("Missing model scope or objection: "+lang+"/"+card.id);
+   if(!article.includes(`data-public-reason-diagram="${card.id}"`)||!article.includes("<figcaption"))
+     errors.push("Missing explanatory diagram or reading guide: "+lang+"/"+card.id);
    for(const name of card.theorem.names){
      if(!article.includes(name)||!article.includes(`/blob/${proofRevision}/research/lean/VeraMath/${card.theorem.module}.lean#L`))
        errors.push("Missing revision-bound proof: "+lang+"/"+card.id+"/"+name);

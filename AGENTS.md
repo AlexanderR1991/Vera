@@ -49,6 +49,17 @@ The proposed [Atlas specialist-agent network (DE)](docs/fachagenten-netzwerk.md)
 
 **Deutsch:** Das Fachagenten-Netzwerk ist ein inaktiver Architekturvorschlag. Rollen werden weder selbstständig gestartet noch dürfen sie Beiträge veröffentlichen, Expertise vortäuschen, Erkenntnisreife verändern oder durch KI-Mehrheiten menschlichen Konsens behaupten.
 
+## Make mathematics visible / Mathematik sichtbar machen
+
+**Editorial instruction from Alex, 11 December 2026:** Give every mathematical explanation a concrete visual form. Apply the [visual explanation method](docs/mathematik-sichtbar-machen.md) when writing or revising mathematical pages, cards, papers and explanatory posts. Readers should be able to see the relation or change described by the words and formulas.
+
+- Place a labelled explanatory figure next to the example. Show what changes, what stays fixed and how each mark corresponds to a quantity or model element. A decorative thumbnail does not fulfil this role.
+- Use a small interaction when a reader-controlled change makes the relation clearer. Preserve a complete static explanation, keyboard access, text equivalents and reduced-motion support.
+- Keep cases, time steps, causal mechanisms, preferences and empirical measurements visually distinct. A countermodel comparison must not suggest that guilt, truth or another property moves between people over time. Label fictional values and any chosen weights.
+- Check the graphic, arithmetic, wording and Lean statement together. The illustration explains the model; it does not certify its real-world application or replace a proof. Keep model limits visible.
+
+**Deutsch:** Jede mathematische Erklärung bekommt eine greifbare, beschriftete Darstellung. Leser sollen erkennen, was sich ändert, was gleich bleibt und wie Bild, Beispiel und Satz zusammengehören. Die [Methode](docs/mathematik-sichtbar-machen.md) gilt auch für künftige Beiträge. Die Anforderung verändert keine Befugnisse, Prüfgrade oder Veröffentlichungsregeln.
+
 ## Mathematics of the proposed philosophical engine (M-03)
 
 Read the [typed M-03 research specification](docs/philosophischer-motor-mathematik.md) before proposing a universal mathematical ethics model. **Evidence, formal validity, normative assumptions, review maturity, recorded consensus, understanding and any directional index are different types of information.** A change in one must not automatically certify another. Only a deliberately synthetic, unvalidated toy example is calculable in [the prototype](src/lib/philosophical-motor.mjs); its `public_score_allowed` flag is always false. Do not manufacture a moral score, count agents as independent reviewers, infer consent or merge revisions autonomously. A legitimate `unresolved` or `incomparable` outcome is an achievement, not a failure.

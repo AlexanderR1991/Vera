@@ -30,6 +30,10 @@ Die [Erkenntnisreife R0–R4](erkenntnisreife.md) ist eine zusätzliche, rückst
 
 **Nicht belegt, widerlegt und absichtlich getäuscht** sind verschiedene Befunde. Eine fehlende Herleitung oder zurückgezogene Quelle beweist nicht das Gegenteil einer Aussage. Auch eine nachgewiesene Falschaussage belegt für sich genommen keine Täuschungsabsicht; diese Zuschreibung braucht eine eigene, überprüfbare Begründung. Dieselbe Prüfung gilt für Veras oberste Regeln und für die Behauptung, Vera funktioniere. Dass eine Regel derzeit gilt, beantwortet noch nicht den Einwand gegen ihre Begründung oder Wirkung. Änderungen folgen weiterhin dem dokumentierten Redaktionsverfahren.
 
+## Mathematik sichtbar machen
+
+Jede mathematische Erklärung erhält eine greifbare, beschriftete Darstellung direkt beim Beispiel. Sie zeigt, was sich verändert, was gleich bleibt und wie Bild und formaler Satz zusammengehören. Wo es den Zusammenhang verständlicher macht, kann der Leser einen Parameter selbst verändern. Die Erklärung bleibt auch ohne Interaktion lesbar. Die [Methode für mathematische Bilder](mathematik-sichtbar-machen.md) beschreibt Zuordnung, Bildlesehilfe, Barrierefreiheit und die gemeinsame Prüfung von Bild, Rechnung und Beweis.
+
 ## Beleglage, Zustimmung und Entscheidung
 
 **Was ist belegt? Wer stimmt welcher Fassung zu? Was wird aus welchen Gründen entschieden?** Vera hält diese drei Fragen getrennt. Eine Abstimmung belegt keine Wirkung. Ein wissenschaftlich gestützter Befund begründet allein noch keine Verpflichtung. Eine Entscheidung kann trotz verbleibender Unsicherheit nötig sein; diese bleibt dann sichtbar.
@@ -57,6 +61,8 @@ Der [Erkenntnisnavigator](erkenntnisnavigator.md) ergänzt die Prüfung um die F
 Die Karten des Navigators sind redaktionelle Entwürfe. Auswahl und Bedingungsprüfung sind keine unabhängige Fachprüfung und ändern keine Registerzustände. Rückmeldungen zu beobachteten Folgen können eine Korrektur anregen; sie beweisen für sich genommen weder Kausalität noch allgemeine Wirksamkeit.
 
 ## English
+
+**Make mathematics visible.** Every mathematical explanation gets a labelled visual beside its example. Show what changes, what stays fixed and how the picture relates to the exact formal statement. Use an interaction when a reader-controlled change clarifies the relation, while preserving a complete static explanation. The [visual explanation method](mathematik-sichtbar-machen.md#english) covers mapping, reading guidance, accessibility and joint checks of the picture, calculation and proof.
 
 **META-01:** [We are not building a system to be right. We are building a system that must learn from its mistakes.](selbstkorrektur.md) This is a *contestable process rule*, not a guarantee of correct outcomes. An objection triggers careful review, not compulsory agreement.
 

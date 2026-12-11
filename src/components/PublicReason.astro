@@ -4,6 +4,7 @@ import {readFileSync} from "node:fs";
 import Layout from "../layouts/SiteLayout.astro";
 import ForumSectionLink from "./ForumSectionLink.astro";
 import PublicReasonArrow from "./PublicReasonArrow.astro";
+import PublicReasonDiagram from "./PublicReasonDiagram.astro";
 import {pathFor} from "../lib/paths.mjs";
 import {publicReasonCards} from "../lib/public-reason-cards.mjs";
 import "../styles/public-reason.css";
@@ -84,6 +85,7 @@ const reproduction = `git clone ${repo}.git\ncd Vera\ngit checkout ${revision}\n
         <div class="reason-card__body">
           <section class="reason-example" aria-labelledby={`${card.id}-example`}>
             <h3 id={`${card.id}-example`}>{t("Ein erfundenes Beispiel", "An invented example")}</h3>
+            <PublicReasonDiagram id={card.id} lang={lang}/>
             <p>{word(card.example)}</p>
             {card.comparison && <div class="reason-table-wrap" tabindex="0" role="region" aria-label={t("Beispielvergleich", "Example comparison")}>
               <table>
