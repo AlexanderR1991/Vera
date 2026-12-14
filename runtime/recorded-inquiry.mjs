@@ -41,12 +41,7 @@ export function createInquiryDraftRecord({ id, question, draft, at, lang = "de",
     source.excerpt.length > entityLimits.text || source.url !== retrieved[index]?.url || source.excerpt !== retrieved[index]?.excerpt)) {
     throw new Error("Source hints must match the passages actually recorded in the project-search trace.");
   }
-  let record = createEntityRecord({ id, lang, question: binding.question, statement: draft.content, claim_type, scope });
-  record = addEntityDraft(record, { id: "AI-ANSWER", kind: "perspective", origin: "ai_draft", text: draft.content, at, based_on_version: 1 });
-  for (const [index, source] of draft.sources.entries()) {
-    record = addEntityDraft(record, { id: `AI-SOURCE-${index + 1}`, kind: "evidence_hint", origin: "ai_draft", text: source.excerpt,
-      source_url: source.url, at, based_on_version: 1 });
-  }
+  const record = inquiryLedger({ id, lang, question: binding.question, statement: draft.content, sources: draft.sources, at, claim_type, scope });
   return {
     schemaVersion: 1, kind: "recorded_inquiry_draft", status: "unreviewed-ai-draft", record, summary: inspectEntityRecord(record),
     provenance: { git_revision: draft.revision ?? null, model: structuredClone(draft.model ?? null), question_binding: binding.binding,
@@ -66,4 +61,15 @@ export async function runRecordedInquiry({ id, question, at, lang = "de", claim_
     throw error;
   }
   return createInquiryDraftRecord({ id, question: binding.question, at, lang, claim_type, scope, draft });
+}
+
+// Replay only the ledger projection, without inventing a model call or transcript.
+export function inquiryLedger({ id, lang, question, statement, sources, at, claim_type = "unclassified", scope = "" }) {
+  let record = createEntityRecord({ id, lang, question, statement, claim_type, scope });
+  record = addEntityDraft(record, { id: "AI-ANSWER", kind: "perspective", origin: "ai_draft", text: statement, at, based_on_version: 1 });
+  for (const [index, source] of sources.entries()) {
+    record = addEntityDraft(record, { id: `AI-SOURCE-${index + 1}`, kind: "evidence_hint", origin: "ai_draft", text: source.excerpt,
+      source_url: source.url, at, based_on_version: 1 });
+  }
+  return record;
 }

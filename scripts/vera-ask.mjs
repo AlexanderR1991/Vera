@@ -3,9 +3,12 @@ import { fileURLToPath } from "node:url";
 import { createOllamaAdapter } from "../runtime/ollama.mjs";
 import { createGitProjectSource } from "../runtime/project-source.mjs";
 import { runInquiry } from "../runtime/inquiry.mjs";
+import { createInquiryReview } from "../runtime/inquiry-review.mjs";
 
-const usage = 'Usage: node scripts/vera-ask.mjs <de|en> <local-model> ("Question" [--no-search] | --explore)';
+const usage = 'Usage: node scripts/vera-ask.mjs <de|en> <local-model> ("Question" [--no-search] [--review] | --explore)';
 const [language, model, question, ...extra] = process.argv.slice(2);
+const review = question !== "--explore" && extra.at(-1) === "--review";
+if (review) extra.pop();
 const searchEnabled = extra.length === 0;
 const noSearch = extra.length === 1 && extra[0] === "--no-search" && question !== "--explore";
 const contextScript = fileURLToPath(new URL("./vera-context.mjs", import.meta.url));
@@ -69,7 +72,7 @@ if (language === "--help" && model === undefined) {
     const draft = await runInquiry({
       adapter: createOllamaAdapter({ model, port }), messages, revision,
       searchProject: source?.search,
-      onSearch: ({ gap, term, passages }) => {
+      onSearch: review ? undefined : ({ gap, term, passages }) => {
         console.error(`${english ? "Search" : "Recherche"} · ${JSON.stringify(gap)} · ${JSON.stringify(term)}`);
         for (const { url } of passages) console.error(url);
         if (!passages.length) console.error(english ? "No matching project passages." : "Keine passenden Projektstellen gefunden.");
@@ -78,8 +81,11 @@ if (language === "--help" && model === undefined) {
     if (question === "--explore" && !draft.trace.some(event => event.kind === "project-search")) {
       console.error(english ? "The model did not search the project." : "Das Modell hat das Projekt nicht durchsucht.");
     }
+    const output = review ? JSON.stringify(createInquiryReview({
+      root, language, draft, searchEnabled
+    }), null, 2) : draft.content;
     console.error(`${english ? "AI draft" : "KI-Entwurf"} · ${revisionLabel} · ${JSON.stringify(model)}`);
-    console.log(draft.content);
+    console.log(output);
   } catch (error) {
     const detail = error.stderr?.trim() || error.message;
     console.error(`Vera: ${detail}`);

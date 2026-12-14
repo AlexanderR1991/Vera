@@ -6,7 +6,8 @@ const revisionPattern = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/;
 export function createGitProjectSource({ root, language = "de", revision } = {}) {
   if (typeof root !== "string" || !root || !["de", "en"].includes(language)) throw new Error("Expected a checkout root and de/en language.");
   const git = (...args) => execFileSync("git", ["--no-replace-objects", "-C", root, ...args], {
-    encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 5000
+    encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 5000,
+    env: { ...process.env, GIT_NO_LAZY_FETCH: "1" }
   });
   const pinned = revision ?? git("rev-parse", "--verify", "HEAD^{commit}").trim();
   if (typeof pinned !== "string" || !revisionPattern.test(pinned)) throw new Error("Expected a full Git commit revision.");
