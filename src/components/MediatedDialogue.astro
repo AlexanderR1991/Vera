@@ -162,6 +162,9 @@ const messages = {
   button { cursor: pointer; }
   button:disabled, select:disabled { opacity: .55; cursor: default; }
   .boundaries { position: sticky; top: 65px; z-index: 2; padding: .4rem 0; margin-bottom: .5rem; background: var(--ink); }
+  /* While the initial choice is visible, the sticky bar would sit over
+     the two join buttons at the bottom of the short form. */
+  .boundaries:has(~ [data-gate]:not([hidden])) { position: static; }
   [data-session] :is(button, select, textarea, summary, [tabindex]) { scroll-margin-block-start: 9rem; }
   [data-gate], [data-ended] { margin: 1rem 0; }
   [data-gate] h3, [data-ended] h3 { line-height: 1.3; }

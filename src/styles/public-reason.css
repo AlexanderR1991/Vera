@@ -1,11 +1,12 @@
 .reason-page {
-  --reason-paper: #f7f3e9;
-  --reason-ink: #292e29;
-  --reason-muted: #5b6157;
-  --reason-line: #cec7b8;
-  --reason-teal: #28564f;
-  --reason-rust: #91452f;
-  --reason-pale: #eee8db;
+  --serif: var(--sans);
+  --reason-paper: var(--vera-ink);
+  --reason-ink: var(--vera-paper);
+  --reason-muted: var(--vera-dim);
+  --reason-line: var(--vera-line);
+  --reason-teal: #2d4d52;
+  --reason-rust: var(--tool-accent);
+  --reason-pale: var(--ink3);
   color: var(--reason-ink);
   background: var(--reason-paper);
   font: 400 1rem/1.7 "Segoe UI", Arial, sans-serif;
@@ -18,7 +19,7 @@
 .reason-page a:hover { color: var(--reason-rust); }
 .reason-page :focus-visible { outline: 3px solid var(--reason-rust); outline-offset: 5px; }
 .reason-page h1, .reason-page h2, .reason-page h3, .reason-page h4 { color: inherit; text-wrap: pretty; }
-.reason-page h1, .reason-page h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+.reason-page h1, .reason-page h2 { font-family: var(--sans); font-weight: 500; }
 .reason-hero { padding-block: 34px 0; }
 .reason-back { display: inline-flex; align-items: center; gap: .75rem; min-height: 44px; font-size: .88rem; text-decoration: none; }
 .reason-back:hover { text-decoration: underline; }

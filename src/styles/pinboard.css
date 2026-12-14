@@ -1,0 +1,235 @@
+/* Each pin is one link. Its intrinsic height keeps the order of the DOM,
+   including keyboard navigation, across all combinations of filters. */
+.industrial-board {
+  --pin-ink: #f5f6f7;
+  --pin-muted: #b6b8bf;
+  --pin-line: #343539;
+  --pin-accent: #ff603e;
+  background: #08090a;
+  color: var(--pin-ink);
+  color-scheme: dark;
+  padding-block: clamp(2.4rem, 5vw, 5rem);
+  border-top: 1px solid var(--pin-line);
+  scroll-margin-block-start: 4rem;
+}
+.industrial-board [hidden] { display: none; }
+.industrial-board :focus-visible { outline: 2px solid var(--pin-accent); outline-offset: 3px; }
+.board-heading, .board-controls, .board-source {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem 1.5rem;
+}
+.board-heading { align-items: end; }
+.board-heading h2 {
+  margin: 0;
+  color: inherit;
+  font: 550 clamp(2.4rem, 5vw, 4.5rem)/1.07 var(--sans);
+  letter-spacing: -.06em;
+}
+.board-heading p { margin: .75rem 0 0; color: var(--pin-muted); font-size: 1rem; }
+.board-heading .board-kicker {
+  margin: 0 0 .7rem;
+  font: 500 .71rem/1.4 var(--vera-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.industrial-board .home-link { color: var(--pin-ink); }
+.industrial-board .home-link:hover { color: var(--pin-accent); }
+.board-filter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: .5rem .75rem;
+  width: min(100%, 22rem);
+  color: var(--pin-muted);
+}
+.board-filter label, .board-counter { font-size: .8125rem; }
+.board-counter { font-variant-numeric: tabular-nums; text-align: end; }
+.board-filter__field {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: 0 .95rem;
+  border: 1px solid #65666a;
+  border-radius: .75rem;
+}
+.board-filter__field:focus-within { outline: 2px solid var(--pin-ink); outline-offset: 2px; }
+.board-filter__field svg { flex: none; }
+.board-filter input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--pin-ink);
+  font: inherit;
+}
+.board-filter input::placeholder { color: var(--pin-muted); }
+.board-filter__field input:focus-visible { outline: none; }
+.board-controls {
+  margin-block: 1.45rem 1.15rem;
+  padding-block: .65rem;
+  border-top: 1px solid var(--pin-line);
+  row-gap: 0;
+}
+.board-topics { display: flex; flex-wrap: wrap; gap: .2rem .9rem; }
+.board-topics button, .board-actions button, .board-empty__reset, .board-details {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .5rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--pin-muted);
+  font: 500 .875rem/1.3 var(--sans);
+  cursor: pointer;
+}
+.board-topics button:hover, .board-topics button[aria-pressed="true"], .board-details:hover, .board-empty__reset:hover {
+  color: var(--pin-ink);
+  text-decoration: underline;
+  text-underline-offset: .45em;
+}
+.board-topics button[aria-pressed="true"] { text-decoration-color: var(--pin-accent); text-decoration-thickness: 2px; }
+.board-details { display: none; }
+@supports selector(:has(input)) {
+  .board-details { display: inline-flex; gap: .45rem; }
+  .board-details input {
+    margin: 0;
+    appearance: none;
+    width: 2rem;
+    height: 1.15rem;
+    border-radius: 1rem;
+    border: 1px solid #888a90;
+    background: radial-gradient(circle at .54rem 50%, #eeeff1 .34rem, transparent .39rem);
+    cursor: inherit;
+  }
+  .board-details input:checked {
+    background: radial-gradient(circle at calc(100% - .54rem) 50%, #08090a .34rem, transparent .39rem) var(--pin-ink);
+  }
+  .board-controls:has(.board-details input:not(:checked)) + .board-grid .board-tile :is(p, .board-tile__action) { display: none; }
+}
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--pin-columns, 1), minmax(0, 1fr));
+  align-items: start;
+  column-gap: clamp(.85rem, 1.25vw, 1.4rem);
+}
+.board-tile {
+  display: block;
+  min-width: 0;
+  text-decoration: none;
+  color: var(--pin-ink);
+  border-radius: .6rem;
+  overflow-wrap: anywhere;
+}
+.board-tile:hover { color: var(--pin-ink); }
+.board-tile:is(:hover, :focus-visible) h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+.board-tile__media {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: clamp(.5rem, .8vw, .8rem);
+  background: #191b1d;
+}
+.board-tile__art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.board-tile__art--image, .board-tile__art--object { object-fit: cover; }
+.board-tile__art--sketch { color: #eee; }
+.board-tile__art--drafting { background: #edeae0; filter: grayscale(1); }
+.board-tile--conversation .board-tile__art--image { filter: grayscale(.85); }
+.board-tile--art .board-tile__art--image { object-position: 50% 58%; }
+.board-tile--art .board-tile__media { aspect-ratio: 1.34; }
+.board-tile--conversation .board-tile__media { aspect-ratio: .89; }
+.board-tile--first-step .board-tile__media { aspect-ratio: 200/238; }
+.board-tile--bridge .board-tile__media { aspect-ratio: 232/188; }
+.board-tile--atlas .board-tile__media { aspect-ratio: 224/200; }
+.board-tile--military .board-tile__media { aspect-ratio: 200/210; }
+.board-tile:is(.board-tile--symbols, .board-tile--religions, .board-tile--rules) .board-tile__media { aspect-ratio: 4/3; }
+.board-tile:is(.board-tile--sources, .board-tile--shares, .board-tile--replies) .board-tile__media { aspect-ratio: 1.25; }
+.board-tile__media--proof { aspect-ratio: auto; }
+.board-proof { width: 100%; height: auto; display: block; }
+.board-tile__caption { padding: .7rem .18rem 1.8rem; }
+.board-tile__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem;
+  color: var(--pin-muted);
+  font: 450 .8125rem/1.35 var(--sans);
+}
+.board-tile__arrow { align-self: flex-start; color: var(--pin-ink); flex: none; }
+.board-tile:is(:hover, :focus-visible) .board-tile__arrow { color: var(--pin-accent); }
+.board-tile__trend:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  margin-top: .5rem;
+  color: #ff967e;
+  font: 550 .75rem/1.35 var(--sans);
+}
+.board-tile__trend svg { flex: none; }
+.board-tile h3 {
+  margin: .35rem 0 0;
+  color: inherit;
+  font: 550 clamp(1rem, 1.35vw, 1.25rem)/1.18 var(--sans);
+  letter-spacing: -.025em;
+  text-wrap: pretty;
+}
+.board-tile p, .board-source p, .board-empty p {
+  margin: .52rem 0 0;
+  color: var(--pin-muted);
+  font: 400 .9rem/1.46 var(--sans);
+  text-wrap: pretty;
+}
+.board-tile__action {
+  display: inline-block;
+  margin-top: .7rem;
+  font-size: .875rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.board-actions { display: flex; justify-content: center; }
+.board-actions button {
+  padding-inline: 1.2rem;
+  gap: 1rem;
+  border: 1px solid #65666a;
+  border-radius: .75rem;
+  color: var(--pin-ink);
+}
+.board-actions button:hover { color: #08090a; background: var(--pin-ink); }
+.board-empty { padding-block: 1.5rem; }
+.board-empty__reset { text-decoration: underline; text-underline-offset: .2em; }
+.board-source {
+  margin-top: 1.8rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--pin-line);
+}
+.board-source p { margin: 0; }
+@media (min-width: 360px) { .board-grid { --pin-columns: 2; } }
+@media (min-width: 680px) { .board-grid { --pin-columns: 3; } }
+@media (min-width: 990px) { .board-grid { --pin-columns: 4; } }
+@media (min-width: 1280px) { .board-grid { --pin-columns: 5; } }
+@media (max-width: 679px) {
+  .board-topics { gap: 0 .8rem; }
+  .board-tile__caption { padding-bottom: 1.2rem; }
+  .board-tile__top { font-size: .765625rem; }
+}
+@media (forced-colors: active) {
+  .board-details input { appearance: auto; width: 1.15rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .board-tile__art, .board-proof { transition: transform .34s ease; }
+  .board-tile:is(:hover, :focus-visible) :is(.board-tile__art, .board-proof) { transform: scale(1.035); }
+}

@@ -82,26 +82,26 @@ const campaigns = [
   </details>
 </section>
 <style>
-  .m87 { min-width: 0; max-width: 46rem; margin-inline: auto; overflow-wrap: anywhere; color: #302d24; }
-  h2 { font: 400 clamp(1.9rem, 4vw, 2.8rem)/1.1 var(--serif, serif); margin: 0 0 .7em; }
+  .m87 { min-width: 0; max-width: 46rem; margin-inline: auto; overflow-wrap: anywhere; color: var(--vera-paper); }
+  h2 { font: 400 clamp(1.9rem, 4vw, 2.8rem)/1.1 var(--sans); margin: 0 0 .7em; }
   p { line-height: 1.55; margin: 0; max-width: 69ch; color: inherit; }
-  figure { margin: 1.25rem 0 .4rem; padding: 1rem clamp(.75rem, 3vw, 1.55rem); background: #f3ebdc; border-block: 1px solid #bcab8c; }
-  figcaption { margin: 0 0 .6rem; font-size: .94rem; line-height: 1.5; color: #5b4b37; }
-  a, summary { color: #78351b; }
+  figure { margin: 1.25rem 0 .4rem; padding: 1rem clamp(.75rem, 3vw, 1.55rem); background: var(--ink3); border-block: 1px solid var(--vera-line); }
+  figcaption { margin: 0 0 .6rem; font-size: .94rem; line-height: 1.5; color: var(--vera-dim); }
+  a, summary { color: var(--tool-accent); }
   a { text-decoration: underline; text-underline-offset: .2em; }
-  input { width: 1.15rem; height: 1.15rem; margin: 0 .35rem 0 0; accent-color: #254f45; vertical-align: middle; }
+  input { width: 1.15rem; height: 1.15rem; margin: 0 .35rem 0 0; accent-color: #274744; vertical-align: middle; }
   label, summary { cursor: pointer; font-weight: 650; line-height: 1.5; padding-block: .75rem; }
-  :is(a, summary, input):focus-visible { outline: 2px solid #1d5651; outline-offset: 3px; }
+  :is(a, summary, input):focus-visible { outline: 2px solid #274744; outline-offset: 3px; }
   .plates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: 1.2rem; }
   .epoch { text-align: center; padding-inline: .2rem; }
-  .epoch + .epoch { border-inline-start: 1px solid #bcab8c; }
-  strong { font: 500 clamp(1rem, 3vw, 1.35rem)/1.25 var(--serif, serif); }
+  .epoch + .epoch { border-inline-start: 1px solid var(--vera-line); }
+  strong { font: 500 clamp(1rem, 3vw, 1.35rem)/1.25 var(--sans); }
   svg { display: block; width: min(100%, 8.6rem); margin: .25rem auto; }
   .reports { display: flex; flex-wrap: wrap; gap: .45rem 1rem; font-size: .94rem; line-height: 1.7; }
   .epoch .reports { justify-content: center; }
   .omitted, .without, input:checked ~ .plates .epoch:first-child .ring, input:checked ~ [role="status"] .comparison { display: none; }
   input:checked ~ .plates .epoch:first-child .omitted, input:checked ~ [role="status"] .without { display: block; }
-  details { border-bottom: 1px solid #bcab8c; }
+  details { border-bottom: 1px solid var(--vera-line); }
   details[open] { padding-bottom: .9rem; }
   details .reports { margin-top: .6rem; }
 </style>

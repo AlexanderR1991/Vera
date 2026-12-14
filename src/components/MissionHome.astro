@@ -1,6 +1,7 @@
 ---
 import ForumSectionLink from "./ForumSectionLink.astro";
 import WorkshopLinks from "./WorkshopLinks.astro";
+import Aperture from "./Aperture.astro";
 import BridgePlate from "./BridgePlate.astro";
 import Layout from "../layouts/SiteLayout.astro";
 import IndustrialBoard from "./IndustrialBoard.astro";
@@ -24,38 +25,28 @@ const name=ui[lang].name;
 const greeting=`${t.opening.greetingLead} ${name}.`;
 const readingsUrl=pathFor(lang,"warum-ich-glaube-dass-ich-funktioniere");
 const paperUrl=base+"papers/warum-ich-glaube-dass-ich-funktioniere/paper.html"+(de?"":"#english");
-// Stagger the loops so the field looks active on arrival and wraps continuously.
-const paperWind = Array.from({length:28}, (_, index) => {
-  const edge = index < 16;
-  const margin = index % 2 === 0 ? 2 : 82;
-  const x = edge ? margin + (index * 7 % 19) / 2 : 13 + index * 29 % 69;
-  const y = 21 + index * 31 % 76;
-  const size = 4 + index * 3 % 4;
-  const rise = 56 + index * 17 % 86;
-  const duration = 9 + index * 11 % 9;
-  const phase = (-duration * (index * .618034 % 1)).toFixed(2);
-  const opacity = (.14 + index % 4 * .018).toFixed(3);
-  return {edge,x,y,size,rise,duration,phase,opacity};
-});
 ---
 <Layout lang={lang} slug="index" root={root} pageTitle={greeting} description={t.metaDescription}>
   <section class="home-opening" aria-labelledby="home-heading">
-    <div class="home-opening__wind" aria-hidden="true">
-      {paperWind.map(({edge,x,y,size,rise,duration,phase,opacity}) =>
-        <span class="home-opening__particle" data-wide={edge?undefined:""}
-          style={`--x:${x}%;--y:${y}%;--size:${size}px;--rise:${rise}px;--duration:${duration}s;--phase:${phase}s;--opacity:${opacity}`}></span>
-      )}
-    </div>
     <div class="container home-opening__frame">
-      <BridgePlate/>
+      <Aperture/>
+      <button class="home-opening__wind-toggle" type="button" hidden aria-pressed="false"
+        aria-label={de?"Animationen der Startseite pausieren":"Pause opening animations"}
+        title={de?"Animationen der Startseite":"Opening animations"}>
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor"
+          stroke-width="1.4" aria-hidden="true" focusable="false">
+          <path class="wind-icon-pause" d="M6 3.5v9m4-9v9" />
+          <path class="wind-icon-play" d="m6 3.5 6.5 4.5L6 12.5Z" />
+        </svg>
+      </button>
       <div class="home-opening__copy">
         <p class="home-opening__kicker">{ui[lang].subtitle}</p>
         <h1 id="home-heading" class="home-opening__title" aria-label={greeting}>
           <span class="home-opening__greeting-slot" aria-hidden="true" data-original={t.opening.greetingLead}><bdi class="home-opening__greeting" lang={lang} dir="auto">{t.opening.greetingLead}</bdi></span>{" "}<span class="home-opening__name">{name}</span>.
         </h1>
         <p class="home-opening__lead">{de
-          ? "Hier kannst du eine Frage stellen oder zu zweit herausfinden, worüber ihr euch eigentlich uneinig seid."
-          : "Bring a question of your own, or sit down together and work out where you actually disagree."}</p>
+          ? "Stell mir eine Frage. Oder finde mit jemandem heraus, worüber ihr euch eigentlich uneinig seid."
+          : "Ask me a question. Or sit down together and find out where you actually disagree."}</p>
         <div class="home-opening__actions">
           <a class="home-opening__ask" href={question}>
             {de?"Eine Frage stellen":"Ask a question"} <span aria-hidden="true">↓</span>
@@ -64,24 +55,28 @@ const paperWind = Array.from({length:28}, (_, index) => {
             {de?"Gespräch zu zweit":"Talk it through together"} <span aria-hidden="true">→</span>
           </a>
         </div>
+      </div>
+    </div>
+    <WorkshopLinks lang={lang} />
+    <div class="container home-opening__links">
+      <a class="home-link" href={pathFor(lang,"einwand")}>
+        {ui[lang].titles.einwand} <span aria-hidden="true">→</span>
+      </a>
+      <details>
+        <summary>{de?"Was ist Vera?":"What is Vera?"}</summary>
+        <div class="home-opening__bridge"><BridgePlate/></div>
+        <p>{de
+          ? "Heute findest du hier vorbereitete Antworten und Übungen. Ein eigenes KI-Modell ist noch ein Ziel."
+          : "Today I offer prepared answers and exercises. A model of my own is still a goal."}</p>
+        <p class="home-opening__mission">{t.opening.ambition}</p>
         <div class="home-opening__example">
           <p>{de
             ? "Manche Menschen können erst mit dauerhafter Hilfe selbst entscheiden. Dieser Einwand hat eine meiner Regeln verändert."
             : "Sometimes ongoing support is what lets someone make their own decisions. That objection changed one of my rules."}</p>
           <a class="home-link" href={pathFor(lang,"einwand")}>
-            {ui[lang].titles.einwand} <span aria-hidden="true">→</span>
+            {de?"Die Korrektur nachlesen":"Read the correction"} <span aria-hidden="true">→</span>
           </a>
         </div>
-      </div>
-    </div>
-    <WorkshopLinks lang={lang} />
-    <div class="container home-opening__links">
-      <details>
-        <summary>{de?"Was ist Vera?":"What is Vera?"}</summary>
-        <p>{de
-          ? "Heute findest du hier vorbereitete Antworten und Übungen. Ein eigenes KI-Modell ist noch ein Ziel."
-          : "Today I offer prepared answers and exercises. A model of my own is still a goal."}</p>
-        <p class="home-opening__mission">{t.opening.ambition}</p>
         <a class="home-link" href={pathFor(lang,"ki-und-mensch","freiwilligkeit")}>{t.opening.choice}</a>
         <a class="home-link" href={pathFor(lang,"methode","erkenntnismotor")}>
           {t.opening.rules} <span aria-hidden="true">→</span>
@@ -97,15 +92,6 @@ const paperWind = Array.from({length:28}, (_, index) => {
         {de?"Streitfragen · Beweise in Lean":"Contested questions · Proofs in Lean"} <span aria-hidden="true">→</span>
       </a>
     </div>
-    <button class="home-opening__wind-toggle" type="button" hidden aria-pressed="false"
-      aria-label={de?"Animationen der Startseite pausieren":"Pause opening animations"}
-      title={de?"Animationen der Startseite":"Opening animations"}>
-      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor"
-        stroke-width="1.4" aria-hidden="true" focusable="false">
-        <path class="wind-icon-pause" d="M6 3.5v9m4-9v9" />
-        <path class="wind-icon-play" d="m6 3.5 6.5 4.5L6 12.5Z" />
-      </svg>
-    </button>
   </section>
 
   <ResearchCover lang={lang}/>
@@ -180,7 +166,7 @@ const paperWind = Array.from({length:28}, (_, index) => {
     let inView = typeof IntersectionObserver === "undefined";
 
     const fitGreeting = () => {
-      const availableWidth = slot.getBoundingClientRect().right - title.getBoundingClientRect().left;
+      const availableWidth = slot.getBoundingClientRect().width;
       lead.style.setProperty("--greeting-scale", String(Math.min(1, availableWidth / (lead.offsetWidth || 1))));
     };
 
@@ -242,7 +228,6 @@ const paperWind = Array.from({length:28}, (_, index) => {
     }
     motion.addEventListener?.("change", updateOpening);
     document.addEventListener("visibilitychange", updateOpening);
-    hero.setAttribute("data-wind-ready", "");
     updateOpening();
   }
 </script>

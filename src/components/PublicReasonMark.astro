@@ -1,44 +1,121 @@
 ---
+type Topic = "migration" | "pay-gap" | "climate" | "speech" | "majority" | "ai-choice";
+interface Props { id: Topic; number: string }
 const {id,number}=Astro.props;
+const height = {migration:346,"pay-gap":278,climate:376,speech:240,majority:310,"ai-choice":350}[id];
+const light = ["pay-gap","speech","ai-choice"].includes(id);
+const ink = light ? "#252628" : "#f1f1f2";
+const red = "#fb4b2d";
+const series = (length:number) => Array.from({length}, (_,i)=>i);
 ---
-<svg class="board-tile__art board-tile__art--drafting" data-board-art={"reason-"+id}
-  viewBox="0 0 280 180" aria-hidden="true" focusable="false">
-  <rect width="280" height="180" fill="#eee5d5"/>
-  <path d="M22 30h236M22 150h236" stroke="#344e49" stroke-width=".6" opacity=".35"/>
-  <text x="24" y="23" fill="#344e49" font-family="monospace" font-size="9">VERA / {number}</text>
+<!-- A decorative cover for each thought experiment. The full diagrams and
+     their assumptions are on the linked pages. No observed data is plotted. -->
+<svg class="board-proof" data-board-art={"reason-"+id} viewBox={`0 0 300 ${height}`}
+  aria-hidden="true" focusable="false" fill={ink} font-family="monospace">
+  <rect width="300" height={height} fill={light?"#e6e7e8":"#151618"}/>
+  <g font-size="10" letter-spacing="1">
+    <text x="18" y="23">LEAN</text>
+    <text x="282" y="23" text-anchor="end">{number}</text>
+  </g>
+
   {id==="migration"&&<>
-    <path d="M135 51v75" stroke="#344e49" stroke-dasharray="3 5" opacity=".4"/>
-    <circle cx="72" cy="72" r="13" fill="#a1543c"/><circle cx="107" cy="107" r="13" fill="none" stroke="#344e49" stroke-width="1.7"/>
-    <circle cx="173" cy="72" r="13" fill="none" stroke="#344e49" stroke-width="1.7"/><circle cx="208" cy="107" r="13" fill="#a1543c"/>
-    <text x="70" y="137" fill="#344e49" font-family="monospace" font-size="12">1/2 = 1/2</text>
+    <!-- Two halves. Switching who is marked preserves the group total. -->
+    <defs>
+      <radialGradient id="pin-pearl" cx="30%" cy="24%" r="79%">
+        <stop stop-color="#fff"/><stop offset=".46" stop-color="#e7e7e9"/>
+        <stop offset=".92" stop-color="#77787d"/><stop offset="1" stop-color="#cacbd1"/>
+      </radialGradient>
+      <radialGradient id="pin-carbon" cx="30%" cy="21%" r="81%">
+        <stop stop-color="#686a70"/><stop offset=".55" stop-color="#25262a"/>
+        <stop offset=".94" stop-color="#040507"/><stop offset="1" stop-color="#46474b"/>
+      </radialGradient>
+    </defs>
+    <path d="M37 67h226M37 279h226M44 60v226M256 60v226M44 173h212"
+      fill="none" stroke={ink} opacity=".35" stroke-width=".6"/>
+    <path d="M150 54v238" stroke={red} stroke-width=".9" stroke-dasharray="3 4"/>
+    {[0,1,2,3].map(i=><circle cx={97+i%2*106} cy={120+Math.floor(i/2)*106} r="49"
+      fill={i===0||i===3?"url(#pin-pearl)":"url(#pin-carbon)"}/>)}
+    <g text-anchor="middle" font-size="12">
+      <text x="97" y="307">1/2</text><text x="203" y="307">1/2</text>
+    </g>
   </>}
+
   {id==="pay-gap"&&<>
-    <path d="M65 120V62h35v58m12 0V74h35v46" fill="none" stroke="#344e49" stroke-width="2"/>
-    <path d="M171 62h45m-45 12h45m-45 46h45M193 75v45" fill="none" stroke="#a1543c" stroke-width="2"/>
-    <text x="61" y="140" fill="#344e49" font-family="monospace" font-size="10">20 / 16</text>
-    <text x="171" y="140" fill="#a1543c" font-family="monospace" font-size="10">20 − 4</text>
+    <!-- One disk per unit in the two example wages. -->
+    <defs>
+      <linearGradient id="pin-aluminium">
+        <stop stop-color="#999a9b"/><stop offset=".18" stop-color="#fafafa"/>
+        <stop offset=".41" stop-color="#dadadb"/><stop offset=".71" stop-color="#9b9c9e"/>
+        <stop offset=".95" stop-color="#757677"/><stop offset="1" stop-color="#ababac"/>
+      </linearGradient>
+      <g id="pin-disc">
+        <path d="M-42 0v5a42 9 0 0 0 84 0V0Z" fill="url(#pin-aluminium)"/>
+        <ellipse rx="42" ry="9" fill="#f3f4f4" stroke="#fff" stroke-width=".6"/>
+      </g>
+    </defs>
+    <path d="M98 68h161M214 96h45M249 68v28" fill="none" stroke={red} stroke-width="1"/>
+    {[20,16].map((units,i)=><g transform={`translate(${98+103*i} 208)`}>
+      {series(units).map(n=><use href="#pin-disc" y={-7*(n+1)}/>)}
+      <text y="33" font-size="13" text-anchor="middle">{units}</text>
+    </g>)}
   </>}
+
   {id==="climate"&&<>
-    <path d="M68 120h148M68 120V45" fill="none" stroke="#344e49" stroke-width="1.5"/>
-    <path d="m94 64 101 40" stroke="#a1543c" stroke-width="1.5" stroke-dasharray="4 5"/>
-    <circle cx="94" cy="64" r="7" fill="#a1543c"/><circle cx="195" cy="104" r="7" fill="#344e49"/>
-    <text x="106" y="61" fill="#344e49" font-family="monospace" font-size="10">(0,1)</text>
-    <text x="165" y="138" fill="#344e49" font-family="monospace" font-size="10">(1,0)</text>
+    <!-- The two opposing peaks represent competing priorities. -->
+    <g fill="none" stroke={ink} stroke-width=".65">
+      {series(49).map(i=>{
+        const y=226+1.6*i;
+        const a=178-2.8*i;
+        return <path d={`M-8 ${y} C45 ${y} 47 ${y-a} 92 ${y-a} S155 ${y} 214 ${y} H310`}
+          opacity={.8-i*.012} />;
+      })}
+      {series(42).map(i=>{
+        const y=264+i*1.6, a=158-2.3*i;
+        return <path d={`M-10 ${y} H37 C147 ${y} 149 ${y-a} 205 ${y-a} S250 ${y} 310 ${y}`}
+          stroke-width=".9" opacity={1-i*.016}/>;
+      })}
+    </g>
+    <path d="M92 48 205 106" stroke={red} stroke-dasharray="3 4"/>
+    <circle cx="92" cy="48" r="4" fill={red}/><circle cx="205" cy="106" r="4" fill={red}/>
   </>}
+
   {id==="speech"&&<>
-    <path d="M45 62h70v44H74l-17 15v-15H45zm120 0h70v44h-41l-17 15v-15h-12z" fill="none" stroke="#344e49" stroke-width="1.7"/>
-    <circle cx="80" cy="84" r="8" fill="#a1543c"/><circle cx="200" cy="84" r="8" fill="#344e49"/>
-    <path d="M127 77h26m-26 10h26" stroke="#a1543c" stroke-width="2"/>
+    <!-- Mirror the exact same signal across the axis. -->
+    <path d="M150 42v168" stroke={red} stroke-width="1" stroke-dasharray="3 4"/>
+    <g id="pin-voice" transform="translate(149 125)" fill="none" stroke={ink} stroke-width=".95">
+      {series(34).map(i=><path d={`M0 0 C-38 -1 -43 ${-94+i*4} -80 ${-74+i*4.5} S-100 0 -162 0`}/>)}
+    </g>
+    <use href="#pin-voice" transform="translate(300 0) scale(-1 1)"/>
+    <circle cx="150" cy="125" r="4.25" fill={red}/>
   </>}
+
   {id==="majority"&&<>
-    {Array.from({length:10},(_,i)=><circle cx={66+(i%5)*23} cy={68+Math.floor(i/5)*30} r="6" fill={i===9?"none":"#344e49"} stroke="#344e49" stroke-width="1.5"/>)}
-    <path d="M185 55v65" stroke="#a1543c" stroke-dasharray="3 5"/>
-    <text x="206" y="105" fill="#a1543c" font-family="Georgia,serif" font-size="46">?</text>
+    <!-- Each stroke represents one vote. -->
+    <g transform="translate(150 162)">
+      <circle r="116" fill="none" stroke="#777" stroke-width=".6"/>
+      {series(100).map(i=><path transform={`rotate(${i*3.6})`} d={i%10===0?"M0 -112v47":"M0 -106v34"}
+        stroke={i<90?ink:"#494a4d"} stroke-width="2.6"/>)}
+      <path d="M-123 0h62" stroke={red} stroke-width="2"/>
+      <text x="-5" y="17" font-size="50" font-family="Helvetica,Arial,sans-serif" letter-spacing="-3" text-anchor="middle">90</text>
+      <text x="24" y="-7" font-size="12">%</text>
+    </g>
   </>}
+
   {id==="ai-choice"&&<>
-    <path d="M47 54h112v76H47z" fill="none" stroke="#344e49" stroke-width="1.5"/>
-    <text x="65" y="100" fill="#344e49" font-family="Georgia,serif" font-size="28">10 20</text>
-    <text x="208" y="103" fill="#a1543c" font-family="Georgia,serif" font-size="42">1</text>
-    <path d="M169 91h25m-6-5 6 5-6 5" fill="none" stroke="#a1543c" stroke-width="1.5"/>
+    <!-- Add the option missing from the first two layers. -->
+    <defs>
+      <linearGradient id="pin-rim">
+        <stop stop-color="#b2b4b6"/><stop offset=".47" stop-color="#e6e7e8"/>
+        <stop offset=".48" stop-color="#9d9ea0"/><stop offset=".94" stop-color="#a7a9ab"/>
+        <stop offset="1" stop-color="#dcdedf"/>
+      </linearGradient>
+    </defs>
+    <path d="M44 85v167M256 85v167M150 61v248" stroke="#77797b" stroke-dasharray="2 4" stroke-width=".75"/>
+    {[20,10,1].map((value,i)=><g transform={`translate(150 ${236-70*i})`}>
+      <path d="M-109 0v7l109 54 109-54V0Z" fill={i===2?"#b43d26":"url(#pin-rim)"}/>
+      <path d="M-109 0 0-54 109 0 0 54Z" fill={i===2?"#ff633f":"#fafafb"}/>
+      <text transform="matrix(.92 .46 -.92 .46 0 0)" font-size="37" text-anchor="middle" y="13">{value}</text>
+      <path d="M-90 0h8M82 0h8M0-45v4" stroke={ink} stroke-width="1"/>
+    </g>)}
   </>}
 </svg>
