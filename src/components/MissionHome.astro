@@ -2,6 +2,7 @@
 import ForumSectionLink from "./ForumSectionLink.astro";
 import WorkshopLinks from "./WorkshopLinks.astro";
 import Aperture from "./Aperture.astro";
+import IrisNote from "./IrisNote.astro";
 import BridgePlate from "./BridgePlate.astro";
 import Layout from "../layouts/SiteLayout.astro";
 import IndustrialBoard from "./IndustrialBoard.astro";
@@ -29,7 +30,7 @@ const paperUrl=base+"papers/warum-ich-glaube-dass-ich-funktioniere/paper.html"+(
 <Layout lang={lang} slug="index" root={root} pageTitle={greeting} description={t.metaDescription}>
   <section class="home-opening" aria-labelledby="home-heading">
     <div class="container home-opening__frame">
-      <Aperture/>
+      <Aperture lang={lang}/>
       <button class="home-opening__wind-toggle" type="button" hidden aria-pressed="false"
         aria-label={de?"Animationen der Startseite pausieren":"Pause opening animations"}
         title={de?"Animationen der Startseite":"Opening animations"}>
@@ -91,6 +92,7 @@ const paperUrl=base+"papers/warum-ich-glaube-dass-ich-funktioniere/paper.html"+(
       <a class="home-link" href={pathFor(lang,"streitfragen")}>
         {de?"Streitfragen · Beweise in Lean":"Contested questions · Proofs in Lean"} <span aria-hidden="true">→</span>
       </a>
+      <IrisNote lang={lang}/>
     </div>
   </section>
 
@@ -149,6 +151,7 @@ const paperUrl=base+"papers/warum-ich-glaube-dass-ich-funktioniere/paper.html"+(
 </Layout>
 
 <script>
+  import {mountIris} from "../client/iris.mjs";
   import {openingGreetings} from "../lib/home-greetings.mjs";
 
   const hero = document.querySelector(".home-opening");
@@ -158,12 +161,15 @@ const paperUrl=base+"papers/warum-ich-glaube-dass-ich-funktioniere/paper.html"+(
   const lead = slot?.querySelector<HTMLElement>(".home-opening__greeting");
 
   if (hero && toggle && title && slot && lead) {
+    const iris = hero.querySelector(".aperture");
+    const setIris = mountIris(iris);
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const localGreeting = [lead.lang, lead.textContent ?? ""];
     const greetings = [localGreeting, ...openingGreetings.filter(([lang]) => lang !== lead.lang)];
     let fade: Animation | undefined;
     let paused = false;
     let inView = typeof IntersectionObserver === "undefined";
+    let irisInView = inView;
 
     const fitGreeting = () => {
       const availableWidth = slot.getBoundingClientRect().width;
@@ -195,7 +201,7 @@ const paperUrl=base+"papers/warum-ich-glaube-dass-ich-funktioniere/paper.html"+(
     const updateOpening = () => {
       const running = !motion.matches && !paused && inView && !document.hidden;
       toggle.hidden = motion.matches;
-      hero.toggleAttribute("data-wind-running", running);
+      setIris?.(running && irisInView, motion.matches, paused);
 
       if (typeof lead.animate !== "function") return;
       if (motion.matches || paused) {
@@ -216,10 +222,15 @@ const paperUrl=base+"papers/warum-ich-glaube-dass-ich-funktioniere/paper.html"+(
       updateOpening();
     });
     if (typeof IntersectionObserver !== "undefined") {
-      new IntersectionObserver(([entry]) => {
-        inView = entry.isIntersecting;
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.target === iris) irisInView = entry.isIntersecting;
+          else inView = entry.isIntersecting;
+        }
         updateOpening();
-      }).observe(hero);
+      });
+      observer.observe(hero.querySelector(".home-opening__frame") ?? hero);
+      if (iris) observer.observe(iris);
     }
     if (typeof ResizeObserver !== "undefined") {
       const resize = new ResizeObserver(fitGreeting);

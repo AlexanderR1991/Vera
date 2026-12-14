@@ -1,0 +1,49 @@
+---
+import { contour, count, modes, radius, turn } from "../lib/iris-wave.mjs";
+const de = Astro.props.lang === "de";
+
+// Read the resting contour at t=0. The dashed circles show the common baseline.
+const profiles = [...modes.map(mode => a => radius + mode(a, 0)), a => contour(a, 0)];
+const paths = profiles.map(profile => {
+  const points = Array.from({length: 96}, (_, i) => {
+    const a = i * turn / 96, r = 38 * profile(a) / radius;
+    return Math.round(r * Math.cos(a) * 10) / 10 + "," + Math.round(r * Math.sin(a) * 10) / 10;
+  });
+  return "M" + points.join(" ") + "Z";
+});
+---
+<details class="iris-note">
+  <summary>{de ? "Was bewegt den Kreis?" : "What moves the circle?"}</summary>
+  <div class="explanation">
+    <svg viewBox="0 0 472 100" aria-hidden="true" fill="none">
+      {paths.map((d, i) => (
+        <g transform={`translate(${50 + 124*i} 50)`}>
+          <circle r="38" stroke="#74787c" stroke-dasharray="2 3" />
+          <path d={d} stroke={["#b4d7ff", "#91e5cd", "#e7bbfc", "#ffffff"][i]} stroke-width="1.6"/>
+          <text x="0" y="6">{["2", "3", "5", "Σ"][i]}</text>
+          {i < 3 && <text x="62" y="6">{i === 2 ? "=" : "+"}</text>}
+        </g>
+      ))}
+    </svg>
+    <div>
+      <p>{de
+        ? "Drei Wellen formen den Saum. Eine hat zwei Berge pro Runde, die nächste drei, die letzte fünf. Die Dreierwelle läuft den anderen beiden entgegen. Wo sich Berge treffen, wächst der Saum nach außen."
+        : "Three waves shape the rim. They have two, three and five crests per turn. The three-crest wave travels against the other two. Where crests meet, the rim grows outward."}</p>
+      <p>{de
+        ? `Fahre mit der Maus durch die Zeichen oder tippe auf den Kreis. Jeder der ${count} Punkte gibt den Impuls an seine beiden Nachbarn weiter. Die Welle läuft in beide Richtungen und klingt ab. Ein + zeigt eine Auslenkung nach außen, ein − nach innen.`
+        : `Move the pointer through the characters or tap the circle. Each of the ${count} points passes the impulse to its two neighbours. The wave travels both ways and fades. A + marks an outward displacement and a − an inward one.`}</p>
+      <p>{de
+        ? "Mit der Tastatur kannst du den Kreis über Tab auswählen und mit Enter eine Welle auslösen. Ohne JavaScript oder bei reduzierter Bewegung bleibt der Kreis still."
+        : "Use Tab to focus the circle and Enter to start a wave. The circle stays still without JavaScript or with reduced motion enabled."}</p>
+    </div>
+  </div>
+</details>
+<style>
+  .iris-note { min-width:0; max-width:100%; }
+  .explanation { display:flex; flex-wrap:wrap; gap:1rem 3rem; align-items:center; }
+  .explanation > div { flex:1 1 32rem; }
+  .explanation svg { flex:1 1 24rem; width:100%; max-width:32rem; }
+  .explanation text { fill:var(--text); font:16px monospace; text-anchor:middle; }
+  .explanation p + p { margin-top:.85rem; }
+  .explanation p:last-child { font-size:.9rem; }
+</style>

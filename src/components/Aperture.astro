@@ -1,17 +1,21 @@
 ---
 import {base} from "../lib/paths.mjs";
+const { lang } = Astro.props;
 const field=base+"images/objekte/iris-";
 ---
-<div class="aperture" aria-hidden="true">
+<div class="aperture">
   <img src={field+"720.webp"} srcset={field+"720.webp 720w, "+field+"1280.webp 1280w"}
     sizes="(max-width: 760px) min(82vw, 330px), min(46vw, 58svh, 650px)"
     alt="" width="720" height="720" fetchpriority="high" />
+  <canvas width="600" height="600" aria-hidden="true"></canvas>
   <!-- The same 14° opening as the original mark in the header. -->
-  <svg class="home-opening__mark" viewBox="0 0 200 200" fill="none" focusable="false">
+  <svg class="home-opening__mark" aria-hidden="true" viewBox="0 0 200 200" fill="none" focusable="false">
     <circle cx="100" cy="100" r="80" pathLength="360" stroke="currentColor"
       stroke-width="1.5" stroke-dasharray="346 14" transform="rotate(-38 100 100)" />
     <circle cx="156.57" cy="43.43" r="4" fill="var(--vera-signal)" />
   </svg>
+  <button type="button" class="impulse" hidden
+    aria-label={lang==="de"?"Eine Welle im Zeichenkreis auslösen":"Send a wave through the ring of characters"}></button>
 </div>
 <style>
   .aperture {
@@ -19,17 +23,36 @@ const field=base+"images/objekte/iris-";
     place-items:center;
     width:100%;
     max-width:clamp(23rem, 58svh, 41rem);
-    pointer-events:none;
+    position:relative;
+    aspect-ratio:1;
+    isolation:isolate;
     justify-self:center;
   }
-  .aperture > * { grid-area:1/1; position:relative; height:auto; }
+  .aperture > :is(img,svg) { grid-area:1/1; position:relative; height:auto; }
   .aperture img { width:100%; display:block; mask-image:radial-gradient(closest-side, #000 84%, transparent 100%); }
   .home-opening__mark { width:24%; color:#f1f3f5; }
-  @keyframes revolve { to { transform:rotate(1turn); } }
-  @media (prefers-reduced-motion:no-preference) {
-    .aperture img { animation:revolve 154s linear infinite paused; }
-    :global(.home-opening[data-wind-running]) .aperture img { animation-play-state:running; }
+  .aperture canvas, .impulse {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
   }
+  .impulse[hidden], .aperture:not([data-live]) canvas { display:none; }
+  .aperture[data-live] img { visibility:hidden; }
+  .aperture[data-live] canvas {
+    display:block;
+    mask-image:radial-gradient(closest-side, transparent 25%, #000 29% 92%, transparent 100%);
+  }
+  .impulse:not([hidden]) {
+    display:block;
+    padding:0;
+    background:none;
+    border:none;
+    border-radius:50%;
+    cursor:crosshair;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .impulse:focus-visible { outline:2px solid var(--vera-signal); outline-offset:3px; }
   @media(max-width:760px) {
     .aperture { width:min(82vw, 20.625rem); }
   }
