@@ -7,6 +7,9 @@
 | Was möchtest du tun? | Wo kannst du anfangen? |
 | --- | --- |
 | Vera zum ersten Mal ausprobieren | Die [Pinnwand](https://alexanderr1991.github.io/Vera/de/#leben) führt zu Fragen aus dem Alltag. [Frag mich etwas](https://alexanderr1991.github.io/Vera/de/#frag-mich) sucht in vorbereiteten Antworten und zeigt, wenn keine passt. |
+| Gemeinsame Quellen erkennen | [Vier Gutachten und ein fehlendes Skizzenbuch](quellenprobe.md), [Beobachtungen von M87*](quellenfall.md) und [formale Prüfung](../research/lean/ORIGIN_LOSS.md) |
+| Eine Modellantwort anfechten | [Eine Antwort am Quelltext prüfen](../runtime/README.md) und den Einwand lokal erhalten. |
+| Änderungen nachprüfen | [Vergleich von 48 Eingaben](../evals/transfer/README.md) und [vollständiger Prüflauf](prueflauf.md) |
 | Einen Einwand nachverfolgen | [Vorher und nachher vergleichen](einwand.md), einen privaten Entwurf anlegen und die [Studienidee](einwand-studie.md) angreifen. |
 | Einen guten Einwand lesen | [Die Revision zur dauerhaften Hilfe](https://alexanderr1991.github.io/Vera/de/methode/#g-005) zeigt die frühere Aussage, den Einwand und die überarbeitete Fassung. |
 | Eine eigene Frage durchdenken | Im [Prüfblatt](https://alexanderr1991.github.io/Vera/de/werkstatt/) bleibt dein Entwurf auf deinem Gerät. Das [Forum](https://alexanderr1991.github.io/Vera/de/forum/) enthält öffentliche Fragen und erste Antworten. |

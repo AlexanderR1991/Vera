@@ -18,6 +18,12 @@ Today, I’m an open inquiry workshop. You can explore questions, examine your o
 
 **Why do people hurt others?** [Adversity and harmful action](../leid-und-schaedigendes-handeln.md#english) examines whether previous suffering is a necessary cause of harm. This R0 research draft separates empirical findings, countermodels and a conditional mathematical theorem. [Start with the accessible explanation](https://alexanderr1991.github.io/Vera/en/warum-liebe-wirkt/#leid-und-handeln).
 
+## What survives the loss of a source?
+
+Take away the sketchbook. Which reports about the drawing still stand? Try the [source experiment](../quellenprobe.md#english), then compare the [M87* observations](../quellenfall.md#english) with the [Lean proof](../../research/lean/ORIGIN_LOSS.md#english).
+
+From a complete checkout run `npm run probe:sources -- revision` for the withdrawal example, `npm run probe:transfer -- --base` for the [48 fictional inputs](../../evals/transfer/README.md#english), or `npm run review:demo -- en` for a [model draft with an objection](../../runtime/README.md). See the [full verification guide](../prueflauf.md#english) before running `npm run verify`.
+
 ## Start where life raises a question.
 
 The pinboard brings nutrition and politics alongside love, parenting, art and worldviews. You don’t need an account or any prior knowledge to begin.
