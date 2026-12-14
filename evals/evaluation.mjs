@@ -171,7 +171,8 @@ export async function loadRunCases(plan, root) {
 }
 
 export function initialMessages(plan, item, condition) {
-  if (!conditions.includes(condition)) fail("Unknown condition");
+  const allowed = plan.protocol === "compact-dev-resource-probe-v1" && plan.split === "dev" ? ["T0", "T1", "short"] : conditions;
+  if (!allowed.includes(condition)) fail("Unknown condition");
   return [{ role: "system", content: plan.prompts[condition] }, { role: "user", content: `${item.task}\n\nFiktive Quellen:\n${item.sources.map(s => `[${s.id}] ${s.text}`).join("\n\n")}` }];
 }
 
@@ -179,6 +180,25 @@ function matchesOllamaModel(identity, generated) {
   if (identity?.provider !== "ollama") return true;
   const normalize = name => typeof name === "string" ? name.replace(/:latest$/, "") : null;
   return !!identity.model && normalize(generated?.model?.reported) === normalize(identity.model);
+}
+
+// Use identical checks for incoming responses and recorded successes. Never
+// change a logged failure into a success merely because it contains text.
+function assessResponse(attempt, identity, timeoutMs) {
+  let result = { ...attempt, status: "failed", complete_input_verified: false };
+  const generated = result.response;
+  if (!Number.isFinite(result.elapsed_ms) || result.elapsed_ms < 0 || result.elapsed_ms > timeoutMs) return { ...result, error: { code: "deadline_exceeded", message: "Response duration is invalid or exceeds the deadline" } };
+  if (!matchesOllamaModel(identity, generated)) return { ...result, error: { code: "model_name_unverified", message: "Ollama response model is missing or differs from the requested model" } };
+  const counts = generated?.usage;
+  if (!Number.isSafeInteger(counts?.inputTokens) || counts.inputTokens < 0 || !Number.isSafeInteger(counts?.outputTokens) || counts.outputTokens < 0) return { ...result, error: { code: "token_budget_unverified", message: "Missing or invalid model-reported token counts" } };
+  if (counts.inputTokens > budget.inputTokens || counts.outputTokens > budget.outputTokens) return { ...result, error: { code: "token_budget_exceeded", message: "Model-reported usage exceeds the fixed budget" } };
+  if (result.input_token_preflight !== null && (counts.inputTokens < 1 || counts.inputTokens !== result.input_token_preflight)) return { ...result, error: { code: "input_count_mismatch", message: "Provider prompt count differs from exact full-input count; possible truncation or counter mismatch" } };
+  result = { ...result, complete_input_verified: result.input_token_preflight !== null };
+  if (generated.finishReason !== "stop") return { ...result, error: { code: "incomplete_response", message: "A complete stop finish reason is required; truncation or unknown completion fails" } };
+  const calls = generated?.message?.tool_calls;
+  if (calls !== undefined && (!Array.isArray(calls) || calls.length)) return { ...result, error: { code: "unexpected_tool_request", message: "Tools are forbidden for every comparison condition" } };
+  if (!text(generated?.message?.content, 100000)) return { ...result, error: { code: "missing_answer", message: "No complete textual answer was returned" } };
+  return { ...result, status: "succeeded", error: null };
 }
 
 export async function responseAttempt({ adapter, messages, options, timeoutMs = budget.responseMs, now = () => Date.now(), signal, requireInputCounter = false }) {
@@ -205,18 +225,7 @@ export async function responseAttempt({ adapter, messages, options, timeoutMs = 
     }
     const generated = await Promise.race([adapter.generate({ messages: structuredClone(input), options: { ...options }, signal: controller.signal }), timeout, interrupted]);
     const result = { ...base, response: generated, elapsed_ms: now() - started };
-    if (result.elapsed_ms > timeoutMs) return { ...result, error: { code: "deadline_exceeded", message: "Response exceeded the deadline" } };
-    if (!matchesOllamaModel(adapter.identity, generated)) return { ...result, error: { code: "model_name_unverified", message: "Ollama response model is missing or differs from the requested model" } };
-    const counts = generated?.usage;
-    if (!Number.isSafeInteger(counts?.inputTokens) || counts.inputTokens < 0 || !Number.isSafeInteger(counts?.outputTokens) || counts.outputTokens < 0) return { ...result, error: { code: "token_budget_unverified", message: "Missing or invalid model-reported token counts" } };
-    if (counts.inputTokens > budget.inputTokens || counts.outputTokens > budget.outputTokens) return { ...result, error: { code: "token_budget_exceeded", message: "Model-reported usage exceeds the fixed budget" } };
-    if (base.input_token_preflight !== null && counts.inputTokens !== base.input_token_preflight) return { ...result, error: { code: "input_count_mismatch", message: "Provider prompt count differs from exact full-input count; possible truncation or counter mismatch" } };
-    result.complete_input_verified = base.input_token_preflight !== null;
-    if (generated.finishReason !== "stop") return { ...result, error: { code: "incomplete_response", message: "A complete stop finish reason is required; truncation or unknown completion fails" } };
-    const calls = generated?.message?.tool_calls;
-    if (calls !== undefined && (!Array.isArray(calls) || calls.length)) return { ...result, error: { code: "unexpected_tool_request", message: "Tools are forbidden for every comparison condition" } };
-    if (!text(generated?.message?.content, 100000)) return { ...result, error: { code: "missing_answer", message: "No complete textual answer was returned" } };
-    return { ...result, status: "succeeded", error: null };
+    return assessResponse(result, adapter.identity, timeoutMs);
   } catch (error) {
     if (error === null || error === undefined) return { ...base, elapsed_ms: now() - started, error: { code: "generation_failed", message: String(error) } };
     return { ...base, response: error.inference ?? null, elapsed_ms: now() - started, error: { code: error.code || error.name || "generation_failed", message: String(typeof error === "string" ? error : error.message).slice(0, 1000) } };
@@ -347,8 +356,10 @@ function assertLoggedRequests(result) {
   const { plan } = result;
   if (result.plan_sha256 !== sha256(plan) || result.split !== plan.split || result.protocol !== plan.protocol) fail("Run does not match the recorded plan");
   if (result.model_identity?.model && result.model_identity.model !== plan.model.requested) fail("Recorded model differs from plan");
-  for (const run of result.runs) {
-    const item = result.cases.cases.find(c => c.id === run.case_id);
+  for (const [index, run] of result.runs.entries()) {
+    const scheduled = plan.schedule[index];
+    const item = result.cases.cases[scheduled?.case_index];
+    if (scheduled?.condition !== run.condition || item?.id !== run.case_id) fail("Run order differs from the planned schedule");
     if (run.followup_type !== item.followup_type || !Array.isArray(run.responses) || run.responses.length !== 2) fail("Invalid two-turn comparison record");
     const messages = initialMessages(plan, item, run.condition);
     const [first] = run.responses;
@@ -361,8 +372,13 @@ function assertLoggedRequests(result) {
           !isDeepStrictEqual(response.request, { messages, options: plan.settings, tools: [] })) {
         fail(`Logged request differs from the planned comparison for ${run.case_id}/${run.condition}`);
       }
-      if (response.status === "succeeded" && !text(response.response?.message?.content, 100000)) fail("Missing successful answer");
-      if (response.status === "succeeded" && !matchesOllamaModel(result.model_identity, response.response)) fail("Logged answer does not match the requested model");
+      if (response.status === "succeeded") {
+        const checked = assessResponse(response, result.model_identity, budget.responseMs);
+        if (checked.error || response.error !== null || checked.complete_input_verified !== response.complete_input_verified ||
+            (result.split === "holdout" && !checked.complete_input_verified)) {
+          fail(`Invalid recorded success: ${checked.error?.code ?? "inconsistent verification flags"}`);
+        }
+      }
       if (turn === 0 && first.status === "succeeded") {
         messages.push({ role: "assistant", content: first.response.message.content }, { role: "user", content: item.followup });
       }
@@ -436,9 +452,13 @@ export function scoreRatings({ result, ratings, reference, reviewKey }) {
 
 export async function readReferenceForScoring(result, root) {
   assertProtocol(result.plan, root);
+  if (result.split !== result.plan.split || !isDeepStrictEqual(result.cases, await loadRunCases(result.plan, root))) fail("Recorded cases differ from the frozen case package");
   let bytes;
-  if (result.split === "dev") bytes = await readFile(path.join(root, "evals/references/dev.v1.json"));
-  else {
+  if (result.split === "dev") {
+    const name = "evals/references/dev.v1.json";
+    bytes = await readFile(path.join(root, name));
+    if (sha256(bytes) !== result.plan.implementation_sha256?.[name]) fail("DEV references differ from the frozen plan");
+  } else {
     const external = result.plan.external;
     const manifestBytes = await readFile(external.manifest_file);
     if (sha256(manifestBytes) !== external.manifest_sha256) fail("External manifest differs from frozen plan");

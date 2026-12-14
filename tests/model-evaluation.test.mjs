@@ -6,7 +6,7 @@ import { randomBytes } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
-import { budget, settings, conditions, validateCases, validateReferences, createPlan, assertPlanUnchanged, loadRunCases, shuffledSchedule, runEvaluation, responseAttempt, reviewMaterials, scoreRatings, createRunWriter, writeReport, sha256 } from "../evals/evaluation.mjs";
+import { budget, settings, conditions, validateCases, validateReferences, createPlan, assertPlanUnchanged, loadRunCases, readReferenceForScoring, shuffledSchedule, runEvaluation, responseAttempt, reviewMaterials, scoreRatings, createRunWriter, writeReport, sha256 } from "../evals/evaluation.mjs";
 import { parseArguments, runCli } from "../evals/cli.mjs";
 import { readOllamaIdentity, compareIdentitySnapshots } from "../evals/model-identity.mjs";
 
@@ -503,4 +503,40 @@ test("Paired comparisons retain individual regressions, disagreements and failed
   assert.deepEqual(open.paired_cases.T2_vs_T1.first.unresolved, ["DEV-04"]);
   assert.deepEqual(open.paired_cases.T2_vs_T1.first.control_only_correct, []);
   assert.deepEqual(open.paired_cases.T2_vs_T0.first.unresolved, []);
+});
+
+test("Scoring reloads frozen cases and checks DEV reference bytes, including after a plan change", async () => {
+  const plan = await createPlan({ root, model: "mock" });
+  const pack = await loadRunCases(plan, root);
+  const original = await runEvaluation({ plan, pack, adapter: adapter() });
+  assert.deepEqual(await readReferenceForScoring(original, root), reference);
+  const changed = structuredClone(original);
+  changed.plan.implementation_sha256["evals/references/dev.v1.json"] = "0".repeat(64);
+  await assert.rejects(readReferenceForScoring(changed, root), /DEV references differ/);
+  const swapped = structuredClone(original);
+  swapped.plan.prompts.T2 = swapped.plan.prompts.T0;
+  swapped.plan.prompt_sha256.T2 = sha256(swapped.plan.prompts.T2);
+  await assert.rejects(readReferenceForScoring(swapped, root), /prompts differ/);
+  // A modified task can agree with every recorded request, yet break the original commitment.
+  const modifiedPack = structuredClone(pack);
+  modifiedPack.cases[0].task += " A different question.";
+  const modified = await runEvaluation({ plan, pack: modifiedPack, adapter: adapter() });
+  await assert.rejects(readReferenceForScoring(modified, root), /Recorded cases differ/);
+});
+
+test("Reordered pairs and impossible recorded successes cannot enter the comparison", async () => {
+  const original = await runEvaluation({ plan: makePlan(), pack: dev, adapter: adapter() });
+  for (const [mutate, error] of [
+    [result => result.runs.reverse(), /Run order differs/],
+    [(_, turn) => { turn.response.finishReason = "length"; }, /incomplete_response/],
+    [(_, turn) => { turn.response.usage.outputTokens = budget.outputTokens + 1; }, /token_budget_exceeded/],
+    [(_, turn) => { turn.elapsed_ms = budget.responseMs + 1; }, /deadline_exceeded/],
+    [(_, turn) => { turn.response.message.tool_calls = [{}]; }, /unexpected_tool_request/],
+    [(_, turn) => { turn.complete_input_verified = true; }, /inconsistent verification flags/]
+  ]) {
+    const result = structuredClone(original);
+    mutate(result, result.runs[0].responses[1]);
+    const { ratings, key } = reviewMaterials(result);
+    assert.throws(() => scoreRatings({ result, reference, ratings, reviewKey: key }), error);
+  }
 });
