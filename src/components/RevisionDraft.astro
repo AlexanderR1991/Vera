@@ -1,5 +1,6 @@
 ---
-import registry from "../../public/knowledge/claims.json";
+import Arrow from "./PublicReasonArrow.astro";
+import registry from "../../public/knowledge/claims.json" with { type: "json" };
 import { pathFor } from "../lib/paths.mjs";
 const { lang } = Astro.props;
 const t = (de:string, en:string) => lang === "en" ? en : de;
@@ -25,7 +26,7 @@ const fields = [
     <div class="original">
       <strong data-statement></strong>
       <p data-scope></p>
-      <a data-link href={pathFor(lang,"aussagen")}>{t("Quelle und bisherige Einwände", "Source and existing objections")} ↗</a>
+      <a data-link href={pathFor(lang,"aussagen")}>{t("Quelle und bisherige Einwände", "Source and existing objections")} <Arrow/></a>
     </div>
     <label for="draft-objection">{t("Dein stärkster Einwand", "Your strongest objection")}</label>
     <textarea id="draft-objection" rows="3" maxlength="1500" spellcheck="false" required></textarea>

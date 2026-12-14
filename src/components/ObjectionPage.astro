@@ -1,12 +1,14 @@
 ---
+import Arrow from "./PublicReasonArrow.astro";
+import ScopeCheck from "./ScopeCheck.astro";
 import Layout from "../layouts/SiteLayout.astro";
 import RevisionDraft from "./RevisionDraft.astro";
 import ObjectionCases from "./ObjectionCases.astro";
 import CorrectionReach from "./CorrectionReach.astro";
 import { baseline, objectionTrace } from "../lib/objection-trace.mjs";
 import { pathFor } from "../lib/paths.mjs";
-import project from "../../public/project.json";
-import registry from "../../public/knowledge/claims.json";
+import project from "../../public/project.json" with { type: "json" };
+import registry from "../../public/knowledge/claims.json" with { type: "json" };
 
 interface Props { lang: "de" | "en" }
 const { lang } = Astro.props;
@@ -68,7 +70,7 @@ const intro = t("Manchmal macht erst dauerhafte Hilfe eine eigene Entscheidung m
       <div><p class="kicker">{t("Was hinzukam", "What changed")}</p><p>{intro}</p></div>
     </div>
     <p>{t("Der Leitsatz blieb. Im Grundtext steht jetzt ausdrücklich, dass Fürsorge auch dann wertvoll ist, wenn Selbstständigkeit unerreichbar bleibt. Ob eine bestimmte Hilfe gewünscht ist, bleibt Sache der Person.", "The principle stayed. The founding text now explicitly values care even when independence is out of reach. The person receiving the help still decides whether they want it.")}</p>
-    <p class="links"><a href={pathFor(lang,"methode","g-005")}>{t("Die Änderung nachlesen", "Read the revision")}</a><a href={repo+"/pull/31/files"}>{t("Original und Ergänzung", "Original and addition")} ↗</a></p>
+    <p class="links"><a href={pathFor(lang,"methode","g-005")}>{t("Die Änderung nachlesen", "Read the revision")}</a><a href={repo+"/pull/31/files"}>{t("Original und Ergänzung", "Original and addition")} <Arrow/></a></p>
     <nav aria-label={t("Auf dieser Seite", "On this page")}>
       <a href="#entwurf">{t("Eigenen Einwand festhalten", "Record an objection")}</a>
       <a href="#antworten">{t("Antworten vergleichen", "Compare answers")}</a>
@@ -79,7 +81,7 @@ const intro = t("Manchmal macht erst dauerhafte Hilfe eine eigene Entscheidung m
       <p class="kicker">{t("Gegenprobe · Frag mich", "Test · Ask me")}</p>
       <h2>{t("Was geschieht nach einem Nein?", "What happens after a refusal?")}</h2>
       <p>{t("„Wir streiten über Politik.“ Genau dafür hat Vera eine Gesprächsübung. Aber was, wenn der nächste Satz die Einladung ausschließt?", "“We argue about politics.” Vera has a conversation exercise for that. What if the very next sentence rules it out?")}</p>
-      <p>{t("Öffne eine Variante. Links steht, was die frühere Suche anbot. Die zweite Antwort stammt aus der Suchfunktion dieser Fassung. Alle Eingaben sind erfunden.", "Open a variation to compare the earlier search with this version’s actual search function. All inputs are fictional.")}</p>
+      <p>{t("Öffne eine Variante. Zuerst steht dort, was die frühere Suche anbot. Die zweite Antwort stammt aus der Suchfunktion dieser Fassung. Alle Eingaben sind erfunden.", "Open a variation to compare the earlier search with this version’s actual search function. All inputs are fictional.")}</p>
       {objectionTrace(lang).map((row, i) => <details open={i===0}>
         <summary>{rowLabels[row.id]}</summary>
         <p class="query">{row.input}</p>
@@ -94,6 +96,7 @@ const intro = t("Manchmal macht erst dauerhafte Hilfe eine eigene Entscheidung m
     </section>
     <RevisionDraft lang={lang}/>
     <ObjectionCases lang={lang}/>
+    <ScopeCheck lang={lang}/>
     <CorrectionReach lang={lang}/>
     <section class="deeper">
       <p class="kicker">{t("Offene Forschung", "Open research")}</p>

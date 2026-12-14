@@ -28,6 +28,8 @@ Die [zehn ausgeschriebenen Eingaben](../src/lib/objection-trace.mjs) sind öffen
 
 **Fehlversuch und Korrektur.** Eine erste Fassung behandelte „Angst“ zu früh als Ausschlussgrund und verdeckte damit eine vorhandene Hilfsoption. Eine weitere schränkte auch Fragen zur Miete ein. Jetzt hat der politische Gesprächsvorschlag eine enge Auswahl zulässiger Formulierungen. Eine eigene Frage zum Beenden bleibt möglich. Die Zuordnung ist sprachabhängig und kann erwünschte Hilfen verpassen. Sie erkennt weder Gefahr noch Einverständnis zuverlässig. Erneut prüfen, sobald ein unbekannter Zusatz eine abgelehnte Übung zurückbringt oder ein gewünschter Zugang verloren geht.
 
+**Aus einer falschen Modellantwort lernen.** Ein Vorjahresplan belegt keine heutige Öffnung. Die [lokale Ressourcenprobe](../evals/README.md#ressourcenprobe) dokumentiert den Fehlversuch und die nachträgliche Gegenprüfung.
+
 ## Selbst prüfen
 
 Für die Seite im vollständigen Checkout `npm ci` und `npm run dev` ausführen. Die Pfade sind `/Vera/de/einwand/` und `/Vera/en/einwand/`. Das [Prüfblatt für Einwände](../src/components/RevisionDraft.astro) erlaubt eine lokale Datei. Die Seite verschickt nichts und speichert keinen Entwurf in einer Datenbank. Die heruntergeladene Datei liegt unverschlüsselt im Downloadordner. Zum endgültigen Entfernen auch eigene Kopien beachten. Ein Ausdruck oder ein formloser Einwand ohne Datei ist gleichwertig.

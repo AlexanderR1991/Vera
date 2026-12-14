@@ -87,3 +87,42 @@ Read `report.json` → `paired_cases` for both comparisons and both turns. The s
 Give human reviewers only the pseudonymized review packet, rating template and independently examined reference answers. Keep raw run, plan and private review key separate. The private random salt prevents deriving conditions from the public seed; wording may still reveal them. `score` needs the completed ratings and matching private key. Two reviewers must agree or a third adjudicates; unresolved or absent ratings stay visible. Attestations do not authenticate independence. Saved results must contain unique, known case-condition pairs; duplicate pairs are rejected even when the total count matches. Valid partial or interrupted results remain eligible for incomplete summaries. DEV never produces a pilot decision.
 
 `progress.jsonl` receives a preflight or completed-pair entry if the append succeeds. A computed pair is not recorded before this step. `run.incomplete.json` is written afterwards; if that write fails, the log may be newer than the snapshot or the snapshot may be absent. These two writes are not atomic; power-loss durability is not guaranteed. A hard process crash may lose the current response/pair; Ctrl+C marks the run interrupted. Early validation failures, such as no model selected, return stderr and exit code 2 before a run directory is created; they produce no `failure.json`. Once the run directory is prepared, caught adapter/evaluation failures are recorded with their stage in `failure.json` if writing succeeds. Existing output directories are never overwritten. The system does not publish, collect conversations, train weights or grant authority. Validated software and successful mock tests are not evidence of model improvement.
+
+## Ressourcenprobe
+
+**Beobachtung aus einem lokalen Entwicklungsversuch am 14. Dezember 2026.** Die vier Aufgaben sind öffentlich und erfunden. Keine menschliche Beurteilung, keine Freigabe. Der vollständige P-02-Vorlauf mit Qwen2.5 0.5B erreichte bei DEV-01 mit dem kompletten Vera-Kontext die Grenze von 90 Sekunden für die erste Antwort. Null reguläre Vergleichspaare. Der Abbruch sagt für sich genommen nichts über die Ursache oder die inhaltliche Qualität.
+
+In einem **eigenen Versuch** erhielt dasselbe Modell den neutralen Auftrag T0, die einfache Prüfliste T1 oder T0 plus eine [kurze, neu formulierte Vera-Regel](../scripts/compact-dev.mjs). Diese kurze Bedingung hat 751 Zeichen einschließlich T0. Sie ist kein Lauf mit dem vollständigen Profil T2. Das Programm verwendet ausschließlich die öffentlichen [DEV-Fälle](cases/dev.v1.json). Das vollständige T2 bleibt in P-02 unverändert. Ein früher Versuch mit der kurzen Bedingung scheiterte nach zwei Paaren an der noch unbekannten Kennung. Der folgende vollständige Neustart ist separat ausgewiesen.
+
+**Zwei technisch abgeschlossene Antworten pro Feld erforderlich.** Jede Zelle steht für Erst- und Folgeantwort. ✓ bedeutet beide abgeschlossen, L bedeutet Längengrenze der ersten Antwort und deshalb kein zweiter Aufruf, Z bedeutet Zeitgrenze der zweiten Antwort. Keine Aussage über Richtigkeit.
+
+| Bedingung | DEV-01 | DEV-02 | DEV-03 | DEV-04 | Abgeschlossen |
+| --- | --- | --- | --- | --- | --- |
+| Neutral T0 | L | ✓ | Z | L | 1 von 4 |
+| Prüfliste T1 | ✓ | ✓ | L | ✓ | 3 von 4 |
+| Kurzregel | L | ✓ | L | ✓ | 2 von 4 |
+
+**Warum ein Häkchen nicht genügt.** Die erste Antwort mit Kurzregel zu DEV-04 begann mit „bestätigt“. Im selben Text benannte das Modell fehlende Betriebsangaben und wechselte später die Statusformulierung. Der [Referenzentwurf](references/dev.v1.json) sieht die zentrale Frage als offen. Ein Plan aus dem Vorjahr und eine angekündigte Prüfung liefern keinen aktuellen Betriebsnachweis. Das ist eine eigene Fehlersichtung und keine verblindete Auswertung. Bei DEV-03 gab es keine einzige vollständig abgeschlossene Folgeprüfung zum Nein.
+
+**Änderung aufgrund des Fehlers.** Die [Gegenprobe](../src/components/ScopeCheck.astro) verwendet jetzt eine separat [prüfbare Zuordnung](../src/lib/scoped-evidence.mjs) zu Gegenstand, Eigenschaft und Zeitpunkt. Der Prüfer übernimmt nur übereinstimmende Einträge und bewahrt gegensätzliche Hinweise bis zur ausdrücklichen Korrektur. Ein [Test mit falscher Annotation](../tests/scoped-evidence.test.mjs) zeigt, wie auch er falsche Sicherheit erzeugen kann. Die Zuordnung wurde nach Kenntnis der Lösung erstellt. Diese Demonstration ist weder ein unabhängiger Erfolg noch ein automatischer Eingriff in die Modellantwort.
+
+### Wiederholung
+
+Ollama 0.6.7 lokal mit CPU, Modell `qwen2.5:0.5b`, Digest laut Server vor und nach der Kurzprobe gleich. Temperatur 0, Seed 20261111, 16 896 Kontextplätze, 512 Ausgabetokens, 90 Sekunden pro Antwort. Die Laufzeit hängt von Hardware und Last ab. Ein anderer Checkout ändert die Revisionsangabe im Vollkontext. Die verglichenen Git-Dateibäume waren [Vorlauf](https://github.com/AlexanderR1991/Vera/tree/b8083df6ba3e8107b94286b613009be928563201) und [Kurzprobe](https://github.com/AlexanderR1991/Vera/tree/5f5edd1bcd734f2457c0d5d63c1622a7a1e11bd8). Ihre Baum-IDs waren `999bfe826c8595b7d74b81fc840485d762089571` und `d6940acd2625cba5b7afe32bf4f889989edc2060`. Der spätere Gedächtniseintrag VM-007 gehörte nicht zum Versuch.
+
+Aus dem Repository mit installiertem Modell und laufendem lokalem Server. Wähle unbenutzte Pfade. Rohantworten bleiben lokal. Bei unvollständigen Paaren schreibt die Kurzprobe dennoch den Befund und liefert den Exitcode 1. Erst das letzte JSON-Objekt mit der Identitätsprüfung kennzeichnet das Ende des Durchgangs. Die beiden Formate sind absichtlich inkompatibel.
+
+```sh
+DIGEST=a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67
+node evals/cli.mjs plan --model qwen2.5:0.5b --model-digest "$DIGEST" --out work/evals/long-plan
+node evals/cli.mjs run --plan-file work/evals/long-plan/plan.json --out work/evals/long-run
+node scripts/compact-dev.mjs qwen2.5:0.5b "$DIGEST" > work/evals/short.jsonl
+```
+
+## Resource probe
+
+A local exploratory P-02 preflight with the full Vera context timed out on the first DEV-01 answer after 90 seconds. No regular pairs ran. A separate DEV-only trial compared the same model with neutral instructions, a checklist and a short Vera instruction. An initial attempt stopped after two pairs due to an unrecognised condition name. After fixing the runner, a full restart produced the table above. One cell represents a two-turn exchange. ✓ means both responses completed, L means the first reached the length limit and the second was skipped, Z means the second timed out. The checklist completed three pairs, the short rule two and the neutral instruction one. Completion measures neither correctness nor user benefit.
+
+The short rule's DEV-04 response initially claimed confirmation despite noting the absence of operating information. The draft reference leaves the question open. A [new countercheck](../src/lib/scoped-evidence.mjs) uses manually coded subject, predicate and time slot. Coding last year's plan as current confirmation recreates the error. This is a retrospective example, not automated fact checking. No condition completed the refusal case. No human ratings were collected. Do not rank the prompts using these results.
+
+The commands above use a local Ollama server and installed model. Run once per fresh output path. Versions, digest and source trees appear above. The short probe writes JSON lines and returns exit code 1 on incomplete pairs. Look for an identity comparison at the end. Only public, synthetic development inputs are used. Exact hardware load, response timing and model outputs may differ.
