@@ -1,5 +1,11 @@
 # Versionsgeschichte
 
+## 2026-12-14 · Entwicklungsentwurf / Development draft
+
+[Was ändert dein Einwand?](einwand.md) verbindet eine Korrektur der Antwortsuche mit einem privaten Entwurf zu den Registeraussagen. [Mathematik](../research/lean/README.md) und [Studie](einwand-studie.md) prüfen, wann ein Gesamtergebnis Lücken verdeckt. Keine Änderung der Entscheidungsrechte oder Prüfgrade.
+
+[What changes when you object?](einwand.md#english) links a search correction to a private revision draft, formal bounds and a proposed study. Review status and decision rights remain unchanged.
+
 ## 2.0.0 · 2026-11-30 · Einander beim Wort nehmen / Checking how our words are heard
 
 Im [Gesprächsspiegel für zwei Personen](gespraechsspiegel.md#ein-eigenes-gespräch) bekommt jede Seite das letzte Wort darüber, ob die andere ihre Aussage getroffen hat. Beide können eine Wiedergabe bestätigen, eine Änderung erbitten oder das Gespräch beenden. Wer seine Aussage ändert, öffnet die zugehörige Wiedergabe erneut. Die andere Seite behält ihren Stand.

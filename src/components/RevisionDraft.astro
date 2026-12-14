@@ -1,0 +1,179 @@
+---
+import registry from "../../public/knowledge/claims.json";
+import { pathFor } from "../lib/paths.mjs";
+const { lang } = Astro.props;
+const t = (de:string, en:string) => lang === "en" ? en : de;
+const source = registry.claims.map(({id, version, statement, scope, type}) => ({id, version, statement, scope, type}));
+const fields = [
+  ["proposed", t("So könnte der Satz lauten", "How the claim could read")],
+  ["why", t("Welcher Grund trägt die Änderung?", "Which reason supports the change?")],
+  ["changes", t("In welchem Fall müsste Vera anders antworten?", "When should Vera answer differently?")],
+  ["stays", t("In welchem ähnlichen Fall soll die Antwort bleiben?", "When should a similar answer stay the same?")],
+  ["remaining", t("Was bleibt strittig?", "What remains disputed?")]
+];
+---
+<section id="entwurf" data-desk data-lang={lang} data-claims={JSON.stringify(source)}>
+  <h2>{t("Wo greift ein Satz zu kurz?", "What does a claim miss?")}</h2>
+  <p>{t("Ein Gegenbeispiel reicht. Die Arbeit an einer besseren Fassung darfst du anderen überlassen.", "One counterexample is enough. You can leave the revision to someone else.")}</p>
+  <p class="note">{t("Dein Text bleibt in diesem Tab. Erst ein Download legt eine Datei an. Sie ist lesbar für alle, die Zugriff darauf haben. Lass Namen und private Einzelheiten weg.", "Your draft stays in this tab. A download creates a file anyone with access can read. Leave out names and private details.")}</p>
+  <noscript><p>{t("Ohne JavaScript kannst du den Einwand auf Papier festhalten. Welcher Satz stört dich? Welches Beispiel zeigt seine Grenze?", "Without JavaScript, try this on paper. Which claim concerns you? What example shows its limit?")} <a href={pathFor(lang,"aussagen")}>{t("Aussagen lesen", "Read the claims")}</a></p></noscript>
+  <form hidden autocomplete="off" novalidate>
+    <label for="draft-claim">{t("Aussage aus dem Register", "Claim from the register")}</label>
+    <select id="draft-claim">
+      {source.map(c => <option value={c.id} selected={c.id==="G-005"}>{c.id} · {c.statement[lang].slice(0,55)}{c.statement[lang].length>55?"…":""}</option>)}
+    </select>
+    <div class="original">
+      <strong data-statement></strong>
+      <p data-scope></p>
+      <a data-link href={pathFor(lang,"aussagen")}>{t("Quelle und bisherige Einwände", "Source and existing objections")} ↗</a>
+    </div>
+    <label for="draft-objection">{t("Dein stärkster Einwand", "Your strongest objection")}</label>
+    <textarea id="draft-objection" rows="3" maxlength="1500" spellcheck="false" required></textarea>
+    <details>
+      <summary>{t("Optional · Eine andere Fassung erproben", "Optional · Try a revision")}</summary>
+      {fields.map(([key,label]) => <div><label for={"draft-"+key}>{label}</label><textarea id={"draft-"+key} rows="2" maxlength="1500" spellcheck="false"></textarea></div>)}
+    </details>
+    <p role="alert" data-warning hidden></p>
+    <div class="actions">
+      <button type="submit">{t("Entwurf ansehen", "Preview draft")}</button>
+      <button type="reset">{t("Eingaben löschen", "Clear entries")}</button>
+    </div>
+    <p class="note">{t("Zum Wechseln der Aussage zuerst den Entwurf sichern oder die Eingaben löschen.", "To change the claim, save a copy if needed, then clear your entries.")}</p>
+    <div hidden data-preview>
+      <h3 tabindex="-1">{t("Dein Entwurf · Einwand offen", "Your draft · Objection open")}</h3>
+      <dl></dl>
+      <p>{t("Prüfe selbst, ob der Vorschlag deinen Grund trifft. Ein offener Einwand darf stehen bleiben. Dieser Entwurf ändert das Register nicht.", "You decide whether this captures your reason. An objection may stay open. This draft leaves the register unchanged.")}</p>
+      <button type="button" data-export>{t("Entwurf herunterladen (JSON)", "Download draft (JSON)")}</button>
+    </div>
+    <details>
+      <summary>{t("Gesicherten Entwurf wieder öffnen", "Reopen a saved draft")}</summary>
+      <label for="draft-file">{t("Eigene JSON-Datei bis 128 KiB · nur bei leeren Feldern", "Your JSON file up to 128 KiB · empty fields only")}</label>
+      <input id="draft-file" type="file" accept=".json,application/json"/>
+      <p>{t("Geprüft werden Aufbau, Wortlaut und Stand des Eintrags. Herkunft und Inhalt bleiben ungeprüft.", "Checks cover structure, wording and register version. Origin and substance are unverified.")}</p>
+    </details>
+  </form>
+</section>
+<script>
+  import { revisionDraft, replayDraft } from "../lib/revision-draft.mjs";
+  const desk = document.querySelector<HTMLElement>("[data-desk]")!;
+  const lang = desk.dataset.lang!;
+  const t = (de:string,en:string) => lang === "en" ? en : de;
+  const claims = JSON.parse(desk.dataset.claims!);
+  const form = desk.querySelector("form")!;
+  const select = form.querySelector("select")!;
+  const file = form.querySelector<HTMLInputElement>("#draft-file")!;
+  const source = form.querySelector<HTMLAnchorElement>("[data-link]")!;
+  const preview = form.querySelector<HTMLElement>("[data-preview]")!;
+  const warning = form.querySelector<HTMLElement>("[data-warning]")!;
+  const controls = Array.from(form.querySelectorAll("textarea"));
+  const fields = () => Object.fromEntries(controls.map(el => [el.id.slice(6), el.value]));
+  const active = () => claims.find((c:{id:string}) => c.id === select.value)!;
+  let current: ReturnType<typeof revisionDraft> | undefined;
+  let generation = 0;
+  function refresh() {
+    generation++;
+    const claim = active();
+    form.querySelector("[data-statement]")!.textContent = claim.id + " · v" + claim.version + " · " + claim.statement[lang];
+    form.querySelector("[data-scope]")!.textContent = claim.scope[lang];
+    source.hash = claim.id;
+    current = undefined;
+    warning.hidden = preview.hidden = true;
+    preview.querySelector("dl")!.replaceChildren();
+    select.disabled = controls.some(el => el.value.length > 0);
+    file.disabled = select.disabled;
+  }
+  function showError(text:string) {
+    warning.hidden = false;
+    warning.textContent = text;
+  }
+  const errors:Record<string,string> = {
+    objection: t("Schreib zuerst deinen Einwand auf.", "Write your objection first."),
+    unchanged: t("Der Vorschlag wiederholt den bisherigen Satz. Ändere ihn oder lass das Feld leer.", "The proposal repeats the current wording. Change it or leave it blank."),
+    reason: t("Ergänze einen Grund für den geänderten Satz.", "Give a reason for changing the claim."),
+    contrast: t("Wähle für den Vergleich zwei unterschiedliche Fälle.", "Use two different examples for the comparison.")
+  };
+  function show(draft:ReturnType<typeof revisionDraft>) {
+    current = draft;
+    warning.hidden = true;
+    const dl = preview.querySelector("dl")!;
+    dl.replaceChildren();
+    for (const control of controls) {
+      if (!control.value.trim()) continue;
+      const dt = document.createElement("dt");
+      dt.textContent = control.labels![0].textContent;
+      const dd = document.createElement("dd");
+      dd.textContent = control.value;
+      dl.append(dt,dd);
+    }
+    preview.hidden = false;
+    preview.querySelector("h3")!.focus();
+  }
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    try { show(revisionDraft(active(),lang,fields())); }
+    catch (error) {
+      const key = error instanceof Error ? error.message : "";
+      if (key !== "objection") form.querySelector("details")!.open = true;
+      showError(errors[key] ?? t("Bitte prüfe deine Eingaben.", "Please check your entries."));
+    }
+  });
+  form.querySelector("[data-export]")!.addEventListener("click", () => {
+    if (!current) return;
+    const link = document.createElement("a");
+    link.download = "Vera-" + current.record.id + ".json";
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(current,null,2)], {type:"application/json"}));
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  });
+  file.addEventListener("change", async () => {
+    const item = file.files?.[0];
+    file.value = "";
+    if (!item || select.disabled) return;
+    const request = ++generation;
+    try {
+      if (item.size > 131072) throw new Error();
+      const data = JSON.parse(await item.text());
+      if (request !== generation) return;
+      const result = replayDraft(data, claims);
+      if (result.source.language !== lang) throw new Error();
+      select.value = result.source.id;
+      for (const el of controls) el.value = result.input[el.id.slice(6)];
+      form.querySelector("details")!.open = controls.slice(1).some(el => !!el.value);
+      refresh();
+      show(data);
+    } catch {
+      if (request === generation) showError(t("Datei, Sprache oder Registerstand passt nicht. Die Eingaben bleiben unverändert.", "File, language or register version does not match. Your entries are unchanged."));
+    }
+  });
+  form.addEventListener("reset", () => {
+    for (const details of form.querySelectorAll("details")) details.open = false;
+    queueMicrotask(refresh);
+  });
+  select.addEventListener("change", refresh);
+  controls.forEach(el => el.addEventListener("input", refresh));
+  refresh();
+  form.hidden = false;
+</script>
+<style>
+  section { max-width: 46rem; margin-inline:auto; }
+  [hidden] { display:none !important; }
+  h2 { font: 500 clamp(2rem,4vw,3rem)/1.08 var(--serif); letter-spacing:-.03em; margin:0 0 1rem; text-wrap:balance; }
+  h3 { font: 500 1.65rem/1.2 var(--serif); }
+  p { line-height:1.55; margin:.65rem 0; }
+  a,summary { color:#88381d; text-decoration:underline; text-underline-offset:.2em; }
+  label,dt { display:block; font-weight:650; margin:1.1rem 0 .4rem; }
+  select,textarea,input { display:block; width:100%; min-width:0; max-width:100%; padding:.75rem; background:#fffdf6; border:1px solid #8e8879; color:#28281f; border-radius:3px; font:inherit; line-height:1.4; }
+  textarea { resize:vertical; }
+  select:disabled { opacity:1; background:transparent; }
+  .note { font-size:.94rem; color:#545347; }
+  .original,[data-preview] { border-left:3px solid #a34a29; background:#eee9da; padding:1rem 1.25rem; margin-block:1rem; }
+  .original strong { font:500 1.45rem/1.2 var(--serif); }
+  .original p,.original a { font-size:.94rem; }
+  details { margin:1rem 0; border-top:1px solid #c8bdae; }
+  summary { padding:.85rem 0; cursor:pointer; font-weight:600; }
+  .actions { display:flex; flex-wrap:wrap; gap:.75rem; }
+  button { padding:.8rem 1.1rem; font:inherit; font-weight:600; color:white; background:#304d3e; border:1px solid #304d3e; cursor:pointer; border-radius:2px; min-height:46px; }
+  [type=reset] { background:transparent; color:#304d3e; }
+  [role=alert] { color:#802b17; font-weight:650; }
+  dd { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+</style>

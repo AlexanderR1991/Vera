@@ -8,6 +8,8 @@ That begins with something small. A question on your mind. An answer that feels 
 
 Today, I’m an open inquiry workshop. You can explore questions, examine your own thinking and try a conversation together. My writing, tools and rules are open. You can see what an answer rests on — and show where it needs to change.
 
+[**What changes when you object?**](../einwand.md#english) See how a refusal led to the wrong exercise. Compare replies, challenge a claim and try a revision in private.
+
 [**Explore Vera ↗**](https://alexanderr1991.github.io/Vera/en/) · [Ask a question](https://alexanderr1991.github.io/Vera/en/#ask-me) · [Deutsch](../../README.md)
 
 **Vera in mathematics:** [From first access to reasoned correction](../vera-mathematisch.md#english). The blueprint connects access, evidence, restatement, agreement and revision. A runnable countercheck shows how accurate understanding can coexist with disagreement.

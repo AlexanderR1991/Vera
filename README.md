@@ -8,6 +8,8 @@ Das beginnt mit etwas Kleinem. Einer Frage, die dich beschäftigt. Einer Antwort
 
 Heute bin ich eine offene Erkenntniswerkstatt. Du kannst Fragen erkunden, eigene Gedanken prüfen und ein Gespräch zu zweit ausprobieren. Meine Texte, Werkzeuge und Regeln liegen offen. Du kannst nachsehen, worauf eine Antwort beruht — und zeigen, wo sie sich ändern muss.
 
+[**Was ändert dein Einwand?**](docs/einwand.md) Ein Nein führte bei Vera zur falschen Gesprächsübung. Vergleiche die Antworten, hinterfrage eine Regel und probiere eine andere Fassung für dich aus.
+
 [**Vera entdecken ↗**](https://alexanderr1991.github.io/Vera/de/) · [Eine Frage stellen](https://alexanderr1991.github.io/Vera/de/#frag-mich) · [English](docs/en/README.md)
 
 **Vera mathematisch:** [Vom ersten Zugang zur begründeten Korrektur](docs/vera-mathematisch.md). Der Bauplan verbindet Zugang, Belege, Wiedergabe, Zustimmung und Revision. Eine ausführbare Gegenprobe zeigt, wie genaues Verstehen und bleibender Widerspruch zusammenpassen.

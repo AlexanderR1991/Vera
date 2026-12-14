@@ -1,0 +1,147 @@
+---
+import Layout from "../layouts/SiteLayout.astro";
+import RevisionDraft from "./RevisionDraft.astro";
+import ObjectionCases from "./ObjectionCases.astro";
+import CorrectionReach from "./CorrectionReach.astro";
+import { baseline, objectionTrace } from "../lib/objection-trace.mjs";
+import { pathFor } from "../lib/paths.mjs";
+import project from "../../public/project.json";
+import registry from "../../public/knowledge/claims.json";
+
+interface Props { lang: "de" | "en" }
+const { lang } = Astro.props;
+const t = (de: string, en: string) => lang === "en" ? en : de;
+const claim = registry.claims.find(item => item.id === "G-005")!;
+const labels:Record<string,string> = {
+  "choices:vermittlung":t("Einziger Vorschlag war die Vermittlung.", "Mediation was the only suggestion."),
+  "answer:vermittlung":t("Eine freiwillige Gesprächsübung.", "A voluntary conversation exercise."),
+  "answer:mitlesen":t("Hinweis zum Mitlesen, ohne Rückfrage.", "A privacy note, no follow-up question."),
+  unknown:t("Keine passende Antwort. Kein Vorschlag zur Vermittlung.", "No matching answer. No suggestion of mediation."),
+  pause:t("Vera lässt die Vermittlung ruhen, ohne nach Gründen zu fragen.", "Vera leaves mediation there without asking why.")
+};
+const rowLabels:Record<string,string> = {
+  refusal:t("Ein ausdrückliches Nein", "An explicit refusal"),
+  reader:t("Ein anderes Wort für dieselbe Sorge", "Different words for the same concern"),
+  transfer:t("Eine weitere Formulierung", "A different phrasing"),
+  unchanged:t("Der Streit allein", "The disagreement alone"),
+  known:t("Eine bereits erkannte Sorge", "A concern Vera already recognised")
+};
+const repo = project.repository;
+const intro = t("Manchmal macht erst dauerhafte Hilfe eine eigene Entscheidung möglich.", "Sometimes ongoing help is what makes a choice possible.");
+---
+<Layout lang={lang} slug="einwand" theme="light" description={intro}>
+  <article class="proof">
+    <header>
+      <div>
+        <p class="kicker">{t("Eine Korrektur aus Veras Grundtext", "A correction to Vera’s founding text")}</p>
+        <h1>{t("Was ändert dein ", "What changes when you ")}<em>{t("Einwand?", "object?")}</em></h1>
+        <p class="lead">{t("„Ich brauche jeden Tag jemanden, der mir die Briefe vorliest. Was ich antworte, entscheide ich selbst.“", "“I need someone to read my letters to me every day. I decide what to write back.”")}</p>
+        <p class="aside">{t("Ein erfundenes Beispiel für einen dokumentierten Einwand.", "An invented example of a documented objection.")}</p>
+      </div>
+      <svg class="plate" viewBox="0 0 360 282" fill="none" stroke="#58422e" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <defs>
+          <pattern id="page-hatch" width="4" height="4" patternTransform="rotate(32)" patternUnits="userSpaceOnUse"><path d="M1 0V4" stroke="#7f5634" stroke-width=".7"/></pattern>
+          <linearGradient id="page-gold"><stop stop-color="#f8edd3"/><stop offset="1" stop-color="#e6c690"/></linearGradient>
+        </defs>
+        <circle cx="181" cy="142" r="118" stroke="#b19268" stroke-dasharray="2 4"/>
+        <circle cx="181" cy="142" r="105" stroke="#b19268" stroke-width=".7"/>
+        {[...Array(36)].map((_,i) => <path d="M181 27v7" transform={"rotate("+i*10+" 181 142)"} stroke="#ad7c55" stroke-width=".7"/>)}
+        <path d="M181 11V264M29 142H333" stroke="#ba9869" stroke-dasharray="12 6 2 6" stroke-width=".7"/>
+        <path d="M34 107Q112 80 180 119Q249 80 326 107L337 225Q256 204 191 235L169 235Q105 204 23 225Z" fill="#875034"/>
+        {[false,true].map(flip => <g transform={flip?"translate(360 0) scale(-1 1)":""}>
+          <path d="M39 98Q119 76 180 118V230Q114 194 29 217Z" fill="#e1c49b"/>
+          <path d="M45 95Q118 73 180 118V225Q107 185 33 212Z" fill="url(#page-hatch)"/>
+          <path d="M48 91Q119 69 180 118V225Q110 179 36 208Z" fill="url(#page-gold)"/>
+          <path d="M53 82Q121 69 180 118V225Q113 175 41 200Z" fill="#fff9e9"/>
+          {[...Array(8)].map((_,i) => <path d={"M"+(67-i)+" "+(103+i*10)+"q51 -6 99 23"} stroke={i===5&&!flip?"#a44826":"#967650"} stroke-width={i===5&&!flip?3:.95}/>)}
+        </g>)}
+        <path d="M180 199Q198 214 195 248L204 241L214 245Q210 214 180 199" fill="#9c4527"/>
+        <path d="M192 187Q216 126 237 73Q273 36 307 18Q310 68 266 112L247 116L258 119Q242 143 209 158Z" fill="#bdc5a5"/>
+        <path d="M195 181Q229 97 305 20Q240 105 209 158Z" fill="#526854" stroke-width=".7"/>
+        {[...Array(11)].map((_,i)=><path d={"M"+(225+i*6)+" "+(117-i*8)+"l-1 -13"} stroke="#637359" stroke-width=".75"/>)}
+        <path d="M192 187Q206 150 248 91M187 192l9 -12" stroke-width="1.8"/>
+        <path d="M63 249H147M238 249H302M126 265H235" stroke-width=".6"/>
+      </svg>
+    </header>
+    <div class="revision">
+      <div><p class="kicker">{t("Der Leitsatz", "The principle")} · {claim.id}</p><p>{claim.statement[lang]}</p></div>
+      <div><p class="kicker">{t("Was hinzukam", "What changed")}</p><p>{intro}</p></div>
+    </div>
+    <p>{t("Der Leitsatz blieb. Im Grundtext steht jetzt ausdrücklich, dass Fürsorge auch dann wertvoll ist, wenn Selbstständigkeit unerreichbar bleibt. Ob eine bestimmte Hilfe gewünscht ist, bleibt Sache der Person.", "The principle stayed. The founding text now explicitly values care even when independence is out of reach. The person receiving the help still decides whether they want it.")}</p>
+    <p class="links"><a href={pathFor(lang,"methode","g-005")}>{t("Die Änderung nachlesen", "Read the revision")}</a><a href={repo+"/pull/31/files"}>{t("Original und Ergänzung", "Original and addition")} ↗</a></p>
+    <nav aria-label={t("Auf dieser Seite", "On this page")}>
+      <a href="#entwurf">{t("Eigenen Einwand festhalten", "Record an objection")}</a>
+      <a href="#antworten">{t("Antworten vergleichen", "Compare answers")}</a>
+      <a href="#streitfaelle">{t("Fünf Streitfälle", "Five disagreements")}</a>
+      <a href="#fundstellen">{t("Mathematik ausprobieren", "Try the maths")}</a>
+    </nav>
+    <section class="trace" id="antworten">
+      <p class="kicker">{t("Gegenprobe · Frag mich", "Test · Ask me")}</p>
+      <h2>{t("Was geschieht nach einem Nein?", "What happens after a refusal?")}</h2>
+      <p>{t("„Wir streiten über Politik.“ Genau dafür hat Vera eine Gesprächsübung. Aber was, wenn der nächste Satz die Einladung ausschließt?", "“We argue about politics.” Vera has a conversation exercise for that. What if the very next sentence rules it out?")}</p>
+      <p>{t("Öffne eine Variante. Links steht, was die frühere Suche anbot. Die zweite Antwort stammt aus der Suchfunktion dieser Fassung. Alle Eingaben sind erfunden.", "Open a variation to compare the earlier search with this version’s actual search function. All inputs are fictional.")}</p>
+      {objectionTrace(lang).map((row, i) => <details open={i===0}>
+        <summary>{rowLabels[row.id]}</summary>
+        <p class="query">{row.input}</p>
+        <div class="duo">
+          <div><strong>{t("Früher", "Before")}</strong><p>{labels[row.before]}</p></div>
+          <div><strong>{t("In dieser Fassung", "This version")}</strong><p>{labels[row.route] ?? row.route}</p></div>
+        </div>
+      </details>)}
+      <p>{t("Ein Link zur Übung startete noch kein Gespräch. Schon der Vorschlag konnte am Nein vorbeigehen. Die Suche erkennt einzelne Formulierungen. Andere kann sie übersehen oder zu vorsichtig behandeln.", "The link never started a conversation. Even suggesting it could miss the refusal. The search recognises specific phrases and can miss others or be too cautious.")}</p>
+      <div class="links"><a href={pathFor(lang,"index",t("frag-mich","ask-me"))}>{t("Selbst ausprobieren", "Try it yourself")}</a>
+        <a href={repo+"/blob/"+baseline+"/src/lib/first-answer.mjs"}>{t("Ausgangsstand", "Baseline")} · {baseline.slice(0,7)}</a></div>
+    </section>
+    <RevisionDraft lang={lang}/>
+    <ObjectionCases lang={lang}/>
+    <CorrectionReach lang={lang}/>
+    <section class="deeper">
+      <p class="kicker">{t("Offene Forschung", "Open research")}</p>
+      <h2>{t("Würdest du deinen Grund wiedererkennen?", "Would you recognise your reason?")}</h2>
+      <p>{t("Du kannst den Einwand in der neuen Fassung wiederfinden und der Entscheidung trotzdem widersprechen. Ob dir das gelingt, kann kein Programm für dich beurteilen. Du darfst auch gehen, ohne diese Frage zu beantworten.", "You might find your objection reflected in the revision and still disagree with the decision. No program can judge that for you. You can also leave without answering.")}</p>
+      <ul>
+        <li><a href={repo+"/blob/main/docs/einwand-studie.md"+t("","#english")}>{t("Studienentwurf und Gegenbeispiel mit erfundenen Daten", "Study design and counterexample with fictional data")}</a></li>
+        <li><a href={repo+"/blob/main/docs/gegenentwurf.md"+t("","#the-person-who-objects-and-leaves")}>{t("Warum Vera als Ganzes scheitern könnte", "How the entire project could fail")}</a></li>
+        <li><a href={repo+"/blob/main/docs/einwand.md"+t("","#english")}>{t("Quellen, Prüfungen und offene Grenzen", "Sources, checks and limitations")}</a></li>
+      </ul>
+    </section>
+  </article>
+</Layout>
+<style>
+  .proof { max-width:65rem; margin-inline:auto; padding:clamp(2rem,4vw,4rem) clamp(1.25rem,4vw,3rem) 4rem; color:#2b2920; font-size:clamp(1rem,1.3vw,1.1rem); line-height:1.55; overflow-wrap:anywhere; }
+  header,.revision,.duo { display:grid; grid-template-columns:1.5fr 1fr; align-items:center; gap:clamp(1rem,4vw,3.8rem); }
+  .plate { width:100%; align-self:center; }
+  .kicker { font:600 .79rem/1.5 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.09em; color:#914222; }
+  h1,h2,.lead,.revision p:not(.kicker),.query { font:400 clamp(2.1rem,4vw,3rem)/1.07 var(--serif); letter-spacing:-.03em; text-wrap:balance; margin:.8rem 0 1.15rem; }
+  h1 { font-size:clamp(2.95rem,6.1vw,5.25rem); letter-spacing:-.055em; line-height:1; }
+  em { color:#983f23; }
+  p { margin:.75rem 0; max-width:72ch; }
+  .lead,.query { font-size:clamp(1.35rem,2.4vw,1.85rem); line-height:1.24; letter-spacing:-.01em; }
+  .aside { font-size:.91rem; color:#5f5a4a; }
+  .revision,.duo { grid-template-columns:1fr 1fr; align-items:start; border-block:1px solid #c8bda2; padding:.7rem 0; margin:1.6rem 0 1rem; }
+  .revision p:not(.kicker) { font-size:clamp(1.4rem,2.5vw,1.85rem); line-height:1.25; }
+  .revision>div+div,.duo>div+div { color:#274b3e; }
+  .duo { border:0; margin:0; padding:0; }
+  .links,nav { display:flex; flex-wrap:wrap; gap:.3rem 1.25rem; align-items:center; }
+  nav { margin-top:1.5rem; }
+  a { color:#88381d; text-decoration:underline; text-underline-offset:.2em; font-weight:600; }
+  nav a,.links a { padding:.65rem 0; }
+  nav a:first-child { padding:.75rem 1.1rem; background:#344f3f; color:white; text-decoration:none; border-radius:2px; }
+  a:hover { text-decoration-thickness:2px; }
+  .proof>:global(section) { border-top:1px solid #c8bda2; padding-block:clamp(2.4rem,5vw,4rem); margin-block:0; scroll-margin-top:5rem; }
+  nav + .trace { margin-top:2.6rem; }
+  .trace>p,.deeper>p { max-width:66ch; }
+  .trace details { border-bottom:1px solid #c8bda2; }
+  .trace details:first-of-type { margin-top:1.5rem; border-top:1px solid #c8bda2; }
+  summary { padding:1rem 0; cursor:pointer; font-weight:650; }
+  details[open] { background:#eee9da; padding-inline:clamp(.8rem,3vw,1.6rem); }
+  details[open] summary { color:#7c321c; }
+  .query { margin-top:0; }
+  ul { padding-left:1.2rem; }
+  li { padding-block:.4rem; }
+  @media(max-width:680px) {
+    header,.revision,.duo { grid-template-columns:minmax(0,1fr); gap:.25rem; }
+    .plate { max-width:14rem; justify-self:center; }
+    nav { align-items:flex-start; flex-direction:column; }
+  }
+</style>
