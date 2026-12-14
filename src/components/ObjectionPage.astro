@@ -115,34 +115,34 @@ const intro = t("Manchmal macht erst dauerhafte Hilfe eine eigene Entscheidung m
   </article>
 </Layout>
 <style>
-  .proof { max-width:65rem; margin-inline:auto; padding:clamp(2rem,4vw,4rem) clamp(1.25rem,4vw,3rem) 4rem; color:#2b2920; font-size:clamp(1rem,1.3vw,1.1rem); line-height:1.55; overflow-wrap:anywhere; }
+  .proof { --serif:var(--sans); max-width:65rem; margin-inline:auto; padding:clamp(2rem,4vw,4rem) clamp(1.25rem,4vw,3rem) 4rem; color:var(--vera-paper); font-size:clamp(1rem,1.3vw,1.1rem); line-height:1.55; overflow-wrap:anywhere; }
   header,.revision,.duo { display:grid; grid-template-columns:1.5fr 1fr; align-items:center; gap:clamp(1rem,4vw,3.8rem); }
   .plate { width:100%; align-self:center; }
-  .kicker { font:600 .79rem/1.5 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.09em; color:#914222; }
-  h1,h2,.lead,.revision p:not(.kicker),.query { font:400 clamp(2.1rem,4vw,3rem)/1.07 var(--serif); letter-spacing:-.03em; text-wrap:balance; margin:.8rem 0 1.15rem; }
+  .kicker { font:600 .79rem/1.5 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.09em; color:var(--tool-accent); }
+  h1,h2,.lead,.revision p:not(.kicker),.query { font:400 clamp(2.1rem,4vw,3rem)/1.07 var(--sans); letter-spacing:-.03em; text-wrap:balance; margin:.8rem 0 1.15rem; }
   h1 { font-size:clamp(2.95rem,6.1vw,5.25rem); letter-spacing:-.055em; line-height:1; }
-  em { color:#983f23; }
+  h1 em { font-style:normal; font-weight:650; color:inherit; }
   p { margin:.75rem 0; max-width:72ch; }
   .lead,.query { font-size:clamp(1.35rem,2.4vw,1.85rem); line-height:1.24; letter-spacing:-.01em; }
-  .aside { font-size:.91rem; color:#5f5a4a; }
-  .revision,.duo { grid-template-columns:1fr 1fr; align-items:start; border-block:1px solid #c8bda2; padding:.7rem 0; margin:1.6rem 0 1rem; }
+  .aside { font-size:.91rem; color:var(--vera-dim); }
+  .revision,.duo { grid-template-columns:1fr 1fr; align-items:start; border-block:1px solid var(--vera-line); padding:.7rem 0; margin:1.6rem 0 1rem; }
   .revision p:not(.kicker) { font-size:clamp(1.4rem,2.5vw,1.85rem); line-height:1.25; }
-  .revision>div+div,.duo>div+div { color:#274b3e; }
+  .revision>div+div,.duo>div+div { color:#274744; }
   .duo { border:0; margin:0; padding:0; }
   .links,nav { display:flex; flex-wrap:wrap; gap:.3rem 1.25rem; align-items:center; }
   nav { margin-top:1.5rem; }
-  a { color:#88381d; text-decoration:underline; text-underline-offset:.2em; font-weight:600; }
+  a { color:var(--tool-accent); text-decoration:underline; text-underline-offset:.2em; font-weight:600; }
   nav a,.links a { padding:.65rem 0; }
-  nav a:first-child { padding:.75rem 1.1rem; background:#344f3f; color:white; text-decoration:none; border-radius:2px; }
+  nav a:first-child { padding:.75rem 1.1rem; background:var(--vera-signal); color:white; text-decoration:none; border-radius:.4rem; }
   a:hover { text-decoration-thickness:2px; }
-  .proof>:global(section) { border-top:1px solid #c8bda2; padding-block:clamp(2.4rem,5vw,4rem); margin-block:0; scroll-margin-top:5rem; }
+  .proof>:global(section) { border-top:1px solid var(--vera-line); padding-block:clamp(2.4rem,5vw,4rem); margin-block:0; scroll-margin-top:5rem; }
   nav + .trace { margin-top:2.6rem; }
   .trace>p,.deeper>p { max-width:66ch; }
-  .trace details { border-bottom:1px solid #c8bda2; }
-  .trace details:first-of-type { margin-top:1.5rem; border-top:1px solid #c8bda2; }
+  .trace details { border-bottom:1px solid var(--vera-line); }
+  .trace details:first-of-type { margin-top:1.5rem; border-top:1px solid var(--vera-line); }
   summary { padding:1rem 0; cursor:pointer; font-weight:650; }
-  details[open] { background:#eee9da; padding-inline:clamp(.8rem,3vw,1.6rem); }
-  details[open] summary { color:#7c321c; }
+  details[open] { background:var(--ink3); padding-inline:clamp(.8rem,3vw,1.6rem); }
+  details[open] summary { color:var(--tool-accent); }
   .query { margin-top:0; }
   ul { padding-left:1.2rem; }
   li { padding-block:.4rem; }

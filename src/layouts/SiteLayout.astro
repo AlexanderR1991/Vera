@@ -13,7 +13,7 @@ const {lang="de",slug="index",root=false}=Astro.props;
 const t=ui[lang];
 const de=lang==="de";
 const home=slug==="index";
-const paper=home||Astro.props.theme==="light";
+const paper=Astro.props.theme==="light";
 const discussionPlace=getForumPlaceForSource(slug);
 const primaryLabel=de?"Hauptnavigation":"Main navigation";
 const primaryLinks = [
@@ -41,7 +41,7 @@ const jsRevision=assetRevision("site.js");
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<meta name="theme-color" content={paper?"#f7f3e9":"#0b0d0e"} />
+<meta name="theme-color" content="#08090a" />
 <meta name="color-scheme" content={paper?"light":"dark"} />
 <meta name="description" content={description} />
 <meta property="og:type" content="website" />

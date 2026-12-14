@@ -86,40 +86,40 @@ const labels = [
   if (editor) mountOriginEditor(editor);
 </script>
 <style>
-  #eigen { min-width:0; color:#2b2920; line-height:1.55; overflow-wrap:anywhere; }
-  h2 { font:400 clamp(2.1rem,4vw,3rem)/1.07 var(--serif,serif); letter-spacing:-.03em; margin:0 0 1.15rem; }
+  #eigen { min-width:0; color:var(--vera-paper); line-height:1.55; overflow-wrap:anywhere; }
+  h2 { font:400 clamp(2.1rem,4vw,3rem)/1.07 var(--sans); letter-spacing:-.03em; margin:0 0 1.15rem; }
   p { max-width:72ch; margin:.7rem 0; }
   .origins,.actions,.loss { display:flex; flex-wrap:wrap; gap:.55rem 1.25rem; align-items:center; }
   .origins { padding:0; margin:1.1rem 0; list-style:none; font-size:.96rem; }
-  .origins b { font:600 1.1rem var(--serif,serif); color:#8c3b1f; margin-right:.2rem; }
+  .origins b { font:600 1.1rem var(--sans); color:var(--tool-accent); margin-right:.2rem; }
   .workspace { display:grid; grid-template-columns:1.16fr 1fr; gap:1.2rem; margin-block:1.2rem; }
   .workspace > * { min-width:0; }
   table { width:100%; table-layout:fixed; border-collapse:collapse; text-align:center; }
   caption { text-align:left; font-weight:650; padding-bottom:.5rem; }
-  th,td { border-bottom:1px solid #c8bda2; text-align:center; padding:0; }
+  th,td { border-bottom:1px solid var(--vera-line); text-align:center; padding:0; }
   th:first-child { width:48%; text-align:left; padding:.38rem .3rem .38rem 0; }
-  thead th { color:#7b361f; font:600 .94rem var(--serif,serif); }
+  thead th { color:var(--tool-accent); font:600 .94rem var(--sans); }
   tbody th label { white-space:nowrap; display:flex; gap:.3rem; align-items:center; font-size:.89rem; }
   tbody th select { min-width:0; width:100%; font-size:.94rem; }
   tr[data-state="unused"] td { opacity:.6; }
-  tr[data-state="lost"] { background:#f4e3d6; }
+  tr[data-state="lost"] { background:#fae8e3; }
   td label { display:grid; place-items:center; min-height:2.7rem; cursor:pointer; }
-  input { width:1.14rem; height:1.14rem; cursor:pointer; margin:0; accent-color:#2b5444; }
-  select,button { max-width:100%; cursor:pointer; color:inherit; border:1px solid #796c56; background:#fffaf0; font:inherit; border-radius:3px; padding:.45rem; }
-  :is(input,select,button,summary):focus-visible { outline:2px solid #1d5651; outline-offset:3px; }
+  input { width:1.14rem; height:1.14rem; cursor:pointer; margin:0; accent-color:#274744; }
+  select,button { max-width:100%; cursor:pointer; color:inherit; border:1px solid var(--muted); background:var(--vera-panel); font:inherit; border-radius:3px; padding:.45rem; }
+  :is(input,select,button,summary):focus-visible { outline:2px solid #274744; outline-offset:3px; }
   .loss { margin:.9rem 0 0; font-size:.99rem; font-weight:600; }
   .loss select { font-weight:400; }
-  .result { background:#ebeede; border-left:3px solid #395342; padding:1.1rem clamp(.8rem,2.4vw,1.45rem); }
-  .result strong { color:#274b3e; display:block; font:500 clamp(1.4rem,3vw,1.85rem)/1.18 var(--serif,serif); }
-  .critical { border-top:1px solid #b1b19d; padding-top:.85rem; }
+  .result { background:#e3ece8; border-left:3px solid #274744; padding:1.1rem clamp(.8rem,2.4vw,1.45rem); }
+  .result strong { color:#274744; display:block; font:500 clamp(1.4rem,3vw,1.85rem)/1.18 var(--sans); }
+  .critical { border-top:1px solid var(--vera-line); padding-top:.85rem; }
   .result p,.result dl { font-size:.97rem; }
   dl { margin:.6rem 0 0; }
   dt { font-weight:650; margin-top:.4rem; }
   dd { margin:0; }
-  .small,details { font-size:.93rem; color:#504938; }
+  .small,details { font-size:.93rem; color:var(--vera-dim); }
   button { padding:.65rem .95rem; font-size:.96rem; font-weight:600; }
-  button:first-child { background:#344f3f; color:#fff; border-color:#344f3f; }
-  summary { cursor:pointer; color:#78351b; font-weight:650; padding:.85rem 0; }
+  button:first-child { background:var(--vera-signal); color:#fff; border-color:var(--vera-signal); }
+  summary { cursor:pointer; color:var(--tool-accent); font-weight:650; padding:.85rem 0; }
   code { display:block; white-space:pre-wrap; overflow-wrap:anywhere; font-size:.88rem; }
   @media(max-width:50rem) { .workspace { grid-template-columns:minmax(0,1fr); } }
   @media(max-width:26rem) {

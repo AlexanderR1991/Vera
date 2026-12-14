@@ -4,7 +4,7 @@ import {base,pathFor} from "../lib/paths.mjs";
 import {getForumPlaceForSource} from "../lib/forum-places.mjs";
 import {selectBoardTrends} from "../lib/forum-trends.mjs";
 import {ui} from "../lib/ui.mjs";
-import WorkshopPlate from "./WorkshopPlate.astro";
+import "../styles/pinboard.css";
 import {workshopLinks} from "../lib/workshop-links.mjs";
 import BoardArtwork from "./BoardArtwork.astro";
 import PublicReasonMark from "./PublicReasonMark.astro";
@@ -13,7 +13,7 @@ import artWorks from "../../public/knowledge/art-works.v1.json" with { type: "js
 const {lang="de"}=Astro.props;
 const de=lang==="de";
 const pinImages=base+"images/pinnwand/";
-const pinSizes = "(min-width: 1100px) 31vw, (min-width: 700px) 46vw, 92vw";
+const pinSizes = "(min-width: 1280px) 18vw, (min-width: 990px) 23vw, (min-width: 680px) 31vw, (min-width: 360px) 46vw, 92vw";
 const topics = {
   all: {de:"Alle Fragen", en:"All questions"},
   everyday: {de:"Alltag & Gesundheit", en:"Everyday life & health"},
@@ -193,10 +193,16 @@ const sketches: Partial<Record<CardId, string>> = {
         <span class="board-counter" data-board-counter role="status"></span>
       </div>
     </div>
-    <div class="board-topics" data-board-topics role="group" aria-label={de?"Nach Themen filtern":"Filter by topic"} hidden>
-      {Object.entries(topics).map(([id, label]) =>
-        <button type="button" data-board-topic-filter={id} aria-controls="board-cards" aria-pressed={id==="all"}>{word(label)}</button>
-      )}
+    <div class="board-controls">
+      <div class="board-topics" data-board-topics role="group" aria-label={de?"Nach Themen filtern":"Filter by topic"} hidden>
+        {Object.entries(topics).map(([id, label]) =>
+          <button type="button" data-board-topic-filter={id} aria-controls="board-cards" aria-pressed={id==="all"}>{word(label)}</button>
+        )}
+      </div>
+      <label class="board-details">
+        <input type="checkbox" aria-controls="board-cards" />
+        {de?"Kurztexte zeigen":"Show summaries"}
+      </label>
     </div>
     <div class="board-grid" id="board-cards" data-board-grid data-board-overview>
       {orderedCards.map(card=><a class:list={["board-tile", "board-tile--"+card.id]}
@@ -207,8 +213,10 @@ const sketches: Partial<Record<CardId, string>> = {
         data-board-trend-expires={trendByCard.get(card.id)?.expiresAt}
         data-board-feature={card.id==="conversation"?true:undefined}
         data-board-keywords={[word(topics[card.topic]),word(card.category),word(card.title),word(card.description),"action" in card?word(card.action):"",card.keywords].join(" ")}>
-        <div class="board-tile__media">
-          {"plate" in card&&<WorkshopPlate kind={card.plate} board/>}
+        <div class:list={["board-tile__media", {"board-tile__media--proof":"proofMark" in card}]}>
+          {"plate" in card&&
+            <img class="board-tile__art board-tile__art--object" data-board-art={card.plate}
+              src={base+"images/objekte/"+card.plate+".webp"} width="720" height="480" alt="" loading="lazy" decoding="async" />}
           {"proofMark" in card&&<PublicReasonMark id={card.proofMark} number={card.number}/>}
           {"art" in card&&<BoardArtwork id={card.art}/>}
           {"drafting" in card&&
@@ -280,7 +288,10 @@ const sketches: Partial<Record<CardId, string>> = {
         <div class="board-tile__caption">
           <div class="board-tile__top">
             <span>{word(card.category)}</span>
-            <span class="board-tile__arrow" aria-hidden="true">{card.route==="index"?"↓":"↗"}</span>
+            <svg class="board-tile__arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"
+              fill="none" stroke="currentColor" stroke-width="1.3">
+              <path d={card.route==="index"?"M8 1.5v13m-5-5 5 5 5-5":"M3 13 13 3M4 3h9v9"}/>
+            </svg>
           </div>
           {trendByCard.has(card.id)&&<span class="board-tile__trend" data-board-trend id={"board-trend-"+card.id} hidden>
             <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false">
@@ -307,3 +318,21 @@ const sketches: Partial<Record<CardId, string>> = {
     </div>
   </div>
 </section>
+
+<script>
+  // An ordinary row grid remains usable without JS. Measure only natural tile
+  // heights: the row span must never stretch the observed element itself.
+  const grid = document.querySelector<HTMLElement>("[data-board-grid]");
+  if (grid && "ResizeObserver" in window) {
+    const unit = 4;
+    const measure = new ResizeObserver(changes => {
+      for (const {target, contentRect} of changes) {
+        if (contentRect.height > 0 && target instanceof HTMLElement) {
+          target.style.gridRowEnd = "span " + Math.ceil(contentRect.height / unit);
+        }
+      }
+      grid.style.gridAutoRows = unit + "px";
+    });
+    grid.querySelectorAll("[data-board-card]").forEach(card => measure.observe(card));
+  }
+</script>

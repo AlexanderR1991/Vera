@@ -314,6 +314,14 @@ for(const lang of ["de","en"]){
   const item=hero.match(new RegExp('<a[^>]*data-workshop-link="'+id+'"[^>]*>'))?.[0]??"";
   if(!linksTo(item,`/Vera/${lang}/${path}`)) errors.push("Missing workshop entry "+id+" in "+lang);
  }
+ // Illustrations must also be present in the static build, including the
+ // smaller aperture served on mobile and the no-script workshop links.
+ for(const id of ["iris-720","iris-1280",...Object.keys(workshopRoutes)]){
+  const file="images/objekte/"+id+".webp";
+  if(!hero.includes("/Vera/"+file)||(!id.startsWith("iris-")&&!pinboard.includes("/Vera/"+file)))
+   errors.push("Missing illustration reference "+file+" in "+lang);
+  try{await access(join(out,file));}catch{errors.push("Missing illustration file "+file);}
+ }
  const boardRoutes={
   ...workshopRoutes,
   nutrition:"ernaehrung-und-verantwortung/", politics:"politik-die-dem-menschen-dient/",
