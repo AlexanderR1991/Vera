@@ -120,6 +120,35 @@
         "lesson": "ODK distinguishes a draft from receipt. At Vera the draft stays in the form when the browser reports being offline. Its author can take a text copy and decide later whether to submit it.",
         "limits": "The exercise starts with an already loaded form. The browser’s online signal cannot confirm receipt at GitHub. Anyone closing the form needs to save their own copy."
       }
+    },
+    {
+      "id": "VM-007",
+      "status": "reproduced",
+      "sources": [
+        {
+          "path": "src/lib/first-answer.mjs",
+          "revision": "d5fec4dda8c0a687fab2b036d3ab49ab3eedad92"
+        },
+        {
+          "path": "src/lib/objection-trace.mjs"
+        },
+        {
+          "path": "tests/objection.test.mjs"
+        },
+        {
+          "path": "docs/einwand.md"
+        }
+      ],
+      "de": {
+        "observation": "In einer erfundenen Streitfrage führte die Ergänzung einer ausdrücklichen Ablehnung zur Vermittlung als einziger Auswahl. Auch ein Wechsel von „er“ zu „mein Vater“ beim Mitlesen hatte diese Folge.",
+        "lesson": "Spiele den Einwand am alten und neuen Stand nach. Prüfe zugleich einen Fall, der sich ändern soll, und einen, der erhalten bleiben muss. Ein Nein braucht keine Rechtfertigung.",
+        "limits": "Die Prüfung betrifft die Ziele der lokalen Suche in bekannten Sätzen. Sie misst weder Druck noch Verstehen noch eine allgemeine Fähigkeit zum Erkennen von Grenzen."
+      },
+      "en": {
+        "observation": "Adding an explicit refusal to a fictional disagreement left mediation as the only option. Changing the person reading along from “he” to “my father” also caused this error.",
+        "lesson": "Replay the objection against the earlier and revised versions. Check a case that must change alongside a case that must survive. Refusal needs no explanation.",
+        "limits": "Known examples test local search destinations. They cannot establish pressure, understanding or a general ability to recognise boundaries."
+      }
     }
   ]
 }
