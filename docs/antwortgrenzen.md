@@ -87,3 +87,5 @@ JS
   )
 done
 ```
+
+**Nachtrag zu R4 / Update on R4.** Die Tabelle bezeichnet die erste offene Nachprüfung. Später kam eine eigene Rechnung für drei hinzu. Der Messwert bleibt unverändert. [Warum das Ziel im alten Test weiter fehlt](../evals/transfer/README.md#r4-nach-der-messung--r4-after-measurement). The first open retest predates the new three-person calculator. It still misses the original target.

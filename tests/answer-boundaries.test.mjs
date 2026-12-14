@@ -129,6 +129,10 @@ test("recovered salary context, limits of the two-person example and withdrawal"
       for (const phrase of direct) assert.deepEqual(firstAnswer(input + " " + phrase, lang), { kind: "pause" });
       for (const phrase of ambiguous) assert.deepEqual(firstAnswer(input + " " + phrase, lang), { kind: "unknown" });
     }
-    assert.deepEqual(firstAnswer(third, lang), { kind: "unknown" });
+    const solo = firstAnswer(third, lang);
+    assert.equal(solo.kind, "answer");
+    assert.ok(solo.href.endsWith("#miete-zu-dritt"));
+    for (const phrase of direct) assert.equal(firstAnswer(third + " " + phrase, lang).kind, "pause");
+    for (const phrase of ambiguous) assert.equal(firstAnswer(third + " " + phrase, lang).kind, "unknown");
   }
 });

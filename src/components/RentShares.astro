@@ -1,0 +1,124 @@
+---
+import { rentView } from "../lib/rent-shares.mjs";
+const { lang = "de" } = Astro.props;
+const t = (de: string, en: string) => lang === "de" ? de : en;
+const amounts = ["1200", "1000", "2000", "3000"];
+const names = ["A", "B", "C"];
+const example = rentView(amounts, lang)!;
+const modes = [t("Gleicher Betrag", "Equal amounts"), t("Nach Einkommen", "By income")];
+---
+<section id="miete-zu-dritt" class="section common-section rent" aria-labelledby="rent-title" data-lang={lang}>
+  <div class="narrow">
+    <p class="section-kicker">{t("Rechenbeispiel für drei Personen", "A worked example for three people")}</p>
+    <h2 id="rent-title">{t("Wie teilen wir zu dritt die Miete?", "How can three people split the rent?")}</h2>
+    <p>{t("Bei 1.200 € Miete zahlen alle drei je 400 €. Für A sind das 40 % des Einkommens, für B nur 20 %. Was ändert sich, wenn alle denselben Prozentsatz zahlen?", "With €1,200 in rent, everyone pays €400. That takes 40% of A’s income and 20% of B’s. What changes if everyone pays the same percentage?")}</p>
+    <p id="rent-note">{t("Du kannst das allein ausprobieren. Verwende erfundene Monatsbeträge in Euro. Die Seite verschickt und speichert deine Eingaben nicht.", "You can try this on your own. Use fictional monthly amounts in euros. This page neither sends nor saves your entries.")}</p>
+    <fieldset disabled aria-describedby="rent-note rent-format">
+      <legend>{t("Beträge ändern", "Change amounts")}</legend>
+      <div class="rent-fields">
+        {amounts.map((amount, i) => <label>
+          {i === 0 ? t("Miete", "Rent") : t("Einkommen ", "Income ") + names[i - 1]}
+          <input type="text" inputmode="decimal" value={amount} autocomplete="off" spellcheck="false"
+            data-rent-total={i === 0 ? "" : undefined} data-rent-income={i !== 0 ? "" : undefined}
+            aria-describedby="rent-format" aria-errormessage="rent-error" />
+        </label>)}
+      </div>
+      <div class="rent-tools">
+        <p id="rent-format">{t("0 bis 99999,99 €. Komma oder Punkt für Cent, keine Tausendertrennzeichen.", "€0 to €99999.99. Use a point or comma for cents and no thousands separator.")}</p>
+        <button type="button" data-rent-reset>{t("Beispiel zurücksetzen", "Reset example")}</button>
+      </div>
+    </fieldset>
+    <noscript><p>{t("Mit JavaScript kannst du die Beispielbeträge ändern.", "Enable JavaScript to change the example amounts.")}</p></noscript>
+    <p id="rent-error" data-rent-error hidden role="alert">{t("Prüfe die markierten Beträge. Alle vier Felder brauchen eine Zahl im angegebenen Format.", "Check the marked amounts. All four fields need a number in the format shown.")}</p>
+    <div data-rent-result aria-live="polite" aria-atomic="true">
+      <p class="rent-key">{t("Die Balken zeigen Anteile an der Gesamtmiete. Die Prozentzahl zeigt, wie viel vom eigenen Einkommen dafür nötig ist.", "The bars show each share of the total rent. The percentage tells you how much of that person’s income it takes.")}</p>
+      {modes.map((mode, i) =>
+        <div class="rent-mode">
+          <h3>{mode}</h3>
+          <p data-rent-none hidden>{t("Ohne Einkommen lässt sich kein Verhältnis bilden.", "With no income there is no ratio to use.")}</p>
+          <div data-rent-parts>
+            {example.rows.map((row, j) => {
+              const part = i === 0 ? row.equal : row.share;
+              return <div class="rent-row">
+                <strong>{names[j]}</strong>
+                <span class="rent-track" aria-hidden="true"><span style={"width:" + part.width + "%"}></span></span>
+                <span data-rent-equal={i === 0 ? "" : undefined} data-rent-share={i === 1 ? "" : undefined}>{part.text}</span>
+              </div>;
+            })}
+            <p class="rent-sum">{t("Summe", "Total")} <strong data-rent-sum>{example.total}</strong></p>
+          </div>
+        </div>)}
+      <p data-rent-zero hidden>{t("Bei 0 € Einkommen ist der Prozentsatz nicht definiert. Dafür steht der Strich.", "A dash marks an undefined percentage when income is zero.")}</p>
+    </div>
+    <details>
+      <summary>{t("Wie geht die Rechnung auf den Cent auf?", "How does the total balance to the cent?")}</summary>
+      <p>{t("Im Ausgangsbeispiel verdienen A, B und C zusammen 6.000 €. Die Miete von 1.200 € entspricht 20 % davon. A zahlt 20 % von 1.000 €, also 200 €. B zahlt 400 €, C zahlt 600 €.", "A, B and C initially earn €6,000 together. Rent of €1,200 is 20% of that. A pays 20% of €1,000, or €200. B pays €400 and C pays €600.")}</p>
+      <p>{t("Beide Rechnungen runden zuerst auf ganze Cent ab. Übrige Cent gehen einzeln an die größten Nachkommareste. Bei Gleichstand gilt die Reihenfolge A, B, C. Bei 10 € zu gleichen Teilen ergibt das 3,34 € + 3,33 € + 3,33 €. Die angezeigten Prozente sind gerundet.", "Both methods first round down to whole cents. Leftover cents go one each to the largest fractional remainders. Ties follow A, B, C order. Splitting €10 equally gives €3.34 + €3.33 + €3.33. Displayed percentages are rounded.")}</p>
+    </details>
+    <p>{t("Ein größeres Zimmer, Pflegearbeit oder andere feste Ausgaben könnten eine andere Verteilung begründen. Welche Aufteilung fair und tragbar ist, bleibt offen.", "A larger room, caregiving or other fixed costs could justify another split. What is fair and affordable remains open.")}</p>
+  </div>
+</section>
+<script>
+  import { euroCents, rentView } from "../lib/rent-shares.mjs";
+  for (const box of document.querySelectorAll<HTMLElement>("#miete-zu-dritt")) {
+    const inputs = Array.from(box.querySelectorAll("input"));
+    const result = box.querySelector<HTMLElement>("[data-rent-result]")!;
+    function update() {
+      const view = rentView(inputs.map(input => input.value), box.dataset.lang);
+      for (const input of inputs) input.setAttribute("aria-invalid", String(euroCents(input.value) === null));
+      box.querySelector<HTMLElement>("[data-rent-error]")!.hidden = !!view;
+      result.hidden = !view;
+      if (!view) return;
+      result.querySelector<HTMLElement>("[data-rent-zero]")!.hidden = !view.zero;
+      result.querySelectorAll<HTMLElement>(".rent-mode").forEach((panel, index) => {
+        const unavailable = index === 1 && view.noIncome;
+        panel.querySelector<HTMLElement>("[data-rent-none]")!.hidden = !unavailable;
+        panel.querySelector<HTMLElement>("[data-rent-parts]")!.hidden = unavailable;
+        panel.querySelector<HTMLElement>("[data-rent-sum]")!.textContent = unavailable ? "" : view.total;
+        panel.querySelectorAll<HTMLElement>(".rent-row").forEach((row, i) => {
+          const part = index ? view.rows[i].share : view.rows[i].equal;
+          row.querySelector<HTMLElement>(".rent-track span")!.style.width = part.width + "%";
+          row.querySelector<HTMLElement>("[data-rent-equal], [data-rent-share]")!.textContent = part.text;
+        });
+      });
+    }
+    for (const input of inputs) input.addEventListener("input", update);
+    box.querySelector("[data-rent-reset]")!.addEventListener("click", () => {
+      for (const input of inputs) input.value = input.defaultValue;
+      update();
+    });
+    box.querySelector("fieldset")!.disabled = false;
+    update();
+  }
+</script>
+<style>
+  .rent { color: var(--vera-paper); background: var(--vera-ink); scroll-margin-top: 6rem; }
+  .rent h2 { font: 400 clamp(2rem,4.4vw,3.625rem)/1.18 var(--serif); letter-spacing: -.025em; text-wrap: balance; margin: 0 0 1.5rem; }
+  .rent h3 { font: 400 clamp(1.5rem,2.5vw,2rem)/1.3 var(--serif); }
+  .rent [hidden] { display: none !important; }
+  fieldset { min-width: 0; border: 0; margin: 1.6rem 0 0; padding: 0; }
+  legend, label, button, .rent-sum { color: inherit; font: 600 .95rem/1.5 system-ui,sans-serif; }
+  legend { margin-bottom: .6rem; }
+  .rent-fields { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .85rem; }
+  input, button { display: block; min-height: 44px; border-radius: 2px; border: 1px solid var(--vera-dim); padding: .5rem; color: var(--vera-paper); background: var(--vera-panel); }
+  input { width: 100%; min-width: 0; font: inherit; font-size: 1rem; margin-top: .25rem; }
+  [aria-invalid=true] { border: 2px dashed currentColor; }
+  .rent-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1rem; }
+  .rent-tools p { flex: 1 1 17rem; margin: 0; font-size: .95rem; }
+  button, summary { cursor: pointer; }
+  .rent :is(button,input,summary):focus-visible { outline: 3px solid var(--vera-signal); outline-offset: 3px; }
+  .rent-mode { padding-block: 1.1rem; border-top: 1px solid var(--vera-line); }
+  .rent-mode h3 { margin: 0 0 .7rem; }
+  .rent-row { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) 15rem; gap: .5rem; align-items: center; padding: .22rem 0; font-variant-numeric: tabular-nums; }
+  .rent-row > span:last-child { text-align: right; overflow-wrap: anywhere; }
+  .rent-track { height: .6rem; background: var(--vera-line); }
+  .rent-track span { display: block; height: 100%; background: var(--vera-signal); }
+  .rent-sum { font-variant-numeric: tabular-nums; display: flex; justify-content: space-between; margin-block: .4rem 0; }
+  summary { padding-block: .8rem; font-weight: 600; }
+  @media(max-width: 42rem) {
+    .rent-fields { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .rent-row { grid-template-columns: 1.5rem minmax(0,1fr); gap: .25rem; }
+    .rent-track { grid-area: 2/1/3/3; }
+  }
+  @media(max-width: 23rem) { .rent-fields { grid-template-columns: 1fr; } }
+</style>

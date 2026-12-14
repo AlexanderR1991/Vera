@@ -118,6 +118,25 @@ const conversations = [
     }
   },
   {
+    path: "schnittmengen/#miete-zu-dritt",
+    de: {
+      question: "Wie teilen wir zu dritt die Miete?",
+      aliases: ["Wie teilen wir unsere Miete zu dritt?", "Wie teilen wir die Miete zu dritt?", "Wie wäre es, wenn wir zu dritt die Miete teilen?", "Miete zu dritt teilen", "Wie teilen wir die Miete auf drei Personen auf?"],
+      wording: /^wie (?:teilen|verteilen) wir (?:die |unsere )?miete (?:zu dritt|auf drei personen)(?: fair| gerecht| auf)?$/u,
+      answer: "Bei 1.200 € Miete wären es je 400 €. Bei Einkommen von 1.000, 2.000 und 3.000 € könntet ihr stattdessen jeweils 20 % ansetzen. Dann wären es 200, 400 und 600 €.",
+      followUp: "Du kannst die beiden Rechnungen allein mit erfundenen Zahlen vergleichen. Welche Aufteilung ihr fair findet, bleibt eure Entscheidung.",
+      action: "Drei Anteile selbst berechnen"
+    },
+    en: {
+      question: "How can three people split the rent?",
+      aliases: ["How do we split the rent between three people?", "How can the three of us share the rent?", "How can we split our rent three ways?", "Split rent three ways"],
+      wording: /^how (?:can|should|do) (?:we|the three of us) (?:divide|split|share) (?:the |our )?rent(?: three ways| (?:among|between) three people)$/u,
+      answer: "Rent of €1,200 could mean €400 each. With incomes of €1,000, €2,000 and €3,000, each person could instead pay 20% of their income. That gives €200, €400 and €600.",
+      followUp: "You can try both calculations on your own with made-up amounts. What feels fair is still for the three of you to decide.",
+      action: "Calculate three shares"
+    }
+  },
+  {
     path: "schnittmengen/#sprachprobe",
     exercise: true,
     de: {
