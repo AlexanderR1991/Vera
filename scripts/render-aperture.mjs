@@ -1,6 +1,6 @@
 // Optical study of Vera's open circle. Optional offline artwork tool.
 // Run "node scripts/render-aperture.mjs" using sharp from Astro's image stack.
-// The site uses the finished WebP. No shader or canvas runs on a reader's device.
+// Static fallback for reduced motion, unavailable canvas and script-free readers.
 import sharp from "sharp";
 import { mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";

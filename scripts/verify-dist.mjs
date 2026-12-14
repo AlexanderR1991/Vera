@@ -314,6 +314,12 @@ for(const lang of ["de","en"]){
   const item=hero.match(new RegExp('<a[^>]*data-workshop-link="'+id+'"[^>]*>'))?.[0]??"";
   if(!linksTo(item,`/Vera/${lang}/${path}`)) errors.push("Missing workshop entry "+id+" in "+lang);
  }
+ // Expose the artwork without script, and keep the wave control hidden
+ // until the interactive canvas is ready.
+ const impulse = hero.match(/<button\b[^>]*class="impulse"[^>]*>/)?.[0] ?? "";
+ if(!/<canvas\b[^>]*aria-hidden="true"/.test(hero) || !/\shidden\b/.test(impulse) ||
+    !/aria-label="[^"]+"/.test(impulse) || !hero.includes('class="iris-note"'))
+  errors.push("Missing accessible wave control or illustration note in "+lang);
  // Illustrations must also be present in the static build, including the
  // smaller aperture served on mobile and the no-script workshop links.
  for(const id of ["iris-720","iris-1280",...Object.keys(workshopRoutes)]){
