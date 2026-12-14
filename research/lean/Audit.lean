@@ -57,3 +57,15 @@ assumptions supplied as theorem parameters; no world model is asserted here.
 #print axioms VeraMath.ObjectionStudy.ceiling
 #print axioms VeraMath.ObjectionStudy.pilot_ceiling
 #print axioms VeraMath.ObjectionStudy.pooled_gain_hides_loss
+#print axioms VeraMath.OriginLoss.survives_iff
+#print axioms VeraMath.OriginLoss.critical_iff
+#print axioms VeraMath.OriginLoss.critical_iff_frequency
+#print axioms VeraMath.OriginLoss.robust_iff_no_common
+#print axioms VeraMath.OriginLoss.robust_iff_survives
+#print axioms VeraMath.OriginLoss.duplicate_iff
+#print axioms VeraMath.OriginLoss.duplicate_robust
+#print axioms VeraMath.OriginLoss.robust_mono
+#print axioms VeraMath.OriginLoss.disjoint_pair_suffices
+#print axioms VeraMath.OriginLoss.triangle_example
+#print axioms VeraMath.OriginLoss.same_pair_counts
+#print axioms VeraMath.OriginLoss.no_profile_decoder

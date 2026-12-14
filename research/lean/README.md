@@ -1,5 +1,11 @@
 # Vera in Lean · Motor und mathematische Forschung
 
+[Was bleibt, wenn eine Quelle ausfällt? · What survives losing one origin?](ORIGIN_LOSS.md)
+Vier Meldungen benötigen ABCD, AB, AC und im letzten Fall entweder BC oder AD.
+Nur mit BC bleibt nach dem Ausfall von A eine Meldung übrig. Alle paarweisen
+Anzahlen gemeinsamer Ursprünge sind gleich. In both examples the pairwise
+overlap counts match. Changing BC to AD makes every report depend on A.
+
 [Wie viele Stellen übersehen wir? · How many passages do we miss?](CORRECTION_REACH.md)
 Zwei Suchwege können jeweils mehr Treffer melden und gemeinsam weniger Stellen finden.
 Die Gegenprobe verbindet Lean, die Anzeige und den lokalen Korrekturgraphen.
