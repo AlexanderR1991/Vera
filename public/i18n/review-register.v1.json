@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11",
+  "updated_at": "2026-12-14",
   "source_language": "de",
   "target_language": "en",
   "scope": "Language coverage and editorial review. Draft and unassessed are not independently approved.",
@@ -385,6 +385,13 @@
         "review_url": null
       },
       "streitfragen": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed_at": null,
+        "source_commit": null,
+        "review_url": null
+      },
+      "quellenprobe": {
         "status": "draft",
         "reviewer": null,
         "reviewed_at": null,
@@ -1099,6 +1106,42 @@
     "vera-mathematisch.md": {
       "status": "partial",
       "priority": "core",
+      "target": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "source_commit": null,
+      "review_url": null
+    },
+    "antwortgrenzen.md": {
+      "status": "shared_bilingual",
+      "priority": "support",
+      "target": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "source_commit": null,
+      "review_url": null
+    },
+    "prueflauf.md": {
+      "status": "shared_bilingual",
+      "priority": "support",
+      "target": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "source_commit": null,
+      "review_url": null
+    },
+    "quellenfall.md": {
+      "status": "shared_bilingual",
+      "priority": "support",
+      "target": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "source_commit": null,
+      "review_url": null
+    },
+    "quellenprobe.md": {
+      "status": "shared_bilingual",
+      "priority": "support",
       "target": null,
       "reviewer": null,
       "reviewed_at": null,
