@@ -23,10 +23,10 @@ for(const lang of ["de","en"]){
   if(slug==="index" && !main.includes(`href="/Vera/${lang}/quellenprobe/"`))errors.push("Source lab missing from home "+lang);
   if(slug==="quellenprobe"){
    for (const id of ["m87","eigen","kopie"]) if(!main.includes('id="'+id+'"')) errors.push("Missing source lab section "+id+" in "+lang);
-   const scenarios=[...main.matchAll(/data-loss="([A-D]?)"[^>]*data-summary="[^"]*I — (\d+) \/ II — (\d+)"/g)].map(([,id,one,two])=>id+one+two);
+   const scenarios=[...main.matchAll(/data-loss(?:="([A-D]?)")?\s[^>]*data-summary="[^"]*I — (\d+) \/ II — (\d+)"/g)].map(([,id="",one,two])=>id+one+two);
    if (scenarios.join()!=="A10,B12,C12,D32,44") errors.push("Unexpected outcomes for source withdrawal in "+lang);
   }
-  if(slug==="schnittmengen" && (!main.includes('id="miete-zu-dritt"') || (main.match(/data-rent-share=/g)??[]).length!==3)){
+  if(slug==="schnittmengen" && (!main.includes('id="miete-zu-dritt"') || (main.match(/<span\b[^>]*\sdata-rent-share(?=[ =>])/g)??[]).length!==3)){
    errors.push("Missing three-person rent comparison in "+lang);
   }
   if(slug==="index"&&(!main.includes(invitation)||!main.includes(feedbackLink)))errors.push("Missing feedback invitation on home "+lang);

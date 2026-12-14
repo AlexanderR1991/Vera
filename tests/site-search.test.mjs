@@ -201,3 +201,14 @@ test("all distinct content terms inside the search field constrain the results",
     }
   }
 });
+
+test("bilingual searches lead straight to the three-way calculator and source editor", () => {
+  for (const [lang, rent, evidence] of [
+    ["de", "Miete zu dritt", "Quellen vergleichen"],
+    ["en", "split rent three ways", "compare sources"]
+  ]) {
+    const index = prepareSearchEntries(buildSiteSearchIndex(lang).entries);
+    assert.ok(searchEntries(index,rent)[0].href.endsWith("/schnittmengen/#miete-zu-dritt"));
+    assert.ok(searchEntries(index,evidence)[0].href.endsWith("/quellenprobe/#eigen"));
+  }
+});
