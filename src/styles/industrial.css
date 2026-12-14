@@ -127,28 +127,33 @@ a:hover { color: var(--gold-bright); }
 .home-opening__wind-toggle[aria-pressed="true"] .wind-icon-play { display: block; }
 
 .home-opening__frame {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(36px, 7svh, 76px);
-  min-height: min(69svh, 720px);
-  justify-content: center;
-  padding-block: clamp(54px, 10svh, 116px) clamp(42px, 8svh, 90px);
-  text-align: center;
+  column-gap: clamp(16px, 3.2vw, 55px);
+  padding-block: clamp(38px, 7vw, 86px) clamp(30px, 5vw, 64px);
 }
 .home-opening__mark {
-  display: block;
-  width: clamp(132px, 23svh, 230px);
-  max-width: 60%;
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
   height: auto;
-  color: var(--text);
 }
-.home-opening__copy { width: min(100%, 54rem); }
+.home-opening__copy {
+  grid-column: 1;
+  grid-row: 1;
+}
+.home-opening__kicker {
+  margin-bottom: 1.15rem;
+  color: #874021;
+  font: 600 .77rem/1.5 var(--vera-mono);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
 .home-opening__title {
   margin: 0;
-  font: 400 clamp(2.65rem, 6.8vw, 5.75rem)/1.04 Georgia, serif;
-  letter-spacing: -.062em;
-  text-wrap: balance;
+  font: 400 clamp(2.6rem, 6.65vw, 5.4rem)/1.07 Georgia, serif;
+  letter-spacing: -.055em;
 }
 .home-opening__greeting-slot {
   position: relative;
@@ -170,60 +175,55 @@ a:hover { color: var(--gold-bright); }
   font-family: Georgia, "Vera Greeting Fallback", serif;
   letter-spacing: normal;
 }
-@media (max-width: 400px) {
-  .home-opening__greeting-slot { display: block; }
-  .home-opening__greeting {
-    right: 50%;
-    transform: translateX(50%) scale(var(--greeting-scale, 1));
-    transform-origin: center;
-  }
+.home-opening__name {
+  color: #963f26;
+  font-style: italic;
 }
-@supports ((background-clip: text) or (-webkit-background-clip: text)) {
-  .home-opening__name {
-    background-image: linear-gradient(105deg, #2469bf, #6251c0 28%, #a13d90 55%, #b44964 76%, #a64d31);
-    background-size: 160% 100%;
-    background-position: 20% 50%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .home-opening__name { animation: vera-color-drift 16s ease-in-out infinite alternate paused; }
-    .home-opening[data-wind-running] .home-opening__name { animation-play-state: running; }
-  }
-  @media (forced-colors: active) {
-    .home-opening__name { background-image: none; color: CanvasText; animation: none; }
-  }
-}
-@keyframes vera-color-drift {
-  to { background-position: 100% 50%; }
-}
-.home-opening__mission {
-  margin: 17px auto 0;
-  max-width: 35ch;
+.home-opening__lead {
+  margin: 1.15rem 0 1.35rem;
+  max-width: 37ch;
   color: var(--text-soft);
-  font-size: clamp(1.2rem, 2.5vw, 1.85rem);
-  line-height: 1.38;
-  letter-spacing: -.025em;
-  text-wrap: balance;
+  font-size: clamp(1.13rem, 1.75vw, 1.4rem);
+  line-height: 1.46;
+  letter-spacing: -.015em;
+  text-wrap: pretty;
 }
-.home-opening__choice {
-  margin: 12px auto 0;
-  max-width: 42ch;
-  color: var(--text);
-  font-size: 1rem;
-  line-height: 1.5;
-  text-wrap: balance;
+.home-opening__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem clamp(16px, 2vw, 28px);
 }
-.home-opening__choice a {
+.home-opening__ask {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: .2em;
+  min-height: 48px;
+  padding: .65rem 1.2rem;
+  gap: 1rem;
+  font-size: .96rem;
+  font-weight: 600;
+  color: var(--vera-ink);
+  background: #394f40;
+  border: 1px solid transparent;
+  border-radius: 2px;
 }
-.home-opening__choice a:hover { text-decoration-thickness: 2px; }
+.home-opening__ask:hover {
+  background: #25372a;
+  color: var(--vera-ink);
+}
+.home-opening__example {
+  margin-top: clamp(1.45rem, 2.8vw, 2.6rem);
+  padding-inline-start: 1.15rem;
+  border-inline-start: 2px solid #a9502a;
+}
+.home-opening__example p {
+  margin: 0;
+  color: var(--text);
+  font: 400 clamp(1.12rem, 1.65vw, 1.32rem)/1.4 Georgia, serif;
+  max-width: 43ch;
+  text-wrap: pretty;
+}
+.home-opening__example a { color: #874021; }
 .home-link {
   display: inline-flex;
   align-items: center;
@@ -238,11 +238,44 @@ a:hover { color: var(--gold-bright); }
 .home-link:hover { color: inherit; text-decoration-thickness: 2px; }
 .home-opening__links {
   display: flex;
+  align-items: baseline;
   flex-wrap: wrap;
-  justify-content: center;
-  column-gap: clamp(16px, 3vw, 34px);
-  margin-top: 21px;
+  gap: 0 clamp(16px, 3vw, 46px);
+  padding-block: .8rem;
+  padding-inline-end: 44px;
+  border-top: 1px solid var(--vera-line);
   color: var(--text-soft);
+}
+.home-opening__links summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: .65rem 0;
+  font-weight: 650;
+  font-size: .875rem;
+  color: var(--text);
+}
+.home-opening__links summary::marker { color: #914425; }
+.home-opening__links details[open] {
+  flex-basis: 100%;
+  padding-bottom: .65rem;
+  border-bottom: 1px solid var(--vera-line);
+}
+.home-opening__links p { max-width: 62ch; margin: .25rem 0; }
+.home-opening__links .home-opening__mission { font: italic 1.16rem/1.5 Georgia, serif; }
+.home-opening__links details a { margin-inline-end: 1.35rem; }
+@media (max-width: 50rem) {
+  .home-opening__frame { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .home-opening__copy { width: min(100%, 32rem); }
+  .home-opening__title { font-size: clamp(2.6rem, 11.6vw, 5rem); }
+  .home-opening__mark {
+    grid-area: 2 / 1;
+    width: min(90%, 22rem);
+    margin-block-start: 1.4rem;
+  }
+}
+@media (max-width: 26rem) {
+  .home-opening__ask { padding-inline: .8rem; gap: .55rem; }
+  .home-opening__links { flex-direction: column; }
 }
 .home-question {
   padding-block: clamp(2.6rem, 6vw, 5.5rem);
@@ -272,8 +305,8 @@ a:hover { color: var(--gold-bright); }
 }
 .board-heading h2 {
   margin: 0;
-  font: 700 clamp(2.625rem, 5.6vw, 4.75rem)/1 var(--sans);
-  letter-spacing: -.075em;
+  font: 400 clamp(2.625rem, 5.6vw, 4.75rem)/1.1 Georgia, serif;
+  letter-spacing: -.045em;
 }
 .board-heading > div > p { margin: 12px 0 0; color: var(--board-subtle); font-size: 1rem; }
 .board-heading > div > .board-kicker {

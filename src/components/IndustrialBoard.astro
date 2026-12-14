@@ -198,8 +198,6 @@ const sketches: Partial<Record<CardId, string>> = {
     <div class="board-grid" id="board-cards" data-board-grid data-board-overview>
       {orderedCards.map(card=><a class:list={["board-tile", "board-tile--"+card.id]}
         href={card.route==="index"?"#"+card.anchor[lang]:pathFor(lang,card.route,"anchor" in card?card.anchor[lang]:undefined)}
-        aria-labelledby={"board-title-"+card.id}
-        aria-describedby={"board-description-"+card.id+(card.id==="conversation"?" board-action-conversation":"")}
         data-board-card={card.id}
         data-board-topic={card.topic}
         data-board-trend-rank={trendByCard.get(card.id)?.rank}

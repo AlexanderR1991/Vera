@@ -4,21 +4,32 @@ import project from "../../public/project.json" with {type: "json"};
 const {lang="de"}=Astro.props;
 const de=lang==="de";
 const t=(german,english)=>de?german:english;
+// Same rule, time window and scale. The fifth term from 6 is 16.
+// Both entire traces are present in the static page and in print.
+const traces=[6,27].map(start=>{
+  const values=[start];
+  while(values.length<9){
+    const value=values[values.length-1];
+    values.push(value%2===0 ? value/2 : 3*value+1);
+  }
+  return values;
+});
+const maxValue=Math.max(...traces.flat());
 const cards=[
   {
     no:"01",type:t("Mathe","Mathematics"),mark:"3n + 1",kind:"math",
-    question:t("Endet jede Zahl bei 1?","Does every starting number reach 1?"),
-    claim:t("Die Collatz-Vermutung: Jede positive ganze Zahl erreicht mit derselben Rechenregel irgendwann die 1.", "The Collatz conjecture: Every positive integer eventually reaches 1 under the same rule."),
-    experiment:t("Starte bei 6: gerade Zahlen halbieren, ungerade verdreifachen und 1 addieren. Dann probier 27. Ein einzelner nachgewiesener Kreislauf ohne 1 würde die Vermutung widerlegen. Viele Treffer sind noch kein Beweis.", "Start at 6: halve even numbers; triple odd numbers and add 1. Then try 27. One demonstrated loop that avoids 1 would refute the conjecture. Many successes still do not prove it."),
+    question:t("Erreicht jede Startzahl die 1?","Does every starting number reach 1?"),
+    claim:t("Nach der Collatz-Vermutung erreicht jede positive ganze Zahl die 1. Halbiere jede gerade Zahl. Verdreifache jede ungerade und addiere eins. Wiederhole die Regel.", "The Collatz conjecture says that every positive integer reaches 1. Halve each even number. Triple each odd number and add one. Repeat the rule."),
+    experiment:t("Schau auf die ersten acht Schritte. Ab 6 kommst du bei 1 an. Ab 27 bleibst du in dieser Zeit sogar über dem Startwert. Wie es danach weitergeht, siehst du hier noch nicht.", "Look at the first eight steps. Starting from 6 you reach 1. Starting from 27 you stay above your starting value throughout those steps. The chart ends before you can see what happens next."),
     proof:{
-      description:t("Ein Teilbeweis zeigt: Für jede feste Frist gibt es einen Start, der bis dahin nicht unter seinen Anfangswert fällt. Ob jede Bahn später die 1 erreicht, bleibt offen.", "One partial result shows: for every fixed deadline, there is a start that has not fallen below its initial value by then. Whether every orbit eventually reaches 1 remains open."),
+      description:t("Ein bewiesener Teilsatz reicht weiter. Egal, wie viele Schritte du vorher festlegst, es gibt eine Startzahl, die bis dahin nie unterschritten wird. Die Vermutung selbst bleibt offen. Ein einziger nachgewiesener Kreislauf ohne 1 würde sie widerlegen.", "A proven result goes further. However many steps you choose in advance, some sequence will stay at or above its starting value that long. The conjecture itself remains open. A single verified cycle that avoids 1 would refute it."),
       href:project.repository+"/blob/main/research/lean/README.md"+(de?"":"#english"),
       label:t("Veras Teilbeweise und offene Frage", "Vera’s partial proofs and open question"),
     },
-    href:"https://doi.org/10.1017/fmp.2022.8",link:t("Tao: Was bisher gezeigt wurde","Tao: What has been shown"),
+    href:"https://doi.org/10.1017/fmp.2022.8",link:t("Taos Teilergebnis lesen","Read Tao’s partial result"),
   },{
     no:"02",type:t("Kunst","Art"),mark:"◫",kind:"art",
-    question:t("Was übersehen wir im ersten Blick?", "What do we miss on the first look?"),
+    question:t("Was entgeht uns auf den ersten Blick?", "What do we miss at first glance?"),
     claim:t("Wer bei Hokusais Welle gezielt auf die Boote schaut, entdeckt beim zweiten Blick mehr neue Bilddetails als jemand, der einfach noch einmal hinschaut.", "Looking specifically at the boats on a second viewing of Hokusai’s wave reveals more new details than simply looking again."),
     experiment:t("Zwei Gruppen sehen denselben Abzug gleich lang. Nur eine bekommt beim zweiten Blick den Hinweis auf die Boote. Vergleiche neue, tatsächlich sichtbare Details; der Hinweis selbst zählt nicht. Ein präziser Vergleich ohne nennenswerten Vorteil spräche gegen die Vermutung.", "Two groups see the same print for equal amounts of time. Only one gets the boats cue on the second look. Compare new details that are actually visible; the cue itself does not count. A precise comparison showing no meaningful advantage would count against the hypothesis."),
     href:pathFor(lang,"kunst-und-erkenntnis","sammlung"),link:t("Hokusais Holzschnitt ansehen","See Hokusai’s woodblock print"),
@@ -47,6 +58,21 @@ const cards=[
           <p>{card.claim}</p>
           <details>
             <summary>{t("Wie prüfen?","How could we test it?")}</summary>
+            {card.kind==="math"&&<fieldset class="collatz">
+              <legend>{t("Wähle die Startzahl", "Choose a starting number")}</legend>
+              {traces.map((values,i)=><label>
+                <input type="radio" name="collatz-start" value={values[0]} checked={i===0}/>
+                {values[0]}
+              </label>)}
+              <p>{t("Links steht der Schritt, rechts die Zahl. Jeder Balken beginnt bei null. Die Skala endet bei ", "The step is on the left, its value on the right. All bars start at zero. The scale ends at ")}{maxValue}.</p>
+              {traces.map(values=><ol start="0" role="list" aria-label={t("Start bei ","Starting at ")+values[0]}>
+                {values.map((value,i)=><li>
+                  <span>{i}</span>
+                  <span class="collatz__bar" aria-hidden="true" style={`width:${100*value/maxValue}%`}></span>
+                  <strong>{value}</strong>
+                </li>)}
+              </ol>)}
+            </fieldset>}
             <p>{card.experiment}</p>
             {card.proof&&<>
               <p>{card.proof.description}</p>
@@ -60,21 +86,122 @@ const cards=[
   </div>
 </section>
 <style>
-.research-cover{background:#121313;color:#f4f0e9;padding-block:clamp(2rem,7vw,5rem);border-block:1px solid #444740}
-.research-cover__top{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap}
-.research-cover__top p,.research-cover__index{font-family:ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em;font-size:.81rem}
-.research-cover h2{max-width:19ch;font-size:clamp(2rem,6.6vw,4.6rem);line-height:1.04;margin:.65rem 0 1rem;overflow-wrap:anywhere}
-.research-cover__intro{color:#d4d1c9;font-size:clamp(1rem,2.1vw,1.3rem);margin-bottom:1.7rem}
-.research-cover__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#5d5e59;border:1px solid #5d5e59;align-items:stretch}
-.research-cover__card{background:#1b1d1c;padding:clamp(1rem,2.3vw,1.7rem);overflow-wrap:anywhere}
-.research-cover__index{display:flex;justify-content:space-between;align-items:center;gap:.4rem;border-bottom:1px solid #575a55;padding-bottom:.6rem;color:#c9cebf}
-.research-cover__mark{font-size:1.35rem;line-height:1;color:#aeceb3}
-.art .research-cover__mark{color:#edce9b}.love .research-cover__mark{color:#ebc0c6}
-.research-cover h3{font-size:clamp(1.15rem,2vw,1.58rem);line-height:1.25;margin:.9rem 0 .65rem}
-.research-cover__card p{color:#dedbd4}
-.research-cover details{margin-top:1rem}
-.research-cover summary{cursor:pointer;padding-block:.4rem;font-weight:650}
-.research-cover a{color:inherit;text-underline-offset:.2em}
-.research-cover :is(a,summary):focus-visible{outline:2px solid #f4cb82;outline-offset:3px}
-@media (max-width:47rem){.research-cover__grid{grid-template-columns:minmax(0,1fr)}}
+  .research-cover {
+    background: #202c26;
+    color: #fbf5e8;
+    padding-block: clamp(2rem, 5vw, 4.5rem);
+    border-block: 1px solid #474f44;
+  }
+  .research-cover__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .5rem 1rem;
+    flex-wrap: wrap;
+  }
+  .research-cover__top p, .research-cover__index {
+    color: #e8cfaa;
+    margin: 0;
+    font: 500 .81rem/1.5 var(--vera-mono);
+    text-transform: uppercase;
+    letter-spacing: .09em;
+  }
+  .research-cover h2 {
+    max-width: 24ch;
+    font: 400 clamp(2rem, 5.7vw, 4.6rem)/1.07 Georgia, serif;
+    letter-spacing: -.045em;
+    margin: 1.5rem 0 1rem;
+    hyphens: auto;
+  }
+  .research-cover__intro {
+    color: #ece5d7;
+    font-size: clamp(1rem, 2.1vw, 1.3rem);
+    margin-bottom: 1.7rem;
+  }
+  .research-cover__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.25rem, 3vw, 3rem);
+    align-items: start;
+  }
+  .research-cover__card { overflow-wrap: anywhere; }
+  .research-cover__index {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .4rem;
+    border-block: 1px solid #6d7565;
+    padding-block: .8rem;
+  }
+  .research-cover__mark {
+    font-size: 1.25rem;
+    line-height: 1;
+    text-transform: none;
+    color: #c4d5ba;
+  }
+  .art .research-cover__mark { color: #edce9b; }
+  .love .research-cover__mark { color: #ebc0c6; }
+  .research-cover h3 {
+    text-wrap: balance;
+    font: 400 clamp(1.4rem, 2.2vw, 1.8rem)/1.2 Georgia, serif;
+    letter-spacing: -.025em;
+    margin: 1rem 0 .75rem;
+  }
+  .research-cover__card p { color: #e4e6d9; }
+  .research-cover summary {
+    cursor: pointer;
+    padding-block: .65rem;
+    min-height: 44px;
+    font-weight: 650;
+    color: #edce9b;
+  }
+  .research-cover a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: .25em;
+  }
+  .research-cover :is(a, summary, input):focus-visible {
+    outline: 2px solid #f4cb82;
+    outline-offset: 3px;
+  }
+  .collatz {
+    min-width: 0;
+    margin: .75rem 0 1rem;
+    padding: .5rem 1rem;
+    border: 1px solid #84967f;
+  }
+  .collatz label {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding-inline-end: 1rem;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .collatz input {
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    accent-color: #e6bf8c;
+    color-scheme: dark;
+  }
+  .collatz p { font-size: .9rem; }
+  .collatz ol { list-style: none; padding: 0; }
+  .collatz li {
+    display: grid;
+    grid-template-columns: 2ch 1fr 3ch;
+    gap: .5rem;
+    align-items: center;
+    text-align: right;
+    font: .9rem/1.8 var(--vera-mono);
+  }
+  .collatz__bar { border-top: .55rem solid #b7c8a9; }
+  .collatz li:first-child .collatz__bar { border-color: #edce9b; }
+  @media screen {
+    .collatz:has(input[value="6"]:checked) ol:last-of-type,
+    .collatz:has(input[value="27"]:checked) ol:first-of-type { display: none; }
+  }
+  @media (max-width: 47rem) {
+    .research-cover__grid { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>

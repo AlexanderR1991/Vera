@@ -73,25 +73,9 @@ export function mountDiscussionWidget(widget) {
     });
   }
 
-  document.addEventListener("focusin", event => {
-    const target = event.target;
-    if (!(target instanceof HTMLElement) || widget.contains(target)) return;
-
-    // Prevent the floating link from obscuring a control reached by the keyboard.
-    window.requestAnimationFrame(() => {
-      if (document.activeElement !== target || target === main) return;
-      const style = getComputedStyle(widget);
-      if (style.position !== "fixed" || style.visibility === "hidden" || style.opacity === "0") return;
-      const control = target.getBoundingClientRect();
-      const dock = widget.getBoundingClientRect();
-      if (control.right > dock.left && control.left < dock.right && control.bottom > dock.top && control.top < dock.bottom) {
-        target.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
-      }
-    });
-    scheduleUpdate();
-  });
-
   if (sections.length === 0) return;
+
+  document.addEventListener("focusin", scheduleUpdate);
 
   if (typeof IntersectionObserver === "function") {
     const observer = new IntersectionObserver(entries => {

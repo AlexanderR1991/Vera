@@ -5,7 +5,7 @@ import missionCopy from "../src/lib/mission-copy.json" with {type:"json"};
 import {fields,topics,topicStates,selfReviews} from "../src/lib/tree.mjs";
 import {forumPlacePath,forumSourcePath,getForumPlaces} from "../src/lib/forum-places.mjs";
 import {publicReasonCards} from "../src/lib/public-reason-cards.mjs";
-const out=join(process.cwd(),"dist"),slugs=["index","projektobservatorium","die-bruecke","philosophischer-motor","vorausgerichteter-motor","streitfragen","grundfragen","kunst-und-erkenntnis","mission","kollektive-intelligenz","regelkreis","entitaet","ki-und-mensch","kollektive-moral","baum-des-wissens","esoterik-katalog","aussagen","forum","fragen-und-ki-prompt","forschungsstrom","atlas","bibliothek","lesestueck-wahrheit","manifest","pruefstand","methode","mitwirken","erkenntnishorizont","warum-liebe-wirkt","politik-die-dem-menschen-dient","bruecken-zwischen-den-religionen","militaer-und-verantwortung","medizin","ernaehrung-und-verantwortung","angriffsschwarm"],errors=[];
+const out=join(process.cwd(),"dist"),slugs=["index","einwand","projektobservatorium","die-bruecke","philosophischer-motor","vorausgerichteter-motor","streitfragen","grundfragen","kunst-und-erkenntnis","mission","kollektive-intelligenz","regelkreis","entitaet","ki-und-mensch","kollektive-moral","baum-des-wissens","esoterik-katalog","aussagen","forum","fragen-und-ki-prompt","forschungsstrom","atlas","bibliothek","lesestueck-wahrheit","manifest","pruefstand","methode","mitwirken","erkenntnishorizont","warum-liebe-wirkt","politik-die-dem-menschen-dient","bruecken-zwischen-den-religionen","militaer-und-verantwortung","medizin","ernaehrung-und-verantwortung","angriffsschwarm"],errors=[];
 for(const lang of ["de","en"]){
  const invitation=lang==="de"?"Bitte hilf mir besser zu werden.":"Please help me get better.";
  const feedbackLink=`href="/Vera/${lang}/mitwirken/#rueckmeldung"`;
@@ -208,6 +208,27 @@ for (const [file, lang, id] of [
  }
  if (!html.includes('href="#' + id + '"')) errors.push("Entity query not linked from " + file);
  const header = html.match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0] ?? "";
+ // The local objection tool and the visitor's own question must be reachable
+ // before the pinboard, even without client scripts or opening a disclosure.
+ const lead = (html.match(/<section class="home-opening"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "").split("<details")[0];
+ const objection = `href="/Vera/${lang}/einwand/"`;
+ const question = lang === "de" ? 'href="#frag-mich"' : 'href="#ask-me"';
+ const menus = [...header.matchAll(/<nav class="vera-primary"[^>]*>([\s\S]*?)<\/nav>/g)];
+ if (!lead.includes(objection) || !lead.includes(question) ||
+     !lead.includes('class="home-opening__mark"') ||
+     menus.length !== 2 || menus.some(([,nav]) => !nav.includes(objection))) {
+  errors.push("Missing static opening, question or objection path on " + file);
+ }
+
+ // Verify the visible values independently of the chart generator.
+ const chart = html.match(/<fieldset class="collatz"[^>]*>([\s\S]*?)<\/fieldset>/)?.[1] ?? "";
+ const starts = [...chart.matchAll(/<input[^>]*name="collatz-start"[^>]*value="(\d+)"/g)].map(([,value])=>value);
+ const rows = [...chart.matchAll(/<strong[^>]*>(\d+)<\/strong>/g)].map(([,value])=>value);
+ if (starts.join() !== "6,27" || rows.join() !== "6,3,10,5,16,8,4,2,1,27,82,41,124,62,31,94,47,142" ||
+     chart.match(/class="collatz__bar"/g)?.length !== 18) {
+  errors.push("Incorrect static Collatz traces or starting choices on " + file);
+ }
+
  const repositoryPath = `/Vera/${lang}/repository/`;
  const firstNavLinks = [...header.matchAll(/<nav class="vera-primary"[^>]*>\s*<a href="([^"]+)"/g)];
  if (firstNavLinks.length !== 2 || firstNavLinks.some(([, href]) => href !== repositoryPath)) {

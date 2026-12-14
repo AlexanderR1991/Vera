@@ -41,20 +41,29 @@
   padding-top: var(--content-padding);
 }
 
+.vera-site--inner main h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  hyphens: auto;
+}
+
 .vera-site.vera-site--inner main :is(
   .page-intro, .reading-top, .forum-hero, .art-hero, .bridge-hero, .stream-hero, .attack-hero,
   .theology-hero, .common-hero, .mil-hero, .nut-hero, .love-hero, .horizon-hero, .civitas-hero,
   .lab-hero, .mission-document, .navigator, .tree-page, .workbench, .legal-heading, .uq-hero, .esoteric-hero
 ) h1 {
   margin-block: .28em .36em;
-  font: 650 clamp(2.25rem, 5.7vw, 5rem)/1.04 var(--sans);
-  letter-spacing: -.058em;
-  text-wrap: balance;
+  font: 400 clamp(2.25rem, 5.7vw, 5rem)/1.08 var(--serif);
+  letter-spacing: -.035em;
   overflow-wrap: break-word;
 }
 
 .vera-site--inner main .section h2 {
-  font-size: clamp(1.8rem, 4.7vw, 3.8rem);
+  font: 400 clamp(1.8rem, 4.7vw, 3.8rem)/1.12 var(--serif);
+  letter-spacing: -.035em;
+  text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
