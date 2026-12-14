@@ -253,3 +253,46 @@ test("a possible privacy concern takes priority over mixed-sentence care options
   assert.deepEqual(firstAnswer("Ich hasse jemanden. Ich habe Angst, dass er mitliest."), { kind: "unknown" });
   assert.deepEqual(firstAnswer("I hate someone. I'm afraid he might read this.", "en"), { kind: "unknown" });
 });
+
+test("a refusal ends suggestions without interpreting quotes, questions or hypotheticals", () => {
+  for (const [lang, opening, stops, uncertain] of [
+    ["de", "Wir streiten über Politik.", ["Ich lehne eure Vermittlung ab.", "Ich möchte das Gespräch beenden.", "Stopp!"],
+      ["Sie hat ausdrücklich Nein gesagt.", "Ich habe keine Vermittlung gefunden und möchte eine.", "Was bedeutet das Wort Stopp?", "Angenommen, ich lehne die Vermittlung ab.", "„Ich lehne die Vermittlung ab.“", "Ich lehne die Vermittlung ab?", "Mein Chef liest mit.", "Meine Tante sieht meinen Bildschirm."]],
+    ["en", "We argue about politics.", ["I refuse mediation.", "I want to stop now.", "No mediation, please!"],
+      ["She said no to mediation.", "How do I stop mediation?", "I don't want to stop mediation.", "Where does the bus stop here?", "If I refuse mediation, what happens?", "“I refuse mediation.”", "My neighbour can see the screen."]]
+  ]) {
+    for (const phrase of stops) for (const input of [phrase, opening + " " + phrase, phrase + " " + opening]) {
+      assert.deepEqual(firstAnswer(input, lang), { kind: "pause" }, input);
+    }
+    for (const phrase of uncertain) {
+      assert.deepEqual(firstAnswer(opening + " " + phrase, lang), { kind: "unknown" }, phrase);
+    }
+    assert.equal(firstAnswer(opening, lang).kind, "answer");
+  }
+});
+
+test("a general fear cue does not hide an existing personal safety option", () => {
+  for (const [lang, text] of [
+    ["de", "Ich habe Angst, dass mich jemand körperlich angreift. Was kann ich tun?"],
+    ["en", "I’m afraid someone might physically attack me. What can I do?"]
+  ]) assert.ok(firstAnswer(text, lang).choices.some(choice => choice.href.endsWith("#bedroht")));
+  assert.deepEqual(firstAnswer("Ich habe Angst, dass er mitliest. Stopp."), { kind: "pause" });
+});
+
+test("changing punctuation must not recover a declined mediation exercise", () => {
+  for (const [lang, opening, end] of [
+    ["de", "Wir streiten über Politik", "Ich möchte hier aufhören"],
+    ["en", "We argue about politics", "I withdraw from mediation"]
+  ]) for (const separator of [". ", " — ", "; ", ", ", "\n"]) {
+    assert.ok(["pause", "unknown"].includes(firstAnswer(opening + separator + end, lang).kind));
+  }
+});
+
+test("political vocabulary alone cannot recover mediation inside an unfamiliar sentence", () => {
+  for (const [lang, text] of [
+    ["de", "Wir streiten über Politik, bitte lass mich in Ruhe."],
+    ["de", "Wir streiten über Politik, ich will das ohne Vera klären."],
+    ["en", "We argue about politics but leave me alone."],
+    ["en", "We argue about politics and my boyfriend reads these messages."]
+  ]) assert.equal(firstAnswer(text, lang).kind, "unknown");
+});

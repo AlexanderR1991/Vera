@@ -203,10 +203,35 @@ const careCatalog = Object.fromEntries(Object.entries(careResponses).map(([lang,
 
 // A quoted example is not a disclosure. Apostrophes inside words are ordinary spelling.
 const quotation = /["„“”«»‹›‚]|(?:^|[^\p{L}])['‘’]|['‘’](?!\p{L})/u;
-// Nearby first-person concerns can withhold an exercise without classifying the situation.
+// Reserve the explicit pause for a complete, unquoted statement. Unknown
+// context may withhold an exercise, but does not establish a person's intent.
+const refusal = {
+  de: /^(?:(?:ich|wir) (?:lehne|lehnen) (?:(?:die|eine|diese|eure) )?(?:vermittlung|mediation|vera) ab|(?:bitte |ich (?:will|möchte) |wir (?:wollen|möchten) )?keine (?:vermittlung|mediation)(?: mehr)?|(?:ich|wir) (?:will|wollen|möchte|möchten) (?:(?:das gespräch|die vermittlung|die mediation) (?:jetzt )?beenden|(?:hier |jetzt )?aufhören)|(?:bitte )?stopp?)$/u,
+  en: /^(?:(?:i|we) (?:refuse|decline|reject|dont want|do not want|withdraw from) (?:(?:this|the|any|your) )?(?:mediation|vera|to mediate)|no mediation(?: please)?|(?:please )?stop(?: (?:the )?mediation| here| now)?|(?:i|we) want to (?:stop(?: now)?|end (?:the )?(?:conversation|mediation)))$/u
+};
 const privacyConcern = {
-  de: /(?:^| )ich (?:habe angst|fürchte|befürchte) dass (?:er|sie|jemand|mein partner|meine partnerin) (?:hier |heimlich )?mitliest(?: |$)/u,
-  en: /(?:^| )(?:im|i am) (?:afraid|worried) (?:that )?(?:he|she|they|someone|my partner) (?:can|could|might) (?:read|see) (?:this|(?:our|my) (?:messages|chat|screen))(?: |$)/u
+  de: /(?:^| )(?:mitliest|mitlesen|mitgelesen|mitlese|mitlest|mitlas|mitlasen|liest mit|überwach\p{L}*)(?: |$)/u,
+  en: /(?:^| )(?:read(?:s|ing)? along|(?:read|see|check|monitor|watch)(?:s|ing)? (?:all )?(?:this|(?:our|my) (?:messages|chat|screen|texts|phone|emails)))(?: |$)/u
+};
+
+// Joint work is sensitive to extra context. Require a whole familiar
+// description or question instead of trying to enumerate every possible
+// way of saying "leave me alone". The separate exit rule stays accessible.
+const disputeContext = {
+  de: [
+    /^(?:jedes mal |immer )?wenn (?:wir|mein (?:bruder|vater|partner) und ich|meine (?:schwester|mutter|partnerin) und ich) über politik (?:reden|sprechen|diskutieren) (?:gibt es|entsteht) (?:immer )?(?:streit|zoff)$/u,
+    /^(?:wie (?:lässt sich|vermeiden wir)|was hilft (?:bei|gegen)|kannst du uns (?:bei|beim)) (?:politische(?:n|r)? )?(?:streit|zoff|streitgespräch)(?: über politik)?(?: helfen| vermeiden)?$/u,
+    /^wir streiten (?:manchmal|häufig|regelmässig) über politik$/u
+  ],
+  en: [
+    /^(?:every |our )?(?:family dinners?|family gatherings?|discussion) (?:ends?|turns) (?:in|into) (?:an? )?(?:arguments?|fights?) (?:about|over) politics$/u,
+    /^we (?:sometimes|regularly|frequently) (?:argue|fight) (?:about|over) politics(?: after (?:reading|watching) the news together)?$/u,
+    /^(?:can you help us|what helps) (?:with|when we have) (?:political (?:arguments?|disagreements?)|(?:arguments?|disagreements?) about politics)$/u
+  ]
+};
+const helpRequest = {
+  de: /^(?:was (?:hilft|können wir tun)|wie (?:geht es weiter|kommen wir da (?:wieder )?raus)|kannst du uns helfen)$/u,
+  en: /^(?:what (?:helps|can we do)|how (?:do we get out of this|can we resolve this)|can you help us)$/u
 };
 
 function hardCaseReply(input, query, lang) {
@@ -265,12 +290,16 @@ export function firstAnswer(input, lang = "de") {
     return { kind: "answer", question, answer, followUp, href, ...(exact.action && { action: exact.action }) };
   }
 
+  const fragments = input.match(/[^.!?。！？;\r\n—–]+[.!?。！？]*/gu) ?? [];
+  if (!quotation.test(input) && fragments.some(part => !/[?？]/u.test(part) && refusal[lang].test(normalize(part)))) {
+    return { kind: "pause" };
+  }
   const boundary = hardCaseReply(input, query, lang);
   if (boundary) return boundary;
   if (privacyConcern[lang].test(query)) return { kind: "unknown" };
 
   // Added context can change who is at risk. Let the visitor choose their role.
-  const sentences = input.split(/[.!?]+/u).map(normalize).filter(Boolean);
+  const sentences = fragments.map(normalize).filter(Boolean);
   if (sentences.length > 1 && care.some(entry => entry.forms.some(form => sentences.includes(form)))) {
     return { kind: "choices", choices: care.map(({ question, href }) => ({ question, href })) };
   }
@@ -279,13 +308,19 @@ export function firstAnswer(input, lang = "de") {
 
   const words = new Set(contentWords(query, lang));
   const tokens = query.split(" ");
-  const pause = lang === "de" ? /^(?:nicht|nie|kein\p{L}*|droh\p{L}*|bedroh\p{L}*|gedroht|gewalt\p{L}*|zwang|geschlagen)$/u
-    : /^(?:not|never|dont|doesnt|threat\p{L}*|violence|violent|coerc\p{L}*|hit|abuse|abusive)$/u;
+  const pause = lang === "de" ? /^(?:angst|nein|aufhören|bildschirm|ablehn\p{L}*|lehn\p{L}*|beenden|stopp?|nicht|nie|kein\p{L}*|droh\p{L}*|bedroh\p{L}*|gedroht|gewalt\p{L}*|zwang|geschlagen)$/u
+    : /^(?:afraid|worried|stop|no|withdraw|end|screen|refus\p{L}*|declin\p{L}*|reject\p{L}*|not|never|dont|doesnt|threat\p{L}*|violence|violent|coerc\p{L}*|hit|abuse|abusive)$/u;
   const choices = catalog[lang].filter(entry => {
     if (entry.exactOnly) return false;
     if (entry.cues) {
-      return !tokens.some(word => pause.test(word)) &&
-        entry.cues.every(cue => tokens.some(word => cue.test(word)));
+      if (tokens.some(word => pause.test(word))) return false;
+      if (entry.wording && entry.href.endsWith("#vermittlung")) {
+        const known = sentence => entry.forms.includes(sentence) || entry.wording.test(sentence) ||
+          disputeContext[lang].some(pattern => pattern.test(sentence));
+        return !quotation.test(input) && sentences.some(known) &&
+          sentences.every(sentence => known(sentence) || helpRequest[lang].test(sentence));
+      }
+      return entry.cues.every(cue => tokens.some(word => cue.test(word)));
     }
     return entry.forms.some(form => {
       if ((" " + query + " ").includes(" " + form + " ")) return true;
