@@ -2,7 +2,7 @@
 import { absoluteFor, pathFor } from "../lib/paths.mjs";
 import ForumSectionLink from "./ForumSectionLink.astro";
 import project from "../../public/project.json" with { type: "json" };
-import everyday from "../../public/knowledge/everyday-questions.json";
+import everyday from "../../public/knowledge/everyday-questions.json" with { type: "json" };
 
 const { lang = "de" } = Astro.props;
 const t = (de, en) => lang === "en" ? en : de;

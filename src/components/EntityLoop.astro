@@ -1,9 +1,9 @@
 ---
 import Layout from "../layouts/SiteLayout.astro";
 import {base,pathFor} from "../lib/paths.mjs";
-import project from "../../public/project.json";
-import protocol from "../../public/protocol/entity-loop.v0.json";
-import demo from "../../public/knowledge/entity-demo.v0.json";
+import project from "../../public/project.json" with { type: "json" };
+import protocol from "../../public/protocol/entity-loop.v0.json" with { type: "json" };
+import demo from "../../public/knowledge/entity-demo.v0.json" with { type: "json" };
 import {createEntityRecord,addEntityDraft,inspectEntityRecord} from "../lib/entity-core.mjs";
 import "../styles/mission.css";
 const {lang="de"}=Astro.props;

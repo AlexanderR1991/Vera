@@ -1,8 +1,8 @@
 ---
 import Layout from "../layouts/SiteLayout.astro";
 import {pathFor,base} from "../lib/paths.mjs";
-import project from "../../public/project.json";
-import model from "../../public/protocol/collective-intelligence.v0.json";
+import project from "../../public/project.json" with { type: "json" };
+import model from "../../public/protocol/collective-intelligence.v0.json" with { type: "json" };
 const {lang="de"}=Astro.props;
 const en=lang==="en";
 const t=(de,eng)=>en?eng:de;

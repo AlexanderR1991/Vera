@@ -1,8 +1,8 @@
 ---
 import Layout from "../layouts/SiteLayout.astro";
 import {base,pathFor} from "../lib/paths.mjs";
-import protocol from "../../public/protocol/self-correction.v1.json";
-import project from "../../public/project.json";
+import protocol from "../../public/protocol/self-correction.v1.json" with { type: "json" };
+import project from "../../public/project.json" with { type: "json" };
 import "../styles/mission.css";
 const {lang="de"}=Astro.props;
 const en=lang==="en";

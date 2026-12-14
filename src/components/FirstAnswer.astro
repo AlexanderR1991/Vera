@@ -1,6 +1,6 @@
 ---
 import ForumSectionLink from "./ForumSectionLink.astro";
-import everyday from "../../public/knowledge/everyday-questions.json";
+import everyday from "../../public/knowledge/everyday-questions.json" with { type: "json" };
 import { hardCaseAnswers } from "../lib/hard-case-answers.mjs";
 import { pathFor } from "../lib/paths.mjs";
 

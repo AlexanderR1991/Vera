@@ -2,9 +2,9 @@
 import Layout from "../layouts/SiteLayout.astro";
 import ForumSectionLink from "./ForumSectionLink.astro";
 import {base,pathFor} from "../lib/paths.mjs";
-import project from "../../public/project.json";
-import fixtures from "../../public/research/philosophical-motor-examples.v0.json";
-import claimsData from "../../public/knowledge/claims.json";
+import project from "../../public/project.json" with { type: "json" };
+import fixtures from "../../public/research/philosophical-motor-examples.v0.json" with { type: "json" };
+import claimsData from "../../public/knowledge/claims.json" with { type: "json" };
 import {maturityLabels,consensusLabels} from "../lib/maturity.mjs";
 import {examineDirection,describePublishedClaim} from "../lib/philosophical-motor.mjs";
 

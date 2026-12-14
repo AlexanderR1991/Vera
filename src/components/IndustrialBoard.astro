@@ -7,7 +7,7 @@ import {ui} from "../lib/ui.mjs";
 import BoardArtwork from "./BoardArtwork.astro";
 import PublicReasonMark from "./PublicReasonMark.astro";
 import {publicReasonCards} from "../lib/public-reason-cards.mjs";
-import artWorks from "../../public/knowledge/art-works.v1.json";
+import artWorks from "../../public/knowledge/art-works.v1.json" with { type: "json" };
 const {lang="de"}=Astro.props;
 const de=lang==="de";
 const pinImages=base+"images/pinnwand/";

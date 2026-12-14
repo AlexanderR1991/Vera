@@ -1,9 +1,9 @@
 ---
 import Layout from "../layouts/SiteLayout.astro";
 import {base,pathFor} from "../lib/paths.mjs";
-import project from "../../public/project.json";
-import engine from "../../public/ai/philosophy-engine.v0.json";
-import forward from "../../public/protocol/forward-inquiry.v0.json";
+import project from "../../public/project.json" with { type: "json" };
+import engine from "../../public/ai/philosophy-engine.v0.json" with { type: "json" };
+import forward from "../../public/protocol/forward-inquiry.v0.json" with { type: "json" };
 import "../styles/mission.css";
 const {lang="de"}=Astro.props;
 const en=lang==="en";

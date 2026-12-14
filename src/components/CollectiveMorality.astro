@@ -2,8 +2,8 @@
 import Layout from "../layouts/SiteLayout.astro";
 import {absoluteFor,base,pathFor} from "../lib/paths.mjs";
 import {goodActionDraft} from "../lib/first-answer.mjs";
-import project from "../../public/project.json";
-import model from "../../public/knowledge/direction-index.v0.json";
+import project from "../../public/project.json" with { type: "json" };
+import model from "../../public/knowledge/direction-index.v0.json" with { type: "json" };
 import "../styles/mission.css";
 
 const {lang="de"}=Astro.props;

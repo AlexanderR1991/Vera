@@ -3,7 +3,7 @@ import Layout from "../layouts/SiteLayout.astro";
 import ForumSectionLink from "./ForumSectionLink.astro";
 import {forumPlacePath} from "../lib/forum-places.mjs";
 import Diagram from "./CivitasDiagram.astro";
-import content from "../lib/policy-copy.json";
+import content from "../lib/policy-copy.json" with { type: "json" };
 import {pathFor} from "../lib/paths.mjs";
 const {lang="de"}=Astro.props;
 const t=content[lang];

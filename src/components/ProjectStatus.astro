@@ -1,10 +1,10 @@
 ---
 import Layout from "../layouts/SiteLayout.astro";
 import project from "../../public/project.json" with {type: "json"};
-import registry from "../../public/knowledge/claims.json";
-import discovery from "../../public/research/stream.json";
-import criticism from "../../public/research/angriffe.json";
-import translations from "../../public/i18n/review-register.v1.json";
+import registry from "../../public/knowledge/claims.json" with { type: "json" };
+import discovery from "../../public/research/stream.json" with { type: "json" };
+import criticism from "../../public/research/angriffe.json" with { type: "json" };
+import translations from "../../public/i18n/review-register.v1.json" with { type: "json" };
 import {topics} from "../lib/tree.mjs";
 import {summarizeProject} from "../lib/project-status.mjs";
 import {pathFor, base} from "../lib/paths.mjs";

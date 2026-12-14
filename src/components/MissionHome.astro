@@ -9,11 +9,11 @@ import VeraEntity from "./VeraEntity.astro";
 import VeraErkenntnis from "./VeraErkenntnis.astro";
 import VeraFirstStep from "./VeraFirstStep.astro";
 import VeraPractice from "./VeraPractice.astro";
-import copy from "../lib/mission-copy.json";
+import copy from "../lib/mission-copy.json" with { type: "json" };
 import {base, pathFor} from "../lib/paths.mjs";
 import {ui} from "../lib/ui.mjs";
 import project from "../../public/project.json" with {type:"json"};
-import protocol from "../../public/protocol/self-correction.v1.json";
+import protocol from "../../public/protocol/self-correction.v1.json" with { type: "json" };
 
 const {lang="de",root=false}=Astro.props;
 const t=copy[lang];

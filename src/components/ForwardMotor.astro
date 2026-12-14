@@ -2,7 +2,7 @@
 import Layout from "../layouts/SiteLayout.astro";
 import ForumSectionLink from "./ForumSectionLink.astro";
 import {base, pathFor} from "../lib/paths.mjs";
-import snapshot from "../../public/research/forward-motor.v1.json";
+import snapshot from "../../public/research/forward-motor.v1.json" with { type: "json" };
 
 const {lang = "de", ogImage, ogImageAlt} = Astro.props;
 const de = lang === "de";

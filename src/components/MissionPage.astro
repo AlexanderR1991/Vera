@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/SiteLayout.astro";
-import copy from "../lib/mission-copy.json";
+import copy from "../lib/mission-copy.json" with { type: "json" };
 import {pathFor} from "../lib/paths.mjs";
 import project from "../../public/project.json" with {type: "json"};
 import "../styles/mission.css";

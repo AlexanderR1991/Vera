@@ -2,8 +2,8 @@
 import Layout from "../layouts/SiteLayout.astro";
 import ForumSectionLink from "./ForumSectionLink.astro";
 import {pathFor} from "../lib/paths.mjs";
-import register from "../../public/knowledge/claims.json";
-import project from "../../public/project.json";
+import register from "../../public/knowledge/claims.json" with { type: "json" };
+import project from "../../public/project.json" with { type: "json" };
 import "../styles/mission.css";
 
 const {lang = "de"} = Astro.props;

@@ -3,7 +3,7 @@ import Layout from "../layouts/SiteLayout.astro";
 import ForumSectionLink from "./ForumSectionLink.astro";
 import {pathFor} from "../lib/paths.mjs";
 import { hardCaseAnswers } from "../lib/hard-case-answers.mjs";
-import copy from "../lib/common-ground-copy.json";
+import copy from "../lib/common-ground-copy.json" with { type: "json" };
 import CareStep from "./CareStep.astro";
 import DialogueReview from "./DialogueReview.astro";
 import RentShares from "./RentShares.astro";
