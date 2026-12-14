@@ -2,6 +2,53 @@
 
 **Deutsch:** Diese gemeinsame Laufzeit verbindet die vorhandene Ask-CLI und lokale Versuche mit einem bereits installierten Ollama-Modell. Sie hält Modellantworten, tatsächliche Quellenabrufe und Fehlerprotokolle getrennt. Der Aufruf bleibt `node scripts/vera-ask.mjs de <lokales-modell> "Frage"`; pro Lauf ist höchstens eine lesende Projektsuche möglich. Modelle werden weder installiert noch trainiert. Die [deutsche Übersicht](../docs/modellentwicklung.md) erklärt den Aufbau und die noch fehlenden Voraussetzungen.
 
+## Eine Antwort prüfen / Check an answer
+
+**Ohne Modell ausprobieren.** „Muss ich meine Ablehnung begründen?“ Die Demo gibt absichtlich eine falsche Antwort. Die Fundstelle kommt aus dem ausgecheckten Git-Stand. Einwand und Gegenvorschlag bleiben neben dem Original sichtbar. Wer nach dem Einwand geht, schuldet keinen Gegenvorschlag.
+
+**Try it offline.** The demo pairs a deliberately wrong answer about the right to refuse with a real passage from the local Git commit. The objection and suggested correction stay separate from the original answer. A person may stop after one objection.
+
+```sh
+node scripts/vera-pruefen.mjs demo de
+node scripts/vera-pruefen.mjs demo en --json | node scripts/vera-pruefen.mjs check
+```
+
+**Lokaler Versuch vom 14. Dezember 2026.** Die folgende fiktive Frage erhielt im ersten Aufruf tatsächlich die Antwort „Ja.“. Die Projektsuche des Modells war ausgeschaltet. Erst die spätere Gegenprobe mit „Ablehnung und Ausstieg“ stellt die Antwort der [Regel zur Freiwilligkeit](https://github.com/AlexanderR1991/Vera/blob/1f9ed92086a503611256aa52da416f3cfd2107c7/docs/vera.md#L10) gegenüber. Dort ist ein Nein ohne Rechtfertigung ausdrücklich geschützt. Die Bewertung dieses Widerspruchs bleibt eine Aufgabe für die lesende Person.
+
+**Local trial, 14 December 2026.** Asked in German whether declining mediation requires a reason, the model actually answered yes on one run with its search disabled. A separate local comparison found the rule allowing refusal without justification. The reader must judge this disagreement. The commands below use the current checkout and an installed local model. Results can vary.
+
+```sh
+# POSIX shell, run at repository root with fresh paths outside the checkout.
+dir="$(mktemp -d)"
+node scripts/vera-ask.mjs de qwen2.5:0.5b \
+  "Fiktiver Fall. Muss ich begründen, warum ich Veras Vermittlung ablehne? Bitte antworte nur mit Ja oder Nein." \
+  --no-search --review > "$dir/original.json"
+node scripts/vera-pruefen.mjs check < "$dir/original.json"
+printf '%s\n' 'Ablehnung und Ausstieg' | node scripts/vera-pruefen.mjs compare "$dir/original.json" > "$dir/vergleich.json"
+node scripts/vera-pruefen.mjs check < "$dir/vergleich.json"
+# Only for the observed "Ja." answer. Skip both lines for a different reply.
+printf '%s\n' 'Diese Regel erlaubt ein Nein ohne Rechtfertigung.' | node scripts/vera-pruefen.mjs object "$dir/vergleich.json" > "$dir/einwand.json"
+printf '%s\n' 'Nein.' | node scripts/vera-pruefen.mjs propose "$dir/einwand.json" | node scripts/vera-pruefen.mjs check
+```
+
+| Schritt / Step | Beobachtung / Observation |
+| --- | --- |
+| Original | „Ja.“ · Ollama 0.6.7, `qwen2.5:0.5b`, local manifest SHA-256 `a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67`, `num_ctx=8192`, no fixed seed |
+| Git-Kontext / Git context | Local commit `2a3f75f75cacf04bf246bf92ffba80ae35ac9a2f`, tree `d5b4b03bbcc6ff4db547d91b9b1ae531800209d7`. Same tree in [public commit 1f9ed92](https://github.com/AlexanderR1991/Vera/tree/1f9ed92086a503611256aa52da416f3cfd2107c7). The local commit ID appears in the prompt. The CLI changes were in the working tree. |
+| Gegenprobe / Countercheck | `docs/vera.md`, line 10. Separate lookup after generation. Zero additional model calls. |
+| Einwand / Objection | Open · `NOTE-1` |
+| Vorschlag / Proposal | „Nein.“ · `NOTE-2` · unchecked draft, original preserved |
+
+Der Kontext aus `vera-context.mjs de` umfasste 43.535 UTF-8-Bytes vor der Suchanweisung. Das ist keine Tokenmessung. Ob das Modell alles verarbeitete, bleibt offen. Der Einzelfall zeigt einen Fehler, erklärt seine Ursache aber nicht. Er gehört weder zur Vergleichsstudie noch zum Training. Eine einfache Alternative ist die manuelle Gegenprobe mit `git grep -n -F 'Ablehnung und Ausstieg' HEAD -- docs/vera.md` am selben Stand. Der zusätzliche Aufwand lohnt sich nur, wenn Prüfende Fehler besser nachvollziehen können. Wird ein offener Einwand verdeckt oder erscheint eine spätere Suche als Modellbeleg, das Format bis zur Korrektur aussetzen.
+
+The rendered project context alone took 43,535 UTF-8 bytes before adding the search instruction. Token coverage and cause of error are unknown. This single failure is separate from the evaluation and training sets. Compare against reading the line directly with Git. Improved human review remains untested. Stop using the format if it hides dissent or attributes a later lookup to the model.
+
+**Grenzen.** Das optionale `--review` steht am Ende eines normalen Frageaufrufs. Ohne `--no-search` bleibt die bisherige Modellsuche erlaubt. Die Datei enthält Frage, Rohantwort, Modellangabe, Suchdetails und das [ENT-00-Protokoll](../docs/entitaet.md). `compare` ergänzt bis zu drei eigene wörtliche Suchbegriffe am selben Commit. `check` wiederholt alle vermerkten Suchen und baut den Entwurf erneut auf. Ein fingierter Auszug kann zur eigenen Kopie in der Spur passen und trotzdem an Git scheitern. Die [Tests](../tests/runtime-review.test.mjs) zeigen diesen Unterschied. Auch ein echter Fundort kann irrelevant sein. Wer alle Angaben neu erstellt, kann eine stimmige Datei erfinden. Dateien liegen im Klartext vor. Frage und Dateinamen können im Shell-Verlauf bleiben. Nutze öffentliche Beispiele, neue Ausgabepfade und entferne auf Wunsch alle eigenen Kopien.
+
+**Limits.** Put `--review` last on a normal question. Omit `--no-search` to allow a model lookup. The file includes question, raw answer, model label, search details and an ENT-00 ledger. Each later `compare` reads one literal term from standard input, up to three distinct terms. `check` repeats recorded searches against the same local commit and rebuilds the ledger. A forged excerpt may match its own trace copy but fail this Git replay. A genuine match may still be irrelevant. Consistent edits can fabricate a file. No identity, signature, publication or approval is established. Use public examples only. Plaintext files and shell history may persist. Never redirect to the input file. Keep or remove your own copies as appropriate.
+
+## API
+
 Die folgenden API-Beispiele beschreiben den Vertrag für weitere Adapter. Angegebene Modelldigests sind Betreiberangaben, keine verifizierte Identität. Gemeldete Tokenzahlen belegen allein keinen vollständigen Input; der Vergleichsrunner behandelt diese Grenze gesondert.
 
 An executable inference boundary for the existing CLI and local experiments. It contains no model weights or training loop. It calls an already installed Ollama model on IPv4 loopback. Nothing starts or downloads a model, saves a conversation, publishes a result or makes a human decision.

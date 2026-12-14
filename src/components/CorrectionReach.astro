@@ -1,0 +1,185 @@
+---
+import { correctionReach, reachBounds } from "../lib/correction-reach.mjs";
+import project from "../../public/project.json" with { type: "json" };
+
+interface Props { lang: "de" | "en" }
+const { lang } = Astro.props;
+const t = (de: string, en: string) => lang === "en" ? en : de;
+const marks = { title: "T", link: "L", both: "TL", missed: "–" };
+const original = correctionReach(10, 5, 3, 0);
+const { minBoth, maxBoth } = reachBounds(10, 6, 4);
+const cases = Array.from({ length: maxBoth - minBoth + 1 },
+  (_, i) => correctionReach(10, 6, 4, minBoth + i));
+const findings = [
+  t("Alle zehn Stellen gefunden. Zwei mehr als im ersten Entwurf.", "All ten passages found. Two more than in the first design."),
+  t("Eine Stelle fehlt. Wir finden eine mehr als im ersten Entwurf.", "One passage missed. We find one more than in the first design."),
+  t("Zwei Stellen fehlen. Wir finden genauso viele wie im ersten Entwurf.", "Two passages missed. We find as many as in the first design."),
+  t("Drei Stellen fehlen. Trotz besserer Einzelzahlen finden wir eine weniger.", "Three passages missed. Despite higher counts in each search, we find one fewer."),
+  t("Vier Stellen fehlen. Beide Suchen melden mehr Treffer und gemeinsam finden sie zwei Stellen weniger.", "Four passages missed. Both searches report more hits, yet together they find two fewer passages."),
+];
+const proofs = project.repository + "/blob/main/research/lean/";
+---
+<section class="reach" id="fundstellen" aria-labelledby="reach-title">
+  <h2 id="reach-title">{t("Mehr Treffer, mehr übersehen?", "More hits, more missed?")}</h2>
+  <p>{t(
+    "Dein Einwand hat eine Regel verändert. Wo steht noch der alte Satz? In diesem erfundenen Buch hat eine Lektorin zehn Stellen markiert. Wir vergleichen zwei Entwürfe für die Suche nach diesen Stellen.",
+    "Your objection changed a rule. Where does the old sentence still appear? An editor marked ten passages in this fictional book. We compare two ways to search for those same passages."
+  )}</p>
+  <figure>
+    <figcaption>{t(
+      "Jedes Blatt steht für dieselbe Textstelle in beiden Reihen. T bedeutet Titel, L bedeutet Link, TL bedeutet beide. Ein Strich markiert eine übersehene Stelle.",
+      "Each sheet represents the same passage in both rows. T means title, L means link, TL means both. A dash marks a missed passage."
+    )}</figcaption>
+    <div class="line">
+      <div class="tally"><span>{t("Erster Entwurf", "First design")} · 5 T + 3 L</span>
+        <strong>{t("8 von 10 gefunden", "8 of 10 found")}</strong></div>
+      <div class="sheets" aria-hidden="true">
+        {original.slots.map(slot => <span data-mark={slot}>{marks[slot]}</span>)}
+      </div>
+      <span class="sr">{t("Keine doppelten Treffer. Zwei Stellen fehlen.", "No duplicate hits. Two passages missed.")}</span>
+    </div>
+    <div class="line" aria-live="polite" aria-atomic="true">
+      {cases.map(report => (
+        <div data-overlap={report.both} hidden={report.both !== maxBoth}>
+          <div class="tally"><span>{t("Zweiter Entwurf", "Second design")} · 6 T + 4 L</span>
+            <strong>{10 - report.missed} {t("von 10 gefunden", "of 10 found")}</strong></div>
+          <div class="sheets" aria-hidden="true">
+            {report.slots.map(slot => <span data-mark={slot}>{marks[slot]}</span>)}
+          </div>
+          <p class="result">
+            <b>6 + 4 − {report.both} = {10 - report.missed}</b>
+            <span>{findings[report.both]}</span>
+          </p>
+        </div>
+      ))}
+    </div>
+    <fieldset hidden>
+      <legend>{t("Wie viele der vier Links führen zu Treffern der Titelsuche?", "How many of the four links lead to passages already found by title?")}</legend>
+      <div class="choices">
+        {cases.map(({ both }) => (
+          <label>
+            <input type="radio" name="reach-overlap" value={both} checked={both === maxBoth} />
+            <span>{both}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  </figure>
+  <p>{t(
+    "Ohne doppelte Treffer reichen sechs Titel und vier Links für alle zehn Stellen. Finden beide Wege dieselben vier Stellen, bleiben vier unentdeckt. Der Verlust gegenüber dem ersten Entwurf ist nur möglich, wenn frühere Treffer wegfallen.",
+    "With no overlap, six titles and four links cover all ten passages. If all four link hits duplicate title hits, four passages go unseen. Coverage can fall only if we lose earlier hits."
+  )}</p>
+  <details>
+    <summary>{t("Und wenn niemand das ganze Buch gelesen hat?", "What if nobody has read the whole book?")}</summary>
+    <p>{t(
+      "Dann kennen wir womöglich nur die Treffer. Selbst wenn alle vier Links auf die sechs Titeltreffer verweisen, wissen wir ohne weitere Angaben nicht, wie viel fehlt.",
+      "We may know only what the searches found. Even knowing that all four links duplicate title hits leaves the number missed open."
+    )}</p>
+    <table>
+      <caption>{t("Drei mögliche Bücher mit denselben sechs Fundstellen", "Three possible books with the same six hits")}</caption>
+      <thead><tr>
+        <th scope="col">{t("Betroffene Stellen", "Affected passages")}</th>
+        <th scope="col">{t("Gefunden", "Found")}</th>
+        <th scope="col">{t("Übersehen", "Missed")}</th>
+      </tr></thead>
+      <tbody>{[6, 10, 1000].map(n => (
+        <tr><td>{n}</td><td>6</td><td>{correctionReach(n, 6, 4, 4).missed}</td></tr>
+      ))}</tbody>
+    </table>
+    <p>{t(
+      "Ohne Obergrenze für den Bestand bleibt jede Anzahl übersehener Stellen möglich. Vera sollte deshalb einzeln zeigen, welche Stellen jemand gefunden, geprüft und tatsächlich geändert hat.",
+      "Without an upper bound on the inventory, any number of passages could be missing. Vera should show which passages people found, checked and actually changed."
+    )}</p>
+  </details>
+  <div class="links">
+    <a href={proofs + "CORRECTION_REACH.md" + t("", "#english")}>{t("Die Rechnung nachprüfen", "Check the arithmetic")}</a>
+    <a href={proofs + "VeraMath/CorrectionReach.lean"}>{t("Beweise in Lean 4", "Lean 4 proofs")}</a>
+  </div>
+</section>
+<script>
+  const root = document.getElementById("fundstellen");
+  const controls = root?.querySelector("fieldset");
+  if (root && controls) {
+    const reports = root.querySelectorAll<HTMLElement>("[data-overlap]");
+    const show = () => {
+      const current = controls.querySelector<HTMLInputElement>("input:checked");
+      if (current) for (const row of reports) row.hidden = row.dataset.overlap !== current.value;
+    };
+    controls.addEventListener("change", show);
+    show();
+    controls.hidden = false;
+  }
+</script>
+
+<style>
+  .reach {
+    --clay: #873e25;
+    --sea: #1d5651;
+    --rule: #bca58b;
+    color: #37271e;
+    background: #f7f3e9;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  .reach [hidden] { display: none !important; }
+  .reach h2 { font: 400 clamp(1.7rem, 3.6vw, 2.6rem)/1.14 var(--serif); margin: 0 0 .45em; }
+  .reach p { margin: 0; color: inherit; max-width: 67ch; }
+  figure { margin: 1.4rem 0 1rem; padding-block: 1.1rem; border-block: 1px solid var(--rule); }
+  figcaption, caption { color: #5e4937; font: 400 .93rem/1.5 var(--sans); max-width: 68ch; }
+  .line { margin-block-start: 1.25rem; }
+  .tally { display: flex; flex-wrap: wrap; gap: .15rem 1rem; align-items: baseline; justify-content: space-between; font-size: .94rem; }
+  .tally strong { color: var(--sea); font-weight: 650; }
+  .sheets {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: clamp(2px, .7vw, .65rem);
+    margin-block-start: .4rem;
+  }
+  .sheets span {
+    display: grid;
+    place-items: center;
+    position: relative;
+    min-height: 2.65rem;
+    height: clamp(2.65rem, 7vw, 4.7rem);
+    font: 600 clamp(.76rem, 1.9vw, 1.35rem)/1 var(--serif);
+    color: #fffaf0;
+    background: var(--sea);
+    border: 1px solid var(--sea);
+    --fold: clamp(4px, .9vw, 10px);
+    clip-path: polygon(0 0, calc(100% - var(--fold)) 0, 100% var(--fold), 100% 100%, 0 100%);
+  }
+  .sheets span::before { content: ""; position: absolute; top: -1px; right: -1px; width: var(--fold); height: var(--fold); background: #bca58b; }
+  .sheets span::after { content: ""; position: absolute; bottom: 14%; left: 18%; width: 64%; border-top: 1px solid; opacity: .58; }
+  .sheets [data-mark=link] { background: #dce5d8; color: var(--sea); }
+  .sheets [data-mark=both] { background: #374137; border-color: #374137; }
+  .sheets [data-mark=missed] {
+    color: var(--clay);
+    border-color: var(--clay);
+    background: repeating-linear-gradient(45deg, transparent 0 5px, #873e2518 5px 6px);
+  }
+  .reach .result { display: flex; gap: .3rem 1.4rem; align-items: center; flex-wrap: wrap; max-width: none; margin-block: 1rem .25rem; }
+  .result b { font: 400 clamp(1.45rem, 3.6vw, 2rem)/1.25 var(--serif); color: var(--clay); }
+  .result span { flex: 1 1 18rem; font-size: .96rem; line-height: 1.5; }
+  fieldset { margin: 1.25rem 0 0; padding: 0; min-width: 0; border: 0; }
+  legend { color: var(--sea); font-weight: 650; font-size: .96rem; padding: 0; }
+  .choices { display: flex; margin-top: .55rem; gap: .4rem; }
+  label { position: relative; flex: 0 1 3.5rem; }
+  label input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; opacity: 0; }
+  label span { display: grid; min-height: 44px; place-content: center; border: 1px solid var(--sea); color: var(--sea); font-weight: 650; }
+  label:hover span { background: #dce5d8; }
+  label input:checked + span { background: var(--sea); color: #fffaf0; text-decoration: underline; text-underline-offset: .2em; }
+  label input:focus-visible + span, .reach :is(summary, a):focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
+  details { margin-top: .8rem; }
+  summary { padding: .5rem 0; cursor: pointer; font: 400 1.28rem/1.35 var(--serif); color: var(--clay); }
+  table { width: 100%; max-width: 32rem; margin-block: .9rem; border-collapse: collapse; font-size: .93rem; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; margin-bottom: .35rem; }
+  th, td { padding: .25rem .1rem; text-align: right; border-bottom: 1px solid var(--rule); }
+  th:first-child, td:first-child { text-align: left; }
+  @media (max-width: 430px) { table { font-size:.84rem; } th:not(:first-child) { white-space:nowrap; padding-left:.4rem; } }
+  .links { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin-top: .85rem; }
+  .links a { color: var(--sea); text-decoration: underline; text-underline-offset: .18em; font-size: .93rem; }
+  .links a:hover { text-decoration-thickness: .14em; }
+  .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  @media print { fieldset { display: none; } }
+</style>

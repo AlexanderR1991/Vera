@@ -87,7 +87,10 @@ if (board) {
  for (const card of trends) {
   const badge = card.querySelector("[data-board-trend]");
   badge.hidden = false;
-  card.setAttribute("aria-describedby", `${card.getAttribute("aria-describedby")} ${badge.id}`);
+  // Current cards name the entire visible caption, including the badge.
+  // Keep the description intact on older cards served from cache.
+  const description = card.getAttribute("aria-describedby");
+  if (description) card.setAttribute("aria-describedby", `${description} ${badge.id}`);
  }
  // Keep the editorial entry points in place; trends only reorder the cards below them.
  const promoted = trends.filter(card => !starters.includes(card)).slice(0, 2);

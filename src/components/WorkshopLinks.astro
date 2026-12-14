@@ -1,0 +1,42 @@
+---
+import {workshopLinks} from "../lib/workshop-links.mjs";
+import {pathFor} from "../lib/paths.mjs";
+import WorkshopPlate from "./WorkshopPlate.astro";
+interface Props {lang:"de"|"en"}
+const {lang}=Astro.props;
+---
+<nav class="container triptych" id="versuche" aria-label={lang==="de"?"Drei Versuche zum Mitmachen":"Three experiments to try"}>
+  {workshopLinks.map((item,i)=>
+    <a href={pathFor(lang,item.route,item.anchor[lang])} data-workshop-link={item.id}>
+      <WorkshopPlate kind={item.plate} />
+      <span class="words">
+        <span class="label"><span aria-hidden="true">0{i+1} · </span>{item.category[lang]}</span>
+        <span class="title">{item.title[lang]} <span aria-hidden="true">→</span></span>
+      </span>
+    </a>)}
+</nav>
+<style>
+  .triptych {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--vera-line);padding-block:1.05rem;}
+  .triptych a {display:grid;grid-template-columns:clamp(4.5rem,7.1vw,6.6rem) 1fr;align-items:center;gap:clamp(.65rem,1.1vw,1.25rem);color:#293a2d;text-decoration:none;padding:.55rem clamp(.8rem,1.65vw,1.7rem);overflow-wrap:anywhere;}
+  a+a {border-left:1px solid #d5c9b5;}
+  a:first-child{padding-left:0;}
+  a:last-child{padding-right:0;}
+  .triptych :global(svg) {display:block;width:100%;height:auto;}
+  .words {display:grid;gap:.45rem;}
+  .label {color:#893a1e;font:600 clamp(.63rem,.81vw,.75rem)/1.4 var(--vera-mono,monospace);letter-spacing:.085em;text-transform:uppercase;}
+  .title {font:400 clamp(1.2rem,1.7vw,1.6rem)/1.12 var(--serif,serif);letter-spacing:-.02em;text-wrap:balance;}
+  .title span {white-space:nowrap;display:inline-block;font-size:.81em;color:#894220;}
+  a:is(:hover,:focus-visible) .title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;color:#823617;}
+  a:focus-visible {outline:2px solid #943e21;outline-offset:3px;}
+  @media(prefers-reduced-motion:no-preference){
+    a :global(svg),.title span{transition:transform .23s ease;}
+    a:is(:hover,:focus-visible) :global(svg){transform:translateY(-2px) rotate(-4deg);}
+    a:is(:hover,:focus-visible) .title span{transform:translateX(.2em);}
+  }
+  @media(max-width:54rem) {
+    .triptych{grid-template-columns:1fr;padding-block:.3rem;}
+    .triptych a{padding:.75rem 0;grid-template-columns:4.15rem minmax(0,1fr);gap:1rem;}
+    a+a{border-left:0;border-top:1px solid #ded5c4;}
+    .words{gap:.22rem;}.title{font-size:1.25rem;}
+  }
+</style>

@@ -18,11 +18,12 @@ const discussionPlace=getForumPlaceForSource(slug);
 const primaryLabel=de?"Hauptnavigation":"Main navigation";
 const primaryLinks = [
   { href: pathFor(lang,"repository"), label: t.titles.repository, current: slug==="repository" },
-  { href: home ? (de?"#leben":"#life") : pathFor(lang,"index",de?"leben":"life"), label: de?"Ausprobieren":"Try Vera" },
+  { href: home ? (de?"#leben":"#life") : pathFor(lang,"index",de?"leben":"life"), label: de?"Pinnwand":"Pinboard" },
+  { href: pathFor(lang,"einwand"), label: de?"Einwand prüfen":"Test an objection", current: slug==="einwand" },
   ...navigation.map(([destination,i])=>({ href: pathFor(lang,destination), label: t.nav[i], current: slug===destination }))
 ];
 const footerGroups = [
-  { title: t.explore, routes: ["werkstatt", "streitfragen", "erkenntnisnavigator", "atlas", "baum-des-wissens", "esoterik-katalog", "bibliothek", "aussagen", "forum", "pruefstand", "die-bruecke", "philosophischer-motor", "grundfragen", "forschungsstrom"] },
+  { title: t.explore, routes: ["werkstatt", "einwand", "quellenprobe", "streitfragen", "erkenntnisnavigator", "atlas", "baum-des-wissens", "esoterik-katalog", "bibliothek", "aussagen", "forum", "pruefstand", "die-bruecke", "philosophischer-motor", "grundfragen", "forschungsstrom"] },
   { title: t.project, routes: ["mission", "kollektive-intelligenz", "regelkreis", "entitaet", "methode", "ki-und-mensch", "kollektive-moral", "projektstatus", "projektobservatorium", "repository", "mitwirken"] }
 ];
 const description = Astro.props.description ?? t.description;
@@ -69,6 +70,10 @@ const jsRevision=assetRevision("site.js");
 <header class="vera-header">
   <div class="container vera-header__inner">
     <a class="vera-brand" href={pathFor(lang)} aria-label={de?"Vera – Startseite":"Vera – homepage"} aria-current={home&&!root?"page":undefined}>
+      <svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="16" r="14" pathLength="360" stroke="currentColor"
+          stroke-width="1.5" stroke-dasharray="346 14" transform="rotate(-38 16 16)" fill="none"/>
+      </svg>
       <span class="brand__name">{t.name}</span>
     </a>
     {[false,true].map(compact=>{
@@ -80,24 +85,45 @@ const jsRevision=assetRevision("site.js");
         </nav>
       </Navigation>;
     })}
-    <SiteSearch lang={lang}/>
+    <div class="vera-header__tools">
+      <SiteSearch lang={lang}/>
+      {discussionPlace&&<DiscussionWidget lang={lang} place={discussionPlace}/>}
+    </div>
     <nav class="vera-languages" aria-label={de?"Sprache":"Language"}>
-      <a href={pathFor("de",slug)} lang="de" hreflang="de" aria-label="Deutsch" aria-current={de?"true":undefined}>DE</a>
-      <a href={pathFor("en",slug)} lang="en" hreflang="en" aria-label="English" aria-current={!de?"true":undefined}>EN</a>
+      <a href={pathFor("de",slug)} lang="de" hreflang="de" aria-label="DE · Deutsch" aria-current={de?"true":undefined}>DE</a>
+      <a href={pathFor("en",slug)} lang="en" hreflang="en" aria-label="EN · English" aria-current={!de?"true":undefined}>EN</a>
     </nav>
   </div>
 </header>
-{!home&&<div class="edition-line"><div class="container edition-line__inner">
+<script>
+  // Keep the native disclosures usable without JS. Escape dismisses search
+  // suggestions first, then the disclosure, returning to its toggle.
+  for (const panel of document.querySelectorAll<HTMLDetailsElement>(".vera-header details[name=vera-header-panel]")) {
+    panel.addEventListener("keydown", event => {
+      if (event.key !== "Escape" || !panel.open || panel.querySelector("[data-site-search-panel]:not([hidden])")) return;
+      panel.open = false;
+      panel.querySelector("summary")?.focus();
+    });
+    panel.addEventListener("click", event => {
+      if (event.target instanceof Element && event.target.closest("a")) panel.open = false;
+    });
+    const closeOutside = (event: Event) => {
+      if (panel.open && event.target instanceof Node && !panel.contains(event.target)) panel.open = false;
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+  }
+</script>
+{!home&&<aside class="edition-line" aria-label={de?"Projektstand":"Project status"}><div class="container edition-line__inner">
   <a href={pathFor(lang,"projektstatus")} data-project-version={project.version}>{t.name} / VERSION {project.version} ↗</a>
   <p class="edition-line__descriptor">{t.subtitle}</p>
   <p class="edition-line__motto">{t.motto}</p>
-</div></div>}
-{!de&&!home&&<div class="translation-notice"><div class="container">
+</div></aside>}
+{!de&&!home&&<aside class="translation-notice" aria-label="Translation status"><div class="container">
   <span class="translation-notice__label">{t.status}</span>
   <a href={pathFor(lang,"projektstatus","sprachfassungen")}>Translation review ↗</a>
   <a href={pathFor("de",slug)}>Deutsch →</a>
-</div></div>}
-{discussionPlace&&<DiscussionWidget lang={lang} place={discussionPlace}/>}
+</div></aside>}
 <main id="inhalt" tabindex="-1"><slot /><UniversalQuestionsContext lang={lang} slug={slug}/></main>
 <footer class="footer">
   <div class="container footer__grid">

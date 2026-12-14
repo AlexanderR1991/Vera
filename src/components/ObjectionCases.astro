@@ -1,0 +1,236 @@
+---
+interface Props { lang: "de" | "en" }
+const { lang } = Astro.props;
+const t = (de: string, en: string) => lang === "en" ? en : de;
+
+const cases = [
+  {
+    topic: t("Flucht und Schule", "Refugees and schools"),
+    issue: t("Zahlen und Begriffe", "Figures and definitions"),
+    title: t("Bekommt jedes aufgenommene Kind Unterricht?", "Is every child enrolled in school getting lessons?"),
+    before: t(
+      "„Eltern brauchen eine klare Antwort. Bei den Kindern aus der Ukraine stimmen die Zahlen für Aufnahme und Unterricht überein. Also können wir in beiden Ländern Ja sagen.“",
+      "“Parents deserve a clear answer. The figures for children from Ukraine match for enrolment and teaching. We can say yes in both states.”"
+    ),
+    objection: t(
+      "„Und wenn eine Schule beides gar nicht getrennt meldet? Dann würde mein Kind in beiden Spalten stehen, selbst wenn es noch wartet.“",
+      "“What if a school never reports the two separately? My child could appear in both columns while still waiting for lessons.”"
+    ),
+    source: t("Kultusministerkonferenz, 1. Quartal 2026, Anmerkungen MV und SH (PDF)", "German education ministers’ figures, Q1 2026, notes MV and SH (PDF, German)"),
+    url: "https://www.kmk.org/fileadmin/Dateien/pdf/Statistik/Ukraine/2026/AW_Ukraine_1-26.pdf#page=1",
+    figures: [
+      { state: "MV", admitted: 5667, taught: 5667 },
+      { state: "SH", admitted: 9313, taught: 9313 }
+    ],
+    finding: t(
+      "Mecklenburg-Vorpommern (MV) kann die Gruppen nicht mehr unterscheiden. Schleswig-Holstein (SH) gibt an, dass alle zum Stichtag gemeldeten Kinder und Jugendlichen Unterricht erhalten.",
+      "Mecklenburg-Western Pomerania (MV) can no longer distinguish the groups. Schleswig-Holstein (SH) says every pupil counted on the reporting date was receiving lessons."
+    ),
+    change: t(
+      "Für SH schreiben wir „Ja, laut Landesmeldung“. Für MV bleibt die Frage offen. Auch die Behauptung, dort warteten Kinder, bräuchte einen Beleg.",
+      "For SH we write “Yes, according to the state”. For MV the answer stays open. A claim that children there were waiting would also need evidence."
+    ),
+    remaining: t(
+      "Was zählt als gelungene Aufnahme? Ein Platz im Unterricht oder auch genügend Sprachförderung, um mitzukommen?",
+      "What counts as a successful welcome? A seat in class, or enough language support to keep up as well?"
+    )
+  },
+  {
+    topic: t("Liebe und Trauer", "Love and grief"),
+    issue: t("Bedürfnisse", "Needs"),
+    title: t("Kann sogar die Suppe vor der Tür zu viel sein?", "Can even soup on the doorstep feel like too much?"),
+    before: t(
+      "„Seit Papa tot ist, musst du so viel allein stemmen. Damit du mich nicht jedes Mal um Hilfe bitten musst, bringe ich dir jeden Abend Essen.“",
+      "“Since Dad died you’ve had so much to do alone. I’ll bring dinner every night so you won’t have to keep asking for help.”"
+    ),
+    objection: t(
+      "„Ich liebe deine Suppe. Aber bei jedem leeren Topf denke ich, dass ich dir noch einen Anruf schulde. Heute fehlt mir die Kraft dafür.“",
+      "“I love your soup. But every empty pot reminds me I owe you a phone call. Today I just can’t manage one.”"
+    ),
+    source: t("Goss et al. (2026), Abschnitt 3.4", "Goss et al. (2026), section 3.4"),
+    url: "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.1784477/full",
+    finding: t(
+      "In einer britischen Befragung nach Verlusten während der Pandemie beschrieben Trauernde unter anderem Hilfe beim Essen und Einkaufen als wertvoll. Was sich diese Person heute wünscht, kann nur sie sagen.",
+      "In a UK survey of people bereaved during the pandemic, some described meals and shopping as helpful. Only this person can say what would help today."
+    ),
+    change: t(
+      "„Du schuldest mir keinen Anruf. Heute lasse ich dich in Ruhe. Ich bringe erst wieder etwas, wenn du das möchtest.“",
+      "“You don’t owe me a call. I’ll give you space today. I’ll only bring food again if you want me to.”"
+    ),
+    remaining: t(
+      "Wie kann die Tür für Hilfe offen bleiben, wenn schon die Bitte darum Kraft kostet?",
+      "How can help stay within reach when even asking takes energy?"
+    )
+  },
+  {
+    topic: t("Kinder und Glaube", "Children and faith"),
+    issue: t("Werte", "Values"),
+    title: t("Gehöre ich dazu, wenn ich nicht mitbete?", "Do I belong if I don’t join in the prayer?"),
+    before: t(
+      "„Beim Abendgebet hat sogar dein Großvater gesagt, wovor er Angst hatte. Ich möchte, dass wir als Familie weiter zusammen beten.“",
+      "“Even your grandfather could say what scared him at evening prayers. I want us to keep praying together as a family.”"
+    ),
+    objection: t(
+      "„Ich will bei euch sitzen. Wenn ich aber sage, dass ich glaube, obwohl ich zweifle, muss ich lügen, um dazuzugehören.“",
+      "“I want to sit with you. But if I say I believe when I have doubts, I have to lie to belong.”"
+    ),
+    source: t("UN-Kinderrechtskonvention, Artikel 12 und 14", "UN Convention on the Rights of the Child, articles 12 and 14"),
+    url: "https://www.unicef.org/child-rights-convention/convention-text",
+    finding: t(
+      "Die Konvention schützt die Stimme und Gewissensfreiheit des Kindes. Sie erkennt auch die Aufgabe der Eltern an, es entsprechend seinen wachsenden Fähigkeiten zu begleiten.",
+      "The convention protects the child’s voice and freedom of conscience. It also recognises parents’ role in guiding the child as their abilities develop."
+    ),
+    change: t(
+      "Die Familie lädt zum Gebet ein. Das Kind kann in eigenen Worten sprechen, still dabeisitzen oder später dazukommen. Es muss seine Wahl niemandem erklären.",
+      "The family invites the child to pray. They can speak in their own words, sit quietly or join the family afterwards. They don’t have to explain their choice."
+    ),
+    remaining: t(
+      "Wie viel religiöse Orientierung wünschen sich die Eltern? Wann erlebt das Kind dieselbe Geste als Druck?",
+      "How much religious guidance do the parents want to give? When does the same gesture feel like pressure to the child?"
+    )
+  },
+  {
+    topic: t("Arbeit und KI", "Work and AI"),
+    issue: t("Interessen", "Competing interests"),
+    title: t("Wem gehört die gewonnene Zeit?", "Who gets the time saved?"),
+    before: t(
+      "„Unsere Kunden warten zu lange. Seit die KI hilft, lösen wir mehr Fälle pro Stunde. Heben wir die Vorgabe für alle an.“",
+      "“Our customers wait too long. Since we introduced AI we solve more cases per hour. Let’s raise everyone’s target.”"
+    ),
+    objection: t(
+      "„Ich übernehme die kniffligen Fälle. Wenn ich die Antwort der KI gründlich prüfe, verfehle ich die Vorgabe. Übersehe ich einen Fehler, ruft derselbe Kunde morgen wieder an.“",
+      "“I take the tricky cases. If I check the AI’s answer properly, I miss my target. If I rush, the same customer may call back tomorrow about a mistake.”"
+    ),
+    source: t("Brynjolfsson, Li und Raymond (2025)", "Brynjolfsson, Li and Raymond (2025)"),
+    url: "https://doi.org/10.1093/qje/qjae044",
+    finding: t(
+      "In einem Kundendienst stieg die Zahl gelöster Fälle pro Stunde im Mittel. Die Zugewinne fielen je nach Erfahrung unterschiedlich aus. Der Befund gilt für den untersuchten Betrieb.",
+      "In one customer support operation, cases resolved per hour rose on average. Gains varied with experience. These are findings from the firm studied."
+    ),
+    change: t(
+      "Die einheitliche Vorgabe entfällt im Entwurf. Das Team prüft bei vergleichbar schweren Fällen Wartezeit, Fehler und erneute Anrufe zusammen.",
+      "The draft drops the uniform target. The team compares waiting times, errors and repeat calls for cases of similar difficulty."
+    ),
+    remaining: t(
+      "Auch wenn Zeit übrig bleibt, konkurrieren kürzere Warteschlangen, Entlastung im Team und Gewinn. Wer entscheidet über die Verteilung?",
+      "Even if the team saves time, shorter queues, lighter workloads and profit compete. Who decides how to share the gains?"
+    )
+  },
+  {
+    topic: t("Mitsprache", "Having a say"),
+    issue: t("Freiwilligkeit", "Consent"),
+    title: t("Wer hört mich, wenn ich Vera ablehne?", "Who hears me if I decline Vera?"),
+    before: t(
+      "„Bei unserer Bürgerversammlung reden immer dieselben. Lassen wir alle ihre Gründe in Vera eingeben. Dann bekommt auch die leise Stimme Platz im Entwurf.“",
+      "“The same people always speak at our town meetings. Let’s have everyone enter their reasons in Vera so quieter voices make it into the draft too.”"
+    ),
+    objection: t(
+      "„Meinen Einwand habe ich auf Papier abgegeben. Ich will nicht, dass ihr ihn einer KI gebt. Kommt er trotzdem auf die Tagesordnung?“",
+      "“I handed in my objection on paper. I don’t want you to give it to an AI. Will it still make the agenda?”"
+    ),
+    source: "Tessler et al. (2024)",
+    url: "https://pubmed.ncbi.nlm.nih.gov/39418380/",
+    finding: t(
+      "In einer Studie bevorzugten Teilnehmende gemeinsame Texte einer anderen KI gegenüber Entwürfen menschlicher Vermittler. Das sagt nichts über Veras Leistung oder die Erlaubnis zur Nutzung aus.",
+      "In a study, participants preferred group statements drafted by a different AI to those written by human mediators. That tells us neither how Vera performs nor who consents to its use."
+    ),
+    change: t(
+      "Die Versammlungsleitung nimmt Einwände auch persönlich und auf Papier an. Gleiche Frist, gleiche Prüfung. Ein Nein oder Ausstieg braucht keinen Grund. Ohne ausdrückliche Erlaubnis geht nichts an Vera.",
+      "The chair also accepts objections in person and on paper, with the same deadline and review. Anyone can decline or withdraw without giving a reason. Nothing goes to Vera without explicit permission."
+    ),
+    remaining: t(
+      "Lässt sich am Protokoll erkennen, was aus dem Einwand auf Papier wurde? Falls er verschwindet, hat die Alternative versagt.",
+      "Can someone trace the paper objection in the minutes? If it disappears, the alternative has failed."
+    )
+  }
+];
+const count = new Intl.NumberFormat(lang === "de" ? "de-DE" : "en-GB");
+---
+<section class="cases" id="streitfaelle" aria-labelledby="streitfaelle-title">
+  <h2 id="streitfaelle-title">{t("Wo der Einwand etwas ändert", "Where an objection makes a difference")}</h2>
+  <p>{t(
+    "Die Gespräche sind erfunden. Die Quellen kannst du nachlesen. Jede Änderung ist ein Vorschlag, über den die Beteiligten weiter streiten dürfen.",
+    "The conversations are fictional. You can check the sources. Each revision is a proposal the people involved may still dispute."
+  )}</p>
+  {cases.map(item => (
+    <details>
+      <summary>
+        <span class="topic">{item.topic} · {item.issue}</span>
+        <span>{item.title}</span>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M3 10H17"/><path class="vertical" d="M10 3V17"/>
+        </svg>
+      </summary>
+      <dl>
+        <div><dt>{t("Vorher", "Before")}</dt><dd>{item.before}</dd></div>
+        <div><dt>{t("Einwand", "Objection")}</dt><dd>{item.objection}</dd></div>
+        <div>
+          <dt>{t("Quelle", "Source")}</dt>
+          <dd class="source">
+            {item.figures && (
+              <table>
+                <caption>{t("Geflüchtete Kinder und Jugendliche aus der Ukraine · März 2026", "Pupils displaced from Ukraine · March 2026")}</caption>
+                <thead><tr>
+                  <th scope="col">{t("Land", "State")}</th>
+                  <th scope="col">{t("Aufgenommen", "Enrolled")}</th>
+                  <th scope="col">{t("Unterrichtet", "Taught")}</th>
+                </tr></thead>
+                <tbody>{item.figures.map(row => (
+                  <tr><th scope="row">{row.state}</th><td>{count.format(row.admitted)}</td><td>{count.format(row.taught)}</td></tr>
+                ))}</tbody>
+              </table>
+            )}
+            {item.finding} <a href={item.url}>{item.source}</a>
+          </dd>
+        </div>
+        <div><dt>{t("Änderung", "Revision")}</dt><dd>{item.change}</dd></div>
+        <div><dt>{t("Offen", "Still open")}</dt><dd>{item.remaining}</dd></div>
+      </dl>
+    </details>
+  ))}
+</section>
+
+<style>
+  .cases {
+    --clay: #873e25;
+    --stroke: #bca58b;
+    color: #37271e;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  .cases h2 { font: 400 clamp(1.7rem, 3.6vw, 2.6rem)/1.14 var(--serif); margin: 0 0 .45em; }
+  .cases p { color: inherit; max-width: 67ch; margin-bottom: 1.4rem; }
+  details { border-top: 1px solid var(--stroke); }
+  details:last-child { border-bottom: 1px solid var(--stroke); }
+  summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .22rem 1rem;
+    padding-block: 1rem;
+    list-style: none;
+    cursor: pointer;
+    font: 400 clamp(1.18rem, 2.8vw, 1.48rem)/1.3 var(--serif);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary svg { color: var(--clay); grid-column: 2; grid-row: 1 / 3; }
+  details[open] .vertical { display: none; }
+  .topic, dt { color: var(--clay); font: 650 .82rem/1.45 var(--sans); letter-spacing: .025em; }
+  .topic { text-wrap: balance; }
+  summary:hover, details[open] summary, .cases a { color: var(--clay); }
+  .cases a { text-decoration: underline; text-underline-offset: .15em; }
+  .cases a:hover { text-decoration-thickness: .14em; }
+  .cases :is(summary, a):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  dl { display: grid; gap: .95rem; margin: .25rem 0 1.6rem; }
+  dl div { display: grid; gap: .18rem 1rem; }
+  dd { margin: 0; min-width: 0; max-width: 68ch; line-height: 1.58; }
+  .source { color: #534033; font-size: .94rem; }
+  table { width: 100%; max-width: 31rem; margin: 0 0 .65rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-weight: 600; margin-bottom: .2rem; }
+  th, td { padding: .23rem .12rem; border-bottom: 1px solid var(--stroke); text-align: right; }
+  th:first-child { text-align: left; }
+  @media (min-width: 45rem) {
+    dl div { grid-template-columns: 6rem minmax(0, 1fr); }
+    dt { padding-top: .2rem; }
+  }
+</style>

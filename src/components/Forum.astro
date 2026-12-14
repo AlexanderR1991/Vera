@@ -4,12 +4,12 @@ import EverydayQuestions from "./EverydayQuestions.astro";
 import {pathFor} from "../lib/paths.mjs";
 import {forumGroups, forumPlacePath, getForumPlaces} from "../lib/forum-places.mjs";
 import project from "../../public/project.json" with {type: "json"};
-import register from "../../public/knowledge/claims.json";
-import forum from "../../public/knowledge/forum-threads.json";
-import questionAtlas from "../../public/knowledge/questions.json";
+import register from "../../public/knowledge/claims.json" with { type: "json" };
+import forum from "../../public/knowledge/forum-threads.json" with { type: "json" };
+import questionAtlas from "../../public/knowledge/questions.json" with { type: "json" };
 import {connectionsForQuestion} from "../lib/questions.mjs";
 import "../styles/mission.css";
-import esoterik from "../../public/knowledge/esoterik-tree.json";
+import esoterik from "../../public/knowledge/esoterik-tree.json" with { type: "json" };
 
 const {lang="de"}=Astro.props;
 const en=lang==="en";

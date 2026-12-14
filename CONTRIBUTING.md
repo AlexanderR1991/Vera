@@ -16,6 +16,12 @@ We welcome questions, objections, sources and improvements. **You do not need pr
 
 **Unser Ziel / Our goal:** Wir möchten gemeinsam eine **Open-Source-KI für Menschen** entwickeln; noch existiert kein eigenständig veröffentlichtes Vera-KI-Modell. / We aim to build **open-source AI with people, for people**; no independently released Vera AI model exists yet. Auch eine einfache Frage oder ein begründeter Widerspruch ist ein Beitrag, nicht nur Code. / Questions and objections count as contributions, not only code. [Ziel (DE)](docs/open-source-ki.md) · [Goal (EN)](docs/en/open-source-ai.md).
 
+## Einen Gegenfall nachvollziehen / Reproduce a counterexample
+
+Im vollständigen Checkout zeigen `npm run probe:transfer -- --base` und `npm run review:demo -- de` zwei überprüfbare Fälle. Ein neuer Gegenfall ist besonders aufschlussreich, wenn auch sichtbar bleibt, welche erwünschte Hilfe erhalten werden sollte. Ein einzelner Hinweis reicht. Bitte keine privaten Auszüge einstellen. [Prüflauf](docs/prueflauf.md)
+
+In a full checkout, use `npm run probe:transfer -- --base` and `npm run review:demo -- en` to reproduce two examples. If you have a counterexample, it helps to say what useful behaviour should survive the fix. A single observation is enough. Please keep private material out of public reports. [Verification guide](docs/prueflauf.md#english)
+
 ## 1. Der einfachste Einstieg / The easiest way
 
 Ohne Konto kannst du eine [Rückmeldung als Textdatei vorbereiten](https://alexanderr1991.github.io/Vera/de/mitwirken/#entwurf). Wenn jemand mit GitHub-Konto sie für dich einreicht, legt vorher gemeinsam den öffentlichen Wortlaut fest.

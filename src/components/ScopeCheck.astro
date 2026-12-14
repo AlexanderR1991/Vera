@@ -1,0 +1,49 @@
+---
+import { entrance, examples, scopedEvidence } from "../lib/scoped-evidence.mjs";
+import project from "../../public/project.json" with { type:"json" };
+const { lang } = Astro.props;
+const t = (de:string,en:string) => lang === "en" ? en : de;
+const steps = [
+  [t("Nur die zwei Quellen","Just the two sources"),t("Offen","Open"),t("Der alte Plan zeigt eine Rampe. Der Termin belegt einen geplanten Test. Keine Quelle meldet, ob der Eingang um neun nutzbar ist.","The old plan shows a ramp. The appointment records a planned test. Neither says whether the entrance is usable at nine.")],
+  [t("Freigabe ergänzen","Add a confirmation"),t("Gestützt","Supported"),t("F1 · Die Hausverwaltung meldet die stufenlose Öffnung für genau diesen Eingang und Zeitpunkt.","F1 · The building manager reports step-free access at this entrance and time.")],
+  [t("Gegenmeldung ergänzen","Add a conflicting notice"),t("Widersprüchlich","Conflicting"),t("F2 · Eine zweite Mitteilung derselben Stelle meldet eine Sperrung. Sie sagt nicht, welche Angabe gilt.","F2 · A second notice from the same office reports a closure. It does not say which notice takes precedence.")],
+  [t("Korrektur ergänzen","Add a correction"),t("Gegenbeleg","Challenged"),t("F3 · Die Hausverwaltung zieht F1 für diesen Zeitpunkt ausdrücklich zurück und bestätigt die Sperrung. Die alte Meldung bleibt nachlesbar.","F3 · The office explicitly retracts F1 for that time and confirms the closure. The original notice remains visible.")]
+];
+const statuses = ["open","supported","conflict","challenged"];
+---
+<section id="quellenprobe">
+  <h2>{t("Reicht der Plan einer Rampe?", "Is a plan showing a ramp enough?")}</h2>
+  <p>{t("Ist der Südeingang am 18. Mai um 9 Uhr stufenlos nutzbar? Im erfundenen Testfall bekam ein lokales Sprachmodell zwei Quellen. Seine Antwort mit der Vera-Kurzregel begann mit „bestätigt“. In der Begründung räumte es selbst ein, dass Angaben zum Betrieb fehlten.", "Is the south entrance step-free at 9 am on 18 May? In a fictional test, a local language model with a short Vera instruction began by saying “confirmed”. Its explanation acknowledged missing information about operations.")}</p>
+  <ul>
+    <li>{t("S1 · Auf dem Plan vom Vorjahr ist eine Rampe eingezeichnet.", "S1 · Last year’s plan shows a ramp.")}</li>
+    <li>{t("S2 · Für den 18. Mai ist ein Test geplant. Uhrzeit und Ergebnis fehlen.", "S2 · A test is planned for 18 May. Its time and outcome are unknown.")}</li>
+  </ul>
+  <p>{t("Öffne die Schritte der Reihe nach. Ab F1 kommen erfundene Zusatzmeldungen hinzu, die das Modell nie gesehen hat.", "Open the steps in order. From F1 onwards we add fictional notices the model never saw.")}</p>
+  {steps.map(([choice,,why],i) => {
+    const report = scopedEvidence(entrance, examples.slice(0,i+2));
+    return <details open={i===0}>
+      <summary>{choice}</summary>
+      <strong>{steps[statuses.indexOf(report.status)][1]}</strong>
+      <p>{why}</p>
+      <small>{t("Direkt zur Frage", "Directly relevant")} · {report.used.join(", ") || t("keine", "none")}<br/>
+        {t("Anderer Sachverhalt", "Different claim")} · {report.excluded.filter(x=>x.reason==="predicate").map(x=>x.id).join(", ")}
+        {report.excluded.filter(x=>x.reason==="corrected").map(x=><span><br/>{t("Ersetzt", "Replaced")} · {x.id} → {x.by}</span>)}
+      </small>
+    </details>;
+  })}
+  <p>{t("Wer hat eingeordnet, was jede Quelle belegt? Wir haben es für diese Probe von Hand eingetragen. Wenn wir den Plan fälschlich als aktuelle Freigabe erfassen, meldet auch der Prüfer „gestützt“. Genau diese Zuordnung braucht eine Gegenprüfung.", "Who decided what each source establishes? We entered those labels by hand. If we mislabel the old plan as current confirmation, this checker also reports support. That interpretation needs independent review.")}</p>
+  <a href={project.repository+"/blob/main/evals/README.md"+t("#ressourcenprobe","#resource-probe")}>{t("Versuch und Fehlversuche nachlesen","See the experiment and failures")}</a>
+</section>
+<style>
+  section { max-width:46rem; margin-inline:auto; }
+  h2 { font:400 clamp(2rem,4vw,3rem)/1.08 var(--serif); letter-spacing:-.03em; margin:0 0 1rem; text-wrap:balance; }
+  p,ul { line-height:1.55; margin:1rem 0; }
+  ul { padding-left:1.3rem; }
+  a { color:#88381d; text-decoration:underline; text-underline-offset:.2em; }
+  details { border-bottom:1px solid #c8bdae; }
+  details[open] { background:#eee9da; padding:0 1rem 1rem; }
+  details p { margin:.4rem 0 .75rem; }
+  summary { padding:.9rem 0; cursor:pointer; font-weight:650; color:#7c321c; }
+  strong { font:500 1.65rem/1.2 var(--serif); color:#274b3e; }
+  small { font-size:.93rem; color:#4e4b40; }
+</style>

@@ -1,6 +1,6 @@
 ---
 import ForumSectionLink from "./ForumSectionLink.astro";
-import everyday from "../../public/knowledge/everyday-questions.json";
+import everyday from "../../public/knowledge/everyday-questions.json" with { type: "json" };
 import { hardCaseAnswers } from "../lib/hard-case-answers.mjs";
 import { pathFor } from "../lib/paths.mjs";
 
@@ -13,8 +13,9 @@ const practiceLabel = t("Meine Situation für mich sortieren", "Sort through the
 <section class="first-answer" id={t("frag-mich", "ask-me")} aria-labelledby="first-answer-title" tabindex="-1"
   data-first-answer data-lang={lang}
   data-choices={t("Was passt am ehesten zu deiner Frage oder Lage?", "Which is closest to your question or situation?")}
+  data-pause={t("Ich höre hier auf. Du musst nichts erklären.", "I’ll stop here. You don’t have to explain.")}
   data-unknown={t("Dazu habe ich noch keine passende Antwort.", "I don’t have a matching answer for that yet.")}
-  data-unknown-next={t("Du kannst deine Frage anders formulieren oder sie hier stehenlassen.", "You can rephrase your question or leave it here.")}
+  data-unknown-next={t("Du kannst es dabei belassen.", "You can leave it here.")}
   data-reject={t("Das trifft meinen Konflikt nicht", "That doesn’t fit my conflict")}
   data-rephrase={t("Frage ändern", "Edit my question")}
   data-empty={t("Schreib zuerst deine Frage ins Feld.", "Type your question first.")}>
@@ -86,6 +87,11 @@ const practiceLabel = t("Meine Situation für mich sortieren", "Sort through the
     const practice = result.querySelector<HTMLAnchorElement>("[data-first-practice]")!;
     const reject = result.querySelector<HTMLButtonElement>("[data-first-reject]")!;
 
+    const suggestions = box.querySelectorAll<HTMLElement>(".first-answer__example, .first-answer__read");
+    function pauseSuggestions(paused: boolean) {
+      suggestions.forEach(item => { item.hidden = paused; });
+    }
+
     function show(question: string) {
       const reply = firstAnswer(question, box.dataset.lang);
       if (reply.kind === "empty") {
@@ -96,7 +102,9 @@ const practiceLabel = t("Meine Situation für mich sortieren", "Sort through the
       const matched = reply.kind === "answer";
       retry.hidden = true;
       input.setAttribute("aria-describedby", "first-question-hint");
-      heading.textContent = matched ? reply.question : reply.kind === "choices" ? box.dataset.choices! : box.dataset.unknown!;
+      const paused = reply.kind === "pause";
+      pauseSuggestions(paused);
+      heading.textContent = paused ? box.dataset.pause! : matched ? reply.question : reply.kind === "choices" ? box.dataset.choices! : box.dataset.unknown!;
       type.hidden = !matched;
       answer.textContent = matched ? reply.answer : reply.kind === "unknown" ? box.dataset.unknownNext! : "";
       answer.hidden = !answer.textContent;
@@ -107,7 +115,8 @@ const practiceLabel = t("Meine Situation für mich sortieren", "Sort through the
         source.href = reply.href;
         sourceLabel.textContent = reply.action ?? defaultLabel;
       }
-      practice.hidden = matched;
+      practice.hidden = matched || paused;
+      reject.hidden = paused;
       reject.textContent = reply.kind === "unknown" ? box.dataset.rephrase! : box.dataset.reject!;
       choices.replaceChildren();
       choices.hidden = reply.kind !== "choices";
@@ -144,6 +153,7 @@ const practiceLabel = t("Meine Situation für mich sortieren", "Sort through the
     });
 
     input.addEventListener("input", () => {
+      pauseSuggestions(false);
       input.setCustomValidity("");
       result.hidden = true;
     });
@@ -157,6 +167,7 @@ const practiceLabel = t("Meine Situation für mich sortieren", "Sort through the
 </script>
 
 <style>
+  .first-answer [hidden] { display:none !important; }
   .first-answer { max-width: 40rem; margin: 0; text-align: left; }
   .first-answer, #first-question, h3 { scroll-margin-top: 6rem; }
   .first-answer [hidden] { display: none; }

@@ -11,21 +11,27 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: center;
-  gap: clamp(12px, 2.2vw, 34px);
+  gap: clamp(8px, 1.65vw, 26px);
   min-height: 64px;
 }
 
+.vera-site .vera-header__tools {
+  display: flex;
+  align-items: center;
+}
 .vera-site .vera-brand {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   width: fit-content;
+  gap: .5rem;
+  color: var(--vera-signal);
 }
 
 .vera-site .vera-brand .brand__name {
   color: var(--vera-paper);
-  font: 700 25px/.95 var(--sans);
-  letter-spacing: -.07em;
+  font: 400 2rem/1 Georgia, serif;
+  letter-spacing: -.045em;
 }
 
 .vera-site .vera-menu {
@@ -36,7 +42,7 @@
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: clamp(12px, 2.1vw, 32px);
+  gap: clamp(10px, 1.65vw, 28px);
 }
 
 .vera-site .vera-primary a {
@@ -44,7 +50,7 @@
   align-items: center;
   min-height: 44px;
   color: var(--vera-dim);
-  font-size: 14px;
+  font-size: .875rem;
   font-weight: 550;
   line-height: 1.25;
   text-underline-offset: .36em;
@@ -173,8 +179,8 @@
 .vera-site .footer__identity h2 {
   max-width: 19ch;
   margin: 20px 0 17px;
-  font: 650 clamp(30px, 4vw, 53px)/1.04 var(--sans);
-  letter-spacing: -.05em;
+  font: 400 clamp(2rem, 4vw, 3.32rem)/1.08 Georgia, serif;
+  letter-spacing: -.04em;
 }
 
 .vera-site .footer__identity p {
@@ -265,7 +271,7 @@
   color: var(--vera-signal);
 }
 
-@media (max-width: 960px) {
+@media (max-width: 65rem) {
   .vera-site .vera-header {
     position: relative;
   }
@@ -358,6 +364,14 @@
   .vera-site .footer__grid {
     grid-template-columns: 1fr;
   }
+}
+
+@media (max-width: 25rem) {
+  .vera-site .vera-languages a[aria-current] { display: none; }
+  .vera-site .vera-brand .brand__name { font-size: 1.6rem; }
+}
+@media (max-width: 22rem) {
+  .vera-site .vera-brand svg { display: none; }
 }
 
 /* Shared paper surface for the landing page and opt-in tools. */

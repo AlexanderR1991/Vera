@@ -216,6 +216,8 @@ const groups = {
     ["philosophischer-motor", "Welche Annahme im Modell verändert das Ergebnis am stärksten?", "Which assumption changes the model’s result the most?"],
     ["vorausgerichteter-motor", "Welche übersehene Folge müsste den nächsten Vorschlag des Motors verändern?", "Which overlooked consequence should change the engine’s next proposal?"],
     ["die-bruecke", "Woran merkst du, dass dich jemand versteht, obwohl ihr euch nicht einig seid?", "How can you tell someone understands you even if you disagree?"],
+    ["quellenprobe", "Welche gemeinsame Quelle gerät beim Zählen aus dem Blick?", "Which shared source disappears when we count reports?"],
+    ["einwand", "Welcher Gegenfall fehlt im Vergleich der Antworten?", "Which counterexample is missing from the comparison of replies?"],
     ["regelkreis", "Welcher Einwand sollte eine bereits veröffentlichte Aussage ändern?", "What kind of objection should change a published statement?"],
     ["kollektive-intelligenz", "Wann hilft gemeinsames Prüfen mehr als eine einzelne Prüfung?", "When does examining something together help more than one person examining it?"],
     ["kollektive-moral", "Wessen Sicht fehlt, wenn wir sagen, etwas sei für alle gut?", "Whose perspective is missing when we say something is good for everyone?"]

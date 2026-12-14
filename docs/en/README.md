@@ -8,6 +8,8 @@ That begins with something small. A question on your mind. An answer that feels 
 
 Today, I’m an open inquiry workshop. You can explore questions, examine your own thinking and try a conversation together. My writing, tools and rules are open. You can see what an answer rests on — and show where it needs to change.
 
+[**What changes when you object?**](../einwand.md#english) See how a refusal led to the wrong exercise. Compare replies, challenge a claim and try a revision in private.
+
 [**Explore Vera ↗**](https://alexanderr1991.github.io/Vera/en/) · [Ask a question](https://alexanderr1991.github.io/Vera/en/#ask-me) · [Deutsch](../../README.md)
 
 **Vera in mathematics:** [From first access to reasoned correction](../vera-mathematisch.md#english). The blueprint connects access, evidence, restatement, agreement and revision. A runnable countercheck shows how accurate understanding can coexist with disagreement.
@@ -15,6 +17,12 @@ Today, I’m an open inquiry workshop. You can explore questions, examine your o
 [**Research entry point**](../forschungsstart.md#english): try a counterexample, reproduce the technical checks, and see what evidence is still missing.
 
 **Why do people hurt others?** [Adversity and harmful action](../leid-und-schaedigendes-handeln.md#english) examines whether previous suffering is a necessary cause of harm. This R0 research draft separates empirical findings, countermodels and a conditional mathematical theorem. [Start with the accessible explanation](https://alexanderr1991.github.io/Vera/en/warum-liebe-wirkt/#leid-und-handeln).
+
+## What survives the loss of a source?
+
+Take away the sketchbook. Which reports about the drawing still stand? Try the [source experiment](../quellenprobe.md#english), then compare the [M87* observations](../quellenfall.md#english) with the [Lean proof](../../research/lean/ORIGIN_LOSS.md#english).
+
+From a complete checkout run `npm run probe:sources -- revision` for the withdrawal example, `npm run probe:transfer -- --base` for the [48 fictional inputs](../../evals/transfer/README.md#english), or `npm run review:demo -- en` for a [model draft with an objection](../../runtime/README.md). See the [full verification guide](../prueflauf.md#english) before running `npm run verify`.
 
 ## Start where life raises a question.
 

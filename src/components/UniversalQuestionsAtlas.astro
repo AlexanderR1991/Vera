@@ -2,9 +2,9 @@
 import Layout from "../layouts/SiteLayout.astro";
 import ForumSectionLink from "./ForumSectionLink.astro";
 import {pathFor} from "../lib/paths.mjs";
-import questions from "../../public/knowledge/universal-questions.v1.json";
-import findings from "../../public/knowledge/universal-findings.v1.json";
-import scan from "../../public/research/universal-scan.v1.json";
+import questions from "../../public/knowledge/universal-questions.v1.json" with { type: "json" };
+import findings from "../../public/knowledge/universal-findings.v1.json" with { type: "json" };
+import scan from "../../public/research/universal-scan.v1.json" with { type: "json" };
 import {findingsForQuestion} from "../lib/universal-questions.mjs";
 import "../styles/universal-questions.css";
 

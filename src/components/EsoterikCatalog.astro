@@ -1,8 +1,8 @@
 ---
 import Layout from "../layouts/SiteLayout.astro";
 import ForumSectionLink from "./ForumSectionLink.astro";
-import project from "../../public/project.json";
-import catalog from "../../public/knowledge/esoterik-tree.json";
+import project from "../../public/project.json" with { type: "json" };
+import catalog from "../../public/knowledge/esoterik-tree.json" with { type: "json" };
 import {topics} from "../lib/tree.mjs";
 import {base,pathFor} from "../lib/paths.mjs";
 import "../styles/esoterik.css";

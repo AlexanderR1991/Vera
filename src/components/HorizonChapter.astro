@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/SiteLayout.astro";
 import Diagram from "./HorizonDiagram.astro";
-import copy from "../lib/horizon-copy.json";
+import copy from "../lib/horizon-copy.json" with { type: "json" };
 import {pathFor} from "../lib/paths.mjs";
 const {lang="de"}=Astro.props;
 const t=copy[lang];

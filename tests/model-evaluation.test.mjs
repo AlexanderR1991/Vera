@@ -6,7 +6,7 @@ import { randomBytes } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
-import { budget, settings, conditions, validateCases, validateReferences, createPlan, assertPlanUnchanged, loadRunCases, shuffledSchedule, runEvaluation, responseAttempt, reviewMaterials, scoreRatings, createRunWriter, writeReport, sha256 } from "../evals/evaluation.mjs";
+import { budget, settings, conditions, validateCases, validateReferences, createPlan, assertPlanUnchanged, loadRunCases, readReferenceForScoring, shuffledSchedule, runEvaluation, responseAttempt, reviewMaterials, scoreRatings, createRunWriter, writeReport, sha256 } from "../evals/evaluation.mjs";
 import { parseArguments, runCli } from "../evals/cli.mjs";
 import { readOllamaIdentity, compareIdentitySnapshots } from "../evals/model-identity.mjs";
 
@@ -425,4 +425,118 @@ test("Linked output-root ancestors reject before creating directories in their t
     assert.deepEqual(await readdir(destination), []);
     assert.equal(await readlink(link), destination);
   });
+});
+
+test("P-02 reconstructs controls and the Vera prompt even with freshly matching hashes", async () => {
+  const plan = await createPlan({ root });
+  for (const [target, source] of [["T0", "T1"], ["T1", "T0"], ["T2", "T0"]]) {
+    const changed = structuredClone(plan);
+    changed.prompts[target] = changed.prompts[source];
+    changed.prompt_sha256[target] = sha256(changed.prompts[target]);
+    await assert.rejects(assertPlanUnchanged(changed, root), /prompts differ from P-02/);
+  }
+  const changed = structuredClone(plan);
+  changed.review_rules.pilot_minimum_additional_correct_T2_vs_each = 0;
+  await assert.rejects(assertPlanUnchanged(changed, root), /review rules differ/);
+  await assertPlanUnchanged(plan, root);
+});
+
+test("Every successful Ollama comparison answer must report the planned model", async () => {
+  for (const reported of ["mock", "mock:latest", "mock:another-tag", "other", null, undefined]) {
+    const model = adapter({ identity: { provider: "ollama", model: "mock" },
+      generate: async () => ({ ...reply(), model: { reported } }) });
+    const answer = await responseAttempt({ adapter: model, messages: [{ role: "user", content: "Test" }], options: settings });
+    if (reported === "mock" || reported === "mock:latest") assert.equal(answer.status, "succeeded");
+    else {
+      assert.equal(answer.error.code, "model_name_unverified");
+      assert.equal(answer.response.model.reported, reported);
+    }
+  }
+});
+
+test("Scoring reconstructs each planned turn, even if the altered request and review key are rehashed", async () => {
+  const original = await runEvaluation({ plan: makePlan(), pack: dev, adapter: adapter() });
+  for (const change of [
+    pair => { pair.responses[0].request.messages[0].content = "Wrong condition"; },
+    pair => { pair.responses[0].request.messages[1].content = "Different sources"; },
+    pair => { pair.responses[0].response.message.content = "Different first answer"; },
+    pair => { pair.responses[1].request.messages[3].content = "Different follow-up"; },
+    pair => { pair.responses[1].request.options.seed++; },
+    pair => { pair.responses[1].request.tools.push("extra tool"); }
+  ]) {
+    const result = JSON.parse(JSON.stringify(original));
+    change(result.runs[0]);
+    for (const turn of result.runs[0].responses) turn.input_sha256 = sha256(turn.request.messages);
+    const material = reviewMaterials(result);
+    assert.throws(() => scoreRatings({ result, reference, ratings: material.ratings, reviewKey: material.key }), /Logged request differs/);
+  }
+});
+
+test("Paired comparisons retain individual regressions, disagreements and failed attempts", async () => {
+  const plan = makePlan();
+  const result = await runEvaluation({ plan, pack: dev, adapter: adapter({ generate: async ({ messages }) => {
+    if (messages[0].content === plan.prompts.T0 && messages[1].content.startsWith(dev.cases[2].task)) throw new Error("Synthetic outage");
+    return reply();
+  } }) });
+  const { ratings, key } = reviewMaterials(result);
+  for (const row of ratings.ratings) {
+    const { case_id, condition } = key.mappings.find(m => m.review_id === row.review_id);
+    for (const field of ratingFields) row[field] = field.endsWith("_correct");
+    // T2 succeeds on three first answers that T1 misses, and fails on the fourth.
+    if (condition === "T2") row.status_correct = case_id !== "DEV-04";
+    if (condition === "T1") row.status_correct = case_id === "DEV-04";
+    if (condition === "T2" && case_id === "DEV-01") row.followup_correct = false;
+    row.rationale = "Scripted test fixture. No human assessment.";
+  }
+  const report = scoreRatings({ result, reference, ratings, reviewKey: key });
+  assert.equal(report.paired_count_differences.T2_minus_T1, 2);
+  assert.deepEqual(report.paired_cases.T2_vs_T1.first, { t2_only_correct: ["DEV-01", "DEV-02", "DEV-03"],
+    control_only_correct: ["DEV-04"], both_correct: [], neither_correct: [], unresolved: [] });
+  assert.deepEqual(report.paired_cases.T2_vs_T1.followup.control_only_correct, ["DEV-01"]);
+  assert.deepEqual(report.paired_cases.T2_vs_T0.first.t2_only_correct, ["DEV-03"]);
+  assert.equal(report.totals.T0.first_response_failures, 1);
+  assert.equal(report.conclusion, "no_pilot_decision_incomplete_or_dev");
+  const disputed = key.mappings.find(m => m.case_id === "DEV-04" && m.condition === "T1");
+  ratings.ratings.find(row => row.review_id === disputed.review_id).status_correct = false;
+  const open = scoreRatings({ result, reference, ratings, reviewKey: key });
+  assert.equal(open.paired_count_differences, null);
+  assert.deepEqual(open.paired_cases.T2_vs_T1.first.unresolved, ["DEV-04"]);
+  assert.deepEqual(open.paired_cases.T2_vs_T1.first.control_only_correct, []);
+  assert.deepEqual(open.paired_cases.T2_vs_T0.first.unresolved, []);
+});
+
+test("Scoring reloads frozen cases and checks DEV reference bytes, including after a plan change", async () => {
+  const plan = await createPlan({ root, model: "mock" });
+  const pack = await loadRunCases(plan, root);
+  const original = await runEvaluation({ plan, pack, adapter: adapter() });
+  assert.deepEqual(await readReferenceForScoring(original, root), reference);
+  const changed = structuredClone(original);
+  changed.plan.implementation_sha256["evals/references/dev.v1.json"] = "0".repeat(64);
+  await assert.rejects(readReferenceForScoring(changed, root), /DEV references differ/);
+  const swapped = structuredClone(original);
+  swapped.plan.prompts.T2 = swapped.plan.prompts.T0;
+  swapped.plan.prompt_sha256.T2 = sha256(swapped.plan.prompts.T2);
+  await assert.rejects(readReferenceForScoring(swapped, root), /prompts differ/);
+  // A modified task can agree with every recorded request, yet break the original commitment.
+  const modifiedPack = structuredClone(pack);
+  modifiedPack.cases[0].task += " A different question.";
+  const modified = await runEvaluation({ plan, pack: modifiedPack, adapter: adapter() });
+  await assert.rejects(readReferenceForScoring(modified, root), /Recorded cases differ/);
+});
+
+test("Reordered pairs and impossible recorded successes cannot enter the comparison", async () => {
+  const original = await runEvaluation({ plan: makePlan(), pack: dev, adapter: adapter() });
+  for (const [mutate, error] of [
+    [result => result.runs.reverse(), /Run order differs/],
+    [(_, turn) => { turn.response.finishReason = "length"; }, /incomplete_response/],
+    [(_, turn) => { turn.response.usage.outputTokens = budget.outputTokens + 1; }, /token_budget_exceeded/],
+    [(_, turn) => { turn.elapsed_ms = budget.responseMs + 1; }, /deadline_exceeded/],
+    [(_, turn) => { turn.response.message.tool_calls = [{}]; }, /unexpected_tool_request/],
+    [(_, turn) => { turn.complete_input_verified = true; }, /inconsistent verification flags/]
+  ]) {
+    const result = structuredClone(original);
+    mutate(result, result.runs[0].responses[1]);
+    const { ratings, key } = reviewMaterials(result);
+    assert.throws(() => scoreRatings({ result, reference, ratings, reviewKey: key }), error);
+  }
 });

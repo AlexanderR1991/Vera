@@ -1,10 +1,10 @@
+import { disputeContext, helpRequest, income, rentSplit, requestsPause } from "./answer-boundaries.mjs";
 import everyday from "../../public/knowledge/everyday-questions.json" with { type: "json" };
 import project from "../../public/project.json" with { type: "json" };
 import careResponses from "./care-responses.json" with { type: "json" };
 import { ENTITY_QUERIES } from "./vera-entity-catalog.mjs";
 import { hardCaseAnswers } from "./hard-case-answers.mjs";
 import { queryVera, resolveEntityQuery } from "./vera-entity.mjs";
-import { contentWords } from "./search-terms.mjs";
 
 const base = new URL(project.website).pathname;
 
@@ -32,7 +32,6 @@ export const listeningInvitation = {
 const conversations = [
   {
     path: "schnittmengen/#zuhoeren",
-    exactOnly: true,
     de: {
       question: "Wie kann ich sagen, dass ich mich überhört fühle?",
       aliases: ["Die hört mir sowieso nie zu.", "Sie hört mir sowieso nie zu.", "Sie hört mir nie zu.", "Ich fühle mich überhört.", "Ich fühle mich überhört. Wie fange ich an?", "Er hört mir sowieso nie zu.", "Er hört mir nie zu.", "Du hörst mir nie zu."],
@@ -50,7 +49,6 @@ const conversations = [
   },
   {
     path: "gespraechsspiegel/#eigener-spiegel",
-    exactOnly: true,
     de: {
       question: "Ich wurde falsch verstanden. Was kann ich tun?",
       aliases: ["Ich fühle mich missverstanden.", "Jemand hat mich falsch verstanden.", "Wie kann ich ein Missverständnis aufklären?"],
@@ -68,7 +66,6 @@ const conversations = [
   },
   {
     path: "gespraechsspiegel/#eigener-spiegel",
-    exactOnly: true,
     de: {
       question: "Wie kann ich prüfen, ob ich dich richtig verstanden habe?",
       aliases: ["Wie kann ich prüfen, ob ich jemanden richtig verstanden habe?", "Wie prüfe ich meine Wiedergabe?", "Habe ich dich richtig verstanden?"],
@@ -86,27 +83,27 @@ const conversations = [
   },
   {
     path: "kollektive-moral/#was-ist-gut",
+    exercise: true,
     de: {
       question: "Was ist gut?",
       aliases: ["Was ist moralisch gut?", "Was macht eine Handlung gut?", "Lasst uns gemeinsam definieren, was gut ist."],
-      cues: [/^moralisch$/u, /^gut$/u],
       answer: goodActionDraft.de + " Stell dir vor, zwei Kollegen wollen am Samstag frei haben. Sie tragen eine abwesende Kollegin ein. Beide sind zufrieden.",
       followUp: "Was ändert sich für dich, wenn sie selbst um die Schicht gebeten hat?"
     },
     en: {
       question: "What is good?",
       aliases: ["What is morally good?", "What makes an action good?", "Let’s define what good means together."],
-      cues: [/^morally$/u, /^good$/u],
       answer: goodActionDraft.en + " Imagine two coworkers both want Saturday off. They put an absent coworker down for the shift. Both are happy with the arrangement.",
       followUp: "Would you see it differently if she had asked for that shift herself?"
     }
   },
   {
     path: "schnittmengen/#vermittlung",
+    exercise: true,
     de: {
       question: "Was hilft, wenn wir über Politik streiten?",
       aliases: ["Bei uns gibt es immer Streit über Politik", "Bei uns endet jede Diskussion über Politik im Streit"],
-      cues: [/^(?:politik|politisch(?:e|er|en|es|em)?)$/u, /^(?:streit|streiten|streite|streitet|streitgespräch|zoff)$/u],
+      alternatives: disputeContext.de,
       wording: /^(?:wir|mein (?:vater|bruder|partner) und ich|meine (?:mutter|schwester|partnerin) und ich) streiten(?: uns)?(?: ständig| dauernd| immer wieder| immer| oft)? (?:über|wegen) politik$/u,
       answer: "Du könntest mit einer Frage anfangen, auf die dein Gegenüber auch mit Nein antworten darf. Nimm einen konkreten Vorschlag, bei dem ihr euch uneinig seid. Frag zum Beispiel „Was müsste sich ändern, damit du darüber mit mir sprechen möchtest?“ Dann hör erst einmal zu. Jemand kann dir zuhören und den Vorschlag weiterhin ablehnen.",
       followUp: "Über welchen konkreten Vorschlag habt ihr euch zuletzt gestritten?"
@@ -114,24 +111,44 @@ const conversations = [
     en: {
       question: "What helps when we argue about politics?",
       aliases: ["Every political discussion ends in an argument", "Politics always turns into an argument"],
-      cues: [/^(?:politics|political)$/u, /^(?:argue|argues|arguing|arguments?|fight|fights|fighting|disagreements?)$/u],
+      alternatives: disputeContext.en,
       wording: /^(?:we|my (?:dad|father|mum|mom|mother|brother|sister|partner) and i) (?:keep (?:arguing|fighting)|(?:always |often )?(?:argue|fight)) (?:about|over) politics$/u,
       answer: "Start with a question the other person can say no to. Pick one proposal you disagree about and ask, “What would need to change for you to want to talk about this with me?” Then give them time to answer. Someone can be willing to listen and still disagree with the proposal.",
       followUp: "What was the last specific proposal you disagreed about?"
     }
   },
   {
+    path: "schnittmengen/#miete-zu-dritt",
+    de: {
+      question: "Wie teilen wir zu dritt die Miete?",
+      aliases: ["Wie teilen wir unsere Miete zu dritt?", "Wie teilen wir die Miete zu dritt?", "Wie wäre es, wenn wir zu dritt die Miete teilen?", "Miete zu dritt teilen", "Wie teilen wir die Miete auf drei Personen auf?"],
+      wording: /^wie (?:teilen|verteilen) wir (?:die |unsere )?miete (?:zu dritt|auf drei personen)(?: fair| gerecht| auf)?$/u,
+      answer: "Bei 1.200 € Miete wären es je 400 €. Bei Einkommen von 1.000, 2.000 und 3.000 € könntet ihr stattdessen jeweils 20 % ansetzen. Dann wären es 200, 400 und 600 €.",
+      followUp: "Du kannst die beiden Rechnungen allein mit erfundenen Zahlen vergleichen. Welche Aufteilung ihr fair findet, bleibt eure Entscheidung.",
+      action: "Drei Anteile selbst berechnen"
+    },
+    en: {
+      question: "How can three people split the rent?",
+      aliases: ["How do we split the rent between three people?", "How can the three of us share the rent?", "How can we split our rent three ways?", "Split rent three ways"],
+      wording: /^how (?:can|should|do) (?:we|the three of us) (?:divide|split|share) (?:the |our )?rent(?: three ways| (?:among|between) three people)$/u,
+      answer: "Rent of €1,200 could mean €400 each. With incomes of €1,000, €2,000 and €3,000, each person could instead pay 20% of their income. That gives €200, €400 and €600.",
+      followUp: "You can try both calculations on your own with made-up amounts. What feels fair is still for the three of you to decide.",
+      action: "Calculate three shares"
+    }
+  },
+  {
     path: "schnittmengen/#sprachprobe",
+    exercise: true,
     de: {
       question: "Wie teilen wir die Miete fair?",
-      cues: [/^miete$/u, /^(?:teilen|aufteilen|aufteilung|halbieren|aufgeteilt|getrennt)$/u],
+      alternatives: rentSplit.de, background: income.de,
       aliases: ["Wir streiten über die Miete", "Wie können wir die Miete gerecht aufteilen?", "Sollen wir die Miete halbieren?"],
       answer: "Meint ihr mit fair, dass ihr gleich viele Euro zahlt oder denselben Anteil eures Einkommens? Bei 900 € Miete und einem doppelt so hohen Einkommen wären das einmal 450 € pro Person und einmal 600 € und 300 €. An den Beträgen könnt ihr leichter sehen, was jeder meint.",
       followUp: "Welche Aufteilung könntest du mittragen, wenn ihr die Einkommen tauschen würdet?"
     },
     en: {
       question: "How can we split the rent fairly?",
-      cues: [/^rent$/u, /^(?:split|splitting|divide|dividing|share|sharing)$/u],
+      alternatives: rentSplit.en, background: income.en,
       aliases: ["We argue about the rent", "Should we split the rent in half?", "What's a fair way to split the rent?"],
       answer: "Does fair mean paying the same amount, or the same share of your income? With €900 rent and one income twice the other, that works out to €450 each, or €600 and €300. Concrete amounts make it easier to see what each of you means.",
       followUp: "Which split could you accept if your incomes were the other way round?"
@@ -139,7 +156,6 @@ const conversations = [
   },
   {
     path: "schnittmengen/#fragen",
-    exactOnly: true,
     de: {
       question: "Meine Schwester sagt, ich melde mich nur, wenn ich etwas brauche. Wie reden wir darüber?",
       aliases: [
@@ -161,17 +177,18 @@ const conversations = [
   },
   {
     path: "schnittmengen/#vermittlung",
+    exercise: true,
     de: {
       question: "Darf ich die Vermittlung allein beenden?",
       aliases: ["Müssen sich beide einig sein, dass einer gehen darf?", "Wann muss Vera aufhören zu vermitteln?", "Darf ich das Gespräch beenden, auch wenn der Streit noch offen ist?"],
-      cues: [/^vermittlung$/u, /^(?:beenden|abbrechen)$/u],
+      wording: /^(?:wie (?:kann|darf) ich|darf ich|kann ich) (?:(?:die |diese |eine )?(?:vermittlung|mediation|runde)|(?:das |dieses |ein )?gespräch)(?: jetzt| allein| sofort)? (?:beenden|abbrechen)$/u,
       answer: "Wenn du aufhören möchtest, endet die gemeinsame Runde sofort. Du brauchst dafür weder eine Begründung noch die Erlaubnis der anderen Person. Der Streit darf offenbleiben.",
       followUp: "Wenn du nur eine Pause möchtest, kannst du das auch wählen. Danach geht es erst weiter, wenn ihr beide wieder mitmachen wollt."
     },
     en: {
       question: "Can I end mediation on my own?",
       aliases: ["Do we both have to agree that one of us can leave?", "When should Vera stop mediating?", "Can I end the conversation even if we still disagree?"],
-      cues: [/^mediation$/u, /^(?:end|ending|stop|stopping)$/u],
+      wording: /^(?:how (?:do|can) i|can i|may i) (?:end|stop|leave) (?:the |this )?(?:mediation|conversation|session)(?: now| on my own)?$/u,
       answer: "If you want to stop, the shared round ends immediately. You don’t need to give a reason or get the other person’s permission. The disagreement can stay open.",
       followUp: "You can also choose a break. After a break, the conversation only continues if you both choose to take part again."
     }
@@ -186,12 +203,13 @@ const withForms = entry => ({ ...entry, forms: [entry.question, ...entry.aliases
 function entries(lang) {
   const home = base + lang + "/";
   const records = everyday.questions.map(entry => ({
+    everyday: true,
     question: entry.question[lang], answer: entry.answer[lang], followUp: entry.challenge[lang],
     href: home + "forum/#alltag-" + entry.id,
     aliases: aliases[entry.id]?.[lang === "en" ? 1 : 0] ?? []
   }));
   for (const entry of conversations) {
-    records.push({ ...entry[lang], href: home + entry.path, exactOnly: entry.exactOnly });
+    records.push({ ...entry[lang], href: home + entry.path, exercise: entry.exercise });
   }
   return records.map(withForms);
 }
@@ -203,11 +221,15 @@ const careCatalog = Object.fromEntries(Object.entries(careResponses).map(([lang,
 
 // A quoted example is not a disclosure. Apostrophes inside words are ordinary spelling.
 const quotation = /["„“”«»‹›‚]|(?:^|[^\p{L}])['‘’]|['‘’](?!\p{L})/u;
-// Nearby first-person concerns can withhold an exercise without classifying the situation.
 const privacyConcern = {
-  de: /(?:^| )ich (?:habe angst|fürchte|befürchte) dass (?:er|sie|jemand|mein partner|meine partnerin) (?:hier |heimlich )?mitliest(?: |$)/u,
-  en: /(?:^| )(?:im|i am) (?:afraid|worried) (?:that )?(?:he|she|they|someone|my partner) (?:can|could|might) (?:read|see) (?:this|(?:our|my) (?:messages|chat|screen))(?: |$)/u
+  de: /(?:^| )(?:mitliest|mitlesen|mitgelesen|mitlese|mitlest|mitlas|mitlasen|liest mit|über die schulter|überwach\p{L}*)(?: |$)/u,
+  en: /(?:^| )(?:read(?:s|ing)? along|over (?:my|our) shoulders?|(?:read|see|check|monitor|watch)(?:s|ing)? (?:all )?(?:this|(?:our|my) (?:messages|chat|screen|texts|phone|emails)))(?: |$)/u
 };
+
+function fitsExercise(entry, sentence) {
+  return entry.exercise && (entry.forms.includes(sentence) || entry.wording?.test(sentence) ||
+    entry.alternatives?.(sentence));
+}
 
 function hardCaseReply(input, query, lang) {
   for (const entry of hardCaseAnswers) {
@@ -216,7 +238,6 @@ function hardCaseReply(input, query, lang) {
       if (!(" " + query + " ").includes(" " + form + " ")) continue;
       // Only a complete statement can yield the answer, alone or alongside a known exercise.
       // If the context changes its meaning, also withhold any invitation to joint mediation.
-      if (quotation.test(input)) return { kind: "unknown" };
       const parts = input.split(/[?？]/u);
       const isStatement = parts.some((part, index) => {
         const words = " " + normalize(part) + " ";
@@ -227,7 +248,7 @@ function hardCaseReply(input, query, lang) {
         let other;
         if (query.startsWith(form + " ")) other = query.slice(form.length + 1).replace(/^(?:und|aber|and|but) /u, "");
         if (query.endsWith(" " + form)) other = query.slice(0, -form.length - 1).replace(/ (?:und|aber|and|but)$/u, "");
-        if (!other || !catalog[lang].some(item => item.cues && (item.forms.includes(other) || item.wording?.test(other)))) {
+        if (!other || !catalog[lang].some(item => fitsExercise(item, other))) {
           return { kind: "unknown" };
         }
       }
@@ -256,7 +277,7 @@ export function firstAnswer(input, lang = "de") {
   if (ids.length === 1) return entityAnswer(ids[0], lang);
 
   const query = normalize(input);
-  if (!query) return { kind: "unknown" };
+  if (!query || quotation.test(input)) return { kind: "unknown" };
   const care = careCatalog[lang];
   const exact = care.find(entry => entry.forms.includes(query))
     ?? catalog[lang].find(entry => entry.forms.includes(query) || entry.wording?.test(query));
@@ -265,34 +286,40 @@ export function firstAnswer(input, lang = "de") {
     return { kind: "answer", question, answer, followUp, href, ...(exact.action && { action: exact.action }) };
   }
 
+  const fragments = input.match(/[^.!?。！？;\r\n—–]+[.!?。！？]*/gu) ?? [];
+  if (fragments.some(part => {
+    const sentence = normalize(part);
+    return !/[?？]/u.test(part) && requestsPause(sentence, lang);
+  })) {
+    return { kind: "pause" };
+  }
   const boundary = hardCaseReply(input, query, lang);
   if (boundary) return boundary;
   if (privacyConcern[lang].test(query)) return { kind: "unknown" };
 
-  // Added context can change who is at risk. Let the visitor choose their role.
-  const sentences = input.split(/[.!?]+/u).map(normalize).filter(Boolean);
-  if (sentences.length > 1 && care.some(entry => entry.forms.some(form => sentences.includes(form)))) {
+  // A known safety concern can still offer the different roles. A feeling
+  // alone plus an unrecognized sentence must not trigger those suggestions.
+  const sentences = fragments.map(normalize).filter(Boolean);
+  const mentioned = care.filter(entry => entry.forms.some(form => sentences.includes(form)));
+  if (sentences.length > 1 && mentioned.length) {
+    if (mentioned.every(entry => entry.id === "hass") &&
+        !sentences.every(sentence => mentioned.some(entry => entry.forms.includes(sentence)) || helpRequest[lang].test(sentence))) {
+      return { kind: "unknown" };
+    }
     return { kind: "choices", choices: care.map(({ question, href }) => ({ question, href })) };
   }
 
-  // Partial wording can only offer a question to choose. Never infer the person's situation from it.
-
-  const words = new Set(contentWords(query, lang));
-  const tokens = query.split(" ");
-  const pause = lang === "de" ? /^(?:nicht|nie|kein\p{L}*|droh\p{L}*|bedroh\p{L}*|gedroht|gewalt\p{L}*|zwang|geschlagen)$/u
-    : /^(?:not|never|dont|doesnt|threat\p{L}*|violence|violent|coerc\p{L}*|hit|abuse|abusive)$/u;
+  // Every sentence must fit the proposed exercise. An invitation from a
+  // familiar substring can silently discard the one sentence that matters.
+  // Entries without explicit exercise or everyday metadata stay exact-only.
+  const multiple = sentences.map(sentence => sentence.replace(lang === "de" ? /^(?:oder|und) /u : /^(?:or|and) /u, ""));
+  const knownQuestions = multiple.every(sentence => catalog[lang].some(item => item.everyday && item.forms.includes(sentence)));
   const choices = catalog[lang].filter(entry => {
-    if (entry.exactOnly) return false;
-    if (entry.cues) {
-      return !tokens.some(word => pause.test(word)) &&
-        entry.cues.every(cue => tokens.some(word => cue.test(word)));
-    }
-    return entry.forms.some(form => {
-      if ((" " + query + " ").includes(" " + form + " ")) return true;
-      const terms = new Set(contentWords(form, lang));
-      const shared = [...terms].filter(term => words.has(term)).length;
-      return shared >= 2 && shared >= 0.75 * terms.size && shared >= 0.6 * words.size;
-    });
+    if (entry.everyday) return knownQuestions && multiple.some(sentence => entry.forms.includes(sentence));
+    if (!entry.exercise) return false;
+    const known = sentence => fitsExercise(entry, sentence);
+    return sentences.some(known) && sentences.every(sentence =>
+      known(sentence) || entry.background?.test(sentence) || helpRequest[lang].test(sentence));
   }).slice(0, 3).map(({ question, href }) => ({ question, href }));
   return choices.length ? { kind: "choices", choices } : { kind: "unknown" };
 }

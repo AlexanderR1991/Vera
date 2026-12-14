@@ -1,5 +1,17 @@
 # Versionsgeschichte
 
+## 2026-12-14 · Zweite Entwicklungsrunde / Second development round
+
+[Quellenprobe](quellenprobe.md), [Grenzen der Zuordnung](antwortgrenzen.md), eine eigene Mietrechnung für drei Personen und [lokale Modellprüfung](../runtime/README.md) sind zusammen prüfbar. Die [48 Eingaben](../evals/transfer/README.md) legen auch den Rückschritt des ersten Versuchs offen. [Gesamttest](prueflauf.md). Keine Veröffentlichung oder Änderung der Entscheidungsrechte.
+
+A [source experiment](quellenprobe.md#english), [exercise routing](antwortgrenzen.md#english), a three-person rent calculator and [local model review](../runtime/README.md) can now be checked together. The [48 inputs](../evals/transfer/README.md#english) retain the failed first attempt. [Verification](prueflauf.md#english). No change of release or editorial authority.
+
+## 2026-12-14 · Entwicklungsentwurf / Development draft
+
+[Was ändert dein Einwand?](einwand.md) verbindet eine Korrektur der Antwortsuche mit einem privaten Entwurf zu den Registeraussagen. [Mathematik](../research/lean/README.md) und [Studie](einwand-studie.md) prüfen, wann ein Gesamtergebnis Lücken verdeckt. Keine Änderung der Entscheidungsrechte oder Prüfgrade.
+
+[What changes when you object?](einwand.md#english) links a search correction to a private revision draft, formal bounds and a proposed study. Review status and decision rights remain unchanged.
+
 ## 2.0.0 · 2026-11-30 · Einander beim Wort nehmen / Checking how our words are heard
 
 Im [Gesprächsspiegel für zwei Personen](gespraechsspiegel.md#ein-eigenes-gespräch) bekommt jede Seite das letzte Wort darüber, ob die andere ihre Aussage getroffen hat. Beide können eine Wiedergabe bestätigen, eine Änderung erbitten oder das Gespräch beenden. Wer seine Aussage ändert, öffnet die zugehörige Wiedergabe erneut. Die andere Seite behält ihren Stand.

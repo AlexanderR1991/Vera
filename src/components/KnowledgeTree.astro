@@ -6,7 +6,7 @@ import ForumSectionLink from "./ForumSectionLink.astro";
 import {pathFor} from "../lib/paths.mjs";
 import {fields,topics,topicStates,levels,selfReviews,treeSnapshot} from "../lib/tree.mjs";
 import "../styles/tree.css";
-import esoterik from "../../public/knowledge/esoterik-tree.json";
+import esoterik from "../../public/knowledge/esoterik-tree.json" with { type: "json" };
 const {lang="de"}=Astro.props;
 const t=(de,en)=>lang==="en"?en:de;
 const names=Object.fromEntries(fields.map(f=>[f.id,f.name[lang]]));

@@ -4,10 +4,12 @@ import {base,pathFor} from "../lib/paths.mjs";
 import {getForumPlaceForSource} from "../lib/forum-places.mjs";
 import {selectBoardTrends} from "../lib/forum-trends.mjs";
 import {ui} from "../lib/ui.mjs";
+import WorkshopPlate from "./WorkshopPlate.astro";
+import {workshopLinks} from "../lib/workshop-links.mjs";
 import BoardArtwork from "./BoardArtwork.astro";
 import PublicReasonMark from "./PublicReasonMark.astro";
 import {publicReasonCards} from "../lib/public-reason-cards.mjs";
-import artWorks from "../../public/knowledge/art-works.v1.json";
+import artWorks from "../../public/knowledge/art-works.v1.json" with { type: "json" };
 const {lang="de"}=Astro.props;
 const de=lang==="de";
 const pinImages=base+"images/pinnwand/";
@@ -31,6 +33,7 @@ const reasonCards=publicReasonCards.map(card=>({
 }));
 const cards=[
   ...reasonCards,
+  ...workshopLinks,
   {
     id:"nutrition", topic:"everyday", photo:"nutrition", route:"ernaehrung-und-verantwortung",
     category:{de:"Ernährung",en:"Nutrition"},
@@ -198,8 +201,6 @@ const sketches: Partial<Record<CardId, string>> = {
     <div class="board-grid" id="board-cards" data-board-grid data-board-overview>
       {orderedCards.map(card=><a class:list={["board-tile", "board-tile--"+card.id]}
         href={card.route==="index"?"#"+card.anchor[lang]:pathFor(lang,card.route,"anchor" in card?card.anchor[lang]:undefined)}
-        aria-labelledby={"board-title-"+card.id}
-        aria-describedby={"board-description-"+card.id+(card.id==="conversation"?" board-action-conversation":"")}
         data-board-card={card.id}
         data-board-topic={card.topic}
         data-board-trend-rank={trendByCard.get(card.id)?.rank}
@@ -207,6 +208,7 @@ const sketches: Partial<Record<CardId, string>> = {
         data-board-feature={card.id==="conversation"?true:undefined}
         data-board-keywords={[word(topics[card.topic]),word(card.category),word(card.title),word(card.description),"action" in card?word(card.action):"",card.keywords].join(" ")}>
         <div class="board-tile__media">
+          {"plate" in card&&<WorkshopPlate kind={card.plate} board/>}
           {"proofMark" in card&&<PublicReasonMark id={card.proofMark} number={card.number}/>}
           {"art" in card&&<BoardArtwork id={card.art}/>}
           {"drafting" in card&&

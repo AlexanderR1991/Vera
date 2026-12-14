@@ -1,0 +1,97 @@
+---
+/* A compass drawing for the opening. The stones share the same centre,
+   so the joints meet the two concentric arches, including the keystone. */
+const stoneCount = 21;
+const point = (index: number, radius: number) => {
+  const angle = Math.PI * index / stoneCount;
+  return [270 - radius * Math.cos(angle), 337 - radius * Math.sin(angle)]
+    .map(value => value.toFixed(2)).join(" ");
+};
+const stones = Array.from({length: stoneCount}, (_, index) => {
+  const key = index === (stoneCount - 1) / 2;
+  const outer = key ? 129 : 124;
+  const inner = key ? 95 : 99;
+  return {
+    key,
+    path: `M${point(index, outer)} A${outer} ${outer} 0 0 1 ${point(index+1, outer)}
+      L${point(index+1, inner)} A${inner} ${inner} 0 0 0 ${point(index, inner)}Z`
+  };
+});
+---
+<svg class="home-opening__mark" viewBox="0 0 540 440" aria-hidden="true" focusable="false"
+     fill="none" stroke="#483f30" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="plate-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M1 0V4" stroke-width=".8" />
+    </pattern>
+    <pattern id="plate-masonry" width="47" height="22" patternUnits="userSpaceOnUse">
+      <path fill="#dec398" stroke="none" d="M0 0h47v22H0z"/>
+      <path stroke-width=".7" d="M0 .4H47M0 11H47M15 .4L14 11M39 11V22M0 13H18M21 13H32M17 3H25M41 14H47"/>
+    </pattern>
+    <path id="plate-bank" d="M37 337l7-9 22-4 9-21 18-3 15-31 34-4 24 30-10 34-19 8Z"/>
+    <g id="plate-tree">
+      <path d="M0 3V-26m-3 27h6"/>
+      <path fill="#495243" d="M-1-8C-13-9-11-26-8-32Q-10-37-6-44L-7-48Q-3-64-2-75L0-85Q4-62 6-54L5-52Q11-35 9-31C16-10 6-9-1-8Z"/>
+      <path stroke="#e6c691" stroke-width=".9" d="M-1-10L-1-61M-1-16L-7-26M-1-23L3-34M-2-27L-6-37M-2-35L-5-43M0-36L4-46M-1-45L-3-51M0-51L2-57"/>
+    </g>
+    <g id="plate-person" fill="#403831" stroke-width=".9">
+      <circle cy="-27" r="2.7"/>
+      <path d="M-2-23L2-23 4-15 10-17 10-16 3-13 2-15 3-2 5 0 1 0 0-11-3 0-6 0-5-2-3-14-4-16Z"/>
+    </g>
+  </defs>
+
+  <!-- Vera's open circle, with the same 14-degree gap as the signet. -->
+  <g transform="translate(22 -28) scale(2.48)" stroke-width=".56">
+    <circle cx="100" cy="100" r="80" pathLength="360" stroke-linecap="butt"
+            stroke-dasharray="346 14" transform="rotate(-38 100 100)" />
+  </g>
+  <g stroke="#975526" stroke-width=".8" opacity=".8">
+    <path d="M270 5V426M60 220H482M90 337H450M70 357L383 44M470 357L157 44" stroke-dasharray="6 4 1 4"/>
+    <path d="M246 23H294M45 211H97M443 211H495M264 15H276M264 425H276"/>
+    <circle cx="270" cy="220" r="191" stroke-dasharray="1 9"/>
+    <circle cx="270" cy="220" r="156" stroke-width=".6"/>
+    <circle cx="270" cy="220" r="137" stroke-dasharray="1 4"/>
+  </g>
+  <circle cx="270" cy="146" r="47" fill="#d79b53" fill-opacity=".72" stroke="#ac6930"/>
+  <path d="M236 109H304M230 116H310M226 124H314M223 133H317M221 143H319M221 154H319M225 166H315" stroke="#fcf1d8" stroke-width="1.5"/>
+  <path d="M373 79q11-1 16 6 1-8 12-13M407 66q7-1 11 3 2-6 9-7M404 99q8-2 11 3 2-5 8-7" stroke-width="2"/>
+  <path d="M82 201Q112 197 119 189L140 185 149 175 162 178 183 161 201 165 213 155 223 160 229 159 257 175 307 185 374 196 428 207 454 218H82Z" fill="#dfceac" stroke-width=".9"/>
+  <path d="M82 201Q112 197 119 189L140 185 149 175 162 178 183 161 201 165 213 155 223 160 229 159 257 175 307 185 374 196 428 207 454 218H82Z" fill="url(#plate-hatch)" opacity=".55"/>
+  <path d="M98 226Q147 195 221 192T334 166L355 157 375 159 383 156Q414 161 445 196L440 253Z" fill="#9eaa8f"/>
+  <path d="M177 204Q295 192 329 176L352 165M316 193Q356 178 368 165M346 193Q371 178 378 164M386 183L390 164M110 211L144 192M143 198L182 168M165 192L196 170M195 188L216 164" stroke-width=".8"/>
+  <!-- The far bank is visible through the opening, the nearer bank overlaps it. -->
+  <path d="M161 312L186 301 203 303 242 291 254 297 271 289 285 293 315 272 326 275 389 304V337H161Z" fill="#c7c7aa"/>
+  <path d="M184 337L225 310 266 312 275 309 285 313 325 297 362 303V337Z" fill="#828e76"/>
+  <path d="M254 310V280H268V309M252 280L261 272 270 280ZM269 307V289H282V311M267 289L275 282 284 289Z" fill="#edd4ae"/>
+  <path d="M256 284H265M259 292V296M263 285V288M263 299V302M276 293V297M271 297V300"/>
+  <use href="#plate-tree" transform="translate(245 313) scale(.35)"/>
+  <use href="#plate-tree" transform="translate(239 315) scale(.21)"/>
+  <use href="#plate-tree" transform="translate(307 309) scale(.36)"/>
+  <path d="M182 328L220 320 256 329 287 318 342 324 366 337H182Z" fill="#68725d"/>
+  <path d="M164 338Q164 226 277 226C336 226 379 272 379 338H351Q352 251 268 250Q188 252 185 338Z" fill="url(#plate-hatch)"/>
+
+  <use href="#plate-tree" transform="translate(113 233) scale(1.05)"/>
+  <use href="#plate-tree" transform="translate(91 236) scale(.75)"/>
+  <use href="#plate-tree" transform="translate(419 228) scale(.85)"/>
+  <use href="#plate-tree" transform="translate(438 231) scale(1.27)"/>
+  <use href="#plate-tree" transform="translate(457 236) scale(.68)"/>
+  <path d="M62 237L237 198H301L478 237 464 337H389A119 119 0 0 0 151 337H76Z" fill="url(#plate-masonry)"/>
+  <path d="M62 237L237 198H301L478 237 464 337H389A119 119 0 0 0 151 337H76Z" fill="url(#plate-hatch)" opacity=".38"/>
+  {stones.map(({path,key},i) => <path d={path} fill={key?"#a24024":i%3===0?"#d8b27e":"#efdbb6"}/>)}
+  <path d="M147 318A125 125 0 0 1 393 318M151 334A119 119 0 0 1 257 219M282 219A119 119 0 0 1 389 334" opacity=".65"/>
+  <path d="M59 236L234 195H304L481 236 481 242 304 202H234L59 242Z" fill="#f3e5c7"/>
+  <path d="M58 245L234 205H304L482 245" stroke-width="2"/>
+  <use href="#plate-person" transform="translate(233 195) scale(1.3)"/>
+  <use href="#plate-person" transform="translate(304 195) scale(-1.1 1.1)"/>
+  <g fill="#68735f">
+    <use href="#plate-bank"/><use href="#plate-bank" transform="translate(540 0) scale(-1 1)"/>
+  </g>
+  <g fill="url(#plate-hatch)">
+    <use href="#plate-bank"/><use href="#plate-bank" transform="translate(540 0) scale(-1 1)"/>
+  </g>
+  <path d="M37 337H503M15 342H126M403 342H517M62 348H159M398 348H473M92 356H140M402 359H456M453 353H491"/>
+  <path d="M160 345H229M250 346H278M311 346H380M176 351H224M278 351H311M335 351H385M145 357H190M227 359H254M323 358H353M295 363H341M183 364H216M205 370H232M336 368H361M162 376H203M246 374H287M304 377H335M272 386H302M201 385H225M227 392H251" stroke="#6f7464"/>
+  <path d="M237 342H302M256 350H272M270 357H294M231 365H284M263 380H281M244 389H270" stroke="#a24024" stroke-width="1.8"/>
+  <circle cx="270" cy="337" r="3.3" fill="#f6e8cd"/>
+  <path d="M270 327V347M260 337H280" stroke-width=".9"/>
+</svg>

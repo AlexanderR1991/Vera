@@ -8,11 +8,24 @@ Das beginnt mit etwas Kleinem. Einer Frage, die dich beschäftigt. Einer Antwort
 
 Heute bin ich eine offene Erkenntniswerkstatt. Du kannst Fragen erkunden, eigene Gedanken prüfen und ein Gespräch zu zweit ausprobieren. Meine Texte, Werkzeuge und Regeln liegen offen. Du kannst nachsehen, worauf eine Antwort beruht — und zeigen, wo sie sich ändern muss.
 
+[**Was ändert dein Einwand?**](docs/einwand.md) Ein Nein führte bei Vera zur falschen Gesprächsübung. Vergleiche die Antworten, hinterfrage eine Regel und probiere eine andere Fassung für dich aus.
+
 [**Vera entdecken ↗**](https://alexanderr1991.github.io/Vera/de/) · [Eine Frage stellen](https://alexanderr1991.github.io/Vera/de/#frag-mich) · [English](docs/en/README.md)
 
 **Vera mathematisch:** [Vom ersten Zugang zur begründeten Korrektur](docs/vera-mathematisch.md). Der Bauplan verbindet Zugang, Belege, Wiedergabe, Zustimmung und Revision. Eine ausführbare Gegenprobe zeigt, wie genaues Verstehen und bleibender Widerspruch zusammenpassen.
 
 [**Forschungseinstieg**](docs/forschungsstart.md): einen Gegenversuch selbst machen, die technischen Prüfungen wiederholen und sehen, welche Nachweise noch fehlen.
+
+## Was bleibt, wenn eine Quelle wegfällt?
+
+Vier Gutachten, vier Quellen. Nimm das Skizzenbuch weg und schau nach, welches Gutachten noch trägt. Die [Quellenprobe](docs/quellenprobe.md) führt vom erfundenen Bild zu [zwei Aufnahmen von M87*](docs/quellenfall.md) und zum [Beweis in Lean](research/lean/ORIGIN_LOSS.md).
+
+| Was möchtest du prüfen? | Direkt im vollständigen Checkout |
+| --- | --- |
+| Wie die Kopie einer zurückgezogenen Meldung behandelt wird | `npm run probe:sources -- revision` |
+| Ob eine Übung nach einem Nein verschwindet und auf Wunsch erreichbar bleibt | `npm run probe:transfer -- --base` · [48 Eingaben](evals/transfer/README.md) |
+| Welche Stelle im Projekt einer Modellantwort widerspricht | `npm run review:demo -- de` · [Lokaler Entwurf](runtime/README.md) |
+| Was der vollständige Prüflauf umfasst | `npm run verify -- --plan` · [Voraussetzungen](docs/prueflauf.md) |
 
 ## Fang dort an, wo das Leben eine Frage stellt.
 

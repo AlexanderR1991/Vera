@@ -6,3 +6,6 @@ import VeraMath.Forward
 import VeraMath.Revision
 import VeraMath.ForwardExamples
 import VeraMath.PublicReason
+import VeraMath.CorrectionReach
+import VeraMath.ObjectionStudy
+import VeraMath.OriginLoss

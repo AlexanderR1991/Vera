@@ -11,9 +11,18 @@ for (const lang of ["de", "en"]) {
   const index = buildSiteSearchIndex(lang);
   if (dist) {
     for (const item of index.entries.filter(entry => entry.type === "page")) {
-      const path = item.href.slice(base.length);
+      const [path, fragment] = item.href.slice(base.length).split("#");
       try {
         const html = await readFile(join("dist", path, "index.html"), "utf8");
+        // An explicitly indexed subsection has its own title, description and
+        // terms. Giving it the full page would also match unrelated exercises.
+        if (fragment) {
+          if (!/^[a-z0-9-]+$/.test(fragment) ||
+              !new RegExp(`<section\\b[^>]*\\sid=["']${fragment}["']`, "i").test(html)) {
+            throw new Error("Missing indexed section " + item.href);
+          }
+          continue;
+        }
         const pageText = extractMainText(html);
         item.search += " " + pageText;
         if (pageText) item.description = pageText.slice(0, 210);

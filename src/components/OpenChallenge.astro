@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/SiteLayout.astro";
 import { absoluteFor, pathFor } from "../lib/paths.mjs";
-import project from "../../public/project.json";
+import project from "../../public/project.json" with { type: "json" };
 
 const { lang = "de" } = Astro.props;
 const de = lang === "de";

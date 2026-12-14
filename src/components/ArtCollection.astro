@@ -2,7 +2,7 @@
 import ForumSectionLink from "./ForumSectionLink.astro";
 import {base, pathFor} from "../lib/paths.mjs";
 import {artInquiry, artSubmission} from "../lib/art-inquiry.mjs";
-import collection from "../../public/knowledge/art-works.v1.json";
+import collection from "../../public/knowledge/art-works.v1.json" with { type: "json" };
 
 const {lang} = Astro.props;
 const en = lang === "en";

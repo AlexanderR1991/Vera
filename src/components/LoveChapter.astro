@@ -4,7 +4,7 @@ import ForumSectionLink from "./ForumSectionLink.astro";
 import {forumPlacePath} from "../lib/forum-places.mjs";
 import Diagram from "./LoveDiagram.astro";
 import HarmTransmissionInquiry from "./HarmTransmissionInquiry.astro";
-import content from "../lib/love-copy.json";
+import content from "../lib/love-copy.json" with { type: "json" };
 import {pathFor} from "../lib/paths.mjs";
 const {lang="de"}=Astro.props;
 const t=content[lang];
