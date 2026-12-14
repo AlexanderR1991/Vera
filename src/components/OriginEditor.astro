@@ -1,0 +1,132 @@
+---
+import { attribution, papers } from "../lib/source-examples.mjs";
+
+interface Props { lang: "de" | "en" }
+const { lang } = Astro.props;
+const t = (de: string, en: string) => lang === "en" ? en : de;
+const { notes, nodes } = attribution("right");
+const labels = [
+  t("Skizzenbuch","Sketchbook"), t("Brief","Letter"),
+  t("Pigmentanalyse","Pigment analysis"), t("Inventarbuch","Inventory book")
+];
+---
+<section id="eigen" data-lang={lang} aria-labelledby="origin-title">
+  <h2 id="origin-title">{t("Deine Quellen prüfen", "Test your sources")}</h2>
+  <p>{t("Stammt diese Zeichnung von Mira? Verändere die vier Gutachten im erfundenen Beispiel. Kreuze in jeder Zeile alle Quellen an, die die Meldung zwingend braucht.", "Did Mira make this drawing? Change the four reports in this fictional example. For each report, tick every source it requires.")}</p>
+  <ul class="origins">
+    {papers.map((id,i) => <li><b>{id}</b> {labels[i]}</li>)}
+  </ul>
+  <noscript><p>{t("Ohne JavaScript kannst du auf Papier für jeden ausgefallenen Buchstaben alle Zeilen mit diesem Buchstaben streichen. Prüfe jede Quelle einzeln und beginne jedes Mal mit allen Zeilen.", "Without JavaScript, cross out every report that needs the missing letter on paper. Try each loss separately, starting with all rows each time.")}</p></noscript>
+  <form hidden autocomplete="off">
+    <p id="origin-guide">{t("Ohne Kreuz bleibt die Herkunft offen. Mit „Ungenutzt“ lässt du eine Meldung ganz weg.", "An empty row means the origin is unknown. Choose “Unused” to leave out a report entirely.")}</p>
+    <div class="workspace">
+      <div>
+        <table aria-describedby="origin-guide">
+          <caption>{t("Welche Quelle braucht welche Meldung?", "Which sources does each report need?")}</caption>
+          <thead><tr>
+            <th scope="col">{t("Meldung", "Report")}</th>
+            {papers.map(id => <th scope="col">{id}</th>)}
+          </tr></thead>
+          <tbody>
+            {notes.map(note => <tr data-report={note.id}>
+              <th scope="row">
+                <label>{note.id}
+                  <select aria-label={note.id + t(" · Beitrag zur Aussage", " · Relation to the claim")}>
+                    <option value="supports" selected={note.polarity === "supports"}>{t("Stütze","Support")}</option>
+                    <option value="challenges">{t("Gegenbeleg","Challenge")}</option>
+                    <option value="unused">{t("Ungenutzt","Unused")}</option>
+                  </select>
+                </label>
+              </th>
+              {papers.map((id,i) => <td>
+                <label>
+                  <input type="checkbox" value={id} aria-label={note.id + t(" braucht ", " requires ") + id + " · " + labels[i]}
+                    checked={nodes.find(n => n.id === note.id)?.needs.includes(id)}/>
+                </label>
+              </td>)}
+            </tr>)}
+          </tbody>
+        </table>
+        <label class="loss" for="origin-loss">{t("Ausfall simulieren", "Simulate a loss")}
+          <select id="origin-loss">
+            <option value="">{t("Kein Ausfall", "No loss")}</option>
+            {papers.map((id,i) => <option value={id}>{id} · {labels[i]}</option>)}
+          </select>
+        </label>
+      </div>
+      <div class="result" role="status" aria-atomic="true">
+        <strong data-origin-status></strong>
+        <p data-remaining></p>
+        <p class="critical">{t("Welche Quelle brauchen vor dem Ausfall alle Meldungen einer Seite?", "In the original table, which single loss would remove all reports on one side?")}</p>
+        <dl>
+          <dt>{t("Stützen", "Support")}</dt><dd data-side="supports"></dd>
+          <dt>{t("Gegenbelege", "Challenges")}</dt><dd data-side="challenges"></dd>
+        </dl>
+      </div>
+    </div>
+    <p class="small">{t("Alles bleibt in diesem Tab. Die JSON-Datei enthält deine Zuordnung der genutzten Meldungen. Der Text bleibt ein Platzhalter für die Frage aus dem Beispiel. Der simulierte Ausfall und das Ergebnis bleiben außen vor.", "Everything stays in this tab. The JSON file contains the active report assignments. The claim text remains a placeholder for the sample question. It excludes the simulated loss and the result.")}</p>
+    <div class="actions">
+      <button type="button" data-origin-export>{t("Eingabe speichern (JSON)", "Save input (JSON)")}</button>
+      <button type="reset">{t("Zurücksetzen", "Reset")}</button>
+    </div>
+  </form>
+  <details>
+    <summary>{t("Im lokalen Repository nachprüfen", "Reproduce in a local checkout")}</summary>
+    <p>{t("Ohne Browser das Beispiel mit und ohne A prüfen.", "Run the example with and without A outside the browser.")}</p>
+    <code>node scripts/quellenprobe.mjs right</code>
+    <code>node scripts/quellenprobe.mjs right A</code>
+    <p>{t("Für eine gespeicherte Eingabe im Projektordner dieselbe Prüfung wiederholen.", "Repeat with a saved input in the project directory.")}</p>
+    <code>node scripts/quellenprobe.mjs - &lt; vera-sources.json</code>
+    <code>node scripts/quellenprobe.mjs - A &lt; vera-sources.json</code>
+  </details>
+</section>
+<script>
+  import { mountOriginEditor } from "../client/origin-editor.mjs";
+  const editor = document.querySelector("#eigen");
+  if (editor) mountOriginEditor(editor);
+</script>
+<style>
+  #eigen { min-width:0; color:#2b2920; line-height:1.55; overflow-wrap:anywhere; }
+  h2 { font:400 clamp(2.1rem,4vw,3rem)/1.07 var(--serif,serif); letter-spacing:-.03em; margin:0 0 1.15rem; }
+  p { max-width:72ch; margin:.7rem 0; }
+  .origins,.actions,.loss { display:flex; flex-wrap:wrap; gap:.55rem 1.25rem; align-items:center; }
+  .origins { padding:0; margin:1.1rem 0; list-style:none; font-size:.96rem; }
+  .origins b { font:600 1.1rem var(--serif,serif); color:#8c3b1f; margin-right:.2rem; }
+  .workspace { display:grid; grid-template-columns:1.16fr 1fr; gap:1.2rem; margin-block:1.2rem; }
+  .workspace > * { min-width:0; }
+  table { width:100%; table-layout:fixed; border-collapse:collapse; text-align:center; }
+  caption { text-align:left; font-weight:650; padding-bottom:.5rem; }
+  th,td { border-bottom:1px solid #c8bda2; text-align:center; padding:0; }
+  th:first-child { width:48%; text-align:left; padding:.38rem .3rem .38rem 0; }
+  thead th { color:#7b361f; font:600 .94rem var(--serif,serif); }
+  tbody th label { white-space:nowrap; display:flex; gap:.3rem; align-items:center; font-size:.89rem; }
+  tbody th select { min-width:0; width:100%; font-size:.94rem; }
+  tr[data-state="unused"] td { opacity:.6; }
+  tr[data-state="lost"] { background:#f4e3d6; }
+  td label { display:grid; place-items:center; min-height:2.7rem; cursor:pointer; }
+  input { width:1.14rem; height:1.14rem; cursor:pointer; margin:0; accent-color:#2b5444; }
+  select,button { max-width:100%; cursor:pointer; color:inherit; border:1px solid #796c56; background:#fffaf0; font:inherit; border-radius:3px; padding:.45rem; }
+  :is(input,select,button,summary):focus-visible { outline:2px solid #1d5651; outline-offset:3px; }
+  .loss { margin:.9rem 0 0; font-size:.99rem; font-weight:600; }
+  .loss select { font-weight:400; }
+  .result { background:#ebeede; border-left:3px solid #395342; padding:1.1rem clamp(.8rem,2.4vw,1.45rem); }
+  .result strong { color:#274b3e; display:block; font:500 clamp(1.4rem,3vw,1.85rem)/1.18 var(--serif,serif); }
+  .critical { border-top:1px solid #b1b19d; padding-top:.85rem; }
+  .result p,.result dl { font-size:.97rem; }
+  dl { margin:.6rem 0 0; }
+  dt { font-weight:650; margin-top:.4rem; }
+  dd { margin:0; }
+  .small,details { font-size:.93rem; color:#504938; }
+  button { padding:.65rem .95rem; font-size:.96rem; font-weight:600; }
+  button:first-child { background:#344f3f; color:#fff; border-color:#344f3f; }
+  summary { cursor:pointer; color:#78351b; font-weight:650; padding:.85rem 0; }
+  code { display:block; white-space:pre-wrap; overflow-wrap:anywhere; font-size:.88rem; }
+  @media(max-width:50rem) { .workspace { grid-template-columns:minmax(0,1fr); } }
+  @media(max-width:26rem) {
+    tbody th label { align-items:start; flex-direction:column; gap:.16rem; }
+    tbody th select { padding:.4rem .1rem; }
+    .origins { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.45rem; }
+    .origins li { font-size:.86rem; }
+    td label { padding-top:1.32rem; }
+  }
+</style>

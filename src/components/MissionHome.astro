@@ -91,6 +91,9 @@ const paperWind = Array.from({length:28}, (_, index) => {
       <a class="home-link" href={de?"#hypothesen":"#hypotheses"}>
         {de?"Offene Hypothesen":"Open hypotheses"} <span aria-hidden="true">↓</span>
       </a>
+      <a class="home-link" href={pathFor(lang,"quellenprobe")}>
+        {de?"Quellen prüfen":"Test the sources"} <span aria-hidden="true">→</span>
+      </a>
       <a class="home-link" href={pathFor(lang,"streitfragen")}>
         {de?"Streitfragen · Beweise in Lean":"Contested questions · Proofs in Lean"} <span aria-hidden="true">→</span>
       </a>

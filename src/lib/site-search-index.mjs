@@ -32,6 +32,12 @@ export function buildSiteSearchIndex(lang) {
     add("page", title, lang === "de" ? "Veröffentlichte Projektseite" : "Published project page",
       route(lang, slug), slug.replace(/-/g, " ") + (slug === "index" ? " WIRKLICH REALLY" : ""));
   }
+  add("page", lang === "de" ? "Miete zu dritt teilen" : "Split rent three ways",
+    lang === "de" ? "Miete in der WG nach Einkommen oder gleichmäßig aufteilen" : "Compare equal shares with splitting by income",
+    route(lang,"schnittmengen","miete-zu-dritt"));
+  add("page", lang === "de" ? "Quellen vergleichen" : "Compare sources",
+    lang === "de" ? "Belege, Gegenbelege und gemeinsame Ursprünge selbst zuordnen" : "Map shared origins of supporting and conflicting evidence",
+    route(lang,"quellenprobe","eigen"));
   // The medicine chapter has its own page title but is not in the shared nav dictionary.
   add("page", lang === "de" ? "Medizin" : "Medicine",
     lang === "de" ? "Medizin und verantwortliche Evidenzprüfung" : "Medicine and responsible evidence review",

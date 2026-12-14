@@ -1,0 +1,207 @@
+---
+import Layout from "../layouts/SiteLayout.astro";
+import SourceCase from "./SourceCase.astro";
+import OriginEditor from "./OriginEditor.astro";
+import {pathFor} from "../lib/paths.mjs";
+import {traceSources} from "../lib/source-trace.mjs";
+import {papers, attribution, timetable} from "../lib/source-examples.mjs";
+import project from "../../public/project.json" with {type:"json"};
+interface Props { lang:"de"|"en" }
+const {lang}=Astro.props;
+const t=(de:string,en:string)=>lang==="de"?de:en;
+const sources=[t("Skizzenbuch","Sketchbook"),t("Brief","Letter"),t("Pigmentanalyse","Pigment analysis"),t("Inventarbuch","Inventory")];
+const cases=[attribution("left"),attribution("right")];
+const trials=["A","B","C","D",""].map(choice => ({
+  choice,
+  outcomes: cases.map(input=>traceSources(input, choice || null))
+}));
+const surviving=(report:any) => report.rows.filter((row:any)=>!row.reason).length;
+const steps=[
+  [t("Ein Widerspruch bleibt","A disagreement remains"),t("Der Aushang des Busbetriebs, die Zeitung und das Foyer versprechen eine Fahrt. Die Zeitung zitiert den Aushang. Im Foyer hängt ein Ausschnitt der Zeitung. Der Fahrer sagt, der letzte Bus fahre früher.", "The operator’s notice, the newspaper and the foyer display all promise a ride. The newspaper quotes the notice. The foyer shows a clipping from the paper. The driver says the last bus leaves earlier."), traceSources(timetable())],
+  [t("Der Aushang fehlt","Remove the notice"),t("Ohne die erste Quelle verlieren auch die beiden Abschriften ihre Grundlage. Die Aussage des Fahrers bleibt prüfbar. Er könnte sich irren.", "Both copies lose their basis with the original. The driver’s account remains available for checking. It too may be wrong."), traceSources(timetable(),"notice")],
+  [t("Der Betrieb korrigiert sich","The operator corrects itself"),t("Der Busbetrieb zieht den Aushang zurück und bestätigt die frühere Abfahrt. Beide Abschriften sind jetzt überholt. Die frühere Meldung bleibt im Verlauf sichtbar.", "The operator retracts the notice and confirms the earlier departure. Both copies are now stale. The original stays in the record."), traceSources(timetable(true))]
+] as const;
+const rev = /^[0-9a-f]{40}$/.test(process.env.GITHUB_SHA ?? "") ? process.env.GITHUB_SHA : "main";
+const blob = project.repository+"/blob/"+rev+"/";
+const intro=t("Vier Gutachten, vier Quellen. Nimm eine weg und schau nach, welches Gutachten noch trägt.", "Four reports, four sources. Remove one source and see which reports still stand.");
+---
+<Layout lang={lang} slug="quellenprobe" theme="light" description={intro}>
+<article class="lab">
+  <header>
+    <div>
+      <p class="eyebrow">{t("Quellen prüfen","Test the sources")}  /  {t("Ein Gedankenexperiment","A thought experiment")}</p>
+      <h1>{t("Was bleibt, wenn eine ","What survives the loss ")}<em>{t("Quelle wegfällt?","of a source?")}</em></h1>
+      <p class="lead">{t("Vier Gutachten schreiben eine Zeichnung der Künstlerin Mira zu. Im Archiv fehlt plötzlich ein Stück. Welches Gutachten hat jetzt noch alle Belege?", "Four reports attribute a drawing to the artist Mira. One item goes missing from the archive. Which report still has all the evidence it needs?")}</p>
+    </div>
+    <svg class="study" viewBox="0 0 300 260" stroke="#514634" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <defs>
+        <pattern id="copper" width="4" height="4" patternTransform="rotate(32)" patternUnits="userSpaceOnUse"><path d="M1 0V4" stroke-width=".75" stroke="#74462b"/></pattern>
+      </defs>
+      <circle cx="150" cy="127" r="115" stroke="#b8996e" stroke-dasharray="2 4" />
+      <path d="M19 127H281M150 0V253M53 30L247 224M53 224L247 30" stroke="#a5774c" stroke-dasharray="13 4 2 4" stroke-width=".65"/>
+      <g transform="rotate(-8,150,127)">
+        <path d="M68 35H225L233 226H63Z" fill="url(#copper)"/>
+        <path d="M62 31L221 28L224 221L59 219Z" fill="#eedab1"/>
+        <path d="M66 26L225 24L230 215L64 218Z" fill="#fbf4df"/>
+        <circle cx="147" cy="123" r="73" stroke="#cda977" />
+        <path d="M147 40V207M70 123H220M84 166L191 55M94 51L210 179" stroke="#c9aa72" stroke-width=".75"/>
+        <path d="M147 188Q154 155 140 138Q126 122 131 96" stroke-width="2"/>
+        <path d="M140 139Q123 112 83 126Q99 155 140 139M145 149Q143 114 206 102Q199 142 145 149" fill="#d2d7b4"/>
+        <path d="M145 149L206 102M83 126L141 139M140 138Q172 110 169 78M155 118Q173 106 174 72"/>
+        {[...Array(12)].map((_,i)=><path d={'M'+(96+3*i)+' '+(130+.64*3*i)+'l-4 -9M'+(153+3.45*i)+' '+(143-2.67*i)+'l9 1'} stroke-width=".72"/>)}
+        <g transform="translate(130 93)">
+          {[...Array(9)].map((_,i)=><path d="M0 0Q-16 -23 -3 -35Q14 -33 0 0Z" fill={i%3===0?"url(#copper)":"#edbb89"} transform={"rotate("+40*i+")"} />)}
+          <circle r="8" fill="#984529"/>
+        </g>
+        <path d="M157 85Q151 66 161 60L171 68L182 58Q192 91 157 85" fill="url(#copper)"/>
+        <path d="M78 192H122M78 197H107M174 192H205" stroke="#99734a"/>
+      </g>
+      <path d="M224 197l37 -153 7 2 -38 153 -7 11Z" fill="#c18049"/>
+      <path d="M224 197l6 2 -7 11Z" fill="#3b372d"/>
+    </svg>
+  </header>
+  <div class="arch">
+    <p class="eyebrow">{t("Erfundenes Archiv","Fictional archive")} · {t("Vier Originale","Four originals")}</p>
+    <div class="keys">{sources.map((s,i)=><span><b>{papers[i]}</b>{s}</span>)}</div>
+    <p>{t("Ein Gutachten braucht alle eingetragenen Stücke seiner Zeile. Nur die letzte Zeile ist in den beiden Fassungen verschieden.", "A report requires every item in its row. Only the last row differs between versions.")}</p>
+  </div>
+  <section class="experiment" aria-label={t("Quellenvergleich", "Source comparison")}>
+    <fieldset hidden data-origin-switch autocomplete="off">
+      <legend>{t("Welches Stück fehlt?", "Which item is missing?")}</legend>
+      {trials.map(({choice},i)=><label><input type="radio" name="missing" value={choice} checked={i===0}/><span>{choice||t("Keins","None")}</span></label>)}
+    </fieldset>
+    <noscript><p>{t("Beispiel ohne A. In der Auflösung stehen alle weiteren Ergebnisse.", "Shown without A. Open the explanation for the remaining results.")}</p></noscript>
+    {trials.map(({choice,outcomes},i)=>(
+      <div class="trial" hidden={i!==0} data-loss={choice}
+        data-summary={t("Gutachten mit allen Belegen","Reports with all evidence")+" · I — "+surviving(outcomes[0])+" / II — "+surviving(outcomes[1])}>
+        {outcomes.map((outcome,j)=>(
+          <div class="folio">
+            <h2>{t("Fassung","Version")} {j===0?"I":"II"} <span class:list={{none:!surviving(outcome)}}>{t("Vollständig","Complete")} · {surviving(outcome)}/4</span></h2>
+            <table>
+              <thead><tr><th scope="col">{t("Gutachten","Report")}</th>{papers.map(p=><th scope="col" class:list={{selected: p===choice}}>{p}</th>)}<th scope="col">{t("Stand","Status")}</th></tr></thead>
+              <tbody>{outcome.rows.map((row:any,k:number)=><tr class:list={{lost:row.reason}}>
+                <th scope="row">{k+1}</th>
+                {papers.map(p=><td class:list={{selected:p===choice}}>{row.requires.includes(p)?<span>{p===choice?"×":p}</span>:"–"}</td>)}
+                <td>{row.reason?t("fehlt","lost"):t("bleibt","kept")}</td>
+              </tr>)}</tbody>
+            </table>
+          </div>
+        ))}
+      </div>
+    ))}
+    <div role="status" class="spoken" aria-atomic="true" data-tally></div>
+    <p class="reading">{t("Das Kreuz markiert den fehlenden Beleg. Ohne Belege bleibt die Urheberschaft offen. Auch vier vollständige Gutachten könnten sich irren.", "A cross marks missing evidence. If nothing remains, authorship is open. Losing the reports cannot rule Mira out, just as keeping four cannot establish that the work is hers.")}</p>
+    <details>
+      <summary>{t("Warum kann sogar der Vergleich aller Paare täuschen?", "How can even comparing every pair mislead us?")}</summary>
+      <p>{t("Das erste Gutachten teilt mit jedem anderen zwei Quellen. Untereinander teilen die drei übrigen Gutachten jeweils eine. In beiden Fassungen sind diese sechs Zahlen gleich.", "The first report shares two sources with each of the others. Each pair among the remaining three shares one. Both versions have exactly the same six numbers.")}</p>
+      <div class="count"><table>
+        <thead><tr><th scope="col">{t("Wie oft nötig?","Reports needing each item")}</th>{papers.map(p=><th scope="col">{p}</th>)}</tr></thead>
+        <tbody>{trials[4].outcomes.map((o,i)=><tr><th scope="row">{i===0?"I":"II"}</th>{papers.map(p=><td>{o.rows.filter((r:any)=>r.requires.includes(p)).length}</td>)}</tr>)}</tbody>
+      </table></div>
+      <p>{t("Zähle stattdessen spaltenweise. Nur rechts kommt A in allen vier Gutachten vor. Links bleibt für jeden einzelnen Ausfall mindestens eines übrig. Zwei gleichzeitige Ausfälle können auch links alle treffen, etwa A und B.", "Count down the columns. Only on the right does A occur in all four reports. On the left at least one report survives any single loss. Losing two items together can still erase all support there. Try A and B.")}</p>
+      <a href={blob+"research/lean/ORIGIN_LOSS.md"+t("","#english")}>{t("Beweis mit Bildern und Lean 4", "Visual explanation and Lean 4 proof")} ↗</a>
+    </details>
+  </section>
+  <nav aria-label={t("Weitere Versuche","More experiments")}>
+    <a href="#eigen">{t("Selbst ausprobieren","Try your own example")} ↓</a>
+    <a href="#kopie">{t("Die veraltete Kopie","An outdated copy")} ↓</a>
+    <a href="#m87">{t("Der Ring um M87*","The ring around M87*")} ↓</a>
+  </nav>
+  <OriginEditor lang={lang}/>
+  <section id="kopie" class="notice">
+    <p class="eyebrow">{t("Ein zweites Gedankenexperiment", "Another thought experiment")}</p>
+    <h2>{t("Fährt nach der Lesung am Mittwoch noch ein Bus?","Is there a bus after Wednesday’s reading?")}</h2>
+    <p>{t("Drei Zusagen, eine Gegenstimme. Die Meldung vom Dienstag ist schon aussortiert. Öffne die Schritte und verfolge, welche Zusagen vom selben Aushang abhängen.", "Three reports in favour and one against. Tuesday’s notice has already been excluded. Open the steps to see which reports rely on the same notice.")}</p>
+    {steps.map(([title,copy,report],i)=><details open={i===0}>
+      <summary>{i+1} · {title}</summary><p>{copy}</p>
+      <p class="readout">{["supports","challenges"].map((side,k)=><span>{k?t("Dagegen", "Against"):t("Dafür", "For")} <b>{report.rows.filter((r:any)=>r.polarity===side&&!r.reason).length}</b></span>)}</p>
+    </details>)}
+    <p>{t("Eine zurückgezogene Meldung bleibt zurückgezogen, selbst wenn die Korrektur später fehlt. Wer eine Abschrift als eigene Beobachtung einträgt, erhält ein irreführendes Ergebnis.", "A retracted report stays retracted even if the correction later becomes unavailable. Mislabel a copy as a separate observation and the result will mislead you.")}</p>
+  </section>
+  <SourceCase lang={lang}/>
+  <div class="more">
+    <a href={pathFor(lang,"einwand","entwurf")}>{t("Einen Einwand festhalten","Keep a record of an objection")} →</a>
+    <a href={blob+"docs/quellenprobe.md"+t("","#english")}>{t("Lokal nachprüfen","Check this locally")} ↗</a>
+    <a href={pathFor(lang,"philosophischer-motor","befund-zustimmung-entscheidung")}>{t("Vom Befund zur Entscheidung","From evidence to a decision")} →</a>
+  </div>
+</article>
+</Layout>
+<script>
+  const picker = document.querySelector<HTMLFieldSetElement>("[data-origin-switch]");
+  if (picker) {
+    const trials = document.querySelectorAll<HTMLElement>("[data-loss]");
+    function show(choice:string) {
+      for (const trial of trials) {
+        trial.hidden = trial.dataset.loss !== choice;
+        if (!trial.hidden) document.querySelector("[data-tally]")!.textContent=trial.dataset.summary!;
+      }
+    }
+    picker.addEventListener("change",()=>show(picker.querySelector<HTMLInputElement>("input:checked")!.value));
+    show(picker.querySelector<HTMLInputElement>("input:checked")!.value);
+    picker.hidden = false;
+  }
+</script>
+<style>
+  .lab { width:min(68rem, 100% - clamp(2rem,9vw,8rem)); margin:0 auto; padding:clamp(2rem,5vw,4.7rem) 0 6rem; color:#272c25; overflow-wrap:anywhere; }
+  .lab [hidden] { display:none !important; }
+  header { display:grid; grid-template-columns: minmax(0,1fr) 25%; align-items:center; gap:4%; }
+  h1,h2 {font:400 clamp(2.6rem,6.1vw,5.25rem)/1.01 var(--serif,serif); letter-spacing:-.043em; text-wrap:balance; margin:0;}
+  h1 em { color:#924023; }
+  .study {width:100%; display:block; }
+  .eyebrow {color:#853819; font:600 .78rem/1.5 var(--mono,monospace); text-transform:uppercase; letter-spacing:.12em; margin:0 0 .85rem;}
+  p {line-height:1.55; margin: 1rem 0; max-width:74ch; }
+  .lead {font:400 clamp(1.13rem,2vw,1.42rem)/1.4 var(--serif,serif); max-width:57ch;}
+  .arch {padding:1.5rem 0 0; margin-top:1.4rem; border-top:1px solid #baaf99;}
+  .keys { display:flex; flex-wrap:wrap; gap:.7rem 2rem; }
+  .keys span { display:flex; align-items:center; gap:.48rem; }
+  .keys b {display:grid;place-items:center; background:#e9dfca; color:#553f24; width:1.85rem;height:1.85rem;border-radius:50%;font:600 1.08rem var(--serif,serif);}
+  fieldset {border:none; padding:0; margin:1.6rem 0 1.25rem; min-width:0;}
+  legend {font:500 1.5rem var(--serif,serif); padding:0; margin:0 0 .6rem;}
+  fieldset label {display:inline-flex; margin:0 .4rem .3rem 0; cursor:pointer;}
+  fieldset span {min-width:2.9rem; min-height:2.9rem; display:grid;place-items:center; padding:0 .75rem; background:#f6efdf; color:#34332c; border:1px solid #ab9a7f; border-radius:3px; font-weight:600; }
+  input:checked+span { color:white; background:#324e42; border-color:#324e42; box-shadow:inset 0 -3px #ddaf6b; }
+  input:focus-visible+span, a:focus-visible, summary:focus-visible {outline:3px solid #a84220;outline-offset:3px;}
+  .spoken,input { width:1px;height:1px;position:absolute;clip-path:inset(50%);overflow:hidden; }
+  .trial {display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.5rem,5vw,4rem);}
+  .folio h2 { font-size:clamp(1.4rem,2.4vw,2rem); display:flex; align-items:baseline; flex-wrap:wrap; justify-content:space-between; gap:.4rem; color:#2f4d3e; letter-spacing:-.025em; }
+  .folio h2 span {font:600 .95rem/1.5 var(--sans, sans-serif); letter-spacing:0;}
+  .folio .none {color:#8e391f;}
+  table {width:100%; border-collapse:collapse; text-align:center; font-variant-numeric:tabular-nums; margin-top:.7rem;}
+  th,td { text-align:center; border-block-end:1px solid #cfc3ae; font-size:.96rem; padding:.46rem .2rem; }
+  th {font-size:.86rem;}
+  thead th {color:#5c503a; font-weight:500; }
+  .folio thead th:not(:first-child,:last-child) {width:14%;}
+  .folio td span {font-weight:650; color:#264b3c; display:block; background:#dde6d9; padding:.27rem 0; }
+  .folio td:last-child {color:#284b39; font-weight:600; }
+  .folio .lost td:last-child,.folio .selected,.folio .selected span {color:#8e391f; }
+  .folio .lost td span {background:#e8e1d3; color:#5f574a;}
+  .folio .selected {background:#f5e1cf;}
+  .folio .lost td.selected span {color:white; background:#913c23; }
+  .reading {color:#504e43; font-size:.98rem; }
+  details {border-block-end:1px solid #c8bda2; max-width:48rem;}
+  summary {cursor:pointer;font-weight:600;color:#853819; padding:1rem 0;line-height:1.5; }
+  details[open] {padding-bottom:1.25rem;}
+  .count {max-width:30rem;}
+  .count th:first-child {text-align:left;width:42%;}
+  nav, .more, .readout {display:flex; align-items:center; flex-wrap:wrap; gap:.35rem 1.7rem; }
+  nav {padding-top:1.4rem;}
+  a { color:#803318; text-decoration:underline; text-underline-offset:.2em; font-weight:600; }
+  nav a,.more a {padding-block:.65rem; }
+  .notice,.more {max-width:46rem; margin-inline:auto; }
+  .notice h2 {font-size:clamp(2rem,4.3vw,3rem); line-height:1.1;letter-spacing:-.027em;}
+  .lab>:global(section:not(.experiment)), .more {padding-top:clamp(2rem,5vw,4rem); margin-block:clamp(2rem,5vw,4rem) 0; border-top:1px solid #c8bda2;scroll-margin-top:5.5rem;}
+  .readout {padding:.6rem 1rem; background:#ece3ce; margin-bottom:0;}
+  .readout b {font:600 1.25rem var(--serif,serif);}
+  @media(max-width:800px) {
+    .trial {grid-template-columns:1fr;gap:2rem;}
+    header {grid-template-columns:1fr;}
+    .study {display:none;}
+    th,td {font-size:.86rem; padding:.35rem .1rem;}
+    thead th {font-size:.78rem;}
+    .keys {display:grid;grid-template-columns:1fr 1fr;gap:.45rem; font-size:.87rem;}
+    .keys b {flex-shrink:0;}
+    fieldset label {margin-right:.22rem;}
+    fieldset span {min-width:2.7rem;padding-inline:.46rem;}
+  }
+  @media(forced-colors:active) {input:checked+span {outline:2px solid Highlight;} }
+</style>
