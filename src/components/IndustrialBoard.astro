@@ -4,6 +4,8 @@ import {base,pathFor} from "../lib/paths.mjs";
 import {getForumPlaceForSource} from "../lib/forum-places.mjs";
 import {selectBoardTrends} from "../lib/forum-trends.mjs";
 import {ui} from "../lib/ui.mjs";
+import WorkshopPlate from "./WorkshopPlate.astro";
+import {workshopLinks} from "../lib/workshop-links.mjs";
 import BoardArtwork from "./BoardArtwork.astro";
 import PublicReasonMark from "./PublicReasonMark.astro";
 import {publicReasonCards} from "../lib/public-reason-cards.mjs";
@@ -31,6 +33,7 @@ const reasonCards=publicReasonCards.map(card=>({
 }));
 const cards=[
   ...reasonCards,
+  ...workshopLinks,
   {
     id:"nutrition", topic:"everyday", photo:"nutrition", route:"ernaehrung-und-verantwortung",
     category:{de:"Ernährung",en:"Nutrition"},
@@ -205,6 +208,7 @@ const sketches: Partial<Record<CardId, string>> = {
         data-board-feature={card.id==="conversation"?true:undefined}
         data-board-keywords={[word(topics[card.topic]),word(card.category),word(card.title),word(card.description),"action" in card?word(card.action):"",card.keywords].join(" ")}>
         <div class="board-tile__media">
+          {"plate" in card&&<WorkshopPlate kind={card.plate} board/>}
           {"proofMark" in card&&<PublicReasonMark id={card.proofMark} number={card.number}/>}
           {"art" in card&&<BoardArtwork id={card.art}/>}
           {"drafting" in card&&

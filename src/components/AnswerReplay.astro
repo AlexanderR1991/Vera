@@ -23,12 +23,40 @@ const versions = [
   [t("Erster Versuch","First attempt"),[12,2]],
   [t("Diese Fassung","This version"),count(links)]
 ] as const;
-const question = cases.find(([id])=>id==="R4")![lang==="de"?2:3];
-const calculator = links(question,lang).includes("miete-zu-dritt");
+const examples = [
+  ["N1", t("Ein Nein","A refusal")], ["P1", t("Jemand liest mit","No privacy")],
+  ["R1", t("Bitte um eine Übung","An exercise")], ["R4", t("Drei Personen","Three people")]
+].map(([id,label])=>{
+  const prompt = cases.find(([key])=>key===id)![lang==="de"?2:3];
+  const reply=firstAnswer(prompt,lang);
+  const routes=destinations(reply);
+  const rent = routes.includes("miete-zu-dritt"), pair = routes.includes("sprachprobe");
+  const status=reply.kind==="pause" ? t("Vera hört hier auf und fragt nicht nach.", "Vera stops here without asking why.")
+    : reply.kind==="unknown" ? t("Keine passende Antwort. Vera schlägt keine gemeinsame Übung vor.", "No match. Vera offers no joint exercise.")
+    : rent ? t("Ein Rechenbeispiel für drei. Du kannst es allein ausprobieren.", "A calculation for three that you can try alone.")
+    : pair ? t("Vera bietet das Mietbeispiel für zwei an.", "Vera offers the rent example for two.")
+    : t("Diese Fassung hat ein anderes Ziel gefunden.", "This version found a different destination.");
+  return {id,label,prompt,status,rent,pair};
+});
+const calculator = examples.some(item=>item.id==="R4"&&item.rent);
 ---
 <section class="replay" id="nachpruefung">
   <h2>{t("Was hat die Korrektur gekostet?", "What did the fix cost?")}</h2>
   <p>{t("„Lass mich in Ruhe.“ Beim ersten Versuch blieb die gemeinsame Übung weg. Doch nun bekam auch ein Paar keinen Vorschlag mehr, das ausdrücklich nach einem Mietbeispiel fragte.", "“Leave me alone.” The first fix stopped suggesting a joint exercise. It also hid a rent example from a couple who explicitly asked for one.")}</p>
+  <fieldset class="samples" autocomplete="off">
+    <legend>{t("Welcher Zusatz ändert die Antwort?", "Which words change the reply?")}</legend>
+    {examples.map(({id,label,prompt,status,rent,pair},i)=><Fragment>
+      <input id={"example-"+id} type="radio" name="rent-example" value={id} checked={i===0}/>
+      <label for={"example-"+id}>{label}</label>
+      <div class="response" data-reply={id}>
+        <p class="prompt">{t("„","“")}{prompt}{t("“","”")}</p>
+        <p>{status}</p>
+        {(rent||pair)&&<a href={pathFor(lang,"schnittmengen",rent?"miete-zu-dritt":"sprachprobe")}>
+          {rent?t("Drei Anteile berechnen","Calculate three shares"):t("Beispiel für zwei ansehen","See the example for two")} →
+        </a>}
+      </div>
+    </Fragment>)}
+  </fieldset>
   <table>
     <caption>{t("24 erfundene Eingaben auf Deutsch. Jede Zahl zählt passende Ergebnisse in einer eigenen Gruppe von zwölf.", "24 fictional inputs in English. Each column counts matches in a separate set of twelve.")}</caption>
     <thead><tr>
@@ -42,9 +70,9 @@ const calculator = links(question,lang).includes("miete-zu-dritt");
     </tr>)}</tbody>
   </table>
   <p>{t("Die Fälle standen vor dem ersten Versuch fest. Beim Nachbessern kannten wir sie. Schon eine leere Antwort kann links genügen. Ob Menschen sich unterstützt fühlen, wurde nicht erhoben.", "The cases were fixed before the first attempt and known during the revision. An empty answer can pass the first criterion. We did not measure whether anyone felt supported.")}</p>
-  <details>
+  <details open>
     <summary>{t("Warum bleibt ein Fehlpunkt bei der Miete?", "Why does one rent question still miss its target?")}</summary>
-    <p><em>{question}</em></p>
+    <p><em>{examples.find(item=>item.id==="R4")!.prompt}</em></p>
     <p>{t("Das vorher festgelegte Ziel war ein Gespräch zu zweit. Wir haben die Prüffrage unverändert gelassen und ein eigenes Rechenbeispiel für drei gebaut.", "The original target was a two-person conversation. We kept the test unchanged and built a separate example for three people.")}</p>
     {calculator ? <a href={pathFor(lang,"schnittmengen","miete-zu-dritt")}>{t("Die Rechnung für drei ausprobieren", "Try the three-person calculator")} →</a>
       : <p>{t("Die aktuelle Suche findet das neue Beispiel bei dieser Frage nicht.", "The current search misses the new example for this question.")}</p>}
@@ -60,6 +88,18 @@ const calculator = links(question,lang).includes("miete-zu-dritt");
 <style>
   .replay { max-width:46rem; margin-inline:auto; line-height:1.55; }
   h2 { font:400 clamp(1.95rem,4vw,3rem)/1.07 var(--serif,serif); letter-spacing:-.03em; margin:0 0 1rem; text-wrap:balance; }
+  .replay p { margin:.85rem 0; }
+  .samples {display:flex;flex-wrap:wrap;gap:.45rem;min-width:0;margin:1.75rem 0;padding:0;border:0;}
+  .samples legend {font:500 1.38rem/1.3 var(--serif,serif);padding:0 0 .7rem;}
+  .samples input {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;}
+  .samples label {padding:.58rem .85rem;font-size:.95rem;font-weight:600;cursor:pointer;border:1px solid #aa9d82;border-radius:.2rem;}
+  .samples input:checked+label {background:#334f40;color:white;border-color:#334f40;box-shadow:inset 0 -3px #dfb879;}
+  .samples input:focus-visible+label {outline:3px solid #953b1d;outline-offset:3px;}
+  .response {display:none;order:1;flex:1 1 100%;background:#efe8d8;border-left:3px solid #984321;padding:.35rem 1.25rem .7rem;margin-top:.35rem;}
+  .response a {padding:.15rem 0;}
+  .response .prompt {font:italic 1.35rem/1.3 var(--serif,serif);color:#77361e;}
+  .samples input:checked+label+.response {display:block;}
+  @media(forced-colors:active){.samples input:checked+label{border:3px solid Highlight;}}
   table { width:100%; table-layout:fixed; border-collapse:collapse; font-variant-numeric:tabular-nums; }
   th,td {padding:.78rem .45rem; line-height:1.35; border-bottom:1px solid #c8bda2; text-align:left; overflow-wrap:anywhere; hyphens:auto;}
   th {font-size:clamp(.83rem,2vw,1rem);}

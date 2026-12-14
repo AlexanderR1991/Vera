@@ -1,5 +1,6 @@
 ---
 import ForumSectionLink from "./ForumSectionLink.astro";
+import WorkshopLinks from "./WorkshopLinks.astro";
 import BridgePlate from "./BridgePlate.astro";
 import Layout from "../layouts/SiteLayout.astro";
 import IndustrialBoard from "./IndustrialBoard.astro";
@@ -73,6 +74,7 @@ const paperWind = Array.from({length:28}, (_, index) => {
         </div>
       </div>
     </div>
+    <WorkshopLinks lang={lang} />
     <div class="container home-opening__links">
       <details>
         <summary>{de?"Was ist Vera?":"What is Vera?"}</summary>
@@ -90,9 +92,6 @@ const paperWind = Array.from({length:28}, (_, index) => {
       </details>
       <a class="home-link" href={de?"#hypothesen":"#hypotheses"}>
         {de?"Offene Hypothesen":"Open hypotheses"} <span aria-hidden="true">↓</span>
-      </a>
-      <a class="home-link" href={pathFor(lang,"quellenprobe")}>
-        {de?"Quellen prüfen":"Test the sources"} <span aria-hidden="true">→</span>
       </a>
       <a class="home-link" href={pathFor(lang,"streitfragen")}>
         {de?"Streitfragen · Beweise in Lean":"Contested questions · Proofs in Lean"} <span aria-hidden="true">→</span>

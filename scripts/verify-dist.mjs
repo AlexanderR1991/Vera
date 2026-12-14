@@ -309,7 +309,13 @@ for(const lang of ["de","en"]){
     [...cards.keys()].slice(0,2).join(",")!=="conversation,art"||!cardTags[0]?.[0].includes("data-board-feature")||
     !pinboard.includes("data-board-more")||!pinboard.includes("data-board-reset"))
    errors.push("Missing or inconsistent pinboard topics, opening cards or browsing controls for "+lang);
+ const workshopRoutes={sources:"quellenprobe/",replies:"einwand/#nachpruefung",shares:"schnittmengen/#miete-zu-dritt"};
+ for(const [id,path] of Object.entries(workshopRoutes)){
+  const item=hero.match(new RegExp('<a[^>]*data-workshop-link="'+id+'"[^>]*>'))?.[0]??"";
+  if(!linksTo(item,`/Vera/${lang}/${path}`)) errors.push("Missing workshop entry "+id+" in "+lang);
+ }
  const boardRoutes={
+  ...workshopRoutes,
   nutrition:"ernaehrung-und-verantwortung/", politics:"politik-die-dem-menschen-dient/",
   medicine:"medizin/", religions:"bruecken-zwischen-den-religionen/", symbols:"esoterik-katalog/",
   dialogue:"schnittmengen/#vermittlung", rules:"vorausgerichteter-motor/",
