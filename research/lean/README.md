@@ -1,5 +1,51 @@
 # Vera in Lean · Motor und mathematische Forschung
 
+[Wie viele Stellen übersehen wir? · How many passages do we miss?](CORRECTION_REACH.md)
+Zwei Suchwege können jeweils mehr Treffer melden und gemeinsam weniger Stellen finden.
+Die Gegenprobe verbindet Lean, die Anzeige und den lokalen Korrekturgraphen.
+Two searches can each report more hits while finding fewer distinct passages together.
+
+## Wenn der Gesamterfolg einen Verlust verdeckt · When a pooled gain hides a loss
+
+Im [Bild der Einwandstudie](../../docs/einwand-studie.md#der-trügerische-gesamterfolg)
+bedeutet ein Punkt ●, dass eine Person den eigenen Einwand wiedererkennt und
+die konkrete Textänderung mit ihrem Grund belegen kann. Für jedes Fragezeichen
+bleiben beide Ausgänge möglich. [ObjectionStudy.lean](VeraMath/ObjectionStudy.lean)
+prüft die **Differenz der Trefferzahlen** zwischen zwei gleich großen Gruppen.
+Die fiktiven Daten erlauben bei den einmal genannten Einwänden in jedem Fall
+weniger Treffer für Vera, selbst bei einem Plus in der Summe.
+
+| Fiktive Situation / synthetic context | Vera minus Vergleich / control | Paare je Gruppe / pairs per arm |
+|---|---:|---:|
+| Ein Hinweis / single mention | −3 … −1 | 10 |
+| Drei Hinweise / repeated mentions | +6 … +7 | 10 |
+| Zusammen / pooled | +3 … +6 | 20 |
+
+`possible_iff` zeigt alle ganzzahligen Ergebnisse bei beliebiger Ergänzung
+der fehlenden Antworten. `guaranteed_iff` und `feasible_iff` prüfen für eine
+vorgegebene Hürde, wann sie in beiden Situationen für jede oder wenigstens
+eine gemeinsame Ergänzung erreicht wird. `pooled_gain_hides_loss` rechnet die
+Tabelle nach. `ceiling` und `pilot_ceiling` erklären den Deckeneffekt im
+zweiten Bild der Studie. Bei neun bestätigten Treffern der Vergleichsgruppe
+kann Vera höchstens einen dazulegen. Die Hürde bleibt eine Entscheidung des Versuchsplans.
+Das Modell behandelt weder Stichprobenzufall noch einen abgebrochenen Versuch.
+
+For equal-sized groups, Lean checks the exact range of possible **count
+differences** given missing outcomes and the pilot’s two-context threshold
+logic. The illustrated counterexample has a positive pooled difference and a
+negative single-mention difference under every completion. It supplies no
+human observations, sampling guarantees or authority to continue a stopped
+pilot. With nine confirmed control matches out of ten, the best possible gain
+is one. [Study design](../../docs/einwand-studie.md#english) ·
+[Local evaluator](../../scripts/einwand-studie.mjs)
+
+Analog zum zweiten Bild bleibt beim [Abgleich](check-study.mjs) jeweils eine
+Zeile bei 8 gegen 10 Treffern. Für die andere Zeile vergleicht er alle 4.356
+möglichen Kombinationen aus Trefferzahlen und fehlenden Antworten mit Lean.
+Run `node research/lean/check-study.mjs` from the repository root with the
+pinned Lean version to check all 4,356 summaries per context, holding the
+other context at a gain of two.
+
 ## Streitfragen: Was folgt wirklich?
 
 Die [sechs öffentlichen Streitfragen](https://alexanderr1991.github.io/Vera/de/streitfragen/)

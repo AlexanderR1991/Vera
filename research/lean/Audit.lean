@@ -44,3 +44,16 @@ assumptions supplied as theorem parameters; no world model is asserted here.
 #print axioms VeraMath.PublicReason.camp_only_rule_changes_answer
 #print axioms VeraMath.PublicReason.votes_do_not_determine_truth
 #print axioms VeraMath.PublicReason.no_vote_only_truth_decoder
+#print axioms VeraMath.CorrectionReach.overlap_iff
+#print axioms VeraMath.CorrectionReach.balance
+#print axioms VeraMath.CorrectionReach.missed_iff
+#print axioms VeraMath.CorrectionReach.never_worse_iff
+#print axioms VeraMath.CorrectionReach.same_totals_different_gaps
+#print axioms VeraMath.CorrectionReach.more_hits_more_missed
+#print axioms VeraMath.CorrectionReach.any_gap_without_inventory
+#print axioms VeraMath.ObjectionStudy.possible_iff
+#print axioms VeraMath.ObjectionStudy.guaranteed_iff
+#print axioms VeraMath.ObjectionStudy.feasible_iff
+#print axioms VeraMath.ObjectionStudy.ceiling
+#print axioms VeraMath.ObjectionStudy.pilot_ceiling
+#print axioms VeraMath.ObjectionStudy.pooled_gain_hides_loss
