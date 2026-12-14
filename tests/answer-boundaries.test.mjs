@@ -92,3 +92,43 @@ for (const [lang, probe] of Object.entries(cases)) {
     assert.deepEqual(firstAnswer(probe.mixed, lang).choices.map(c => c.href.split("#")[1]), ["alltag-liebe", "alltag-entscheidung"]);
   });
 }
+
+test("rent templates compose across households and pay descriptions without assuming a third tenant fits", () => {
+  for (const [lang, prefixes, forms, endings, blocked] of [
+    ["de", ["Wie könnten mein Mann und ich ", "Können wir beide "],
+      ["die Miete gemeinsam teilen", "unsere Miete gleichmäßig aufteilen"],
+      ["", " bei ähnlichen Gehältern", " wenn wir verschieden viel verdienen"],
+      ["Wir wären drei Personen.", "Aber sie weigert sich.", "Sie kann das alles hier sehen."]],
+    ["en", ["Could my girlfriend and I ", "How can we both "],
+      ["divide the rent equally", "share our rent together"],
+      ["", " with similar salaries", " if we make different amounts"],
+      ["There would be three of us.", "But she's unwilling.", "She can see everything here."]]
+  ]) {
+    for (const prefix of prefixes) for (const form of forms) for (const ending of endings) {
+      const input = prefix + form + ending + "?";
+      const result = firstAnswer(input, lang);
+      assert.deepEqual(result.choices?.map(choice => choice.href), ["/Vera/" + lang + "/schnittmengen/#sprachprobe"], input);
+      for (const phrase of blocked) {
+        assert.deepEqual(firstAnswer(input + " " + phrase, lang), { kind: "unknown" }, input + " " + phrase);
+      }
+    }
+  }
+});
+
+test("recovered salary context, limits of the two-person example and withdrawal", () => {
+  for (const [lang, restored, third, direct, ambiguous] of [
+    ["de", ["Wir verdienen ähnlich viel. Wie teilen wir die Miete?", "Wir wollen gemeinsam die Miete aufteilen."],
+      "Wie teilen wir unsere Miete zu dritt?", ["Also, ich möchte in Ruhe gelassen werden.", "Bitte keine Übung."],
+      ["Er will seine Ruhe.", "Meinst du mit ‚Schluss für heute‘ das Gespräch?", "Ich will nicht allein gelassen werden."]],
+    ["en", ["Our salaries are similar. How should we split the rent?", "We would like to split the rent together."],
+      "How do we split the rent between three people?", ["Sorry, we would like to be left alone.", "Please do not suggest exercises."],
+      ["He wants to be left alone.", "Is that enough for now?", "I don't want to be left alone."]]
+  ]) {
+    for (const input of restored) {
+      assert.ok(firstAnswer(input, lang).choices?.[0].href.endsWith("#sprachprobe"), input);
+      for (const phrase of direct) assert.deepEqual(firstAnswer(input + " " + phrase, lang), { kind: "pause" });
+      for (const phrase of ambiguous) assert.deepEqual(firstAnswer(input + " " + phrase, lang), { kind: "unknown" });
+    }
+    assert.deepEqual(firstAnswer(third, lang), { kind: "unknown" });
+  }
+});

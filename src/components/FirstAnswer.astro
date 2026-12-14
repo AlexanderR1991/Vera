@@ -13,7 +13,7 @@ const practiceLabel = t("Meine Situation für mich sortieren", "Sort through the
 <section class="first-answer" id={t("frag-mich", "ask-me")} aria-labelledby="first-answer-title" tabindex="-1"
   data-first-answer data-lang={lang}
   data-choices={t("Was passt am ehesten zu deiner Frage oder Lage?", "Which is closest to your question or situation?")}
-  data-pause={t("Ich lasse die Vermittlung hier ruhen. Du musst nichts erklären.", "I’ll leave mediation here. You don’t have to explain.")}
+  data-pause={t("Ich höre hier auf. Du musst nichts erklären.", "I’ll stop here. You don’t have to explain.")}
   data-unknown={t("Dazu habe ich noch keine passende Antwort.", "I don’t have a matching answer for that yet.")}
   data-unknown-next={t("Du kannst es dabei belassen.", "You can leave it here.")}
   data-reject={t("Das trifft meinen Konflikt nicht", "That doesn’t fit my conflict")}
@@ -87,6 +87,11 @@ const practiceLabel = t("Meine Situation für mich sortieren", "Sort through the
     const practice = result.querySelector<HTMLAnchorElement>("[data-first-practice]")!;
     const reject = result.querySelector<HTMLButtonElement>("[data-first-reject]")!;
 
+    const suggestions = box.querySelectorAll<HTMLElement>(".first-answer__example, .first-answer__read");
+    function pauseSuggestions(paused: boolean) {
+      suggestions.forEach(item => { item.hidden = paused; });
+    }
+
     function show(question: string) {
       const reply = firstAnswer(question, box.dataset.lang);
       if (reply.kind === "empty") {
@@ -98,6 +103,7 @@ const practiceLabel = t("Meine Situation für mich sortieren", "Sort through the
       retry.hidden = true;
       input.setAttribute("aria-describedby", "first-question-hint");
       const paused = reply.kind === "pause";
+      pauseSuggestions(paused);
       heading.textContent = paused ? box.dataset.pause! : matched ? reply.question : reply.kind === "choices" ? box.dataset.choices! : box.dataset.unknown!;
       type.hidden = !matched;
       answer.textContent = matched ? reply.answer : reply.kind === "unknown" ? box.dataset.unknownNext! : "";
@@ -147,6 +153,7 @@ const practiceLabel = t("Meine Situation für mich sortieren", "Sort through the
     });
 
     input.addEventListener("input", () => {
+      pauseSuggestions(false);
       input.setCustomValidity("");
       result.hidden = true;
     });
@@ -160,6 +167,7 @@ const practiceLabel = t("Meine Situation für mich sortieren", "Sort through the
 </script>
 
 <style>
+  .first-answer [hidden] { display:none !important; }
   .first-answer { max-width: 40rem; margin: 0; text-align: left; }
   .first-answer, #first-question, h3 { scroll-margin-top: 6rem; }
   .first-answer [hidden] { display: none; }

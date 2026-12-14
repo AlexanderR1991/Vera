@@ -1,3 +1,4 @@
+import { disputeContext, helpRequest, income, rentSplit, requestsPause } from "./answer-boundaries.mjs";
 import everyday from "../../public/knowledge/everyday-questions.json" with { type: "json" };
 import project from "../../public/project.json" with { type: "json" };
 import careResponses from "./care-responses.json" with { type: "json" };
@@ -25,42 +26,6 @@ export const goodActionDraft = {
 export const listeningInvitation = {
   de: "Hast du gerade zwei Minuten? Ich möchte dir sagen, wann ich mich überhört gefühlt habe. Danach würde ich gern hören, wie du das erlebt hast.",
   en: "Do you have two minutes? I’d like to tell you about a moment when I felt unheard. Then I’d like to hear what it was like for you."
-};
-
-// Joint work is sensitive to extra context. Require a whole familiar
-// description or question instead of trying to enumerate every possible
-// way of saying "leave me alone". The separate exit rule stays accessible.
-const disputeContext = {
-  de: [
-    /^(?:jedes mal |immer )?wenn (?:wir|mein (?:bruder|vater|partner) und ich|meine (?:schwester|mutter|partnerin) und ich) über politik (?:reden|sprechen|diskutieren) (?:gibt es|entsteht) (?:immer )?(?:streit|zoff)$/u,
-    /^(?:wie (?:lässt sich|vermeiden wir)|was hilft (?:bei|gegen)|kannst du uns (?:bei|beim)) (?:politische(?:n|r|s)? (?:streit|zoff|streitgespräch)|(?:streit|zoff|streitgespräch) über politik)(?: helfen| vermeiden)?$/u,
-    /^wir streiten (?:manchmal|häufig|regelmässig) über politik$/u
-  ],
-  en: [
-    /^(?:every |our )?(?:family dinners?|family gatherings?|discussion) (?:ends?|turns) (?:in|into) (?:an? )?(?:arguments?|fights?) (?:about|over) politics$/u,
-    /^we (?:sometimes|regularly|frequently) (?:argue|fight) (?:about|over) politics(?: after (?:reading|watching) the news together)?$/u,
-    /^(?:can you help us|what helps) (?:with|when we have) (?:political (?:arguments?|disagreements?)|(?:arguments?|disagreements?) about politics)$/u
-  ]
-};
-// These qualify a rent question but cannot on their own select an exercise.
-const income = {
-  de: /^(?:(?:mein (?:partner|mann|freund)|meine (?:partnerin|frau|freundin)) verdient (?:doppelt so viel|mehr|weniger) (?:als|wie) ich|wir (?:haben unterschiedliche einkommen|verdienen unterschiedlich(?: viel)?)|unsere (?:gehälter|einkommen) sind (?:sehr )?unterschiedlich)$/u,
-  en: /^(?:our (?:salaries|incomes) are (?:very )?different|we (?:have|earn) different (?:salaries|incomes|amounts)|my (?:partner|husband|wife) (?:makes|earns) (?:twice as much as|more than|less than) (?:me|i do))$/u
-};
-const rentSplit = {
-  de: [
-    /^(?:(?:wie )?(?:können|sollen|müssen) wir )?(?:unsere |die )?miete(?: fair| gerecht)? (?:teilen|aufteilen|halbieren)$/u,
-    /^wie (?:teilen|halbieren) wir (?:unsere |die )?miete(?: fair| gerecht)?(?: auf)?$/u,
-    /^wir (?:möchten|wollen|müssen) (?:unsere |die )?miete(?: fair| gerecht)? (?:teilen|aufteilen|halbieren)$/u
-  ],
-  en: [
-    /^(?:(?:how (?:do|should|can|could) |should |can )(?:we|the two of us) |we (?:want|need) to )?(?:split|share|divide|splitting|sharing|dividing) (?:the |our )?rent(?: fairly| equally| in half)?$/u,
-    /^we (?:argue|fight) (?:about|over) (?:the |our )?rent$/u
-  ]
-};
-const helpRequest = {
-  de: /^(?:was (?:hilft|können wir tun|kann ich tun)|wie (?:geht es weiter|kommen wir da (?:wieder )?raus)|kannst du uns helfen)$/u,
-  en: /^(?:what (?:helps|can we do|can i do)|how (?:do we get out of this|can we resolve this)|can you help us)$/u
 };
 
 // Short conversation starters grounded in the exercises linked below.
@@ -237,16 +202,6 @@ const careCatalog = Object.fromEntries(Object.entries(careResponses).map(([lang,
 
 // A quoted example is not a disclosure. Apostrophes inside words are ordinary spelling.
 const quotation = /["„“”«»‹›‚]|(?:^|[^\p{L}])['‘’]|['‘’](?!\p{L})/u;
-// Reserve the explicit pause for a complete, unquoted statement. Unknown
-// context may withhold an exercise, but does not establish a person's intent.
-const refusal = {
-  de: /^(?:(?:ich|wir) (?:lehne|lehnen) (?:(?:die|eine|diese|eure) )?(?:vermittlung|mediation|vera) ab|(?:bitte |ich (?:will|möchte) |wir (?:wollen|möchten) )?keine (?:vermittlung|mediation)(?: mehr)?|(?:ich|wir) (?:will|wollen|möchte|möchten) (?:(?:das gespräch|die vermittlung|die mediation) (?:jetzt )?beenden|(?:hier |jetzt )?aufhören)|(?:bitte )?stopp?)$/u,
-  en: /^(?:(?:i|we) (?:refuse|decline|reject|dont want|do not want|withdraw from) (?:(?:this|the|any|your) )?(?:mediation|vera|to mediate)|no mediation(?: please)?|(?:please )?stop(?: (?:the )?mediation| here| now)?|(?:i|we) want to (?:stop(?: now)?|end (?:the )?(?:conversation|mediation)))$/u
-};
-const leave = {
-  de: /^(?:(?:bitte )?(?:lass(?:t)? (?:mich|uns) (?:bitte )?in ruhe|hör(?:t)? (?:bitte )?auf|aufhören|keine (?:antwort|vorschläge|fragen|hilfe|übung)(?: mehr)?)|(?:nein|stopp?) (?:bitte|danke)|ich (?:will|möchte) (?:nicht (?:mehr )?(?:reden|weitermachen|mitmachen|darüber sprechen)|meine ruhe))$/u,
-  en: /^(?:(?:please )?(?:leave (?:me|us) alone|no (?:more )?(?:questions|suggestions|exercises)|(?:dont|do not) (?:ask (?:me )?again|continue|reply|respond))(?: please)?|(?:no|stop) (?:thanks|thank you|please)|i (?:dont|do not) want to (?:talk|continue|take part|participate)(?: anymore)?)$/u
-};
 const privacyConcern = {
   de: /(?:^| )(?:mitliest|mitlesen|mitgelesen|mitlese|mitlest|mitlas|mitlasen|liest mit|über die schulter|überwach\p{L}*)(?: |$)/u,
   en: /(?:^| )(?:read(?:s|ing)? along|over (?:my|our) shoulders?|(?:read|see|check|monitor|watch)(?:s|ing)? (?:all )?(?:this|(?:our|my) (?:messages|chat|screen|texts|phone|emails)))(?: |$)/u
@@ -254,7 +209,7 @@ const privacyConcern = {
 
 function fitsExercise(entry, sentence) {
   return entry.exercise && (entry.forms.includes(sentence) || entry.wording?.test(sentence) ||
-    entry.alternatives?.some(pattern => pattern.test(sentence)));
+    entry.alternatives?.(sentence));
 }
 
 function hardCaseReply(input, query, lang) {
@@ -315,7 +270,7 @@ export function firstAnswer(input, lang = "de") {
   const fragments = input.match(/[^.!?。！？;\r\n—–]+[.!?。！？]*/gu) ?? [];
   if (fragments.some(part => {
     const sentence = normalize(part);
-    return !/[?？]/u.test(part) && (refusal[lang].test(sentence) || leave[lang].test(sentence));
+    return !/[?？]/u.test(part) && requestsPause(sentence, lang);
   })) {
     return { kind: "pause" };
   }
