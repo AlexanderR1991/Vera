@@ -1,5 +1,6 @@
 ---
 import Arrow from "./PublicReasonArrow.astro";
+import AnswerReplay from "./AnswerReplay.astro";
 import ScopeCheck from "./ScopeCheck.astro";
 import Layout from "../layouts/SiteLayout.astro";
 import RevisionDraft from "./RevisionDraft.astro";
@@ -95,6 +96,7 @@ const intro = t("Manchmal macht erst dauerhafte Hilfe eine eigene Entscheidung m
       <div class="links"><a href={pathFor(lang,"index",t("frag-mich","ask-me"))}>{t("Selbst ausprobieren", "Try it yourself")}</a>
         <a href={repo+"/blob/"+baseline+"/src/lib/first-answer.mjs"}>{t("Ausgangsstand", "Baseline")} · {baseline.slice(0,7)}</a></div>
     </section>
+    <AnswerReplay lang={lang}/>
     <RevisionDraft lang={lang}/>
     <ObjectionCases lang={lang}/>
     <ScopeCheck lang={lang}/>
