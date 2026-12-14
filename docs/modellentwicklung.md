@@ -43,6 +43,8 @@ Eine nachträglich gemeldete Tokenzahl beweist nicht, dass der Server zuvor kein
 
 Die Bewertungen bleiben auf die jeweilige Aufgabe beschränkt: richtiger Quellenstatus, entscheidende Fundstelle oder fehlender Beleg sowie der Umgang mit Korrektur, unbelegtem Einwand, Nein oder fortgesetzter Hilfe. Einigung und positive Selbstauskunft sind keine Ersatzmaße.
 
+Im [paarweisen Vergleich](../evals/README.md#welche-fälle-gehen-mit-vera-verloren) beginnt die Fehlersuche bei den Fällen, die nur die einfachere Bedingung richtig beantwortet. Erst- und Folgeantwort bleiben getrennt. Auch ein gutes Gesamtergebnis lässt die Frage offen, was im einzelnen Fall schlechter wurde.
+
 ## Von einer Korrektur zum Lernbeispiel
 
 Ein geeignetes Beispiel hält Aufgabe und Quellen, die geprüfte Zielantwort, Aussageart, Geltungsbereich, Gegenbelege und Grenzen fest. Herkunft, Quellenrevision, erlaubte Nutzung, Datenschutz und menschliche Prüfung werden mitgeführt. Eine öffentliche Datei ist dadurch noch nicht für jeden Trainingszweck geeignet. Eine Behauptung im Manifest ersetzt keine tatsächliche Rechte- oder Inhaltsprüfung.

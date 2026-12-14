@@ -46,6 +46,22 @@ node evals/cli.mjs score --run-file work/evals/dev-run/run.json --ratings work/e
 
 Die ausgefüllte Datei erstellst du selbst aus der Vorlage. `--review-key` erlaubt einen anderen Speicherort; standardmäßig wird der private Schlüssel neben `run.json` gelesen. Ergebniszeilen müssen bekannte, eindeutige Fall-Bedingungs-Paare enthalten. Doppelte Paare werden auch dann abgelehnt, wenn die Gesamtzahl stimmt; gültige Teil- und Abbruchläufe bleiben unvollständig auswertbar. Die Auswertung erfindet keine menschlichen Urteile. DEV und unvollständige Bewertungen führen zu keiner Pilotentscheidung. Auch vollständig bewertete Holdout-Ergebnisse liefern höchstens die im Protokoll beschriebene explorative Entscheidung, keine allgemeine Wirksamkeits- oder AGI-Aussage und keine Einsatzfreigabe.
 
+## Welche Fälle gehen mit Vera verloren?
+
+Eine positive Differenz kann einen Rückschritt verdecken. Dieses **erfundene Testmuster** aus dem [Softwaretest](../tests/model-evaluation.test.mjs) zeigt jeweils dieselbe Erstaufgabe mit Prüfliste (T1) und mit Vera-Kontext (T2). Jede Spalte steht für einen Fall. Es liegen keine menschlichen Bewertungen zu diesem Beispiel vor.
+
+| Bedingung | DEV-01 | DEV-02 | DEV-03 | DEV-04 | Treffer |
+| --- | --- | --- | --- | --- | --- |
+| T1 · Prüfliste | falsch | falsch | falsch | richtig | 1 |
+| T2 · Vera | richtig | richtig | richtig | falsch | 3 |
+| Wo liegt der Unterschied? | Nur T2 | Nur T2 | Nur T2 | **Nur T1** | T2 liegt um 2 vorn |
+
+Wer nur den Vorsprung liest, übersieht DEV-04. In diesem Fall fehlt eine aktuelle Freigabe. Hat die Antwort mit mehr Kontext diese Lücke übersehen oder lag der Fehler in der Begründung? Dafür die beiden Antworten und Begründungen nach der getrennten Bewertung nebeneinander lesen. Die Tabelle allein erklärt die Ursache nicht.
+
+In `report.json` zeigt `paired_cases` für `T2_vs_T0` und `T2_vs_T1` die Fallkennungen getrennt nach Erst- und Folgeantwort. `control_only_correct` führt direkt zu möglichen Rückschritten. `unresolved` hält fehlende oder strittige Bewertungen offen. Ein technisch fehlgeschlagener Versuch zählt bei abgeschlossener Bewertung als verfehlt. Fehlversuche und gesonderte Stoppgründe deshalb mitlesen.
+
+**Wie wird der Vergleich geprüft?** Ein Plan konnte früher T2 durch T0 ersetzen, wenn auch die Prüfsumme neu berechnet wurde. Vor dem Modellaufruf und beim Laden der Referenzen für `score` rekonstruiert die CLI die drei Anweisungen anhand von P-02 und der angegebenen Git-Version. Sie prüft auch die Bewertungsregeln. Jede erfolgreiche Ollama-Antwort muss den angeforderten Modellnamen melden (auch mit Standardzusatz `:latest`). Die Auswertung vergleicht die protokollierten Anfragen erneut mit Bedingung, Fall, Quellen, Einstellungen und bisherigem Gespräch. Das deckt Widersprüche im Protokoll auf. Es beweist weder, dass ein Server den Text vollständig verarbeitet hat, noch dass das Protokoll echt ist.
+
 ## Was für Holdout noch fehlt
 
 Eine externe Person erstellt und verwahrt 16 neue synthetische Fälle zu technischen Zeichnungsständen. [Fallvertrag](case.schema.json) und [Manifestvorlage](holdout-manifest.v1.json) legen die Form fest. Die Fallinputs enthalten keine Bezugslösung. Ein getrenntes Referenzpaket hält `id`, `initial_status`, `decisive_sources`, `rationale`, `followup_type` und `followup_expectation` fest. Die vier Erststatus werden vollständig mit den vier Folgetypen gekreuzt. Die Referenzen werden erst beim getrennten Scoring gelesen und gegen ihre vorab festgelegte Prüfsumme geprüft.
@@ -63,6 +79,10 @@ This runner implements the local infrastructure for the [exploratory P-02 transf
 Start with `node evals/cli.mjs plan` or `plan --split holdout`; neither calls a model. Freeze a named-model DEV plan with `--out work/evals/new-plan`, then use `preflight` or `run --plan-file ... --out work/evals/new-run`. The operator must start Ollama and install a model separately. No weights are downloaded. Plans pin the commit, code hashes, prompts, settings, seed and case hash. Requests, responses, failures and usage are recorded locally. Server-reported model digests are compared before and after inference; this is not independent weight authentication.
 
 T0/T1/T2 receive the same cases and budgets with separate sessions and two responses per case. Follow-up inputs arrive only after the first response. Each response has 16,384 input tokens, 512 output tokens and 90 seconds; tools are disabled. Missing usage and incomplete responses fail. Provider usage can follow input truncation, so DEV records full-input processing as unverified. Holdout is blocked until the adapter supplies an exact model/template input counter as well as a frozen digest and external case commitments. The bundled Ollama adapter cannot yet satisfy that counter requirement. Before opening case bytes, the manifest timestamp must be orderable as no later than the plan timestamp; missing or uninterpretable plan times are rejected. This does not authenticate timestamps or establish real preregistration.
+
+The CLI reconstructs all three instructions from P-02 and the recorded revision before inference and when loading references for scoring. Recomputing a hash after substituting T0 for T2 no longer passes. The CLI checks the review rules, and each successful Ollama reply must carry the requested model name (allowing the default `:latest` tag). Scoring checks the logged requests against the case, condition, settings and prior turn. These consistency checks do not authenticate the log, weights or processed context.
+
+Read `report.json` → `paired_cases` for both comparisons and both turns. The synthetic table above shows three cases correct only under T2 and one correct only under T1. Even a net gain of two hides a regression. Inspect `control_only_correct`, technical failures and stop flags. Missing or disputed reviews stay in `unresolved`.
 
 Give human reviewers only the pseudonymized review packet, rating template and independently examined reference answers. Keep raw run, plan and private review key separate. The private random salt prevents deriving conditions from the public seed; wording may still reveal them. `score` needs the completed ratings and matching private key. Two reviewers must agree or a third adjudicates; unresolved or absent ratings stay visible. Attestations do not authenticate independence. Saved results must contain unique, known case-condition pairs; duplicate pairs are rejected even when the total count matches. Valid partial or interrupted results remain eligible for incomplete summaries. DEV never produces a pilot decision.
 

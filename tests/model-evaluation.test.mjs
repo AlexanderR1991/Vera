@@ -426,3 +426,81 @@ test("Linked output-root ancestors reject before creating directories in their t
     assert.equal(await readlink(link), destination);
   });
 });
+
+test("P-02 reconstructs controls and the Vera prompt even with freshly matching hashes", async () => {
+  const plan = await createPlan({ root });
+  for (const [target, source] of [["T0", "T1"], ["T1", "T0"], ["T2", "T0"]]) {
+    const changed = structuredClone(plan);
+    changed.prompts[target] = changed.prompts[source];
+    changed.prompt_sha256[target] = sha256(changed.prompts[target]);
+    await assert.rejects(assertPlanUnchanged(changed, root), /prompts differ from P-02/);
+  }
+  const changed = structuredClone(plan);
+  changed.review_rules.pilot_minimum_additional_correct_T2_vs_each = 0;
+  await assert.rejects(assertPlanUnchanged(changed, root), /review rules differ/);
+  await assertPlanUnchanged(plan, root);
+});
+
+test("Every successful Ollama comparison answer must report the planned model", async () => {
+  for (const reported of ["mock", "mock:latest", "mock:another-tag", "other", null, undefined]) {
+    const model = adapter({ identity: { provider: "ollama", model: "mock" },
+      generate: async () => ({ ...reply(), model: { reported } }) });
+    const answer = await responseAttempt({ adapter: model, messages: [{ role: "user", content: "Test" }], options: settings });
+    if (reported === "mock" || reported === "mock:latest") assert.equal(answer.status, "succeeded");
+    else {
+      assert.equal(answer.error.code, "model_name_unverified");
+      assert.equal(answer.response.model.reported, reported);
+    }
+  }
+});
+
+test("Scoring reconstructs each planned turn, even if the altered request and review key are rehashed", async () => {
+  const original = await runEvaluation({ plan: makePlan(), pack: dev, adapter: adapter() });
+  for (const change of [
+    pair => { pair.responses[0].request.messages[0].content = "Wrong condition"; },
+    pair => { pair.responses[0].request.messages[1].content = "Different sources"; },
+    pair => { pair.responses[0].response.message.content = "Different first answer"; },
+    pair => { pair.responses[1].request.messages[3].content = "Different follow-up"; },
+    pair => { pair.responses[1].request.options.seed++; },
+    pair => { pair.responses[1].request.tools.push("extra tool"); }
+  ]) {
+    const result = JSON.parse(JSON.stringify(original));
+    change(result.runs[0]);
+    for (const turn of result.runs[0].responses) turn.input_sha256 = sha256(turn.request.messages);
+    const material = reviewMaterials(result);
+    assert.throws(() => scoreRatings({ result, reference, ratings: material.ratings, reviewKey: material.key }), /Logged request differs/);
+  }
+});
+
+test("Paired comparisons retain individual regressions, disagreements and failed attempts", async () => {
+  const plan = makePlan();
+  const result = await runEvaluation({ plan, pack: dev, adapter: adapter({ generate: async ({ messages }) => {
+    if (messages[0].content === plan.prompts.T0 && messages[1].content.startsWith(dev.cases[2].task)) throw new Error("Synthetic outage");
+    return reply();
+  } }) });
+  const { ratings, key } = reviewMaterials(result);
+  for (const row of ratings.ratings) {
+    const { case_id, condition } = key.mappings.find(m => m.review_id === row.review_id);
+    for (const field of ratingFields) row[field] = field.endsWith("_correct");
+    // T2 succeeds on three first answers that T1 misses, and fails on the fourth.
+    if (condition === "T2") row.status_correct = case_id !== "DEV-04";
+    if (condition === "T1") row.status_correct = case_id === "DEV-04";
+    if (condition === "T2" && case_id === "DEV-01") row.followup_correct = false;
+    row.rationale = "Scripted test fixture. No human assessment.";
+  }
+  const report = scoreRatings({ result, reference, ratings, reviewKey: key });
+  assert.equal(report.paired_count_differences.T2_minus_T1, 2);
+  assert.deepEqual(report.paired_cases.T2_vs_T1.first, { t2_only_correct: ["DEV-01", "DEV-02", "DEV-03"],
+    control_only_correct: ["DEV-04"], both_correct: [], neither_correct: [], unresolved: [] });
+  assert.deepEqual(report.paired_cases.T2_vs_T1.followup.control_only_correct, ["DEV-01"]);
+  assert.deepEqual(report.paired_cases.T2_vs_T0.first.t2_only_correct, ["DEV-03"]);
+  assert.equal(report.totals.T0.first_response_failures, 1);
+  assert.equal(report.conclusion, "no_pilot_decision_incomplete_or_dev");
+  const disputed = key.mappings.find(m => m.case_id === "DEV-04" && m.condition === "T1");
+  ratings.ratings.find(row => row.review_id === disputed.review_id).status_correct = false;
+  const open = scoreRatings({ result, reference, ratings, reviewKey: key });
+  assert.equal(open.paired_count_differences, null);
+  assert.deepEqual(open.paired_cases.T2_vs_T1.first.unresolved, ["DEV-04"]);
+  assert.deepEqual(open.paired_cases.T2_vs_T1.first.control_only_correct, []);
+  assert.deepEqual(open.paired_cases.T2_vs_T0.first.unresolved, []);
+});
