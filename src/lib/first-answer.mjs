@@ -3,6 +3,7 @@ import everyday from "../../public/knowledge/everyday-questions.json" with { typ
 import project from "../../public/project.json" with { type: "json" };
 import careResponses from "./care-responses.json" with { type: "json" };
 import { ENTITY_QUERIES } from "./vera-entity-catalog.mjs";
+import { knowledgeAnswers, relatedReadings } from "./knowledge-answers.mjs";
 import { hardCaseAnswers } from "./hard-case-answers.mjs";
 import { queryVera, resolveEntityQuery } from "./vera-entity.mjs";
 
@@ -259,7 +260,7 @@ function entries(lang) {
     href: home + "forum/#alltag-" + entry.id,
     aliases: aliases[entry.id]?.[lang === "en" ? 1 : 0] ?? []
   }));
-  for (const entry of conversations) {
+  for (const entry of [...conversations, ...knowledgeAnswers]) {
     records.push({ ...entry[lang], href: home + entry.path, exercise: entry.exercise });
   }
   return records.map(withForms);
@@ -374,5 +375,13 @@ export function firstAnswer(input, lang = "de") {
     return sentences.some(known) && sentences.every(sentence =>
       known(sentence) || entry.background?.test(sentence) || helpRequest[lang].test(sentence));
   }).slice(0, 3).map(({ question, href }) => ({ question, href }));
-  return choices.length ? { kind: "choices", choices } : { kind: "unknown" };
+  if (choices.length) return { kind: "choices", choices };
+
+  // Only an isolated question can offer optional reading. Keep the question
+  // unanswered and never interpret the match as a request for an exercise.
+  if (/^[^.!?。！？;\r\n]+[?？]\s*$/u.test(input.trim())) {
+    const readings = relatedReadings(input, lang, base + lang + "/");
+    if (readings.length) return { kind: "unknown", readings };
+  }
+  return { kind: "unknown" };
 }

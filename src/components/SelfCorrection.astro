@@ -1,4 +1,7 @@
 ---
+import horizonCopy from "../lib/horizon-copy.json" with { type: "json" };
+import { firstAnswer } from "../lib/first-answer.mjs";
+import { horizon, refutation } from "../lib/knowledge-answers.mjs";
 import Layout from "../layouts/SiteLayout.astro";
 import {base,pathFor} from "../lib/paths.mjs";
 import protocol from "../../public/protocol/self-correction.v1.json" with { type: "json" };
@@ -8,6 +11,10 @@ const {lang="de"}=Astro.props;
 const en=lang==="en";
 const t=(de,english)=>en?english:de;
 const local=value=>value[lang];
+const probe = horizon[lang].question;
+const reply = firstAnswer(probe, lang);
+const unrelated = t("Wo endet die Ordnung in meinem Zimmer?", "Where does my order ship from?");
+const check = firstAnswer(unrelated, lang);
 ---
 <Layout lang={lang} slug="regelkreis" description={local(protocol.purpose)}>
  <article class="container mission-document self-correction">
@@ -41,6 +48,23 @@ const local=value=>value[lang];
      <span>{rule.id}</span><h3>{local(rule.title)}</h3><p>{local(rule.test)}</p>
     </article>)}
    </div>
+  </section>
+  <section id="widerlegung" aria-labelledby="widerlegung-title">
+   <p class="section-kicker">{t("Schöpferische Widerlegung", "Constructive refutation")}</p>
+   <h2 id="widerlegung-title">{t("Fehlt das Wissen oder der Weg dorthin?", "Is the knowledge missing, or the path to it?")}</h2>
+   <p>{refutation[lang].answer}</p>
+   <p class="self-correction__motto">{probe}</p>
+   <p><strong>{t("Damals", "Before")}</strong> · {t("„Dazu habe ich noch keine passende Antwort.“", "“I don’t have a matching answer for that yet.”")}
+    <a href={project.repository + "/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/src/lib/first-answer.mjs"}>{t("Frühere Suche", "Previous search code")} →</a></p>
+   <p><a href={pathFor(lang, "erkenntnishorizont", "horizon-model-title")}>{t("Im Horizontkapitel", "In the horizon chapter")}</a> · {horizonCopy[lang].thesisIntro}</p>
+   <p><strong>{t("Mit der aktuellen Suche", "With the current search")}</strong> · {reply.kind === "answer" ?
+    <>{reply.answer}{" "}<a href={reply.href}>{reply.action} →</a></> :
+    t("Die Verbindung fehlt wieder. Bitte prüfe die Zuordnung.", "The link is missing again. Please check the match.")}</p>
+   <p><strong>{t("Gegenprobe", "Counterexample")}</strong> · {unrelated} {check.kind === "unknown" && !check.readings
+    ? t("Hier bleibt die Frage offen. Ein Hinweis auf den Nordpol wäre irreführend.", "This question stays open. A link to the North Pole would be misleading.")
+    : t("Hier gibt es einen Treffer. Passt er wirklich?", "There is a match here. Does it fit?")}</p>
+   <p>{t("Bei ähnlichen Fragen kannst du Fundstellen mit gemeinsamen Wörtern ansehen. Welche davon weiterhelfen, entscheidest du. Die Suche lernt aus deinen Eingaben nichts hinzu.", "For similar questions, you can inspect passages with words in common. You decide which ones help. The search does not learn from your input.")}</p>
+   <p><a href={pathFor(lang, "index", t("frag-mich", "ask-me"))}>{t("Eine eigene Formulierung ausprobieren", "Try your own wording")} →</a></p>
   </section>
   <section id="andere-ki" aria-labelledby="andere-ki-title">
    <h2 id="andere-ki-title">{t("Von anderen KI-Systemen lernen","Learning from other AI systems")}</h2>

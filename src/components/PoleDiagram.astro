@@ -1,0 +1,61 @@
+---
+interface Props { lang: "de" | "en" }
+const { lang } = Astro.props;
+const en = lang === "en";
+const east = en ? "90° E" : "90° O";
+const meridians = ["90° W", "0°", east];
+---
+<figure>
+  <svg viewBox="0 0 360 280" role="img" aria-label={en
+    ? "View from above. All meridians meet at the North Pole, at 90° north."
+    : "Blick von oben. Alle Meridiane treffen sich am Nordpol bei 90° nördlicher Breite."}>
+    <g transform="translate(180 140)" fill="none" stroke="#b99b72">
+      <circle r="104" fill="#171c1d" />
+      {[35, 70].map(r => <circle r={r} opacity=".55" stroke-dasharray="2 4" />)}
+      {Array.from({ length: 12 }, (_, i) =>
+        <path d="M0 0V104" transform={`rotate(${i * 30})`} opacity=".55" />)}
+      {Array.from({ length: 72 }, (_, i) =>
+        <path d={i % 6 ? "M0 108v3" : "M0 108v7"} transform={`rotate(${i * 5})`} />)}
+      <g class="route" stroke="#f4d296">
+        <path d="M0 104V0" stroke-width="4" />
+        <path d="M-7 58L0 44L7 58Z" fill="#f4d296" />
+        <circle cy="104" r="5" fill="#101416" stroke-width="2" />
+      </g>
+      <path d="M0 0L82 -82H93" stroke="#f4d296" />
+      <circle r="10" fill="#101416" stroke="#f4d296" />
+      <circle r="4" fill="#fff5df" stroke="none" />
+    </g>
+    <g fill="#e0cfb4" font-size="17" text-anchor="middle">
+      <text x="180" y="18">180°</text>
+      <text x="33" y="146">90° W</text>
+      <text x="327" y="146">{east}</text>
+      <text x="180" y="274">0°</text>
+      <text x="304" y="48" fill="#fff5df" font-size="19" font-family="Georgia, serif">{en ? "North Pole" : "Nordpol"}</text>
+      <text x="304" y="68">90° N</text>
+    </g>
+  </svg>
+  <fieldset>
+    <legend>{en ? "Choose a meridian" : "Wähle einen Meridian"}</legend>
+    {meridians.map((label, index) => (
+      <label><input type="radio" name="pole-meridian" value={index} checked={index === 1} />{label}</label>
+    ))}
+  </fieldset>
+  <figcaption>{en
+    ? "The arrow points north. Take a different meridian and you still reach the same point."
+    : "Der Pfeil zeigt nach Norden. Auf einem anderen Meridian erreichst du denselben Punkt."}</figcaption>
+</figure>
+<style>
+  figure { margin: 0; min-width: 0; color: #ece3d5; text-align: center; }
+  svg { display: block; width: min(100%, 26rem); margin: auto; }
+  fieldset { display: none; margin: 1.25rem 0 0; border: 0; padding: 0; min-width: 0; }
+  @supports selector(:has(input:checked)) {
+    fieldset { display: block; }
+    figure:has(input[value="0"]:checked) .route { transform: rotate(90deg); }
+    figure:has(input[value="2"]:checked) .route { transform: rotate(-90deg); }
+  }
+  legend { margin: auto; font-size: .95rem; }
+  label { display: inline-flex; gap: .35rem; align-items: center; min-height: 44px; padding: 0 .6rem; cursor: pointer; }
+  input { margin: 0; accent-color: #f4d296; }
+  label:has(input:focus-visible) { outline: 2px solid #f4d296; }
+  figcaption { max-width: 40ch; margin: .6rem auto 0; color: #d2cabb; font-size: .95rem; line-height: 1.55; }
+</style>

@@ -50,6 +50,14 @@ Dies konkretisiert den bestehenden Regelkreis, die [Erkenntnisreife](erkenntnisr
 
 Ein −1 ist hier ein begründeter Hinweis auf einen Fehler oder eine schädliche Folge. Bei einem Einwand prüfen wir zuerst, ob er zutrifft. Erkannte Fehler korrigieren wir im zulässigen Rahmen und prüfen die Wirkung. Scheitert der erste Versuch, suchen wir einen anderen sicheren Weg, solange er begründet und verhältnismäßig ist. Können wir den Fehler oder seine Folgen nur teilweise beheben, begrenzen wir den verbleibenden Schaden soweit möglich und benennen, was bestehen bleibt. Ist eine Klärung blockiert, halten wir fest, welcher Beleg, welche Voraussetzung oder wessen Entscheidung den nächsten Schritt ermöglicht. Bis zur Prüfung der Wirkung bleibt der Fall offen.
 
+### Schöpferische Widerlegung
+
+**Wenn eine Antwort scheitert, prüfen wir auch das Verfahren, das sie hervorgebracht hat.** Fehlt eine Grundlage? Fehlt der Weg zu einer vorhandenen Stelle? Oder haben wir aus der Stelle mehr geschlossen, als sie hergibt? Eine ehrliche offene Antwort kann richtig sein.
+
+Die [frühere Suche](https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/src/lib/first-answer.mjs) fand zur Frage nach den Grenzen unserer Beschreibung keinen Treffer. Im [Horizontkapitel](../src/lib/horizon-copy.json) stand schon der Gedanke, dass wir die Grenzen unseres Wissens mit denen der Welt verwechseln können. Widerlegt war die Vermutung, es gebe dazu im Projekt gar nichts. Ob die Wirklichkeit selbst Grenzen hat, blieb offen.
+
+Prüfe die [Verbindung](../src/lib/knowledge-answers.mjs) an der ursprünglichen Frage, einer anderen Formulierung und einem ähnlich klingenden Gegenfall. „Wo endet die Ordnung in meinem Zimmer?“ darf keinen Verweis auf den Nordpol auslösen. [Gegenproben](../tests/knowledge-answers.test.mjs) mit `node --test tests/knowledge-answers.test.mjs`. Die Beispiele sind Entwicklungsfälle. Menschen entscheiden über Änderungen. Private Eingaben werden dafür weder gesammelt noch als Trainingsdaten verwendet.
+
 ### Wenn eine Antwort den Druck erhöht
 
 „Wir streiten ständig über Politik. Ich habe Angst, dass er mitliest.“ Auf diesen erfundenen Satz bot der [frühere Frageeinstieg](https://github.com/AlexanderR1991/Vera/blob/a551a5558a57a7d8fa2c7548c712480e58404a0e/src/lib/first-answer.mjs) eine gemeinsame Vermittlung an. Er griff das Streitthema auf und überging die Sorge ums Mitlesen. Eine passende Antwort lässt die Person selbst entscheiden, ob sie hier aufhören möchte. Niemand muss dafür eine private Erfahrung schildern oder für das Projekt zur Verfügung stellen.
@@ -138,6 +146,14 @@ This clarifies the existing correction loop, [evidence maturity](erkenntnisreife
 #### What we do when we find a −1
 
 Here, −1 is a substantiated indication of an error or harmful consequence. When someone raises an objection, first examine whether it holds. Correct confirmed errors within the scope of your authority and check the result. If the first attempt fails, look for a different safe approach while it is justified and proportionate. If only part of the error or its effects can be addressed, limit the remaining harm where feasible and state what persists. If resolution is blocked, record the evidence, prerequisite or human decision that would enable the next step. Keep the case open until the outcome can be checked.
+
+### Constructive refutation
+
+**When an answer fails, examine the process that produced it too.** Is evidence missing? Did the search miss an existing passage? Did we draw a stronger conclusion than the passage supports? Leaving a question open may be appropriate.
+
+The [earlier search](https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/src/lib/first-answer.mjs) found no match for a question about the limits of description. The [horizon chapter](../src/lib/horizon-copy.json) already discussed how we might mistake the limits of our knowledge for the limits of the world. That passage refutes the assumption that the project had nothing relevant to say. Whether reality itself has limits remains open.
+
+Test the [link](../src/lib/knowledge-answers.mjs) with the original wording, a paraphrase and an unrelated question with similar words. “Where does my order ship from?” should offer no route to the North Pole. Run the [checks](../tests/knowledge-answers.test.mjs) with `node --test tests/knowledge-answers.test.mjs`. These are development examples. People decide on changes. Private input is neither collected nor used for training.
 
 ### When an answer adds pressure
 

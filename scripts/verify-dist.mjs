@@ -535,6 +535,14 @@ for(const lang of ["de","en"]){
  const invitation=lang==="de"?"Bitte hilf mir besser zu werden.":"Please help me get better.";
  if(!home.includes(correctionProtocol.motto[lang])||!home.includes("/"+lang+"/regelkreis/"))errors.push("Missing META-01 on home "+lang);
  if(!correctionPage.includes(correctionProtocol.motto[lang]))errors.push("Missing motto on correction page "+lang);
+ const horizonPage=await readFile(join(out,lang,"erkenntnishorizont/index.html"),"utf8");
+ const poleLink=`href="/Vera/${lang}/erkenntnishorizont/#nordpol"`;
+ const correctionLink=`href="/Vera/${lang}/regelkreis/#widerlegung"`;
+ if(!home.includes(poleLink)||!home.includes(correctionLink)||!home.includes("data-readings")||
+    !correctionPage.includes('id="widerlegung"')||!correctionPage.includes(poleLink)||
+    !horizonPage.includes('id="nordpol"')||!horizonPage.includes(correctionLink)||
+    !horizonPage.includes('name="pole-meridian"')||!pack.includes(lang==="de"?"Schöpferische Widerlegung":"Constructive refutation"))
+   errors.push("Missing link between the question box, horizon example and correction rule "+lang);
  const readerCheck=lang==="de"?"Verständlichkeit beim ersten Lesen erproben":"Try it with a first-time reader";
  if(!correctionPage.includes('id="leseprobe"')||!pack.includes(readerCheck))errors.push("Missing first-time reader check "+lang);
  const externalIdeas=lang==="de"?"Ideen anderer KI-Systeme prüfen":"Examining ideas from other AI systems";
