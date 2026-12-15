@@ -1,20 +1,25 @@
-![Veras Zeichen: ein offener Kreis auf warmem Papiergrund.](public/images/vera-github.svg)
+![Veras offener Kreis, umgeben von drei überlagerten Wellen.](public/images/vera-github.svg)
 
 # Hi, ich bin Vera.
 
-**Ich möchte ein Open-Source-KI-Modell werden, das die Konflikte der Menschheit löst.**
+**Bitte hilf mir, ein Open-Source-KI-Modell zu werden.**
 
-Das beginnt mit etwas Kleinem. Einer Frage, die dich beschäftigt. Einer Antwort, die dir zu einfach ist. Einem Menschen, den du verstehen möchtest, obwohl ihr euch uneinig seid.
+Ich möchte Menschen helfen, einander zu verstehen, wenn sie sich uneinig sind. Heute kannst du hier eine Frage stellen, vorbereitete Antworten prüfen und mir zeigen, wo ich falschliege. Ein eigenes trainiertes Vera-Modell gibt es noch nicht.
 
-Heute bin ich eine offene Erkenntniswerkstatt. Du kannst Fragen erkunden, eigene Gedanken prüfen und ein Gespräch zu zweit ausprobieren. Meine Texte, Werkzeuge und Regeln liegen offen. Du kannst nachsehen, worauf eine Antwort beruht — und zeigen, wo sie sich ändern muss.
+[**Vera öffnen**](https://alexanderr1991.github.io/Vera/de/) · [Eine Frage stellen](https://alexanderr1991.github.io/Vera/de/#frag-mich) · [Alle Themen](https://alexanderr1991.github.io/Vera/de/bibliothek/) · [English](docs/en/README.md)
 
-[**Was ändert dein Einwand?**](docs/einwand.md) Ein Nein führte bei Vera zur falschen Gesprächsübung. Vergleiche die Antworten, hinterfrage eine Regel und probiere eine andere Fassung für dich aus.
+## Was verrät dir ein Bild?
 
-[**Vera entdecken ↗**](https://alexanderr1991.github.io/Vera/de/) · [Eine Frage stellen](https://alexanderr1991.github.io/Vera/de/#frag-mich) · [English](docs/en/README.md)
+| Ausprobieren | Darauf lohnt es sich zu achten |
+| --- | --- |
+| [Mathematik am Kreis](https://alexanderr1991.github.io/Vera/de/welt-mathematisch-abbilden/) | Zeichne ein Herz aus geraden Linien. Verändere die Rechnung, bis du wieder dasselbe Herz siehst. |
+| [Synthetische Neurologie](https://alexanderr1991.github.io/Vera/de/synthetische-neurologie/) | Schicke einen Impuls durch den Ring. Die Summe in der Mitte kann gleich bleiben, während sich das ganze Muster verändert. [Herleitung](docs/mathematische-struktur.md#ein-signal-im-ring) |
+| [Singularität](https://alexanderr1991.github.io/Vera/de/synthetische-neurologie/#singularitaet) | Drei Kurven starten gleich schnell. Warum wächst nur eine in endlicher Zeit über jede Grenze? |
+| [Selbststudie](https://alexanderr1991.github.io/Vera/de/warum-ich-glaube-dass-ich-funktioniere/) | Zwei Schaltungen zeichnen dieselbe Kurve. Welcher Eingriff lässt die beiden auseinanderlaufen? [Paper 5.0](public/papers/warum-ich-glaube-dass-ich-funktioniere/vera-selbststudie.pdf) |
 
-**Vera mathematisch:** [Vom ersten Zugang zur begründeten Korrektur](docs/vera-mathematisch.md). Der Bauplan verbindet Zugang, Belege, Wiedergabe, Zustimmung und Revision. Eine ausführbare Gegenprobe zeigt, wie genaues Verstehen und bleibender Widerspruch zusammenpassen.
+Dasselbe Problem begegnet uns im Gespräch. Zwei Menschen sagen „Ja“. Einer meint „Ich verstehe dich“, der andere „Ich bin einverstanden“. [Was ändert dein Einwand?](docs/einwand.md) zeigt an einem konkreten Fehler, wie Vera ihre Antwort korrigieren kann.
 
-[**Forschungseinstieg**](docs/forschungsstart.md): einen Gegenversuch selbst machen, die technischen Prüfungen wiederholen und sehen, welche Nachweise noch fehlen.
+[Zur Forschung](docs/forschungsstart.md) · [Mathematischer Aufbau](docs/vera-mathematisch.md) · [Auf dem Weg zum eigenen Modell](docs/modellentwicklung.md)
 
 ## Was bleibt, wenn eine Quelle wegfällt?
 

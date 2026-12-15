@@ -1,4 +1,5 @@
 ---
+import "../styles/experiments.css";
 import Layout from "../layouts/SiteLayout.astro";
 import SourceCase from "./SourceCase.astro";
 import OriginEditor from "./OriginEditor.astro";
@@ -25,39 +26,39 @@ const rev = /^[0-9a-f]{40}$/.test(process.env.GITHUB_SHA ?? "") ? process.env.GI
 const blob = project.repository+"/blob/"+rev+"/";
 const intro=t("Vier Gutachten, vier Quellen. Nimm eine weg und schau nach, welches Gutachten noch trägt.", "Four reports, four sources. Remove one source and see which reports still stand.");
 ---
-<Layout lang={lang} slug="quellenprobe" theme="light" description={intro}>
-<article class="lab">
+<Layout lang={lang} slug="quellenprobe" description={intro}>
+<article class="lab vera-experiment">
   <header>
     <div>
       <p class="eyebrow">{t("Quellen prüfen","Test the sources")}  /  {t("Ein Gedankenexperiment","A thought experiment")}</p>
       <h1>{t("Was bleibt, wenn eine ","What survives the loss ")}<em>{t("Quelle wegfällt?","of a source?")}</em></h1>
       <p class="lead">{t("Vier Gutachten schreiben eine Zeichnung der Künstlerin Mira zu. Im Archiv fehlt plötzlich ein Stück. Welches Gutachten hat jetzt noch alle Belege?", "Four reports attribute a drawing to the artist Mira. One item goes missing from the archive. Which report still has all the evidence it needs?")}</p>
     </div>
-    <svg class="study" viewBox="0 0 300 260" stroke="#514634" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg class="study" viewBox="0 0 300 260" stroke="var(--vera-paper)" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <defs>
-        <pattern id="copper" width="4" height="4" patternTransform="rotate(32)" patternUnits="userSpaceOnUse"><path d="M1 0V4" stroke-width=".75" stroke="#74462b"/></pattern>
+        <pattern id="copper" width="4" height="4" patternTransform="rotate(32)" patternUnits="userSpaceOnUse"><path d="M1 0V4" stroke-width=".75" stroke="var(--tool-cool)"/></pattern>
       </defs>
-      <circle cx="150" cy="127" r="115" stroke="#b8996e" stroke-dasharray="2 4" />
-      <path d="M19 127H281M150 0V253M53 30L247 224M53 224L247 30" stroke="#a5774c" stroke-dasharray="13 4 2 4" stroke-width=".65"/>
+      <circle cx="150" cy="127" r="115" stroke="var(--tool-edge)" stroke-dasharray="2 4" />
+      <path d="M19 127H281M150 0V253M53 30L247 224M53 224L247 30" stroke="var(--tool-accent)" stroke-dasharray="13 4 2 4" stroke-width=".65"/>
       <g transform="rotate(-8,150,127)">
         <path d="M68 35H225L233 226H63Z" fill="url(#copper)"/>
-        <path d="M62 31L221 28L224 221L59 219Z" fill="#eedab1"/>
-        <path d="M66 26L225 24L230 215L64 218Z" fill="#fbf4df"/>
-        <circle cx="147" cy="123" r="73" stroke="#cda977" />
-        <path d="M147 40V207M70 123H220M84 166L191 55M94 51L210 179" stroke="#c9aa72" stroke-width=".75"/>
+        <path d="M62 31L221 28L224 221L59 219Z" fill="var(--tool-cool-wash)"/>
+        <path d="M66 26L225 24L230 215L64 218Z" fill="var(--vera-ink)"/>
+        <circle cx="147" cy="123" r="73" stroke="var(--tool-edge)" />
+        <path d="M147 40V207M70 123H220M84 166L191 55M94 51L210 179" stroke="var(--tool-edge)" stroke-width=".75"/>
         <path d="M147 188Q154 155 140 138Q126 122 131 96" stroke-width="2"/>
-        <path d="M140 139Q123 112 83 126Q99 155 140 139M145 149Q143 114 206 102Q199 142 145 149" fill="#d2d7b4"/>
+        <path d="M140 139Q123 112 83 126Q99 155 140 139M145 149Q143 114 206 102Q199 142 145 149" fill="var(--tool-cool-wash)"/>
         <path d="M145 149L206 102M83 126L141 139M140 138Q172 110 169 78M155 118Q173 106 174 72"/>
         {[...Array(12)].map((_,i)=><path d={'M'+(96+3*i)+' '+(130+.64*3*i)+'l-4 -9M'+(153+3.45*i)+' '+(143-2.67*i)+'l9 1'} stroke-width=".72"/>)}
         <g transform="translate(130 93)">
-          {[...Array(9)].map((_,i)=><path d="M0 0Q-16 -23 -3 -35Q14 -33 0 0Z" fill={i%3===0?"url(#copper)":"#edbb89"} transform={"rotate("+40*i+")"} />)}
-          <circle r="8" fill="#984529"/>
+          {[...Array(9)].map((_,i)=><path d="M0 0Q-16 -23 -3 -35Q14 -33 0 0Z" fill={i%3===0?"url(#copper)":"var(--tool-cool-wash)"} transform={"rotate("+40*i+")"} />)}
+          <circle r="8" fill="var(--tool-accent)"/>
         </g>
         <path d="M157 85Q151 66 161 60L171 68L182 58Q192 91 157 85" fill="url(#copper)"/>
-        <path d="M78 192H122M78 197H107M174 192H205" stroke="#99734a"/>
+        <path d="M78 192H122M78 197H107M174 192H205" stroke="var(--tool-cool)"/>
       </g>
-      <path d="M224 197l37 -153 7 2 -38 153 -7 11Z" fill="#c18049"/>
-      <path d="M224 197l6 2 -7 11Z" fill="#3b372d"/>
+      <path d="M224 197l37 -153 7 2 -38 153 -7 11Z" fill="var(--tool-warm-wash)"/>
+      <path d="M224 197l6 2 -7 11Z" fill="var(--tool-accent)"/>
     </svg>
   </header>
   <div class="arch">
@@ -98,7 +99,7 @@ const intro=t("Vier Gutachten, vier Quellen. Nimm eine weg und schau nach, welch
         <thead><tr><th scope="col">{t("Wie oft nötig?","Reports needing each item")}</th>{papers.map(p=><th scope="col">{p}</th>)}</tr></thead>
         <tbody>{trials[4].outcomes.map((o,i)=><tr><th scope="row">{i===0?"I":"II"}</th>{papers.map(p=><td>{o.rows.filter((r:any)=>r.requires.includes(p)).length}</td>)}</tr>)}</tbody>
       </table></div>
-      <p>{t("Zähle stattdessen spaltenweise. Nur rechts kommt A in allen vier Gutachten vor. Links bleibt für jeden einzelnen Ausfall mindestens eines übrig. Zwei gleichzeitige Ausfälle können auch links alle treffen, etwa A und B.", "Count down the columns. Only on the right does A occur in all four reports. On the left at least one report survives any single loss. Losing two items together can still erase all support there. Try A and B.")}</p>
+      <p>{t("Zähle stattdessen spaltenweise. Nur in Fassung II kommt A in allen vier Gutachten vor. In Fassung I bleibt für jeden einzelnen Ausfall mindestens eines übrig. Zwei gleichzeitige Ausfälle können auch in Fassung I alle treffen, etwa A und B.", "Count down the columns. Only in version II does A occur in all four reports. In version I at least one report survives any single loss. Losing two items together can still erase all support there. Try A and B.")}</p>
       <a href={blob+"research/lean/ORIGIN_LOSS.md"+t("","#english")}>{t("Beweis mit Bildern und Lean 4", "Visual explanation and Lean 4 proof")} ↗</a>
     </details>
   </section>
@@ -142,13 +143,13 @@ const intro=t("Vier Gutachten, vier Quellen. Nimm eine weg und schau nach, welch
   }
 </script>
 <style>
-  .lab { --serif:var(--sans); width:min(68rem, 100% - clamp(2rem,9vw,8rem)); margin:0 auto; padding:clamp(2rem,5vw,4.7rem) 0 6rem; color:var(--vera-paper); overflow-wrap:anywhere; }
+  .lab { width:min(68rem, 100% - clamp(2rem,9vw,8rem)); margin:0 auto; padding:clamp(2rem,5vw,4.7rem) 0 6rem; color:var(--vera-paper); overflow-wrap:anywhere; }
   .lab [hidden] { display:none !important; }
   header { display:grid; grid-template-columns: minmax(0,1fr) 25%; align-items:center; gap:4%; }
-  h1,h2 {font:400 clamp(2.6rem,6.1vw,5.25rem)/1.01 var(--sans); letter-spacing:-.043em; text-wrap:balance; margin:0;}
-  h1 em { font-style:normal; font-weight:650; color:inherit; }
+  h1,h2 {font:400 clamp(2.6rem,6.1vw,5.25rem)/1.01 var(--serif); letter-spacing:-.043em; text-wrap:balance; margin:0;}
+  h1 em { font-style:italic; font-weight:400; color:var(--tool-cool); }
   .study {width:100%; display:block; }
-  .eyebrow {color:var(--tool-accent); font:600 .78rem/1.5 var(--mono,monospace); text-transform:uppercase; letter-spacing:.12em; margin:0 0 .85rem;}
+  .eyebrow {color:var(--tool-accent); font:600 .78rem/1.5 var(--vera-mono); text-transform:uppercase; letter-spacing:.12em; margin:0 0 .85rem;}
   p {line-height:1.55; margin: 1rem 0; max-width:74ch; }
   .lead {font:400 clamp(1.13rem,2vw,1.42rem)/1.4 var(--sans); max-width:57ch;}
   .arch {padding:1.5rem 0 0; margin-top:1.4rem; border-top:1px solid var(--vera-line);}
@@ -159,11 +160,11 @@ const intro=t("Vier Gutachten, vier Quellen. Nimm eine weg und schau nach, welch
   legend {font:500 1.5rem var(--sans); padding:0; margin:0 0 .6rem;}
   fieldset label {display:inline-flex; margin:0 .4rem .3rem 0; cursor:pointer;}
   fieldset span {min-width:2.9rem; min-height:2.9rem; display:grid;place-items:center; padding:0 .75rem; background:var(--vera-panel); color:var(--vera-paper); border:1px solid var(--muted); border-radius:3px; font-weight:600; }
-  input:checked+span { color:white; background:var(--vera-signal); border-color:var(--vera-signal); box-shadow:inset 0 -3px var(--tool-edge); }
+  input:checked+span { color:var(--vera-ink); background:var(--tool-cool); border-color:var(--tool-cool); box-shadow:inset 0 -3px var(--tool-edge); }
   input:focus-visible+span, a:focus-visible, summary:focus-visible {outline:3px solid var(--tool-accent);outline-offset:3px;}
   .spoken,input { width:1px;height:1px;position:absolute;clip-path:inset(50%);overflow:hidden; }
   .trial {display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.5rem,5vw,4rem);}
-  .folio h2 { font-size:clamp(1.4rem,2.4vw,2rem); display:flex; align-items:baseline; flex-wrap:wrap; justify-content:space-between; gap:.4rem; color:#274744; letter-spacing:-.025em; }
+  .folio h2 { font-size:clamp(1.4rem,2.4vw,2rem); display:flex; align-items:baseline; flex-wrap:wrap; justify-content:space-between; gap:.4rem; color:var(--tool-cool); letter-spacing:-.025em; }
   .folio h2 span {font:600 .95rem/1.5 var(--sans, sans-serif); letter-spacing:0;}
   .folio .none {color:var(--tool-accent);}
   table {width:100%; border-collapse:collapse; text-align:center; font-variant-numeric:tabular-nums; margin-top:.7rem;}
@@ -171,12 +172,12 @@ const intro=t("Vier Gutachten, vier Quellen. Nimm eine weg und schau nach, welch
   th {font-size:.86rem;}
   thead th {color:var(--vera-dim); font-weight:500; }
   .folio thead th:not(:first-child,:last-child) {width:14%;}
-  .folio td span {font-weight:650; color:#274744; display:block; background:#e3ece8; padding:.27rem 0; }
-  .folio td:last-child {color:#274744; font-weight:600; }
+  .folio td span {font-weight:650; color:var(--tool-cool); display:block; background:var(--tool-cool-wash); padding:.27rem 0; }
+  .folio td:last-child {color:var(--tool-cool); font-weight:600; }
   .folio .lost td:last-child,.folio .selected,.folio .selected span {color:var(--tool-accent); }
   .folio .lost td span {background:var(--ink3); color:var(--vera-dim);}
-  .folio .selected {background:#fae8e3;}
-  .folio .lost td.selected span {color:white; background:var(--tool-accent); }
+  .folio .selected {background:var(--tool-warm-wash);}
+  .folio .lost td.selected span {color:var(--vera-ink); background:var(--tool-accent); }
   .reading {color:var(--vera-dim); font-size:.98rem; }
   details {border-block-end:1px solid var(--vera-line); max-width:48rem;}
   summary {cursor:pointer;font-weight:600;color:var(--tool-accent); padding:1rem 0;line-height:1.5; }

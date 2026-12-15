@@ -2,11 +2,35 @@
 
 [English](#english) · [Projektarchitektur](architektur.md) · [Mathematik des philosophischen Motors (M-03)](philosophischer-motor-mathematik.md)
 
-**Ein Einstieg durch die ganze Architektur:** [Vera mathematisch](vera-mathematisch.md) verbindet diese Bausteine zu einem Begegnungsbericht und einer ausführbaren, synthetischen Gegenprobe. [English summary](vera-mathematisch.md#english).
+[Ein Signal im Ring](#ein-signal-im-ring) · [Die Bausteine im Überblick](#die-bausteine-im-überblick) · [Einwand und Entscheidung](#wo-das-korrekturversprechen-scheitern-kann) · [Vera mathematisch](vera-mathematisch.md)
 
 Eine Person entdeckt einen Fehler in einem Satz, den alle anderen akzeptiert haben. Welche Teile von Vera müssen zusammenspielen, damit sie den Satz anfechten, die Entscheidung wiederfinden und deren Wirkung prüfen kann? Diese Karte ordnet die Funktionen nach ihrem Beitrag. Der betrachtete Ausgangsstand ist [94a9cc6](https://github.com/AlexanderR1991/Vera/tree/94a9cc6c6cc02089b9ce615ccb4b3b6b75e9c5ed).
 
 **Code** bezeichnet eine nachlesbare Rechenvorschrift, **Simulation** ihre Untersuchung an konstruierten Fällen. **Entwurf** bezeichnet eine vorgeschlagene Beziehung oder Prüfung. Ob Menschen von einer Änderung profitieren, braucht eine eigene Beobachtung.
+
+## Ein Signal im Ring
+
+**Alle 24 Knoten bekommen etwas ab. Bekommt jeder gleich viel?** Schalte im [Ringversuch](https://alexanderr1991.github.io/Vera/de/synthetische-neurologie/) die Rückkopplung ein und die Hemmung aus. Vergleiche Schritt 0 und Schritt 23. In der Mitte steht beide Male die Summe 3. Am Anfang liegt sie auf einem einzigen Knoten. Nach 23 Schritten verteilt sie sich auf alle 24.
+
+![Wege in Schritt 23 nach Zahl der langen Sprünge. Bei 0 und 23 gibt es je einen Weg, bei 11 und 12 jeweils 1 352 078. Die gestrichelte Linie zeigt den Durchschnitt.](../public/images/ring-paths.svg)
+
+**So liest du das Bild.** Unten steht die Zahl $k$ der langen Sprünge, links die Zahl $N$ der Wege in Millionen. Jeder Punkt steht hier für einen anderen Zielknoten. Die gestrichelte Linie zeigt den Durchschnitt über alle Knoten. Kleine Zahlen liegen in diesem Maßstab fast auf der Nulllinie. Kein Punkt hat den Wert null.
+
+**Warum 23?** Ein kurzer Sprung führt einen Platz weiter, ein langer sechs. Nach $t$ Schritten mit $k$ langen Sprüngen lautet der Zielknoten
+
+$$
+j=(t-k+6k)\bmod 24=(t+5k)\bmod 24.
+$$
+
+Fünf und 24 sind teilerfremd. Zwei Sprungzahlen ergeben deshalb genau dann denselben Zielknoten, wenn ihre Differenz ein Vielfaches von 24 ist. Die Werte $k=0,\ldots,t$ erreichen zusammen genau $\min(t+1,24)$ verschiedene Knoten. In Schritt 23 sind es erstmals alle.
+
+**Wie verteilen sich die Wege?** Für die $k$ langen Sprünge gibt es $N=\binom{23}{k}$ Möglichkeiten, ihre Plätze unter den 23 Schritten zu wählen. Jede Folge trägt denselben Anteil $3/2^{23}$. Auf Knoten 23 endet nur der Weg mit lauter kurzen Sprüngen. Auf Knoten 6 enden alle 1 352 078 Wege mit elf langen Sprüngen. Zwischen dem schwächsten und dem stärksten Signal liegt also ein Faktor von über einer Million.
+
+Diese Rechnung gilt für den geschlossenen Ring mit den angegebenen Sprunglängen und der hälftigen Teilung. Die Summe allein verrät die Verteilung nicht. Das ist eine Grenze der Beobachtung an einem mathematischen Modell. Welche Vorgänge in einem Gehirn stattfinden, bleibt hier offen.
+
+[Rechenregel](../src/lib/synthetic-neurology.mjs) · [Knoten einzeln nachprüfen](../tests/synthetic-neurology.test.mjs) · [Ein anderer Informationsverlust bei Einwänden](#wo-das-korrekturversprechen-scheitern-kann)
+
+## Die Bausteine im Überblick
 
 | Bereich | Mathematisches Objekt und Lesart | Stand und Fundstelle |
 | --- | --- | --- |
@@ -16,7 +40,7 @@ Eine Person entdeckt einen Fehler in einem Satz, den alle anderen akzeptiert hab
 | Belege und Gegenbelege | $(s,a)\in\{0,1\}^2$. Das erste Bit zeigt, ob mindestens ein Beleg die Aussage stützt, das zweite, ob einer sie angreift. $(1,1)$ hält den Konflikt fest. Eine Kopie ändert keines der Bits. | Code für Veras Selbstauskunft. Die Qualität und Unabhängigkeit einer Quelle sind eigene Fragen. [Selbstauskunft][pol] · [Quellenprüfung][motor] |
 | Selbstwissen und nächste Frage | Das Pages-Modell hat sechs zulässige Zustände. Im getrennten Vier-Zustands-Versuch minimiert der nächste Test $t$ den Wert $\max(n_{t,0},n_{t,1})$. Das ist die größere der beiden Anzahlen verbleibender Möglichkeiten. Teilt kein Test die Menge, entfällt die Empfehlung. | Zwei getrennte Simulationen mit verschiedenen Annahmen. [Pages-Modell][self] · [Auswahl des nächsten Tests][next] |
 | Prüfgrad, Werte und Freiheit | $u\preceq v\iff\forall i:\,u_i\le v_i$ ordnet Kriterienvektoren nur teilweise. Eine Verbesserung überall ist eindeutig, ein Zielkonflikt kann offen bleiben. Im Richtungsprüfblatt löst ein einziges Nein die Überarbeitung aus. Ein Prüfgrad gilt für eine konkrete Fassung. | Code für Prüfbedingungen, normativ gewählte Kriterien, synthetische Wertprofile. [Pareto-Modell](mathematischer-pruefstand.md) · [Reifegrad][reife] · [Prüfblatt][care] · [M-03][motor] |
-| Verständigung | $d(x,y)=\sum_{i=1}^{n}\lvert x_i-y_i\rvert/(4n)$. Das ist der mittlere Abstand von $n$ Antworten, geteilt durch vier. Vergleiche meine Wiedergabe mit deiner Selbstauskunft, dann unsere eigenen Standpunkte. Genaues Verständnis und Uneinigkeit sind miteinander vereinbar. | Simulation mit Antworten von 0 bis 4 und angenommener Gleichabständigkeit. [Brückenmodell][bruecke] |
+| Verständigung | $d(x,y)=\sum_{i=1}^{n}\lvert x_i-y_i\rvert/(4n)$. Das ist der mittlere Abstand von $n$ Antworten, geteilt durch vier. Vergleiche meine Wiedergabe mit deiner Selbstauskunft, dann unsere eigenen Standpunkte. Genaues Wiedergeben und Uneinigkeit sind miteinander vereinbar. | Simulation mit Antworten von 0 bis 4 und angenommener Gleichabständigkeit. [Brückenmodell][bruecke] |
 | Einwand, Revision und Dissens | $L_{k+1}=T(L_k,e)$ ist ein partieller Übergang. Ein zulässiges Ereignis $e$ erweitert das bisherige Protokoll $L_k$. Ein Entwurf lässt die Aussageversion bestehen. Für eine Entscheidung prüft der Kern die aktuelle Fassung und verlangt eine externe Freigabe. | Lokaler Entitätskern und menschlich verantwortetes Verfahren. Eine protokollierte Entscheidung allein beantwortet die Wirkungsfrage noch nicht. [Entitätskern][ledger] · [Korrekturverfahren][loop] |
 | Schnittstellen und Agenten | Sei $g(r)$ die angegebene Quellengruppe eines Belegs $r$. Für drei Belege aus derselben Gruppe gilt $\#\{g(r_1),g(r_2),g(r_3)\}=1$. Ein vierter Prüfbericht derselben Herkunft schafft keine zweite Quellengruppe. | Code für begrenzte Prüfaufträge und Herkunftsangaben. Tatsächliche Unabhängigkeit braucht eine Untersuchung der Quellen. [Prüfaufträge][agenten] · [Quellenprüfung][motor] |
 | Gedächtnis und Zeit | $v\preceq w$ bedeutet, dass $v=w$ oder $v$ ein Vorfahr von $w$ ist. Das Observatorium wählt pro vertretenem UTC-Tag den letzten Stand entlang des ersten Elternteils. Gedächtniseinträge nennen Beobachtungen und Grenzen. Auch ein späterer Stand kann Fähigkeiten verlieren. | Code für historische Stände und Einträge. Eine Änderung an einem Tag kann auch eine frühere Fähigkeit zurücknehmen. [Zeitreihe][zeit] · [Gedächtnis][memory] |
@@ -30,7 +54,22 @@ Im lokalen Vera-Checkout nach `npm ci` zeigt `node scripts/vera-import-impact.mj
 
 ### Wo das Korrekturversprechen scheitern kann
 
-**Was sich aus einer Zusammenfassung beweisen lässt.** Nenne die beiden Einwände A und B. Im Fall $x$ beantwortet eine Entscheidung A, im Fall $y$ beantwortet sie B. Sei $S$ eine Zusammenfassung, die nur Einwandszahl und letzte Entscheidungsart zeigt. In beiden Fällen lautet sie „zwei Einwände, Regel eingegrenzt“. Dann gilt $S(x)=S(y)$, obwohl der offene Einwand verschieden ist. Jede Funktion, die allein diese Zusammenfassung liest, muss für beide Fälle dasselbe Ergebnis liefern. Sie kann also nicht in beiden Fällen den offenen Einwand richtig benennen. Eine erhaltene, lesbare Zuordnung zur konkreten Einwand-ID macht die beiden Fälle unterscheidbar.
+**Welcher Einwand ist offen?** In beiden erfundenen Fällen wurde die Regel eingegrenzt.
+
+| Fall | Beantwortet | Offen | Was eine knappe Übersicht zeigt |
+| --- | --- | --- | --- |
+| $x$ | A | B | Zwei Einwände, Regel eingegrenzt |
+| $y$ | B | A | Zwei Einwände, Regel eingegrenzt |
+
+**Was sich aus einer Zusammenfassung beweisen lässt.** Im Fall $x$ beantwortet eine Entscheidung A, im Fall $y$ beantwortet sie B. Sei $S$ eine Zusammenfassung, die nur Einwandszahl und letzte Entscheidungsart zeigt. In beiden Fällen lautet sie „zwei Einwände, Regel eingegrenzt“. Dann gilt $S(x)=S(y)$, obwohl der offene Einwand verschieden ist. Jede Funktion, die allein diese Zusammenfassung liest, muss für beide Fälle dasselbe Ergebnis liefern. Sie kann also nicht in beiden Fällen den offenen Einwand richtig benennen. Eine erhaltene, lesbare Zuordnung zur konkreten Einwand-ID macht die beiden Fälle unterscheidbar.
+
+**Wann genügt die Kurzfassung?** Eine gesuchte Angabe $T$ lässt sich genau dann aus $S$ rekonstruieren, wenn für alle Fälle $x,y$ gilt
+
+$$
+S(x)=S(y)\quad\Longrightarrow\quad T(x)=T(y).
+$$
+
+Die Tabelle zeigt, warum diese Bedingung notwendig ist. Sie genügt auch. Ist sie erfüllt, ordnet man jeder vorkommenden Kurzfassung den Wert von $T$ eines beliebigen passenden Falls zu. Alle passenden Fälle liefern denselben Wert. Das begründet, weshalb eine Anzeige für die Frage „Wie viele?“ genügen kann und für „Welche?“ mehr Information braucht. Dieselbe Grenze zeigt sich beim [Klick auf eine Quelle](vera-mathematisch.md#2-was-von-vera-im-denken-bleiben-soll).
 
 **Gedankenexperiment.** Ein Einwand wird gespeichert, danach trifft nie eine Person eine Entscheidung. In jedem endlichen Ausschnitt dieser Geschichte ist der Einwand erhalten. Trotzdem erreicht er nie eine Entscheidung. Dauerhafte Sichtbarkeit und tatsächliche Bearbeitung sind zwei verschiedene Eigenschaften. Dass jemand einen Fork anlegt, könnte außerdem einen anderen Zweck, eine Übersetzung oder ein Experiment ausdrücken. Die Forkzahl verrät nicht, was mit dem Einwand geschah.
 
@@ -55,6 +94,22 @@ Ein tatsächlich eingereichter Einwand kann mehrere Punkte enthalten. In [Issue 
 
 One person finds a mistake in a claim that everybody else accepts. Which parts of Vera help them challenge it, find the decision and check its effect? This map starts at [revision 94a9cc6](https://github.com/AlexanderR1991/Vera/tree/94a9cc6c6cc02089b9ce615ccb4b3b6b75e9c5ed). **Code** means an inspectable procedure. **Simulation** means testing with constructed cases. A **proposal** still needs to be tried.
 
+### A signal in the ring
+
+**All 24 nodes receive a share. Does each get the same amount?** In the [ring experiment](https://alexanderr1991.github.io/Vera/en/synthetische-neurologie/), turn feedback on and inhibition off. Compare steps 0 and 23. The centre shows 3 both times. The initial pulse sits on one node. By step 23 every node has a share.
+
+![Number of paths by long jumps at step 23. Zero and 23 long jumps give one path each. Eleven and twelve each give 1,352,078. The dashed line marks the mean.](../public/images/ring-paths.svg)
+
+The horizontal axis counts long jumps $k$. The vertical axis counts paths $N$ in millions. At this step each dot represents a different destination. The dashed line shows the mean across nodes. The smallest counts appear almost on the baseline, yet all counts are positive.
+
+A short jump advances one place and a long one six. After $t$ steps with $k$ long jumps, the destination is $j=(t+5k)\bmod 24$. Because 5 and 24 are coprime, two counts of long jumps lead to the same node exactly when their difference is a multiple of 24. Thus $k=0,\ldots,t$ reaches $\min(t+1,24)$ distinct nodes. Step 23 is the first with all 24.
+
+Choosing positions for the long jumps gives $N=\binom{23}{k}$ paths, each carrying $3/2^{23}$. Only the all-short path ends on node 23. All 1,352,078 paths with eleven long jumps end on node 6. The largest signal is over a million times the smallest. A total alone cannot reveal this distribution. The calculation applies to this closed ring with the specified jumps and equal splitting. It provides no biological observation.
+
+[Rule](../src/lib/synthetic-neurology.mjs) · [Check each node](../tests/synthetic-neurology.test.mjs)
+
+### Components at a glance
+
 | Area | Object, interpretation and scope |
 | --- | --- |
 | Architecture and topics | $Q(v)=D^+(v)\setminus\{v\}$. From a changed premise $v$, follow dependency edges to all reachable consequences and queue them for review. An analogy alone creates no such edge. The public atlas shows one shortest review path per reachable question. Revision comparisons retain paths from each snapshot. Missing links can hide affected questions. [Review rule and example][atlas] · [M-03][motor] |
@@ -68,10 +123,19 @@ One person finds a mistake in a claim that everybody else accepts. Which parts o
 | Interfaces and agents | Let $g(r)$ be the declared source group of evidence record $r$. For three records in the same group, $\#\{g(r_1),g(r_2),g(r_3)\}=1$. Another report from that origin adds no source group. Actual independence requires investigating those origins. [Review briefs][agenten] · [Provenance tests][motor] |
 | Memory and time | $v\preceq w$ means that $v=w$ or $v$ is an ancestor of $w$. The observatory takes the last first-parent revision in Git order for each represented UTC date. Memory entries record observations and limits. A later revision can remove a capability. [Time series][zeit] · [Memory][memory] |
 | Continuing, stopping and recovery | $\delta(a,c,1)=\mathrm{pause}$ for all valid access and correction inputs $a,c$. A stop takes priority. A separate local drill compares the restored commit ID and checks the temporary copy’s Git objects. [Stop rule][stopp] · [Recovery][recovery] |
-| Horizon of care | For each affected role, capability and failure scenario, require an evidenced directed path to the goal. Unresolved steps leave a route unverified. A missing route blocks it. | Local graph check and governance proposal. The check evaluates the modeled routes. [Horizon of care](vera-horizont.md#english) |
+| Horizon of care | For each affected role, capability and failure scenario, require an evidenced directed path to the goal. Unresolved steps leave a route unverified. A missing route blocks it. The local graph check evaluates the modelled routes. [Horizon of care](vera-horizont.md#english) |
 | Access and publication | $s_\ell\leadsto k_\ell$ and $s_\ell\leadsto d_\ell$, for $\ell\in\{\mathrm{de},\mathrm{en}\}$. Links lead from the homepage to the public objection link and to the local drafting route. The public check also compares the served revision. Comprehension and actual submission require further observation. [Access check][access] · [Deployment][pages] |
 
+**Which objection remains open?** Both fictional cases narrow a claim.
+
+| Case | Answered | Open | What a short summary shows |
+| --- | --- | --- | --- |
+| $x$ | A | B | Two objections, claim narrowed |
+| $y$ | B | A | Two objections, claim narrowed |
+
 **What a summary can prove.** In case $x$ a decision answers objection A. In case $y$ it answers B. Let $S$ return only the number of objections and the last decision type. Both summaries say “two objections, claim narrowed”. Thus $S(x)=S(y)$, although the open objection differs. Any function of that summary alone must return the same result for both cases, so it cannot identify the open objection correctly in both. Keeping a readable link to the specific objection ID distinguishes them.
+
+**When is the summary sufficient?** An answer $T$ can be recovered from $S$ exactly when $S(x)=S(y)$ implies $T(x)=T(y)$ for every pair of cases. The table shows why this condition is necessary. For sufficiency, map each observed summary to the value of $T$ for any matching case. All matches agree by assumption. A summary may answer “How many?” while losing the information needed for “Which ones?” [A source click has a similar limitation](vera-mathematisch.md#english).
 
 **Counterexample.** An objection can remain visible indefinitely without anyone deciding it. Every finite prefix of that history preserves the record. The objection still never receives an answer. A fork count cannot distinguish this failure from someone forking a project to translate or experiment.
 

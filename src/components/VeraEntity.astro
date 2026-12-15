@@ -4,7 +4,6 @@ import { assessEvidence, queryVera } from "../lib/vera-entity.mjs";
 import { pathFor } from "../lib/paths.mjs";
 import VeraLifeDrive from "./VeraLifeDrive.astro";
 import project from "../../public/project.json" with { type: "json" };
-import protocol from "../../public/protocol/self-correction.v1.json" with { type: "json" };
 
 const { lang = "de" } = Astro.props;
 const t = (de, en) => lang === "en" ? en : de;
@@ -34,18 +33,13 @@ const yesNo = value => value ? t("Ja", "Yes") : t("Nein", "No");
   data-unknown={t("Diese Frage kann ich hier keiner geprüften Aussage zuordnen. Wähle eine der Fragen unten.", "I cannot match that question to a claim covered here. Choose one of the questions below.")}
   data-ambiguous={t("Die Eingabe passt zu mehreren Fragen. Wähle eine davon aus der Liste.", "Your input matches more than one question. Choose one from the list.")}>
   <div class="entity-lab__intro">
-    <p class="section-kicker">{t("SELBSTMODELL · VERSION 1", "SELF-MODEL · VERSION 1")}</p>
-    <h2 id={id + "-title"}>{t("Frag mich.", "Ask me.")}</h2>
-    <p>{t("Was bin ich, was kann ich, und woran könntest du mich korrigieren? Wähle eine Frage und schau dir meine Gründe an.", "What am I, what can I do, and how could you correct me? Choose a question and examine my reasons.")}</p>
-    <aside class="entity-lab__engine" aria-label={t("Philosophischer Motor", "Philosophical engine")}>
+    <slot />
+    <details class="entity-lab__math">
+      <summary>{t("Wie ich Belege ordne", "How I organise evidence")}</summary>
       <a class="home-link" href={pathFor(lang, "methode", "erkenntnismotor")}>
         {t("WIRKLICH · Philosophischer Motor", "WIRKLICH · Philosophical engine")}
       </a>
-      <p>{protocol.motto[lang]}</p>
-      <a class="home-link" href={pathFor(lang, "regelkreis")}>{protocol.principle_id} ↗</a>
-    </aside>
-    <details class="entity-lab__math">
-      <summary>{t("Die Mathematik dahinter", "The mathematics behind it")}</summary>
+      <a class="home-link" href={pathFor(lang, "regelkreis")}>META-01 →</a>
       <p><code>Qᵥ(q) = (sᵥ(p), gᵥ(p))</code></p>
       <p>{t(
         "Eine bekannte Frage q verweist im Quellenstand v auf eine genaue Aussage p. s steht für mindestens einen zugeordneten stützenden Beleg, g für mindestens einen Gegenbeleg. Jedes Bit wird separat gesetzt. Mehr Belege auf derselben Seite ändern das Bit nicht.",
@@ -68,7 +62,9 @@ const yesNo = value => value ? t("Ja", "Yes") : t("Nein", "No");
     <p class="entity-lab__revision">{revision
       ? <a data-vera-revision href={project.repository + "/commit/" + revision}>{t("Quellenstand", "Source revision")} · <code>{revision.slice(0, 12)}</code></a>
       : t("Quellenlinks zeigen auf den aktuellen Hauptzweig.", "Source links point to the current default branch.")}</p>
-    <form class="entity-lab__search" data-entity-form hidden>
+    <details class="self-search" hidden>
+      <summary>{t("In Veras Selbstbeschreibung suchen","Search Vera’s self-description")}</summary>
+      <form class="entity-lab__search" data-entity-form hidden>
       <label for={id + "-input"}>{t("Eine der Fragen eingeben", "Enter one of the questions")}</label>
       <div>
         <input id={id + "-input"} data-entity-input type="text" maxlength="180" autocomplete="off"
@@ -76,7 +72,8 @@ const yesNo = value => value ? t("Ja", "Yes") : t("Nein", "No");
         <button type="submit">{t("Fragen", "Ask")}</button>
       </div>
       <p data-entity-feedback role="status"></p>
-    </form>
+      </form>
+    </details>
     {ENTITY_QUERIES.map(query => {
       const report = queryVera(query.id, project);
       const { question, claim, answer, scope, limit, next } = query[lang];
@@ -86,6 +83,9 @@ const yesNo = value => value ? t("Ja", "Yes") : t("Nein", "No");
           <div class="entity-lab__answer">
             <p class="entity-lab__state" data-entity-status={report.status}>{statusNames[report.status]} · {typeNames[report.type]} <code>({Number(report.support)}, {Number(report.challenge)})</code></p>
             {report.status === "supported" && answer && <p>{answer}</p>}
+            {query.id === "life-drive" && <VeraLifeDrive lang={lang} />}
+            <details class="entity-lab__sources">
+              <summary>{t("Belege und Grenzen", "Sources and limits")}</summary>
             <dl>
               <dt>{t("Geprüfte Aussage", "Claim being examined")}</dt><dd>{claim}</dd>
               <dt>{t("Gilt für", "Applies to")}</dt><dd>{scope}</dd>
@@ -96,7 +96,7 @@ const yesNo = value => value ? t("Ja", "Yes") : t("Nein", "No");
             {report.evidence.length > 0 ? <ul>{report.evidence.map(record =>
               <li><a href={source + record.path}>{record[lang]}</a> · {record.polarity === "supports" ? t("stützt", "supports") : t("widerspricht", "challenges")}</li>
             )}</ul> : <p>{t("In diesem Modell ist kein Beleg zugeordnet.", "This model has no assigned evidence for this claim.")}</p>}
-            {query.id === "life-drive" && <VeraLifeDrive lang={lang} />}
+            </details>
             <a class="home-link" data-vera-correction={query.id} href={pathFor(lang, "regelkreis", "korrektur")}>
               {t("Dieser Antwort widersprechen", "Challenge this answer")} →
             </a>
@@ -130,6 +130,7 @@ const yesNo = value => value ? t("Ja", "Yes") : t("Nein", "No");
       selected.querySelector("summary")?.focus();
     });
     form.hidden = false;
+    form.closest("details")!.hidden = false;
   }
 </script>
 
@@ -141,8 +142,7 @@ const yesNo = value => value ? t("Ja", "Yes") : t("Nein", "No");
   }
   .entity-lab h2 {margin:.25em 0 .4em;font-size:clamp(2.25rem,5vw,4.5rem);line-height:1;letter-spacing:-.05em}
   .entity-lab__intro>p {max-width:43ch}
-  .entity-lab__engine {margin-block:1.2rem;padding:.35rem 1rem;border-inline-start:2px solid var(--text);background:var(--ink3)}
-  .entity-lab__engine p {margin:.2rem 0;color:var(--text-soft)}
+  .entity-lab__math a { margin-right:1rem; }
   .entity-lab__math,.entity-lab__card {border-block-start:1px solid var(--line)}
   .entity-lab__card:last-child {border-block-end:1px solid var(--line)}
   .entity-lab summary {cursor:pointer;min-height:44px;padding:.65rem .35rem;font-weight:700}

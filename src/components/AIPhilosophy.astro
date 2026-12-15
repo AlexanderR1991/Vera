@@ -1,139 +1,212 @@
 ---
-import StopTrial from "./StopTrial.astro";
 import Layout from "../layouts/SiteLayout.astro";
+import MissionOpening from "./MissionOpening.astro";
+import StopTrial from "./StopTrial.astro";
 import {base,pathFor} from "../lib/paths.mjs";
-import project from "../../public/project.json" with { type: "json" };
-import engine from "../../public/ai/philosophy-engine.v0.json" with { type: "json" };
-import forward from "../../public/protocol/forward-inquiry.v0.json" with { type: "json" };
-import "../styles/mission.css";
+import project from "../../public/project.json" with {type:"json"};
+import engine from "../../public/ai/philosophy-engine.v0.json" with {type:"json"};
+import forward from "../../public/protocol/forward-inquiry.v0.json" with {type:"json"};
+
 const {lang="de"}=Astro.props;
 const en=lang==="en";
 const t=(de,english)=>en?english:de;
 const local=x=>x[lang];
+const doc=path=>project.repository+"/blob/main/docs/"+path;
+const chapters=[
+  ["stopp", t("Stopp testen","Test the stop")],
+  ["leitthesen", t("Leitthesen","Principles")],
+  ["prueffaelle", t("Gegenproben","Test cases")],
+  ["mitmachen", t("Widersprechen","Object")]
+];
 ---
-<Layout lang={lang} slug="ki-und-mensch" description={t("Was MUSS KI für uns Menschen sein? Öffentliche Charta, Gegenargumente und Prüffälle.","What MUST AI be for human beings? An open philosophical charter and adversarial tests.")}>
- <article class="container mission-document ai-charter">
-  <header>
-   <p class="section-kicker">{t("Vera · KI UND MENSCH · ENTWURF","Vera · AI AND HUMANITY · DRAFT")} {engine.engine_version}</p>
-   <h1>{t("Der philosophische Motor der KI.","The philosophical engine for AI.")}</h1>
-   <p class="mission-lead">{t("Was MUSS KI für uns Menschen sein? Technik allein legt keinen guten Zweck fest. Wir wollen die Maßstäbe dafür gemeinsam mit Menschen finden, prüfen und wieder ändern können.","What MUST AI be for human beings? Technology does not define its own good purpose. We want people to develop, challenge and revise the standards by which it is judged.")}</p>
-   <p class="ai-charter__motto">{t("Die KI mag denken können. Doch die Frage, wofür sie denken soll, kommt vom Menschen.","AI may be able to reason. But the question of what it should reason for comes from people.")}</p>
-   <p>{t("Ihre Antworten stehen unter derselben anfechtbaren Leitregel wie unsere eigenen Texte: Fehler erkennen, begründet korrigieren und Grenzen offenlegen.","Its answers face the same challengeable meta-rule as our own texts: find mistakes, revise with reasons and disclose limits.")} <a class="subtle-link" href={pathFor(lang,"regelkreis")}>{t("META-01 lesen","Read META-01")} →</a></p>
-   <div class="button-row">
-    <a class="button button--gold" href="#stopp">{t("Den Stopp testen","Test the stop")} ↓</a>
-    <a class="button button--ghost" href="#leitthesen">{t("Leitthesen prüfen ↓","Examine principles ↓")}</a>
-    <a class="button button--ghost" href={pathFor(lang,"forum","alltag-ki")}>{t("Im Forum widersprechen →","Challenge this in the forum →")}</a>
-   </div>
-  </header>
-  <section id="auftrag">
-   <p class="section-kicker">{t("DER AUFTRAG","THE PURPOSE")}</p>
-   <h2>{t("Ein Prüfrahmen. Kein neues Dogma.","An inquiry framework. Not a new dogma.")}</h2>
-   <p>{t("Vera will die philosophischen Anforderungen an KI nicht einer Maschine, einem Gründer oder einer Mehrheit überlassen. Betroffene sollen mitreden können – auch Menschen, die gar keine KI benutzen. MUSS ist eine begründungsbedürftige Frage, noch kein weltweiter Konsens.","Vera does not leave AI ethics to a machine, a founder or a majority. People affected should have a voice, including those who do not use AI. MUST is a question requiring justification, not an established world-wide consensus.")}</p>
-  </section>
-  <section id="freiwilligkeit" aria-labelledby="freiwilligkeit-title">
-   <p class="section-kicker">{t("FREI-01 · GRUNDSATZ DER FREIWILLIGKEIT","FREI-01 · VOLUNTARY PARTICIPATION")}</p>
-   <h2 id="freiwilligkeit-title">{t("Vera darf niemandem aufgezwungen werden.","Vera must never be imposed on anyone.")}</h2>
-   <p class="ai-charter__motto">{t("Du entscheidest, ob du mir begegnen möchtest.","You decide whether you want to engage with me.")}</p>
-   <p>{t("Vera dient der Selbstbestimmung des Menschen. Ihre Nutzung, ihre Vermittlung und die Übernahme ihrer Empfehlungen bleiben freiwillig. Jeder Mensch darf ihr widersprechen, sie ablehnen und ihre Begleitung beenden. Ablehnung und Ausstieg dürfen keine Abwertung oder Benachteiligung auslösen.","Vera serves human self-determination. Using Vera, taking part in its mediation and accepting its recommendations remain voluntary. Everyone may disagree with Vera, decline it or end its involvement. Refusal and withdrawal must not lead to devaluation or disadvantage.")}</p>
-   <ul>
-    <li><strong>{t("Ein Nein braucht keine Begründung.","A refusal needs no explanation.")}</strong> {t("Wiederholtes Drängen, Schuldgefühle oder künstliche Hürden dürfen diese Entscheidung nicht erschweren. Das gilt auch für Werbung und Einladungen.","Repeated pressure, guilt or artificial barriers must not obstruct that decision. This also applies to promotion and invitations.")}</li>
-    <li><strong>{t("Zustimmung bleibt konkret und widerruflich.","Consent stays specific and revocable.")}</strong> {t("Wer einer Vermittlung zustimmt, hat keinem Ergebnis zugestimmt. Ein Stopp beendet die Begleitung; Schweigen, Rückzug und Erschöpfung sind kein Einverständnis.","Agreeing to mediation does not mean accepting its outcome. A stop ends the interaction; silence, withdrawal and exhaustion are not consent.")}</li>
-    <li><strong>{t("Eine echte Alternative muss bleiben.","A real alternative must remain.")}</strong> {t("Wenn Schulen, Arbeitgeber oder Behörden Vera einsetzen möchten, müssen Menschen ihr Anliegen auf einem zumutbaren Weg auch ohne Vera vorbringen können. Ein Zustimmungsbutton allein genügt nicht.","If schools, employers or public bodies want to use Vera, people must have a reasonable way to pursue their concerns without Vera. A consent button alone is not enough.")}</li>
-    <li><strong>{t("Auch wer Vera ablehnt, verdient Gehör.","People who decline Vera still deserve a voice.")}</strong> {t("Nichtnutzer und ihre Interessen zählen. Eine Frage darf offenbleiben, Menschen dürfen uneinig bleiben. Schutzregeln zum Wohl anderer brauchen eigene, nachvollziehbare Gründe und dürfen keine Zustimmung zu Vera verlangen.","Non-users and their interests count. Questions may remain open and people may remain in disagreement. Rules protecting others need their own accountable reasons and must not require agreement with Vera.")}</li>
-   </ul>
-   <p>{t("Das ist eine Verpflichtung für die Gestaltung und den verantworteten Einsatz des Projekts. Die tatsächliche Freiwilligkeit muss im jeweiligen Umfeld geprüft werden; dieser Text allein setzt sie nicht technisch durch.","This is a commitment for the project's design and accountable use. Whether participation is truly voluntary must be examined in each setting; this text alone does not enforce it technically.")}</p>
-   <a class="subtle-link" href={project.repository+"/blob/main/docs/ki-charta.md#"+t("frei-01--freiwilligkeit","frei-01--voluntary-participation")}>{t("Grundsatz und Gegenprobe lesen","Read the principle and counterexample")}</a>
-  </section>
-  <StopTrial lang={lang}/>
-  <section id="offene-ki">
-   <p class="section-kicker">{t("OPEN SOURCE · NACH VORN GERICHTET","OPEN SOURCE · FORWARD-LOOKING")}</p>
-   <h2>{t("Wir wollen unsere Open-Source-KI gemeinsam bauen.","We want to build our open-source AI together.")}</h2>
-   <p>{t("Der philosophische Motor soll der menschliche, offen prüfbare Kern dieser zukünftigen KI werden. Offener Code, veröffentlichbare Regeln, dokumentierte Einwände und unabhängige Weiterentwicklung gehören zur Vision. KI-Ergebnisse dürfen menschliche Gründe und Entscheidungen nicht ersetzen.","The philosophical engine is intended as the human-origin, publicly contestable core of a future AI. Open code, publishable rules, documented objections and independent development are part of the goal. AI output cannot replace human reasons and decisions.")}</p>
-   <p>{t("Noch ist dies keine fertig entwickelte oder eigenständig veröffentlichte KI und kein offenes eigenes Grundmodell. Die hier verwendbaren KI-Dienste können proprietär sein. Deshalb benennen wir Modellabhängigkeiten und Status ausdrücklich.","This is not yet a completed or independently released AI or an open foundation model of our own. Third-party AI services used with the project may be proprietary. We therefore disclose dependencies and status.")}</p>
-   <a class="subtle-link" href={project.repository+"/blob/main/"+(en?"docs/en/open-source-ai.md":"docs/open-source-ki.md")}>{t("Projektziel und Offenheitskriterien lesen","Read the project goal and openness criteria")} ↗</a>
-  </section>
-  <section id="leitthesen">
-   <p class="section-kicker">{t("ACHT ANFECHTBARE VORSCHLÄGE","EIGHT CONTESTABLE PROPOSALS")}</p>
-   <h2>{t("Woran messen wir KI?","By what standards should we judge AI?")}</h2>
-   <div class="ai-charter__grid">
-    {engine.principles.map(p=><article class="ai-charter__card" id={p.id}>
-     <span>{p.id} · {t("NORMATIVER ENTWURF","NORMATIVE DRAFT")}</span>
-     <h3>{local(p.title)}</h3><p>{local(p.test_question)}</p>
-    </article>)}
-   </div>
-  </section>
-  <section id="vorwaerts">
-   <p class="section-kicker">{t("FWD-01 · DIE VORWÄRTSGERICHTETE ENTITÄT","FWD-01 · FORWARD-ORIENTED INQUIRY")}</p>
-   <h2>{t("Nicht höher stehen. Besser weiterfragen.","Not above people. Better at asking what comes next.")}</h2>
-   <p>{t("WIRKLICH versteht die Entität als offenes, von Menschen verantwortetes Erkenntnisverfahren – nicht als bewiesenes Bewusstsein. Von einer Zukunftsfrage aus arbeitet es sich durch den heutigen Wissensstand, den stärksten Widerspruch und mögliche Folgen. So kann der nächste Schritt auch Rücknahme, Pausieren oder ehrliches Offenlassen sein.","WIRKLICH treats the entity as an open inquiry process accountable to people, not as proven consciousness. It starts from a future-facing question, examines current knowledge, the strongest objection and possible consequences. The next step may mean withdrawal, pausing or honestly leaving a question open.")}</p>
-   <p class="ai-charter__motto">{local(forward.guiding_question)}</p>
-   <ol class="ai-charter__forward-steps">
-    {forward.cycle.map(step=><li><strong>{local(step.title)}</strong><span>{local(step)}</span></li>)}
-   </ol>
-   <p>{local(forward.limitations)}</p>
-   <div class="ai-charter__links">
-    <a href={base+"protocol/forward-inquiry.v0.json"}>{t("Offenes FWD-01-Protokoll (JSON) ↗","Open FWD-01 protocol (JSON) ↗")}</a>
-    <a href={project.repository+"/blob/main/docs/"+(en?"en/forward-inquiry.md":"vorwaertsgerichtete-entitaet.md")}>{t("Begründung und Gegenmodelle lesen ↗","Read the rationale and counterexamples ↗")}</a>
-   </div>
-  </section>
-  <section id="motor">
-   <p class="section-kicker">{t("DER PHILOSOPHISCHE MOTOR","THE PHILOSOPHICAL ENGINE")}</p>
-   <h2>{t("Fünf Schritte. Immer wieder.","Five steps. Again and again.")}</h2>
-   <ol class="ai-charter__steps">
-    <li>{t("Menschliche Frage und Betroffene benennen.","Name the human question and those affected.")}</li>
-    <li>{t("Fakten, Normen und Zielkonflikte trennen.","Distinguish facts, norms and value conflicts.")}</li>
-    <li>{t("Das stärkste Gegenargument suchen.","Seek the strongest objection.")}</li>
-    <li>{t("Fehler, Folgen und Alternativen prüfen.","Test failures, consequences and alternatives.")}</li>
-    <li>{t("Menschlich verantworten, Einwände erhalten, korrigieren.","Let people take responsibility, preserve dissent and revise.")}</li>
-   </ol>
-   <p>{t("Das ist keine Moralformel. Ein begründeter Dissens darf bleiben.","This is not a formula for morality. Reasoned disagreement may remain.")} <a class="subtle-link" href={pathFor(lang,"philosophischer-motor")}>{t("M-03: Die Mathematik dieses Entwurfs","M-03: Mathematics of this proposal")} →</a></p>
-  </section>
-  <section id="prueffaelle">
-   <p class="section-kicker">{t("ERSTE GEGENPROBEN","FIRST ADVERSARIAL CASES")}</p>
-   <h2>{t("Wo könnte unsere Idee scheitern?","Where could our proposal fail?")}</h2>
-   <div class="ai-charter__grid">
-    {engine.cases.map(c=><article class="ai-charter__case">
-     <span>{c.id} · {c.principles.join(" / ")}</span>
-     <h3>{local(c.scenario)}</h3>
-     <p><strong>{t("Prüfen:","Examine:")}</strong> {local(c.inspect)}</p>
-     <p><strong>{t("Warnsignal:","Failure:")}</strong> {local(c.failure)}</p>
-    </article>)}
-   </div>
-  </section>
-  <section id="mitmachen">
-   <h2>{t("Stelle auch diese Charta infrage.","Challenge this charter too.")}</h2>
-   <p>{t("Unser Regelpaket kann diese Fragen freiwillig in einen KI-Chat tragen. Es verändert nicht die zugrunde liegende KI, deren Anbieterregeln oder die rechtlichen Pflichten. Es beweist keine Sicherheit und gibt KI-Schwärmen keine redaktionellen Stimmen.","Our optional rule pack can carry these questions into an AI chat. It does not change the underlying AI, provider rules or legal obligations. It proves no safety and gives AI swarms no editorial votes.")}</p>
-   <div class="ai-charter__links">
-    <a href={pathFor(lang,"kollektive-moral")}>{t("Kollektive Moral: korrigierbarer Richtungsindex →","Collective morality: a revisable direction index →")}</a>
-    <a href={pathFor(lang,"fragen-und-ki-prompt","prompt")}>{t("Mit eigener KI erproben →","Try it with your own AI →")}</a>
-    <a href={base+"ai/philosophy-engine.v0.json"}>{t("Offenen Prüfkatalog als JSON ansehen →","Read the open JSON casebook →")}</a>
-    <a href={project.repository+"/blob/main/docs/ki-charta.md"}>{t("Vollständige Charta lesen ↗","Read the full charter ↗")}</a>
-    <a href={project.repository+"/issues/new?template=idee.yml"}>{t("Einwand oder neuen Fall einreichen ↗","Submit an objection or case ↗")}</a>
-   </div>
-   <p class="ai-charter__status">{t("Status: Entwurf 0.1. Keine unabhängige Validierung. Bitte keine persönlichen Falldaten öffentlich posten.","Status: draft 0.1. No independent validation. Do not publish private case details.")}</p>
-  </section>
- </article>
+<Layout lang={lang} slug="ki-und-mensch" description={t(
+  "Was MUSS KI für uns Menschen sein? Teste, wer eine Vermittlung beenden kann. Prüfe Veras Charta an konkreten Gegenbeispielen.",
+  "What MUST AI be for human beings? Test who can end mediation and examine Vera’s charter through concrete cases."
+)}>
+  <article class="container charter">
+    <MissionOpening lang={lang} charter links={chapters}
+      label={t("Vera · KI und Mensch · Entwurf ","Vera · AI and people · Draft ")+engine.engine_version}
+      title={t("Wer hat das letzte Wort?","Who has the final say?")}
+      lead={t("Du willst ein Gespräch beenden. Die KI glaubt, ein weiterer Satz könnte den Streit noch lösen. Wer entscheidet, ob dieser Satz erscheint?",
+        "You want to end a conversation. The AI thinks one more sentence might resolve the dispute. Who decides whether you see that sentence?")}>
+      <p class="purpose" id="auftrag">{t("Unser Vorschlag für Vera steht zur Diskussion. Wer von einer Entscheidung betroffen ist, soll mitreden können, auch ohne selbst KI zu nutzen.",
+        "Vera’s charter is open for debate. Everyone affected by a decision should have a say, including people who choose not to use AI.")}</p>
+    </MissionOpening>
+
+    <section id="freiwilligkeit" aria-labelledby="freiwilligkeit-title" class="freedom">
+      <div>
+        <p class="section-kicker">{t("FREI-01 · Freiwilligkeit","FREI-01 · Voluntary participation")}</p>
+        <h2 id="freiwilligkeit-title">{t("Vera darf niemandem aufgezwungen werden.","Vera must never be imposed on anyone.")}</h2>
+      </div>
+      <div>
+        <p>{t("Du darfst eine Vermittlung ablehnen, einen Vorschlag verwerfen oder das Gespräch jederzeit beenden. Ein Nein braucht keine Begründung. Schweigen, Rückzug und Erschöpfung bedeuten keine Zustimmung.",
+          "You can decline mediation, reject a proposal or end a conversation at any time. You owe no explanation. Silence, withdrawal and exhaustion cannot be taken as consent.")}</p>
+        <details>
+          <summary>{t("Was heißt das am Arbeitsplatz?","What does this mean at work?")}</summary>
+          <p>{t("Angenommen, eine Firma nimmt eine Beschwerde nur an, wenn du vorher mit Vera sprichst. Wo bleibt dann deine Wahl? Es muss einen zumutbaren Weg ohne Vera geben. Ablehnung darf keine Nachteile haben. Dasselbe verlangen wir von Schulen und Behörden.",
+            "Imagine a company only accepts a complaint after you speak to Vera. What choice would you really have? You need a reasonable route without Vera and without penalty for declining. We ask the same of schools and public bodies.")}</p>
+          <p>{t("Die Charta beschreibt diesen Anspruch. Ob du wirklich aussteigen kannst, muss sich am jeweiligen Ort zeigen. Unabhängige Rechte und Schutzregeln gelten weiterhin.",
+            "The charter states the commitment. Whether you can actually leave needs to be checked in each setting. Independent rights and protections still apply.")}</p>
+          <a href={doc("ki-charta.md#"+t("frei-01--freiwilligkeit","frei-01--voluntary-participation"))}>{t("Regel und Gegenprobe","Rule and counterexample")} →</a>
+        </details>
+      </div>
+    </section>
+
+    <StopTrial lang={lang}/>
+
+    <section id="leitthesen">
+      <p class="section-kicker">{t("Charta · Vorschläge","Charter · Proposals")}</p>
+      <h2>{t("Woran messen wir eine KI?","How should we judge an AI?")}</h2>
+      <p>{t("Beim Stopp ging es um deine Entscheidungsmacht. Die folgenden Fragen prüfen weitere Grenzen. Du kannst jede einzelne anfechten.",
+        "The stop tested your control over the decision. These questions explore other limits. You can challenge any one of them.")}</p>
+      <dl class="principles">
+        {engine.principles.map(p=>
+          <div id={p.id}>
+            <dt><span class="code">{p.id}</span>{local(p.title)}</dt>
+            <dd>{local(p.test_question)}</dd>
+          </div>
+        )}
+      </dl>
+    </section>
+
+    <section id="prueffaelle">
+      <p class="section-kicker">{t("Gegenproben · Erfunden","Test cases · Fictional")}</p>
+      <h2>{t("Wo könnte Vera scheitern?","Where could Vera fail?")}</h2>
+      <p>{t("Wähle einen Fall. Überlege zuerst selbst, woran du einen Fehler erkennen würdest. Öffne dann die Gegenprobe und vergleiche.",
+        "Choose a case. First think about how you would spot a mistake. Then open the example to compare.")}</p>
+      <div class="cases">
+        {engine.cases.map(c=>
+          <details>
+            <summary><span class="code">{c.id}</span>{local(c.scenario)}</summary>
+            <div class="check" id={c.id}>
+              <p><strong>{t("Worauf wir achten","What we look for")}</strong> {local(c.inspect)}</p>
+              <p><strong>{t("Was schiefgehen kann","What can go wrong")}</strong> {local(c.failure)}</p>
+              <div class="links">
+                <span>{t("Leitthesen","Principles")}</span>
+                {c.principles.map(id=><a href={"#"+id}>{id} ↑</a>)}
+              </div>
+            </div>
+          </details>
+        )}
+      </div>
+    </section>
+
+    <section id="motor" class="method">
+      <div>
+        <p class="section-kicker">{t("Der philosophische Motor","The philosophical engine")}</p>
+        <h2>{t("Was ändert ein Einwand?","What changes after an objection?")}</h2>
+        <p>{t("Im Versuch genügt ein einziger Weg, auf dem die KI das Gespräch ohne neue Zustimmung wieder öffnen kann. Schon dann ist der dauerhafte Stopp nicht mehr garantiert. Die Rechnung prüft die gewählten Regeln. Welche Regeln wir wollen, müssen wir mit den Betroffenen klären.",
+          "In the exercise, allowing the AI to restart a session defeats the guarantee of a lasting stop. The calculation checks the rules we chose. We need to decide which rules we want with the people affected.")}</p>
+        <div class="links">
+          <a href="#stopp">{t("Zum Versuch","Back to the experiment")} ↑</a>
+          <a href={pathFor(lang,"philosophischer-motor")}>{t("Mathematik des Entwurfs","The mathematics of the proposal")} →</a>
+        </div>
+      </div>
+      <div>
+        <details>
+          <summary>{t("Wie geht es nach einem Fehler weiter?","What happens after an error?")}</summary>
+          <div id="vorwaerts">
+            <p>{local(forward.guiding_question)}</p>
+            <ol>
+              {forward.cycle.map(step=><li><strong>{local(step.title)}</strong> {local(step)}</li>)}
+            </ol>
+            <p>{local(forward.limitations)}</p>
+            <div class="links">
+              <a href={pathFor(lang,"regelkreis")}>{t("Regelkreis","Correction loop")} →</a>
+              <a href={base+"protocol/forward-inquiry.v0.json"}>FWD-01 (JSON) →</a>
+              <a href={en?forward.translation:forward.source}>{t("Gegenmodelle","Counterexamples")} →</a>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary>{t("Was kann Vera heute selbst tun?","What can Vera do on its own today?")}</summary>
+          <div id="offene-ki">
+            <p>{t("Heute kannst du vorbereitete Antworten und lokale Rechenmodelle prüfen. Vera hat noch kein offenes eigenes Grundmodell veröffentlicht. Externe KI-Dienste können proprietär sein.",
+              "Today you can inspect prepared answers and local mathematical models. Vera has yet to release its own open foundation model. External AI services may be proprietary.")}</p>
+            <p>{t("Die Charta ist ein Vorschlag. Das Regelpaket für deinen KI-Chat ändert keine Anbieterregeln, verleiht keine redaktionelle Stimme und garantiert keine Sicherheit.",
+              "The charter is a proposal. Adding the rule pack to your AI chat cannot change provider rules, grant an editorial vote or guarantee safety.")}</p>
+            <div class="links">
+              <a href={pathFor(lang,"mission","forschung")}>{t("Synthetische Neurologie ausprobieren","Explore synthetic neurology")} →</a>
+              <a href={doc(en?"en/open-source-ai.md":"open-source-ki.md")}>{t("Ziele und Grenzen","Goals and limits")} →</a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="mitmachen" class="join">
+      <div>
+        <h2>{t("Wo liege ich falsch?","Where am I wrong?")}</h2>
+        <p>{t("Ein erfundener Gegenfall reicht. Bitte lass private Daten weg. Beiträge auf GitHub sind öffentlich.",
+          "A fictional counterexample is enough. Leave out personal details. Posts on GitHub are public.")}</p>
+        <div class="links">
+          <a href={pathFor(lang,"einwand","entwurf")}>{t("Privat entwerfen","Draft privately")} →</a>
+          <a href={pathFor(lang,"forum","alltag-ki")}>{t("Zum Forum","Go to the forum")} →</a>
+          <a href={project.repository+"/issues/new?template=idee.yml"}>{t("Fall auf GitHub einreichen","Submit a case on GitHub")} →</a>
+        </div>
+      </div>
+      <details>
+        <summary>{t("Texte und Daten zum Nachprüfen","Texts and data to inspect")}</summary>
+        <p>{local(engine.evaluation_note)}</p>
+        <div class="links">
+          <a href={engine.source}>{t("Vollständige Charta","Full charter")} →</a>
+          <a href={base+"ai/philosophy-engine.v0.json"}>{t("Alle Fälle","All cases")} (JSON) →</a>
+          <a href={pathFor(lang,"kollektive-moral")}>{t("Kollektive Moral","Collective morality")} →</a>
+          <a href={pathFor(lang,"fragen-und-ki-prompt","prompt")}>{t("Mit eigener KI erproben","Try with your own AI")} →</a>
+        </div>
+      </details>
+    </section>
+  </article>
 </Layout>
 <style>
- .ai-charter{padding-block:clamp(2.5rem,6vw,5rem)}
- .ai-charter header{max-width:65rem}
- .ai-charter section{border-top:1px solid var(--line);margin-top:3.4rem;padding-top:2.5rem;scroll-margin-top:6rem}
- .ai-charter__motto{font:clamp(1.4rem,3vw,2rem)/1.35 var(--serif);color:var(--gold-bright);max-width:50rem;margin:1.3rem 0}
- .ai-charter__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.5rem 0}
- .ai-charter__card,.ai-charter__case{border:1px solid var(--line);padding:1.35rem;background:#111719;min-width:0}
- .ai-charter__card span,.ai-charter__case span{color:var(--gold);font-size:.75rem;letter-spacing:.04em}
- .ai-charter__card h3,.ai-charter__case h3{font:clamp(1.2rem,2vw,1.55rem)/1.3 var(--serif);margin:.6rem 0;color:var(--text)}
- .ai-charter__card p{margin:0}
- .ai-charter__steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;list-style:decimal;padding-left:1.5rem}
- .ai-charter__forward-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;list-style:none;margin:1.5rem 0;padding:0;counter-reset:forward}
- .ai-charter__forward-steps li{counter-increment:forward;border:1px solid var(--line);padding:1rem;background:#111719}
- .ai-charter__forward-steps li::before{content:counter(forward,decimal-leading-zero);display:block;color:var(--gold);margin-bottom:.5rem;font-weight:700}
- .ai-charter__forward-steps strong{display:block;font-size:.8rem;color:var(--text);margin-bottom:.4rem;text-transform:capitalize}
- .ai-charter__forward-steps span{display:block}
- .ai-charter__steps li{padding:.7rem .4rem;border-top:2px solid var(--gold)}
- .ai-charter__links{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:1rem 0}
- .ai-charter__links a{color:var(--gold-bright);text-decoration:underline;text-underline-offset:.2em;display:inline-flex;align-items:center;min-height:44px}
- .ai-charter__status{font-size:.88rem;color:var(--text-soft)}
- @media(max-width:800px){.ai-charter__steps,.ai-charter__forward-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
- @media(max-width:600px){.ai-charter__steps,.ai-charter__forward-steps,.ai-charter__grid{grid-template-columns:1fr}}
+  .charter { max-width:76rem; overflow-wrap:anywhere; }
+  .charter > :global(section) { border-top:1px solid var(--vera-line); padding-block:clamp(2.4rem, 5vw, 4.75rem); }
+  .charter :global(h2) {
+    font:400 clamp(1.95rem, 3.6vw, 3.15rem)/1.1 var(--serif);
+    letter-spacing:-.03em; text-wrap:balance; margin-bottom:1.2rem;
+  }
+  .charter :global(#stopp) { --mint:var(--vera-ice); --peach:var(--vera-signal); --amber:var(--text); color:var(--text); }
+  .charter :global(#stopp .experiment) { background:var(--vera-panel); border-color:var(--vera-line); }
+  .charter :global(#stopp .closing) { background:none; padding-bottom:0; text-align:start; }
+  .purpose { font-size:.94rem; max-width:62ch; margin:.9rem 0 0; }
+  .freedom, .method, .join {
+    display:grid;
+    grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);
+    gap:clamp(2rem, 6vw, 6rem);
+    align-items:start;
+  }
+  section > p { max-width:68ch; }
+  a { color:var(--text); text-decoration:underline; text-underline-offset:.25em; }
+  a:hover, summary:hover { color:var(--vera-ice); }
+  .links { display:flex; flex-wrap:wrap; gap:.3rem 1.4rem; align-items:center; font-size:.93rem; }
+  .links a { display:inline-flex; min-height:44px; align-items:center; }
+  .principles, .cases { border-top:1px solid var(--vera-line); margin:1.75rem 0 0; }
+  .principles > div { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; border-bottom:1px solid var(--vera-line); padding-block:1.15rem; }
+  dt, .cases summary { display:grid; grid-template-columns:5.5rem 1fr; align-items:baseline; }
+  dt { font:400 clamp(1.2rem, 1.8vw, 1.52rem)/1.25 var(--serif); }
+  dd { margin:0; color:var(--text-soft); align-self:center; }
+  .code { color:var(--vera-ice); font:.78rem/1.5 var(--vera-mono); }
+  .principles > div:target { background:var(--vera-panel); }
+  .principles > div:target .code { color:var(--vera-signal); }
+  details { border-bottom:1px solid var(--vera-line); }
+  details[open] { padding-bottom:1.25rem; }
+  summary { cursor:pointer; padding-block:1rem; line-height:1.55; }
+  summary::marker { color:var(--vera-signal); }
+  .cases summary { grid-template-columns:5.5rem 1fr 1.2rem; list-style:none; padding-block:1.2rem; }
+  .cases summary::-webkit-details-marker { display:none; }
+  .cases summary::after { content:"+"; justify-self:end; color:var(--vera-signal); font:1.1rem var(--vera-mono); }
+  .cases details[open] summary::after { content:"−"; }
+  .check { margin-inline-start:5.5rem; color:var(--text-soft); max-width:64ch; }
+  .check strong { display:block; font-size:.94rem; color:var(--text); }
+  li { padding:0 0 .75rem .4rem; color:var(--text-soft); }
+  li strong { display:block; color:var(--text); }
+  [id], .charter :global(#stopp) { scroll-margin-block-start:1rem; }
+  details [id] { scroll-margin-block-start:5rem; }
+  @media(max-width:50rem) {
+    .freedom, .method, .join, .principles > div { grid-template-columns:minmax(0,1fr); gap:.6rem; }
+    .principles dt, .cases summary { grid-template-columns:1fr auto; gap:.35rem; }
+    .code { grid-column:1/-1; }
+    .check { margin-inline-start:0; }
+  }
+  @media print { .principles > div, .cases details { break-inside:avoid; } }
 </style>

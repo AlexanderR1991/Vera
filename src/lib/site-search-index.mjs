@@ -29,7 +29,8 @@ export function buildSiteSearchIndex(lang) {
   };
 
   for (const [slug, title] of Object.entries(ui[lang].titles)) {
-    add("page", title, lang === "de" ? "Veröffentlichte Projektseite" : "Published project page",
+    add("page", title, slug === "medizin" ? (lang === "de" ? "Medizin und verantwortliche Evidenzprüfung" : "Medicine and responsible evidence review") :
+      lang === "de" ? "Veröffentlichte Projektseite" : "Published project page",
       route(lang, slug), slug.replace(/-/g, " ") + (slug === "index" ? " WIRKLICH REALLY" : ""));
   }
   add("page", lang === "de" ? "Miete zu dritt teilen" : "Split rent three ways",
@@ -41,11 +42,9 @@ export function buildSiteSearchIndex(lang) {
   add("page", lang === "de" ? "Kann ich die KI stoppen?" : "Can I stop the AI?",
     lang === "de" ? "Widerruf, Kontrolle und Freiwilligkeit am Beispiel einer Vermittlung" : "Withdrawal, control and voluntary participation in mediation",
     route(lang,"ki-und-mensch","stopp"), lang === "de" ? "Sperre Zustimmung Lean" : "lock consent Lean");
-  // The medicine chapter has its own page title but is not in the shared nav dictionary.
-  add("page", lang === "de" ? "Medizin" : "Medicine",
-    lang === "de" ? "Medizin und verantwortliche Evidenzprüfung" : "Medicine and responsible evidence review",
-    route(lang, "medizin"));
-
+  add("page", lang === "de" ? "Singularität" : "Singularity",
+    lang === "de" ? "Drei Wachstumskurven und die Frage nach der technologischen Singularität" : "Three growth curves and the question of a technological singularity",
+    route(lang,"synthetische-neurologie","singularitaet"), lang === "de" ? "Sättigung exponentiell Rückkopplung KI" : "saturation exponential feedback AI");
   for (const topic of topics) {
     const href = topic.slug
       ? route(lang, topic.slug, topic.anchor || "")

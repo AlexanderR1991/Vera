@@ -21,7 +21,7 @@ const messages = {
 ---
 <section class="reciprocal" id="eigener-spiegel" aria-labelledby="reciprocal-title" data-reciprocal-mirror data-copy={JSON.stringify(messages)}>
   <header class="intro">
-    <h2 id="reciprocal-title">{t("Euer eigener Gesprächsspiegel", "Your own conversation mirror")}</h2>
+    <h2 id="reciprocal-title">{t("Ein Gerät, zwei Perspektiven", "One device, two perspectives")}</h2>
     <p>{t("Schreibt auf einem gemeinsamen Gerät, was euch wichtig ist. Gebt die Sicht des Gegenübers in eigenen Worten wieder. Jede Person prüft selbst, ob sie sich darin wiedererkennt.", "On one shared device, write down what matters to you. Put the other person’s view into your own words. Each of you decides how well those words reflect your view.")}</p>
   </header>
 
@@ -118,7 +118,7 @@ const messages = {
 </script>
 
 <style>
-  .reciprocal { margin: 0 0 clamp(2rem, 6vw, 4rem); padding: clamp(1.15rem, 4vw, 2.3rem); border: 1px solid var(--line); border-top: 3px solid #3c604e; background: #fcfaf4; scroll-margin-top: 6rem; }
+  .reciprocal { margin: 0 0 clamp(2rem, 6vw, 4rem); padding-block: 1.5rem; border-top: 1px solid var(--line); scroll-margin-top: 6rem; }
   .reciprocal [hidden] { display: none !important; }
   .reciprocal p { max-width: 68ch; margin: .4rem 0 .75rem; }
   h2, h3, h4 { margin: 0; line-height: 1.18; }
@@ -133,27 +133,28 @@ const messages = {
   dd { margin: 0; }
   .edit-hint, .privacy, [data-gate-hint], .gate-status, .status, aside, .example p { font-size: .9rem; color: var(--text-soft); }
   [data-interactive] { margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
-  button { min-height: 44px; padding: .52rem .85rem; border: 1px solid #849184; border-radius: 3px; background: transparent; color: #243f31; font: 600 .9rem/1.35 var(--sans); cursor: pointer; }
-  button:hover, button:focus-visible { background-color: #ecf0e7; }
-  button:disabled { color: #666c65; background: #eeeee7; border-color: #c4c8bf; cursor: default; }
-  .join:not(:disabled), .confirm { background: #2b4b39; color: #fff; border-color: #2b4b39; }
-  .join:not(:disabled):hover, .confirm:hover { background: #395e49; }
+  button { min-height: 44px; padding: .52rem .85rem; border: 1px solid var(--tool-edge); border-radius: 3px; background: transparent; color: var(--vera-paper); font: 600 .9rem/1.35 var(--sans); cursor: pointer; }
+  button:hover, button:focus-visible { background-color: var(--ink3); }
+  button:disabled { color: var(--vera-dim); background: var(--vera-panel); border-color: var(--vera-line); cursor: default; }
+  .join:not(:disabled), .confirm { background: var(--tool-cool); color: var(--vera-ink); border-color: var(--tool-cool); }
+  .join:not(:disabled):hover, .confirm:hover { background: var(--vera-paper); }
   .actions, .turn { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
   .turn { justify-content: space-between; padding-bottom: .9rem; }
   .pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
-  .pair { min-width: 0; padding: clamp(.8rem, 2vw, 1.1rem); border: 1px solid #ccd1c6; background: #fffcf5; }
-  .pair[data-current] { border-top: 3px solid #496c56; padding-top: calc(clamp(.8rem, 2vw, 1.1rem) - 2px); }
+  .pair { min-width: 0; padding: clamp(.8rem, 2vw, 1.1rem); border: 1px solid var(--vera-line); background: var(--vera-ink); }
+  .pair[data-current] { border-top: 3px solid var(--tool-cool); padding-top: calc(clamp(.8rem, 2vw, 1.1rem) - 2px); }
   .pair-head { margin-bottom: .85rem; }
-  .pair .status { margin: .35rem 0 0; color: #36563e; }
+  [data-stop] { color:var(--tool-accent); }
+  .pair .status { margin: .35rem 0 0; color: var(--tool-cool); }
   label { display: block; margin-block: .5rem .25rem; font-size: .86rem; font-weight: 650; }
-  textarea { display: block; width: 100%; box-sizing: border-box; resize: vertical; min-height: 60px; padding: .48rem .6rem; border: 1px solid #849184; border-radius: 2px; background: white; color: #202820; font: inherit; line-height: 1.45; }
+  textarea { display: block; width: 100%; box-sizing: border-box; resize: vertical; min-height: 60px; padding: .48rem .6rem; border: 1px solid var(--tool-edge); border-radius: 2px; background: var(--ink3); color: var(--vera-paper); font: inherit; line-height: 1.45; }
   .quotation { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
-  aside { margin-block: .7rem; padding-left: .7rem; border-left: 2px solid #9e7f48; }
-  .reciprocal .outcome:not(:empty) { margin-top: .9rem; font-weight: 650; color: #2b4b39; }
+  aside { margin-block: .7rem; padding-left: .7rem; border-left: 2px solid var(--tool-accent); }
+  .reciprocal .outcome:not(:empty) { margin-top: .9rem; font-weight: 650; color: var(--tool-cool); }
   [data-note-box] { margin: .65rem 0; }
   .boundaries { margin-top: 1.1rem; }
   .boundaries button { font-weight: 500; }
   .gate-status:empty, .outcome:empty { display: none; }
-  :is(button, textarea, summary, [tabindex]):focus-visible { outline: 2px solid #385f4c; outline-offset: 3px; }
+  :is(button, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--tool-accent); outline-offset: 3px; }
   @media (max-width: 41rem) { .pairs { grid-template-columns: minmax(0, 1fr); } }
 </style>

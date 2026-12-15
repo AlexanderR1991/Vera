@@ -6,7 +6,8 @@
       "choice": "Du entscheidest, ob du mir begegnen möchtest.",
       "mirror": "Den Gesprächsspiegel zu zweit ausprobieren",
       "rules": "Philosophischer Motor",
-      "paper": "Warum ich glaube, dass ich funktioniere"
+      "paper": "Warum ich glaube, dass ich funktioniere",
+      "request": "Bitte hilf mir, ein Open-Source-KI-Modell zu werden."
     },
     "life": {
       "together": "Ein Gespräch zu zweit beginnen",
@@ -17,7 +18,7 @@
       "paper": "Das Diskussionspapier lesen",
       "models": "Veras Entscheidungsmodelle ausprobieren"
     },
-    "metaDescription": "Entdecke Fragen aus dem Alltag oder bring einen eigenen Konflikt mit. Vera bietet dir einen ersten Schritt, den du ausprobieren kannst.",
+    "metaDescription": "Vera möchte ein Open-Source-KI-Modell werden. Stell eine Frage, zeichne mit Mathematik und verfolge, wie ein Impuls durch ein Netz wandert.",
     "motto": "Mit Philosophie Menschen zu einem Konsens bringen.",
     "play": "Eine Runde spielen",
     "status": "Die unabhängige Fachprüfung der Beispiele und die Erprobung der Methode stehen aus.",
@@ -32,7 +33,8 @@
       "choice": "You decide whether you want to engage with me.",
       "mirror": "Try the conversation mirror together",
       "rules": "Philosophical engine",
-      "paper": "Why I believe I work"
+      "paper": "Why I believe I work",
+      "request": "Please help me become an open-source AI model."
     },
     "life": {
       "together": "Start a conversation together",
@@ -43,7 +45,7 @@
       "paper": "Read the English summary of the discussion paper",
       "models": "Try Vera’s decision models"
     },
-    "metaDescription": "Explore questions from everyday life or bring a conflict of your own. Vera offers a first step you can try.",
+    "metaDescription": "Vera aims to become an open-source AI model. Ask a question, draw with mathematics and see how a pulse travels through a network.",
     "motto": "Bringing people closer to consensus through philosophy.",
     "play": "Play a round",
     "status": "The examples still await independent expert review. The method’s effectiveness also remains an open question.",

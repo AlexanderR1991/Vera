@@ -1,0 +1,96 @@
+---
+import {growthAt, initialTime, xAt, yAt} from "../lib/growth.mjs";
+const {lang} = Astro.props;
+const t = (de:string,en:string) => lang === "de" ? de : en;
+const format = new Intl.NumberFormat(lang,{minimumFractionDigits:2,maximumFractionDigits:2});
+const names = [t("Sättigung","Saturation"),t("Exponentiell","Exponential"),t("Quadratische Rückkopplung","Quadratic feedback")];
+const samples = Array.from({length:151}, (_,i) => ({t:i/100, values:growthAt(i/100)}));
+const curves = names.map((name,i) => ({
+  name,
+  points:samples.flatMap(({t,values}) => {
+    const v = values[i];
+    return v === null || v > 5.00001 ? [] : [xAt(t) + "," + yAt(v).toFixed(2)];
+  }).join(" "),
+  value:growthAt(initialTime)[i],
+  dash:["2 4","8 4","none"][i],
+  color:["var(--ice)","var(--vera-paper)","var(--warm)"][i],
+}));
+---
+<figure data-growth lang={lang} data-ended={t("endet bei 1","ends at 1")}>
+  <svg viewBox="0 0 510 278" role="img" aria-label={t(
+    "Alle drei Kurven beginnen bei 1 mit derselben Steigung. Die gepunktete nähert sich 2, die gestrichelte steigt exponentiell. Die durchgezogene wächst vor der senkrechten Linie bei Zeit 1 über jede Grenze.",
+    "All three curves start at 1 with the same slope. The dotted line approaches 2, the dashed line grows exponentially. The solid line grows beyond all bounds as it approaches time 1 from the left."
+  )}>
+    {[0,1,2,3,4,5].map(y => <g>
+      <path d={'M32 '+yAt(y)+'h450'} stroke="currentColor" opacity=".17" />
+      <text x="20" y={yAt(y)+5} text-anchor="end">{y}</text>
+    </g>)}
+    {[0,0.5,1,1.5].map(x => <g>
+      <path d={'M'+xAt(x)+' 35v200'} stroke={x === 1 ? 'var(--warm)' : 'currentColor'} stroke-dasharray={x === 1 ? "2 4" : "none"} opacity={x === 1 ? '.85' : '.17'} />
+      <text x={xAt(x)} y="260" text-anchor="middle">{x.toLocaleString(lang)}</text>
+    </g>)}
+    <text x="14" y="16">y</text><text x="499" y="240">t</text>
+    <text x={xAt(1)+10} y="25" style="fill:var(--warm)">t = 1</text>
+    <path d="M266 42l8 -14 2 16" stroke="var(--warm)" fill="none" stroke-width="2"/>
+    <path data-cursor d="M0 34v201" transform={'translate('+xAt(initialTime)+' 0)'} stroke="currentColor" opacity=".55" />
+    {curves.map(({points,value,dash,color}) => <g>
+      <polyline points={points} fill="none" stroke={color} stroke-dasharray={dash} stroke-width="2.5" />
+      <circle data-mark cx={xAt(initialTime)} cy={yAt(value)} r="5" stroke="var(--vera-ink)" fill={color} />
+    </g>)}
+  </svg>
+  <figcaption>
+    <div class="timeline">
+      <label for="growth-time">{t("Zeit","Time")} <b data-time>{format.format(initialTime)}</b></label>
+      <input id="growth-time" type="range" min="0" max="1.5" step=".01" value={initialTime} hidden />
+    </div>
+    <dl>{curves.map(({name,dash,color,value}) => <div style={{color}}>
+      <dt><svg viewBox="0 0 26 6" aria-hidden="true"><path d="M0 3H26" stroke={color} stroke-dasharray={dash} stroke-width="2.5" /></svg>{name}</dt>
+      <dd data-reading>{format.format(value)}</dd>
+    </div>)}</dl>
+  </figcaption>
+</figure>
+<script>
+  import {growthAt, initialTime, xAt, yAt} from "../lib/growth.mjs";
+  for (const plot of document.querySelectorAll<HTMLElement>("[data-growth]")) {
+    const slider = plot.querySelector<HTMLInputElement>("input")!;
+    const marks = plot.querySelectorAll("circle[data-mark]");
+    const readings = plot.querySelectorAll<HTMLElement>("[data-reading]");
+    const format = new Intl.NumberFormat(plot.lang,{minimumFractionDigits:2,maximumFractionDigits:2});
+    const render = () => {
+      const t = slider.valueAsNumber;
+      const summary = [format.format(t)];
+      plot.querySelector("[data-time]")!.textContent = format.format(t);
+      plot.querySelector("[data-cursor]")!.setAttribute("transform","translate("+xAt(t)+" 0)");
+      growthAt(t).forEach((value,i) => {
+        const label = value === null ? plot.dataset.ended! : format.format(value);
+        readings[i].textContent = label;
+        summary.push(readings[i].previousElementSibling!.textContent + " " + label);
+        const visible = value !== null && value <= 5.00001;
+        marks[i].setAttribute("visibility",visible ? "visible" : "hidden");
+        if (visible) {
+          marks[i].setAttribute("cx",String(xAt(t)));
+          marks[i].setAttribute("cy",String(yAt(value)));
+        }
+      });
+      slider.setAttribute("aria-valuetext",summary.join(", "));
+    };
+    slider.value = String(initialTime);
+    slider.addEventListener("input", render);
+    slider.hidden = false;
+    render();
+  }
+</script>
+<style>
+  figure {margin:0; color:var(--vera-dim); font:1rem/1.5 var(--vera-mono)}
+  figure > svg {width:100%; display:block; font-size:17px}
+  text {fill:currentColor}
+  .timeline {display:flex; align-items:center; gap:1rem; margin:.6rem 0}
+  input {margin:0; cursor:pointer; flex:1; min-width:0; min-height:44px; accent-color:var(--warm)}
+  b {color:var(--vera-paper)}
+  dl {margin:0}
+  dl div {display:flex; justify-content:space-between; gap:.75rem; border-top:var(--hairline); padding-block:.45rem}
+  dt {font-family:var(--sans); display:flex; align-items:center; gap:.7rem; hyphens:auto}
+  dt svg {width:1.55rem; flex:none}
+  dd {margin:0; text-align:right}
+  @media(max-width:33rem){figure{font-size:.875rem} figure > svg {font-size:20px}}
+</style>

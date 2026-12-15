@@ -1,58 +1,270 @@
 ---
 import Layout from "../layouts/SiteLayout.astro";
 import ForumSectionLink from "./ForumSectionLink.astro";
+import GrowthPlot from "./GrowthPlot.astro";
+import SignalRing from "./SignalRing.astro";
 import {pathFor} from "../lib/paths.mjs";
-import {signalTrace} from "../lib/synthetic-neurology.mjs";
-const {lang="de"}=Astro.props;
-const t=(de,en)=>lang==="de"?de:en;
-const title=t("Synthetische Neurologie: Wann bleibt ein Signal hängen?","Synthetic neurology: When does a signal linger?");
-const description=t("Teste in einem künstlichen Signalmodell, wann Rückkopplung Aktivität erhält und wann Hemmung sie abklingen lässt.","Test when feedback sustains activity and when inhibition lets it fade in a synthetic signal model.");
-const cases=[
-  {label:t("Ohne Rückkopplung und Hemmung","Without feedback or inhibition"),values:signalTrace()},
-  {label:t("Nur mit Rückkopplung","With feedback only"),values:signalTrace({feedback:true})},
-  {label:t("Mit Rückkopplung und Hemmung","With feedback and inhibition"),values:signalTrace({feedback:true,inhibition:true})},
-];
+import project from "../../public/project.json" with {type:"json"};
+import {ringSize, ringTrace, signalTrace} from "../lib/synthetic-neurology.mjs";
+
+const {lang = "de"} = Astro.props;
+const t = (de, en) => lang === "de" ? de : en;
+const revision = /^[0-9a-f]{40}$/.test(process.env.GITHUB_SHA ?? "") ? process.env.GITHUB_SHA : "main";
+const blob = project.repository + "/blob/" + revision + "/";
+const field = t("Synthetische Neurologie", "Synthetic neurology");
+const title = t("Wann bleibt ein Signal hängen?", "When does a signal linger?");
+const description = t("Ein Impuls kann 256 Wege nehmen. Untersuche an 24 Knoten, wie Rückkopplung und Hemmung seine Stärke verändern.", "One pulse can take 256 paths. Explore how feedback and inhibition affect its strength across 24 nodes.");
+const step = 8;
+const cases = [
+  {feedback:true, inhibition:false, label:t("Rückkopplung", "Feedback")},
+  {feedback:false, inhibition:false, label:t("Beides aus", "Both off")},
+  {feedback:true, inhibition:true, label:t("Beides an", "Both on")},
+  {feedback:false, inhibition:true, label:t("Hemmung", "Inhibition")},
+].map(config => ({...config, frame:ringTrace(config)[step], values:signalTrace(config)}));
+const frame = cases[0].frame;
+const number = new Intl.NumberFormat(lang, {maximumFractionDigits:3});
 ---
-<Layout lang={lang} slug="synthetische-neurologie" theme="light" pageTitle={title} description={description}>
+<Layout lang={lang} slug="synthetische-neurologie" pageTitle={field+" · "+title} description={description}>
   <article class="container neuro" data-neuro>
-    <a class="subtle-link" href={pathFor(lang,"index",lang==="de"?"leben":"life")}>← {t("Zur Pinnwand","Back to the pinboard")}</a>
-    <header>
-      <p class="section-kicker">{t("Vera · Synthetisches Labor 01","Vera · Synthetic lab 01")}</p>
-      <h1>{title}</h1>
-      <p>{t("Stell dir ein kurzes Echo vor. Die Quelle ist längst still, aber das Signal ist noch da. Welche Regel könnte das erklären?","Imagine a brief echo. The source has gone quiet, but the signal is still there. What rule could explain that?")}</p>
-    </header>
-    <section aria-labelledby="neuro-prediction">
-      <h2 id="neuro-prediction">{t("Ein Impuls, danach Stille","One pulse, then silence")}</h2>
-      <p>{t("Der Impuls setzt die Aktivität auf 3. Danach gibt es keinen neuen Input. Wird die Aktivität nach drei Schritten noch da sein, wenn du Rückkopplung einschaltest? Was ändert zusätzliche Hemmung?","The pulse sets activity to 3. There is no new input after that. Will activity remain after three steps if you turn on feedback? What changes if you add inhibition?")}</p>
-      <div data-neuro-controls hidden>
-        <fieldset>
-          <legend>{t("Eine Bedingung ändern","Change one condition")}</legend>
-          <label><input type="checkbox" data-neuro-feedback> {t("Rückkopplung","Feedback")}</label>
-          <label><input type="checkbox" data-neuro-inhibition> {t("Hemmung","Inhibition")}</label>
+    <div class="experiment">
+      <header>
+        <p class="eyeline">{field} / 01</p>
+        <h1>{title}</h1>
+        <p class="lead">{t("Knoten 0 bekommt einen einzigen Impuls der Stärke 3. Danach kommt von außen nichts mehr. Was bleibt nach acht Schritten übrig?", "Node 0 gets one pulse of strength 3. No more input arrives. What remains after eight steps?")}</p>
+        <a class="jump" href="#singularitaet">{t("Zum Versuch über Singularität", "Jump to the singularity experiment")} ↓</a>
+      </header>
+      <SignalRing {lang} {frame} />
+      <div class="console">
+        <noscript><p>{t("Abgebildet ist Schritt 8 mit Rückkopplung und ohne Hemmung. Die Tabelle vergleicht alle vier Fälle.", "The ring shows step 8 with feedback on and inhibition off. The table compares all four cases.")}</p></noscript>
+        <fieldset data-ring-controls hidden>
+          <legend>{t("Den Impuls verfolgen", "Follow the pulse")}</legend>
+          <div class="step">
+            <label for="ring-time">{t("Schritt","Step")} <b data-ring-step>{step}</b> / {ringSize}</label>
+            <input id="ring-time" type="range" min="0" max={ringSize} value={step} data-ring-time />
+            <button type="button" data-ring-play data-start={t("Start","Play")} data-pause="Pause" data-resume={t("Weiter","Resume")}>
+              <span aria-hidden="true">▷</span> <span>{t("Start","Play")}</span>
+            </button>
+          </div>
+          <div class="switches">
+            <label><input type="checkbox" checked data-ring-feedback /> {t("Rückkopplung", "Feedback")}</label>
+            <label><input type="checkbox" data-ring-inhibition /> {t("Hemmung", "Inhibition")}</label>
+          </div>
         </fieldset>
-        <p data-neuro-status role="status" data-label={t("Aktivität von Schritt 0 bis 6:","Activity from step 0 through step 6:")}></p>
-        <ol class="neuro-bars" aria-hidden="true">
-          {cases[0].values.map((value,step)=><li><span data-neuro-bar style={`--activity:${value}`}>{value}</span><small>{step}</small></li>)}
-        </ol>
+        <p>{t("Von jedem Knoten springt die eine Hälfte der Aktivität einen Platz im Uhrzeigersinn weiter, die andere sechs. In der Mitte siehst du die Summe über alle 24 Knoten.", "Each node sends half its activity one place clockwise and the other half six places clockwise. The centre shows the sum across all 24 nodes.")}</p>
       </div>
-      <details>
-        <summary>{t("Drei Modellverläufe vergleichen","Compare three model traces")}</summary>
-        <dl>{cases.map(({label,values})=><div><dt>{label}</dt><dd>{values.join(" → ")}</dd></div>)}</dl>
-        <p>{t("Gegenprobe: Schalte bei aktiver Rückkopplung die Hemmung hinzu. Im Modell nimmt das Signal dann wieder ab. „Rückkopplung hält ein Signal immer aufrecht“ wäre also zu stark.","Countercheck: Add inhibition with feedback on. Activity now fades again in the model. So “feedback always sustains a signal” would be too strong.")}</p>
-      </details>
+    </div>
+
+    <section class="study" aria-labelledby="neuro-comparison">
+      <div>
+        <p class="eyeline">{t("Gegenprobe", "Countercheck")}</p>
+        <h2 id="neuro-comparison">{t("Was ändert der Rückweg?", "What does the return path change?")}</h2>
+      </div>
+      <div>
+        <p>{t("Bei eingeschalteter Rückkopplung kommt im vierten Schritt zum ersten Mal etwas am Ausgangspunkt an. Ein Teil des Impulses ist viermal sechs Plätze weit gesprungen.", "With feedback on, in step four part of the pulse reaches its starting point for the first time. It has made four jumps of six places each.")}</p>
+        <p class="route" role="img" aria-label={t("Weg von Knoten 0 über 6, 12 und 18 zurück zu 0", "Path from node 0 via 6, 12 and 18 back to 0")}>0 → 6 → 12 → 18 → <em>0</em></p>
+        <p>{t("Ohne Rückkopplung endet jeder Weg, der über Knoten 23 hinausführt. Sein Anteil geht verloren. Hemmung wirkt anders. Sie nimmt in jedem Schritt überall ein Viertel der Aktivität weg.", "With feedback off, any path that goes past node 23 ends and its share is lost. Inhibition works differently. It removes a quarter of the activity everywhere at each step.")}</p>
+        <table>
+          <caption>{t("Gleicher Impuls · Schritt", "Same pulse · step")} <span data-ring-step>{step}</span></caption>
+          <thead><tr>
+            <th scope="col">{t("Regel", "Rule")}</th>
+            <th scope="col">{t("Wege", "Paths")}</th>
+            <th scope="col">{t("Aktivität", "Activity")}</th>
+          </tr></thead>
+          <tbody>
+            {cases.map(({label, feedback, inhibition, frame}, i) =>
+              <tr data-ring-case data-feedback={String(feedback)} data-inhibition={String(inhibition)} aria-current={i === 0 ? "true" : undefined}>
+                <th scope="row">{label}</th>
+                <td data-paths>{frame.count}</td>
+                <td><span class="meter" aria-hidden="true"><i style={`width:${100 * frame.total / 3}%`}></i></span><span data-total>{number.format(frame.total)}</span></td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+        <p class="note">{t("Jede Folge von Sprüngen, die noch im Ring ankommt, zählt als ein Weg. Die Balken zeigen die Aktivität auf einer Skala von 0 bis 3. Alle Werte sind Modellwerte, gerundet auf bis zu drei Nachkommastellen.", "Each sequence of jumps that still lands in the ring counts as one path. Bars show activity on a scale from 0 to 3. All values are synthetic and rounded to up to three decimal places.")}</p>
+        <details>
+          <summary>{t("Die Rechnung hinter dem Ring", "The maths behind the ring")}</summary>
+          <p>{t("Bei voller Rückkopplung verdoppelt sich die Zahl der Wege in jedem Schritt. Ohne Hemmung halbiert sich zugleich der Anteil pro Weg. Für Schritt acht ergibt sich damit", "With feedback on, the path count doubles at each step. With inhibition off, the share per path halves. At step eight this gives")}</p>
+          <p class="formula">2⁸ × (3 / 2⁸) = 256 × (3 / 256) = 3</p>
+          <p>{t("Ohne Rückkopplung bleiben nur Wege mit höchstens drei langen Sprüngen übrig. Vier lange und vier kurze kämen schon auf Platz 28. Die Zahl der möglichen Anordnungen bei null, einem, zwei oder drei langen Sprüngen ergibt", "Without feedback, only paths with at most three long jumps survive. Four long and four short jumps would already reach position 28. Counting the arrangements of zero, one, two or three long jumps gives")}</p>
+          <p class="formula">1 + 8 + 28 + 56 = 93</p>
+          <p class="formula">93 × (3 / 256) ≈ {number.format(279 / 256)}</p>
+          <p>{t("Bei Hemmung multipliziere das Ergebnis beider Varianten zusätzlich pro Schritt mit ¾. Die Anzahl der Wege bleibt gleich.", "With inhibition on, multiply either result by ¾ for each step. The path count stays the same.")}</p>
+          <p><a href={blob+"docs/mathematische-struktur.md#"+t("ein-signal-im-ring","a-signal-in-the-ring")}>{t("Die Formel für jeden Knoten", "The formula for every node")} ↗</a></p>
+          <a href={blob+"src/lib/synthetic-neurology.mjs"}>{t("Rechenregeln im Code ansehen", "Inspect the rules in the code")} ↗</a>
+        </details>
+        <details>
+          <summary>{t("Aktivität und Wege je Knoten in Schritt", "Activity and paths per node at step")} <span data-ring-step>{step}</span></summary>
+          <p>{t("Schau bei eingeschalteter Rückkopplung auf Schritt 23. Dann erreicht das Signal erstmals alle Knoten. Wie viele Wege enden bei Knoten 6, wie viele bei 23?", "With feedback on, look at step 23. The pulse reaches every node for the first time. How many paths end at node 6 and how many at node 23?")}</p>
+          <table class="nodes">
+            <thead><tr>
+              <th scope="col">{t("Knoten", "Node")}</th>
+              <th scope="col">{t("Aktivität", "Activity")}</th>
+              <th scope="col">{t("Wege", "Paths")}</th>
+            </tr></thead>
+            <tbody>{frame.activity.map((value, i) => <tr>
+              <th scope="row">{i}</th>
+              <td data-ring-value>{number.format(value)}</td>
+              <td data-ring-paths>{number.format(frame.pathCounts[i])}</td>
+            </tr>)}</tbody>
+          </table>
+        </details>
+      </div>
     </section>
-    <section aria-labelledby="neuro-model">
-      <h2 id="neuro-model">{t("Welche Regel steckt dahinter?","What rule is behind it?")}</h2>
-      <ForumSectionLink lang={lang} place="synthetische-neurologie" section="neuro-model" />
-      <p>{t("Pro Schritt geht eine Einheit verloren. Rückkopplung gibt eine zurück, solange das Signal aktiv ist. Hemmung zieht eine zusätzliche Einheit ab. Unter null fällt die Aktivität nicht.","One unit is lost per step. Feedback returns one while the signal is active. Inhibition removes an extra unit. Activity cannot fall below zero.")}</p>
-      <p><strong>{t("Grenze des Modells:","Model limit:")}</strong> {t("Die Zahlen sind erfunden und haben keine biologischen Einheiten. Das ist ein Rechenmodell, kein nachgebautes Gehirn und keine Aussage über Bewusstsein, Krankheiten oder Behandlung.","The numbers are invented and have no biological units. This is a computational model, not a reconstruction of a brain or a claim about consciousness, disease or treatment.")}</p>
-      <a class="subtle-link" href={pathFor(lang,"welt-mathematisch-abbilden")}>{t("Wie Vera Grenzen von Modellen prüft","How Vera checks where models stop working")} →</a>
+
+    <section class="study" aria-labelledby="neuro-prediction">
+      <div>
+        <p class="eyeline">{t("Ein Knoten", "One node")} / 02</p>
+        <h2 id="neuro-prediction">{t("Kann dieselbe Spur zwei Ursachen haben?", "Can the same trace have two causes?")}</h2>
+      </div>
+      <div>
+        <p>{t("Ein zweites Modell folgt einer einfacheren Regel. Der Impuls startet wieder bei 3. Pro Schritt geht eine Einheit verloren. Rückkopplung gibt eine zurück, solange der Knoten aktiv ist. Hemmung zieht eine weitere ab. Bei null ist Schluss.", "A second model follows a simpler rule. The pulse starts at 3 again. Each step costs one unit. Feedback returns one while the node is active. Inhibition removes one more. Activity stops at zero.")}</p>
+        <fieldset data-neuro-controls hidden>
+          <legend>{t("Schalte erst beides ein, dann beides aus.", "Turn both on, then turn both off.")}</legend>
+          <div class="switches">
+            <label><input type="checkbox" data-neuro-feedback /> {t("Rückkopplung", "Feedback")}</label>
+            <label><input type="checkbox" data-neuro-inhibition /> {t("Hemmung", "Inhibition")}</label>
+          </div>
+          <ol class="neuro-bars" aria-hidden="true">
+            {signalTrace().map((value, i) => <li><span data-neuro-bar style={`--activity:${value}`}>{value}</span><small>{i}</small></li>)}
+          </ol>
+          <p class="note" data-neuro-status role="status" data-label={t("Aktivität in den Schritten 0 bis 6", "Activity at steps 0 through 6")}></p>
+        </fieldset>
+        <details>
+          <summary>{t("Alle vier Verläufe vergleichen", "Compare all four traces")}</summary>
+          <dl class="traces">{cases.map(({label,values}) => <div><dt>{label}</dt><dd>{values.join(" → ")}</dd></div>)}</dl>
+          <p>{t("Beide Schalter an oder beide aus? Die Spuren sind identisch. Erst wenn wir in beiden Fällen die Hemmung ausschalten und den Versuch neu starten, sehen wir den Unterschied.", "Both on or both off? The traces are identical. We only see the difference when we remove inhibition in both cases and restart the experiment.")}</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="study" id="singularitaet" aria-labelledby="growth-title">
+      <div>
+        <p class="eyeline">{t("Singularität", "Singularity")} / 03</p>
+        <h2 id="growth-title">{t("Kann eine Kurve der Zeit davonlaufen?", "Can a curve outrun time?")}</h2>
+        <p>{t("Im Ring teilen wir ein Signal. Was passiert, wenn es sich selbst verstärkt? Drei erfundene Signale starten bei 1. Sogar ihre Steigung ist anfangs gleich. Würdest du nach diesem ersten Augenblick allen dieselbe Zukunft vorhersagen?", "In the ring we split a signal. What if it amplifies itself instead? Three imaginary signals start at 1. Even their initial slopes are identical. Would you predict the same future for all three from that first instant?")}</p>
+        <p>{t("Bei t = 0,9 erreicht die orange Kurve 10, bei 0,99 schon 100. Sie wächst über jede Grenze, während die Zeit auf 1 zuläuft. Bei 1 ist die Funktion undefiniert. Das ist hier die mathematische Singularität.", "At t = 0.9 the orange curve reaches 10. At 0.99 it reaches 100. It exceeds every bound as time approaches 1. The function is undefined at 1. This is the mathematical singularity in this experiment.")}</p>
+        <details>
+          <summary>{t("Warum trennen sich die Kurven?", "Why do the curves diverge?")}</summary>
+          <p>{t("t steht für Zeit, y für Signalstärke und y′ für ihre momentane Änderung. Die Einheiten sind frei gewählt. Alle drei Regeln ergeben bei y = 1 dieselbe Steigung y′ = 1.", "t is time, y is signal strength and y′ is its instantaneous rate of change. Units are arbitrary. All three rules give the same slope y′ = 1 when y = 1.")}</p>
+          <p>{t("Mit Sättigung bremst die Nähe zur Grenze 2 das Wachstum.", "With saturation, growth slows as the signal approaches 2.")}</p>
+          <p class="formula">y′ = y(2 − y) ··· y = 1 + tanh(t)</p>
+          <p>{t("Bei exponentiellem Wachstum verdoppelt sich die Steigung mit dem Signal. Zu jeder endlichen Zeit bleibt der Wert endlich.", "Under exponential growth, doubling the signal doubles the slope. The value stays finite at every finite time.")}</p>
+          <p class="formula">y′ = y ··· y = e<sup>t</sup></p>
+          <p>{t("Bei quadratischer Rückkopplung vervierfacht sich die Steigung, wenn sich das Signal verdoppelt. Der Nenner schrumpft gegen null.", "With quadratic feedback, doubling the signal quadruples the slope. The denominator shrinks towards zero.")}</p>
+          <p class="formula">y′ = y² ··· y = 1 / (1 − t), t &lt; 1</p>
+          <a href={blob+"src/lib/growth.mjs"}>{t("Die drei Regeln im Code", "Inspect the three rules")} ↗</a>
+        </details>
+      </div>
+      <div>
+        <GrowthPlot {lang} />
+        <p class="note">{t("Das Bild endet bei y = 5. Die Zahlen darunter zeigen auch höhere Werte.", "The plot stops at y = 5. The readings below it also show higher values.")}</p>
+        <p>{t("Und bei KI? „Technologische Singularität“ meint hier die Vermutung, dass KI ihre eigene Entwicklung so stark beschleunigen könnte, dass die Folgen kaum vorhersehbar wären. Welche Regel dafür gelten würde, ist offen. Aus dem Diagramm lässt sich kein Datum ableiten.", "What about AI? Here, “technological singularity” is the idea that AI could accelerate its own development so much that the consequences become difficult to predict. Which rule would apply remains open. The graph gives us no date.")}</p>
+      </div>
+    </section>
+
+    <section class="study" aria-labelledby="neuro-model">
+      <div>
+        <p class="eyeline">{t("Übertragung", "Application")}</p>
+        <h2 id="neuro-model">{t("Was lernt Vera daraus?", "What can Vera learn from this?")}</h2>
+      </div>
+      <div>
+        <p>{t("256 Wege können auf denselben Impuls zurückgehen. Wenn 256 Seiten dieselbe Meldung abschreiben, wie viele unabhängige Beobachtungen stützen sie? In der Quellenprobe kannst du den Ursprung einer Meldung entfernen und prüfen, welche Aussagen noch tragen.", "256 paths can lead back to a single pulse. If 256 pages copy the same report, how many independent observations support it? In the source test you can remove the origin of a report and see which claims still hold.")}</p>
+        <p><a href={pathFor(lang,"quellenprobe")}>{t("Die Quellenprobe ausprobieren", "Try the source test")} →</a></p>
+        <p>{t("„Synthetische Neurologie“ ist hier eine Metapher für Versuche mit künstlichen Signalnetzen. Die Modelle rechnen mit festen Regeln. Der Versuch trainiert kein KI-Modell und liefert keine Befunde zu Gehirn, Bewusstsein oder Gesundheit.", "Here, “synthetic neurology” is a metaphor for experiments with artificial signal networks. The models follow fixed rules. The experiment trains no AI model and provides no evidence about the brain, consciousness or health.")}</p>
+        <p><a href={pathFor(lang,"welt-mathematisch-abbilden")}>{t("Wo Modelle an ihre Grenzen kommen", "Where models reach their limits")} →</a></p>
+        <ForumSectionLink lang={lang} place="synthetische-neurologie" section="neuro-model" />
+      </div>
     </section>
   </article>
 </Layout>
 <script>
-  import {signalTrace} from "../lib/synthetic-neurology.mjs";
+  import {ringEdges, ringMark, ringTrace, signalTrace} from "../lib/synthetic-neurology.mjs";
+
+  function setupRing(lab: Element) {
+    const controls = lab.querySelector<HTMLElement>("[data-ring-controls]");
+    const time = lab.querySelector<HTMLInputElement>("[data-ring-time]");
+    const feedback = lab.querySelector<HTMLInputElement>("[data-ring-feedback]");
+    const inhibition = lab.querySelector<HTMLInputElement>("[data-ring-inhibition]");
+    const sum = lab.querySelector<HTMLElement>("[data-ring-total]");
+    const count = lab.querySelector<HTMLElement>("[data-ring-count]");
+    if (!controls || !time || !feedback || !inhibition || !sum || !count) return;
+    const cases = Array.from(lab.querySelectorAll<HTMLElement>("[data-ring-case]"), row => {
+      const feedback = row.dataset.feedback === "true";
+      const inhibition = row.dataset.inhibition === "true";
+      return {row, feedback, inhibition, trace:ringTrace({feedback, inhibition})};
+    });
+    const lang = document.documentElement.lang;
+    const number = new Intl.NumberFormat(lang, {maximumFractionDigits:3});
+    const format = (n: number) => n > 0 && n < 0.001 ? "<" + number.format(0.001) : number.format(n);
+    const render = () => {
+      const step = time.valueAsNumber;
+      lab.querySelectorAll("[data-ring-step]").forEach(el => el.textContent = String(step));
+      for (const item of cases) {
+        const {row, trace} = item;
+        const frame = trace[step];
+        const selected = item.feedback === feedback.checked && item.inhibition === inhibition.checked;
+        row.ariaCurrent = selected ? "true" : null;
+        row.querySelector("[data-paths]")!.textContent = number.format(frame.count);
+        row.querySelector("[data-total]")!.textContent = format(frame.total);
+        row.querySelector<HTMLElement>(".meter i")!.style.width = frame.total * 100 / 3 + "%";
+        if (!selected) continue;
+        const marks = frame.activity.map(ringMark);
+        const noun = lang === "de" ? (frame.count === 1 ? "Weg" : "Wege") : (frame.count === 1 ? "path" : "paths");
+        sum.textContent = format(frame.total);
+        count.textContent = number.format(frame.count) + " " + noun;
+        lab.querySelectorAll("[data-ring-edge]").forEach((el, i) => {
+          const {source, returns} = ringEdges[i];
+          const cut = returns && !feedback.checked;
+          el.setAttribute("opacity", cut ? "0" : String(marks[source].opacity));
+        });
+        lab.querySelectorAll("[data-ring-glow]").forEach((el, i) => el.setAttribute("r", String(marks[i].glow)));
+        lab.querySelectorAll("[data-ring-node]").forEach((el, i) => el.setAttribute("r", String(marks[i].radius)));
+        lab.querySelectorAll("[data-ring-value]").forEach((el, i) => el.textContent = format(frame.activity[i]));
+        lab.querySelectorAll("[data-ring-paths]").forEach((el, i) => el.textContent = number.format(frame.pathCounts[i]));
+      }
+    };
+    const play = controls.querySelector<HTMLButtonElement>("[data-ring-play]")!;
+    const reading = sum.parentElement!;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer: number | undefined;
+    let restart = true;
+    const stop = () => {
+      window.clearInterval(timer);
+      timer = undefined;
+      restart = time.value === time.min || time.value === time.max;
+      reading.setAttribute("aria-live", "polite");
+      play.firstElementChild!.textContent = "▷";
+      play.lastElementChild!.textContent = restart ? play.dataset.start! : play.dataset.resume!;
+    };
+    play.addEventListener("click", () => {
+      if (timer !== undefined) return stop();
+      if (restart) time.value = time.min;
+      reading.setAttribute("aria-live", "off");
+      play.firstElementChild!.textContent = "Ⅱ";
+      play.lastElementChild!.textContent = play.dataset.pause!;
+      render();
+      timer = window.setInterval(() => {
+        time.stepUp();
+        if (time.value === time.max) stop();
+        render();
+      }, 700);
+    });
+    controls.addEventListener("input", event => {
+      if (event.target === time || timer !== undefined) stop();
+      render();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && timer !== undefined) stop();
+    });
+    reduce.addEventListener("change", () => {
+      if (reduce.matches && timer !== undefined) stop();
+    });
+    render();
+    controls.hidden = false;
+  }
+
   for (const lab of document.querySelectorAll("[data-neuro]")) {
+    setupRing(lab);
     const controls = lab.querySelector<HTMLElement>("[data-neuro-controls]");
     const feedback = lab.querySelector<HTMLInputElement>("[data-neuro-feedback]");
     const inhibition = lab.querySelector<HTMLInputElement>("[data-neuro-inhibition]");
@@ -61,28 +273,100 @@ const cases=[
     if (!controls || !feedback || !inhibition || !status || bars.length !== 7) continue;
     const render = () => {
       const values = signalTrace({feedback:feedback.checked, inhibition:inhibition.checked});
-      status.textContent = `${status.dataset.label} ${values.join(" → ")}`;
+      status.textContent = `${status.dataset.label} · ${values.join(" → ")}`;
       bars.forEach((bar, i) => {
         bar.style.setProperty("--activity", String(values[i]));
         bar.textContent = String(values[i]);
       });
     };
-    feedback.addEventListener("change", render);
-    inhibition.addEventListener("change", render);
+    controls.addEventListener("change", render);
     render();
     controls.hidden = false;
   }
 </script>
 <style>
-.neuro{max-width:48rem;padding-block:2.5rem 4rem}
-.neuro header,.neuro section{margin-block:2rem}
-.neuro fieldset,.neuro details{border:1px solid currentColor;padding:.75rem 1rem;margin-block:1rem}
-.neuro label{display:inline-flex;align-items:center;gap:.45rem;margin-inline-end:1rem;min-height:44px}
-.neuro label input{width:1.15rem;height:1.15rem}
-.neuro summary{cursor:pointer;padding-block:.3rem}
-.neuro-bars{padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.3rem;list-style:none}
-.neuro-bars li{height:5rem;display:flex;flex-direction:column;justify-content:end;text-align:center;border-bottom:1px solid currentColor}
-.neuro-bars span{min-height:1.4rem;height:calc(1.4rem + var(--activity)*.8rem);display:grid;place-items:center;background:#284f3b;color:white;font-variant-numeric:tabular-nums}
-.neuro-bars small{margin-block:.15rem}
-.neuro dt{font-weight:bold}.neuro dd{margin:0 0 .55rem}
+  .neuro {
+    --ice:#bee5f7;
+    --warm:#ffc299;
+    --hairline:1px solid var(--vera-line);
+    max-width:76rem;
+    color:var(--vera-paper);
+    color-scheme:dark;
+    padding-block:clamp(2rem,4vw,4rem) 4rem;
+  }
+  .experiment,.study {
+    display:grid;
+    grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);
+    column-gap:clamp(2rem,6vw,6rem);
+  }
+  .experiment {grid-template-rows:auto auto; align-items:center; padding-bottom:clamp(2rem,5vw,5rem)}
+  .experiment header {align-self:end}
+  .experiment > :global(.signal-ring) {grid-column:2; grid-row:1/3}
+  .experiment .console {align-self:start}
+  .neuro h1,.neuro h2 {margin:0 0 .4em; font:400 clamp(2.6rem,5vw,4.7rem)/1.04 var(--serif); letter-spacing:-.04em; text-wrap:balance}
+  .neuro h2 {font-size:clamp(2.1rem,3.7vw,3.5rem); line-height:1.12}
+  .neuro p {margin-block:0 1.15rem; color:var(--vera-dim); line-height:1.65}
+  .neuro p.eyeline {font:500 .78rem/1.5 var(--vera-mono); color:var(--ice); letter-spacing:.11em; text-transform:uppercase}
+  .neuro p.lead {font-size:clamp(1.05rem,1.42vw,1.25rem); color:var(--vera-paper)}
+  .neuro .console p,.neuro .note {font-size:.92rem}
+  .neuro fieldset {border:none; min-inline-size:0; padding:0; margin:1rem 0 1.3rem}
+  .neuro legend {padding:0; font-weight:550; color:var(--vera-paper)}
+  .step,.switches,.switches label {display:flex; align-items:center; gap:.65rem; min-height:44px}
+  .step {font:.9rem/1.4 var(--vera-mono); flex-wrap:wrap; margin-top:.4rem}
+  .step b {display:inline-block; min-width:2ch; color:var(--ice); text-align:end}
+  .neuro input {margin:0; cursor:pointer; accent-color:var(--ice)}
+  .neuro input:focus-visible,.neuro summary:focus-visible {outline:2px solid var(--warm); outline-offset:3px}
+  .step input {flex:1; min-width:6rem; width:100%; min-height:44px}
+  .step button {border:0; padding:0; min-height:44px; min-width:5.25rem; text-align:end; background:transparent; color:var(--ice)}
+  .step button:hover {text-decoration:underline; text-underline-offset:.25em}
+  @media(prefers-reduced-motion:reduce) {.step button {display:none}}
+  .switches {flex-wrap:wrap; gap:0 1.75rem}
+  .switches label {cursor:pointer}
+  .switches input {width:1.15rem; height:1.15rem}
+  .jump {display:inline-block; padding-bottom:.8rem; font-size:.94rem}
+  .study {border-top:var(--hairline); padding-block:clamp(2rem,5vw,4.5rem)}
+  .neuro .route,.neuro .formula {font:400 clamp(1.25rem,2.1vw,1.8rem)/1.5 var(--serif); color:var(--ice)}
+  .neuro .route {font-family:var(--vera-mono)}
+  .neuro em {color:var(--warm); font-style:normal}
+  .neuro a {text-decoration:underline; text-underline-offset:.2em; color:var(--ice)}
+  .neuro a:hover {color:var(--warm)}
+  .neuro table {border-collapse:collapse; width:100%; font-size:.96rem; font-variant-numeric:tabular-nums; margin:2rem 0 1rem}
+  .neuro caption {text-align:start; font-weight:600; padding-bottom:.6rem}
+  .neuro th,.neuro td {border-bottom:var(--hairline); font-weight:400; text-align:end; padding:.45rem 0 .45rem .6rem; color:var(--vera-dim)}
+  .neuro th:first-child {text-align:start; padding-left:0; hyphens:auto}
+  .neuro td:last-child {width:50%}
+  .neuro tr[aria-current="true"] > * {color:var(--ice); font-weight:700}
+  .meter {display:inline-block; vertical-align:middle; width:calc(100% - 5.25rem); background:var(--vera-line); margin-right:1rem}
+  [data-total] {display:inline-block; width:4.25rem}
+  .meter i {display:block; height:4px; background:currentColor}
+  .neuro details {border-top:var(--hairline)}
+  .neuro summary {padding-block:1rem; cursor:pointer}
+  .neuro summary::marker {color:var(--ice)}
+  .neuro details[open] {padding-bottom:1.25rem}
+  .neuro .nodes {font:.9rem/1.4 var(--vera-mono); margin-top:1rem}
+  .neuro .nodes :is(th,td) {width:auto; padding-block:.24rem}
+  .traces div {display:flex; justify-content:space-between; flex-wrap:wrap; border-bottom:var(--hairline); padding-block:.4rem}
+  .neuro dt {color:var(--vera-dim)}
+  .neuro dd {margin:0; color:var(--ice)}
+  .neuro-bars {padding:0; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:.45rem; list-style:none}
+  .neuro-bars li {height:6.5rem; display:flex; flex-direction:column; justify-content:end; text-align:center}
+  .neuro-bars span {color:var(--ice); font-variant-numeric:tabular-nums; border-bottom:var(--hairline)}
+  .neuro-bars span::after {content:""; display:block; height:calc(var(--activity)*1.1rem); background:var(--ice)}
+  .neuro-bars small {margin-top:.3rem; color:var(--vera-dim)}
+  @media(max-width:50rem) {
+    .neuro {max-width:38rem}
+    .experiment,.study {grid-template-columns:100%; gap:.75rem}
+    .experiment > :global(.signal-ring) {grid-column:1; grid-row:2}
+    .neuro h1 {font-size:clamp(2.3rem,9vw,3.5rem)}
+  }
+  @media(max-width:33rem) {
+    .step {gap:.4rem; font-size:.8rem}
+    .step button {min-width:4.2rem}
+    .step input {min-width:4.5rem}
+    .neuro table,.neuro .nodes {font-size:.855rem}
+    .neuro td:last-child {width:auto}
+    [data-total] {width:auto}
+    .meter {display:block; width:100%; margin:.2rem 0}
+    .switches {column-gap:1rem; font-size:.92rem}
+  }
 </style>

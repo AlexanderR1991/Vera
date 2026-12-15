@@ -1,0 +1,90 @@
+---
+import {ringEdges, ringMark, ringSize} from "../lib/synthetic-neurology.mjs";
+const {frame, lang} = Astro.props;
+const t = (de, en) => lang === "de" ? de : en;
+const angle = 360 / ringSize;
+const marks = frame.activity.map(ringMark);
+// Each bundle represents just ONE edge. Reuse its fibres at each node
+// so the drawing stays small and the node circle alone encodes magnitude.
+const fibres = Array.from({length: 37}, (_, i) => {
+  const a = Math.sin(i * 35.17);
+  const b = Math.cos(i * 17.78);
+  const c = Math.sin(i * 93.08);
+  const r = Math.round;
+  return {
+    short: `M0 -230 C${r(16 + 24*a)} ${r(-258 + 30*b)} ${r(36 + 30*c)} ${r(-254 + 26*a)} 59.53 -222.16`,
+    long: `M0 -230 C${r(30 + 98*a)} ${r(-126 + 58*b)} ${r(212 + 96*c)} ${r(-143 + 72*a)} 230 0`,
+  };
+});
+---
+<figure class="signal-ring">
+  <div class="plate">
+    <svg viewBox="-320 -320 640 640" fill="none" aria-hidden="true">
+      <defs>
+        <radialGradient id="signal-halo">
+          <stop stop-color="#d8f6ff" stop-opacity=".85" />
+          <stop offset=".35" stop-color="#8ec6e7" stop-opacity=".28" />
+          <stop offset="1" stop-color="#8ec6e7" stop-opacity="0" />
+        </radialGradient>
+        <g id="signal-short">
+          {fibres.map(({short}) => <path d={short} stroke-opacity=".38" stroke-width=".8" />)}
+          <path d="M0 -230 A230 230 0 0 1 59.53 -222.16" />
+        </g>
+        <g id="signal-long">
+          {fibres.map(({long}) => <path d={long} stroke-opacity=".37" stroke-width=".72" />)}
+          <path d="M0 -230 C20 -126 226 -143 230 0" />
+        </g>
+        <g id="signal-scale" stroke="currentColor">
+          {Array.from({length:10}, (_, i) => <path transform={`rotate(${i * angle / 10})`} d={i ? "M0 -288v4" : "M0 -291v12"} />)}
+        </g>
+      </defs>
+      <g color="#94a1aa" opacity=".53">
+        <circle r="271" stroke="currentColor" stroke-opacity=".35" />
+        <circle r="214" stroke="currentColor" stroke-dasharray="1 5" />
+        {frame.activity.map((_, i) => <use href="#signal-scale" transform={`rotate(${i*angle})`} />)}
+      </g>
+      {ringEdges.map(({source, jump, returns}) =>
+        <use data-ring-edge transform={`rotate(${source*angle})`}
+          href={jump === 1 ? "#signal-short" : "#signal-long"}
+          stroke={returns ? "#ffc299" : "#c2e9ff"}
+          stroke-dasharray={returns ? "5 2" : undefined}
+          opacity={marks[source].opacity} />
+      )}
+      {marks.map(({glow, radius}, i) =>
+        <g transform={`rotate(${i * angle}) translate(0 -230)`}>
+          <circle r="3" fill="#08090a" stroke="#cfdae0" stroke-width="1.25" />
+          <circle data-ring-glow fill="url(#signal-halo)" r={glow} />
+          <circle data-ring-node fill="#f3faff" r={radius} />
+        </g>
+      )}
+      <g fill="#e1eaf0" font-size="24" text-anchor="middle" font-family="var(--vera-mono)">
+        <text y="-297">0</text><text x="305" y="8">6</text>
+        <text y="316">12</text><text x="-304" y="8">18</text>
+      </g>
+      <path d="M25 -301 A302 302 0 0 1 75 -292 l-8 -7 M75 -292 l-10 3" stroke="#e1eaf0" stroke-width="1.5" />
+    </svg>
+    <div class="reading" role="status" aria-atomic="true">
+      <span>{t("Aktivität","Activity")}</span>
+      <strong data-ring-total>{frame.total}</strong>
+      <span data-ring-count>{frame.count} {t("Wege", "paths")}</span>
+    </div>
+  </div>
+  <figcaption>{t("Die Fläche eines Leuchtpunkts zeigt die Aktivität am Knoten. Jedes Faserbündel verbindet zwei Knoten. Rückwege sind gestrichelt.", "The area of each bright dot shows activity at that node. Each bundle of fibres connects two nodes. Dashed bundles mark return links.")}</figcaption>
+</figure>
+<style>
+  .signal-ring {margin:0; justify-self:center; width:100%; max-width:39rem}
+  .plate {display:grid; align-items:center; justify-items:center; position:relative; isolation:isolate}
+  .plate svg {width:100%; height:auto; display:block}
+  .reading {position:absolute; text-align:center; font:500 clamp(.68rem, 1vw, .81rem)/1.4 var(--vera-mono)}
+  .reading span {display:block; color:var(--ice)}
+  .reading span:first-child {text-transform:uppercase; letter-spacing:.12em}
+  .reading strong {display:block; font:400 clamp(1.7rem, 3.8vw, 3.35rem)/1.15 var(--serif); letter-spacing:-.04em; font-variant-numeric:tabular-nums}
+  .signal-ring figcaption {margin:1rem auto 0; max-width:46ch; text-align:center; font-size:.875rem; line-height:1.55; color:var(--vera-dim)}
+  @media(prefers-reduced-motion:no-preference) {
+    .plate use, .plate circle {transition:opacity .2s, r .2s}
+  }
+  @media(max-width:50rem) {
+    .signal-ring {max-width:28rem}
+    .reading strong {font-size:clamp(1.65rem, 6.5vw, 2.4rem)}
+  }
+</style>

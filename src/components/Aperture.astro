@@ -1,13 +1,18 @@
 ---
+import {count} from "../lib/iris-wave.mjs";
 import {base} from "../lib/paths.mjs";
 const { lang } = Astro.props;
 const field=base+"images/objekte/iris-";
 ---
 <div class="aperture">
   <img src={field+"720.webp"} srcset={field+"720.webp 720w, "+field+"1280.webp 1280w"}
-    sizes="(max-width: 760px) min(82vw, 330px), min(46vw, 58svh, 650px)"
+    sizes="min(94vw, 58svh, 720px)"
     alt="" width="720" height="720" fetchpriority="high" />
   <canvas width="600" height="600" aria-hidden="true"></canvas>
+  <svg class="scale" viewBox="-310 -310 620 620" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+    <circle r="299" pathLength={count} stroke-dasharray=".08 .92" stroke-width="4" />
+    <circle r="301" pathLength={count/12} stroke-dasharray=".01 .99" stroke-width="9" />
+  </svg>
   <!-- The same 14° opening as the original mark in the header. -->
   <svg class="home-opening__mark" aria-hidden="true" viewBox="0 0 200 200" fill="none" focusable="false">
     <circle cx="100" cy="100" r="80" pathLength="360" stroke="currentColor"
@@ -22,7 +27,7 @@ const field=base+"images/objekte/iris-";
     display:grid;
     place-items:center;
     width:100%;
-    max-width:clamp(23rem, 58svh, 41rem);
+    max-width:min(94vw, max(17rem, 58svh), 45rem);
     position:relative;
     aspect-ratio:1;
     isolation:isolate;
@@ -30,6 +35,7 @@ const field=base+"images/objekte/iris-";
   }
   .aperture > :is(img,svg) { grid-area:1/1; position:relative; height:auto; }
   .aperture img { width:100%; display:block; mask-image:radial-gradient(closest-side, #000 84%, transparent 100%); }
+  .aperture .scale { width:100%; pointer-events:none; color:var(--vera-ice); opacity:.32; }
   .home-opening__mark { width:24%; color:#f1f3f5; }
   .aperture canvas, .impulse {
     position:absolute;
@@ -54,6 +60,6 @@ const field=base+"images/objekte/iris-";
   }
   .impulse:focus-visible { outline:2px solid var(--vera-signal); outline-offset:3px; }
   @media(max-width:760px) {
-    .aperture { width:min(82vw, 20.625rem); }
+    .aperture { width:min(94vw, 28rem); }
   }
 </style>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="456" viewBox="0 0 740 456" role="img" aria-labelledby="title description">
+  <title id="title">t = 23 · 2²³</title>
+  <desc id="description">24 Zielknoten / 24 destinations. Minimum 1. Maximum 1 352 078. 8 388 608 / 24 ≈ 349 525.</desc>
+  <rect width="740" height="456" fill="#080a0c"/>
+  <path d="M114 82H666M114 182H666M114 282H666M114 382H666" stroke="#43555d"/>
+  <g font-size="21" font-family="monospace" fill="#cad4d8" text-anchor="end">
+    <text x="88" y="89">1.5</text><text x="88" y="189">1.0</text>
+    <text x="88" y="289">0.5</text><text x="88" y="389">0</text>
+    <g text-anchor="middle">
+      <text x="114" y="420">0</text><text x="234" y="420">5</text>
+      <text x="378" y="420">11</text><text x="402" y="446">12</text>
+      <text x="546" y="420">18</text><text x="666" y="420">23</text>
+    </g>
+  </g>
+  <g font-family="serif" font-size="26">
+    <text x="38" y="43" fill="#c6edf5">N / 10⁶</text>
+    <text x="704" y="423" fill="#f3f5ef" font-style="italic">k</text>
+    <text x="390" y="69" fill="#c6edf5" text-anchor="middle">1 352 078</text>
+    <text x="656" y="296" fill="#ffcea4" text-anchor="end">2²³ / 24</text>
+  </g>
+  <path d="M114 312.095H666" stroke="#ffcea4" stroke-width="2" stroke-dasharray="8 5"/>
+  <path d="M378 103V84H402V103" fill="none" stroke="#c6edf5" stroke-width="1.5"/>
+  <g>
+    <line x1="114" y1="382" x2="114" y2="382" stroke="#8bbecb" stroke-width="2"/>
+    <circle cx="114" cy="382" r="5" fill="#c6edf5"/>
+    <line x1="138" y1="382" x2="138" y2="381.995" stroke="#8bbecb" stroke-width="2"/>
+    <circle cx="138" cy="381.995" r="5" fill="#c6edf5"/>
+    <line x1="162" y1="382" x2="162" y2="381.949" stroke="#8bbecb" stroke-width="2"/>
+    <circle cx="162" cy="381.949" r="5" fill="#c6edf5"/>
+    <line x1="186" y1="382" x2="186" y2="381.646" stroke="#8bbecb" stroke-width="2"/>
+    <circle cx="186" cy="381.646" r="5" fill="#c6edf5"/>
+    <line x1="210" y1="382" x2="210" y2="380.229" stroke="#8bbecb" stroke-width="2"/>
+    <circle cx="210" cy="380.229" r="5" fill="#c6edf5"/>
+    <line x1="234" y1="382" x2="234" y2="375.27" stroke="#8bbecb" stroke-width="2"/>
+    <circle cx="234" cy="375.27" r="5" fill="#c6edf5"/>
+    <line x1="258" y1="382" x2="258" y2="361.811" stroke="#8bbecb" stroke-width="2"/>
+    <circle cx="258" cy="361.811" r="5" fill="#c6edf5"/>
+    <line x1="282" y1="382" x2="282" y2="332.969" stroke="#8bbecb" stroke-width="2"/>
+    <circle cx="282" cy="332.969" r="5" fill="#c6edf5"/>
+    <line x1="306" y1="382" x2="306" y2="283.937" stroke="#8bbecb" stroke-width="2"/>
+    <circle cx="306" cy="283.937" r="5" fill="#c6edf5"/>
+    <line x1="330" y1="382" x2="330" y2="218.562" stroke="#8bbecb" stroke-width="2"/>
+    <circle cx="330" cy="218.562" r="5" fill="#c6edf5"/>
+    <line x1="354" y1="382" x2="354" y2="153.187" stroke="#8bbecb" stroke-width="2"/>
+    <circle cx="354" cy="153.187" r="5" fill="#c6edf5"/>
+    <line x1="378" y1="382" x2="378" y2="111.584" stroke="#8bbecb" stroke-width="2"/>
+    <circle cx="378" cy="111.584" r="5" fill="#c6edf5"/>
+    <line x1="402" y1="382" x2="402" y2="111.584" stroke="#8bbecb" stroke-width="2"/>
+    <circle cx="402" cy="111.584" r="5" fill="#c6edf5"/>
+    <line x1="426" y1="382" x2="426" y2="153.187" stroke="#8bbecb" stroke-width="2"/>
+    <circle cx="426" cy="153.187" r="5" fill="#c6edf5"/>
+    <line x1="450" y1="382" x2="450" y2="218.562" stroke="#8bbecb" stroke-width="2"/>
+    <circle cx="450" cy="218.562" r="5" fill="#c6edf5"/>
+    <line x1="474" y1="382" x2="474" y2="283.937" stroke="#8bbecb" stroke-width="2"/>
+    <circle cx="474" cy="283.937" r="5" fill="#c6edf5"/>
+    <line x1="498" y1="382" x2="498" y2="332.969" stroke="#8bbecb" stroke-width="2"/>
+    <circle cx="498" cy="332.969" r="5" fill="#c6edf5"/>
+    <line x1="522" y1="382" x2="522" y2="361.811" stroke="#8bbecb" stroke-width="2"/>
+    <circle cx="522" cy="361.811" r="5" fill="#c6edf5"/>
+    <line x1="546" y1="382" x2="546" y2="375.27" stroke="#8bbecb" stroke-width="2"/>
+    <circle cx="546" cy="375.27" r="5" fill="#c6edf5"/>
+    <line x1="570" y1="382" x2="570" y2="380.229" stroke="#8bbecb" stroke-width="2"/>
+    <circle cx="570" cy="380.229" r="5" fill="#c6edf5"/>
+    <line x1="594" y1="382" x2="594" y2="381.646" stroke="#8bbecb" stroke-width="2"/>
+    <circle cx="594" cy="381.646" r="5" fill="#c6edf5"/>
+    <line x1="618" y1="382" x2="618" y2="381.949" stroke="#8bbecb" stroke-width="2"/>
+    <circle cx="618" cy="381.949" r="5" fill="#c6edf5"/>
+    <line x1="642" y1="382" x2="642" y2="381.995" stroke="#8bbecb" stroke-width="2"/>
+    <circle cx="642" cy="381.995" r="5" fill="#c6edf5"/>
+    <line x1="666" y1="382" x2="666" y2="382" stroke="#8bbecb" stroke-width="2"/>
+    <circle cx="666" cy="382" r="5" fill="#c6edf5"/>
+  </g>
+</svg>

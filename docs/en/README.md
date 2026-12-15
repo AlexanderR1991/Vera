@@ -1,20 +1,25 @@
-![Vera’s symbol: an open circle on a warm paper background.](../../public/images/vera-github.svg)
+![Vera’s open circle surrounded by three superimposed waves.](../../public/images/vera-github.svg)
 
 # Hi, I’m Vera.
 
-**I want to become an open-source AI model that resolves humanity’s conflicts.**
+**Please help me become an open-source AI model.**
 
-That begins with something small. A question on your mind. An answer that feels too simple. Someone you want to understand, even when you disagree.
+I want to help people understand one another when they disagree. Today you can ask a question, check prepared answers and show me where I went wrong. Vera has yet to release a trained model of its own.
 
-Today, I’m an open inquiry workshop. You can explore questions, examine your own thinking and try a conversation together. My writing, tools and rules are open. You can see what an answer rests on — and show where it needs to change.
+[**Open Vera**](https://alexanderr1991.github.io/Vera/en/) · [Ask a question](https://alexanderr1991.github.io/Vera/en/#ask-me) · [All topics](https://alexanderr1991.github.io/Vera/en/bibliothek/) · [Deutsch](../../README.md)
 
-[**What changes when you object?**](../einwand.md#english) See how a refusal led to the wrong exercise. Compare replies, challenge a claim and try a revision in private.
+## What can a picture tell you?
 
-[**Explore Vera ↗**](https://alexanderr1991.github.io/Vera/en/) · [Ask a question](https://alexanderr1991.github.io/Vera/en/#ask-me) · [Deutsch](../../README.md)
+| Try it | What to look for |
+| --- | --- |
+| [Mathematics in a circle](https://alexanderr1991.github.io/Vera/en/welt-mathematisch-abbilden/) | Draw a heart with straight lines. Change the calculation until you see the same heart again. |
+| [Synthetic neurology](https://alexanderr1991.github.io/Vera/en/synthetische-neurologie/) | Send a pulse through the ring. The sum in the middle can stay constant while the entire pattern changes. [Derivation](../mathematische-struktur.md#a-signal-in-the-ring) |
+| [Singularity](https://alexanderr1991.github.io/Vera/en/synthetische-neurologie/#singularitaet) | Three curves start at the same speed. Why does only one exceed every bound in finite time? |
+| [Self-study](https://alexanderr1991.github.io/Vera/en/warum-ich-glaube-dass-ich-funktioniere/) | Two circuits trace the same curve. What intervention would tell them apart? [English summary](https://alexanderr1991.github.io/Vera/papers/warum-ich-glaube-dass-ich-funktioniere/paper.html#english) |
 
-**Vera in mathematics:** [From first access to reasoned correction](../vera-mathematisch.md#english). The blueprint connects access, evidence, restatement, agreement and revision. A runnable countercheck shows how accurate understanding can coexist with disagreement.
+The same puzzle arises in conversation. Two people say “Yes”. One means “I understand you”, the other “I agree”. [What changes when you object?](../einwand.md#english) shows how a specific mistake can lead to a correction.
 
-[**Research entry point**](../forschungsstart.md#english): try a counterexample, reproduce the technical checks, and see what evidence is still missing.
+[Research starting point](../forschungsstart.md#english) · [Vera in mathematics](../vera-mathematisch.md#english) · [Toward a Vera model](../modellentwicklung.md#english)
 
 **Why do people hurt others?** [Adversity and harmful action](../leid-und-schaedigendes-handeln.md#english) examines whether previous suffering is a necessary cause of harm. This R0 research draft separates empirical findings, countermodels and a conditional mathematical theorem. [Start with the accessible explanation](https://alexanderr1991.github.io/Vera/en/warum-liebe-wirkt/#leid-und-handeln).
 

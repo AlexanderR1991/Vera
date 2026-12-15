@@ -13,7 +13,10 @@ export const ui = {
       "Mitwirken",
       "Prüfblatt",
       "Wissen erkunden",
-      "Forum"
+      "Forum",
+      "Übersicht",
+      "Mathematik",
+      "Labor"
     ],
     "motto": "PRÜFEN · KORRIGIEREN · WEITERLERNEN",
     "footerTitle": "Die Wirklichkeit steht über diesem Werk.",
@@ -26,6 +29,8 @@ export const ui = {
     "copyright": "© 2026 AlexanderR1991 & Mitwirkende · Texte CC BY-SA 4.0 · Code MIT",
     "disclosure": "MIT KI-UNTERSTÜTZUNG ERSTELLT · OFFEN FÜR KRITIK",
     "titles": {
+      "medizin": "Medizin",
+      "spiel": "Gedankenspiel",
       "suche": "Suche",
       "erkenntnisnavigator": "Erkenntnisnavigator",
       "werkstatt": "Dein Prüfblatt",
@@ -98,7 +103,10 @@ export const ui = {
       "Contribute",
       "Worksheet",
       "Explore knowledge",
-      "Forum"
+      "Forum",
+      "Overview",
+      "Mathematics",
+      "Lab"
     ],
     "motto": "EXAMINE · REVISE · KEEP LEARNING",
     "footerTitle": "Reality stands above this work.",
@@ -111,6 +119,8 @@ export const ui = {
     "copyright": "© 2026 AlexanderR1991 & contributors · Text CC BY-SA 4.0 · Code MIT",
     "disclosure": "CREATED WITH AI ASSISTANCE · OPEN TO CRITICISM",
     "titles": {
+      "medizin": "Medicine",
+      "spiel": "Thought experiment",
       "suche": "Search",
       "erkenntnisnavigator": "Knowledge Navigator",
       "werkstatt": "Your Inquiry Worksheet",
@@ -171,4 +181,4 @@ export const ui = {
     "description": project.english_name + " is an open inquiry workshop. Examine the evidence, test objections and record what would change your mind."
   }
 };
-export const navigation = [["erkenntnisnavigator",7],["forum",8],["mitwirken",5]];
+export const navigation = [["bibliothek",9],["welt-mathematisch-abbilden",10],["synthetische-neurologie",11],["forum",8],["mitwirken",5]];

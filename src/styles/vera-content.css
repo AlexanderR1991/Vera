@@ -1,11 +1,11 @@
 /* Editorial and tool surfaces share the same rules, labels and controls. */
 .vera-site--inner {
-  --content-panel: #131617;
-  --content-raised: #1b1e1f;
+  --content-panel: var(--vera-panel);
+  --content-raised: var(--ink3);
   --content-control: #0f1112;
   --content-control-line: #737572;
   --content-rule: var(--vera-line, #393c3b);
-  --content-padding: clamp(48px, 6vw, 92px);
+  --content-padding: clamp(34px, 5vw, 72px);
   --content-label: 600 .72rem/1.5 var(--vera-mono, ui-monospace, monospace);
 }
 
@@ -80,10 +80,11 @@
 }
 
 .vera-site--inner main :is(.atlas-card, .shelf-card, .method-tile, .quote-panel, .mission-grid > article) {
-  border: 1px solid var(--content-rule);
+  border: 0;
+  border-top: 1px solid var(--content-rule);
   border-radius: 0;
-  background: var(--content-panel);
-  padding: clamp(22px, 3vw, 38px);
+  background: transparent;
+  padding: clamp(20px, 2.4vw, 32px) .5rem;
 }
 
 .vera-site--inner main :is(.atlas-card, .shelf-card, .quote-panel):hover {
@@ -212,9 +213,10 @@
   .civitas-rights article, .civitas-tradeoffs article, .civitas-hypothesis-grid article
 ) {
   min-width: 0;
-  border: 1px solid var(--content-rule);
+  border: 0;
+  border-top: 1px solid var(--content-rule);
   border-radius: 0;
-  background: var(--content-panel);
+  background: transparent;
   overflow-wrap: anywhere;
 }
 
@@ -305,7 +307,7 @@
 .vera-site--inner main .reading-body .button--gold {
   border-color: var(--text);
   background: var(--text);
-  color: var(--vera-paper, #edece5);
+  color: var(--vera-ink);
 }
 
 .vera-site--inner main .reading-body .button--ghost {
@@ -316,7 +318,7 @@
 .vera-site--inner main .reading-body .button:hover {
   border-color: var(--text);
   background: #d9d6cb;
-  color: var(--text);
+  color: var(--vera-ink);
 }
 
 .vera-site--inner main .reading-copy {
@@ -336,4 +338,15 @@
   .vera-site--inner main :is(.horizon-process__grid, .civitas-process__grid, .love-evidence__list) {
     overflow-wrap: anywhere;
   }
+}
+
+.vera-site--inner main h2:not(.section-kicker) {font-family:var(--serif);font-weight:400;letter-spacing:-.03em;}
+.vera-site--inner main :is(.mission-toc,.tree-toc) {gap:.4rem 1rem;flex-wrap:wrap;}
+.vera-site--inner main :is(.section-kicker,.eyebrow,.small-caps) {color:var(--vera-ice);}
+.vera-site--inner main :is(.reading-body,.reading-top,.section--paper) {background:var(--vera-ink);}
+.vera-site--inner main :is(.atlas-card,.shelf-card,.method-tile) h3 {font-family:var(--serif);font-weight:400;}
+.vera-site--inner main :is(.section-heading,.button-row) {row-gap:1rem;}
+.vera-site--inner main .button {letter-spacing:normal;text-transform:none;font-weight:500;font-size:.95rem;}
+@media (max-width:760px) {
+  .vera-site--inner main :is(h1,h2,h3) {overflow-wrap:anywhere;hyphens:auto;}
 }

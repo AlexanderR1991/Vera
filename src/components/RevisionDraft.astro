@@ -162,20 +162,20 @@ const fields = [
   h2 { font: 500 clamp(2rem,4vw,3rem)/1.08 var(--serif); letter-spacing:-.03em; margin:0 0 1rem; text-wrap:balance; }
   h3 { font: 500 1.65rem/1.2 var(--serif); }
   p { line-height:1.55; margin:.65rem 0; }
-  a,summary { color:#88381d; text-decoration:underline; text-underline-offset:.2em; }
+  a,summary { color:var(--tool-accent); text-decoration:underline; text-underline-offset:.2em; }
   label,dt { display:block; font-weight:650; margin:1.1rem 0 .4rem; }
-  select,textarea,input { display:block; width:100%; min-width:0; max-width:100%; padding:.75rem; background:#fffdf6; border:1px solid #8e8879; color:#28281f; border-radius:3px; font:inherit; line-height:1.4; }
+  select,textarea,input { display:block; width:100%; min-width:0; max-width:100%; padding:.75rem; background:var(--vera-panel); border:1px solid var(--tool-edge); color:var(--vera-paper); border-radius:3px; font:inherit; line-height:1.4; }
   textarea { resize:vertical; }
   select:disabled { opacity:1; background:transparent; }
-  .note { font-size:.94rem; color:#545347; }
-  .original,[data-preview] { border-left:3px solid #a34a29; background:#eee9da; padding:1rem 1.25rem; margin-block:1rem; }
+  .note { font-size:.94rem; color:var(--vera-dim); }
+  .original,[data-preview] { border-left:3px solid var(--tool-accent); background:var(--vera-panel); padding:1rem 1.25rem; margin-block:1rem; }
   .original strong { font:500 1.45rem/1.2 var(--serif); }
   .original p,.original a { font-size:.94rem; }
-  details { margin:1rem 0; border-top:1px solid #c8bdae; }
+  details { margin:1rem 0; border-top:1px solid var(--vera-line); }
   summary { padding:.85rem 0; cursor:pointer; font-weight:600; }
   .actions { display:flex; flex-wrap:wrap; gap:.75rem; }
-  button { padding:.8rem 1.1rem; font:inherit; font-weight:600; color:white; background:#304d3e; border:1px solid #304d3e; cursor:pointer; border-radius:2px; min-height:46px; }
-  [type=reset] { background:transparent; color:#304d3e; }
-  [role=alert] { color:#802b17; font-weight:650; }
+  button { padding:.8rem 1.1rem; font:inherit; font-weight:600; color:var(--vera-ink); background:var(--tool-cool); border:1px solid var(--tool-cool); cursor:pointer; border-radius:2px; min-height:46px; }
+  [type=reset] { background:transparent; color:var(--tool-cool); }
+  [role=alert] { color:var(--tool-accent); font-weight:650; }
   dd { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; }
 </style>

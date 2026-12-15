@@ -192,9 +192,9 @@ const count = new Intl.NumberFormat(lang === "de" ? "de-DE" : "en-GB");
 
 <style>
   .cases {
-    --clay: #873e25;
-    --stroke: #bca58b;
-    color: #37271e;
+    --clay: var(--tool-accent);
+    --stroke: var(--vera-line);
+    color: var(--vera-paper);
     overflow-wrap: anywhere;
     hyphens: auto;
   }
@@ -224,7 +224,7 @@ const count = new Intl.NumberFormat(lang === "de" ? "de-DE" : "en-GB");
   dl { display: grid; gap: .95rem; margin: .25rem 0 1.6rem; }
   dl div { display: grid; gap: .18rem 1rem; }
   dd { margin: 0; min-width: 0; max-width: 68ch; line-height: 1.58; }
-  .source { color: #534033; font-size: .94rem; }
+  .source { color: var(--vera-dim); font-size: .94rem; }
   table { width: 100%; max-width: 31rem; margin: 0 0 .65rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   caption { text-align: left; font-weight: 600; margin-bottom: .2rem; }
   th, td { padding: .23rem .12rem; border-bottom: 1px solid var(--stroke); text-align: right; }

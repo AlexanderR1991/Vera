@@ -2,11 +2,13 @@
 
 [English](#english) · [Mathematische Landkarte](mathematische-struktur.md) · [Philosophischer Motor](philosophischer-motor-mathematik.md)
 
-**Ein Mensch kommt mit einer Frage. Er soll mit verständlichen Gründen, einem eigenen Urteil und einem möglichen nächsten Schritt weitergehen können.** Auch „Ich widerspreche“, „Das weiß ich noch nicht“ und „Ich höre hier auf“ sind vollständige Ergebnisse.
+**„Ich weiß genau, was du meinst. Und ich sage Nein.“** Zwei Menschen suchen einen Raum für ihren Verein. A will ihn besuchen, B lehnt das ab. Beide können die Antworten des anderen fehlerfrei wiedergeben. Was wäre verloren, wenn Vera daraus eine einzige Zahl machte?
+
+[Das Bild zum Beispiel](#wiedergabe) · [Die Gegenprobe ausführen](#in-einer-minute-ausprobieren) · [Was ein Einwand ändert](#4-wie-ein-einwand-das-repository-verändern-kann)
 
 Dieses Modell verbindet vorhandene Bausteine zu einer prüfbaren Begegnung. Es beschreibt, was Vera anbieten und auseinanderhalten soll. Was ein Mensch dabei erlebt oder später im Denken behält, muss er selbst ausdrücken oder in einer freiwilligen Untersuchung zeigen.
 
-**Stand · 14. November 2026:** Architekturentwurf mit ausführbarer, rein synthetischer Gegenprobe. Ausgangspunkt ist [4ade021](https://github.com/AlexanderR1991/Vera/tree/4ade021830a14eb823337b127c4a2e57f88720af). Die Verbindung ist kein trainiertes Vera-Modell, keine Messung eines inneren Zustands und kein Wirksamkeitsnachweis.
+**Entwurf vom 14. November 2026, überarbeitet am 15. Dezember 2026.** Architekturentwurf mit ausführbarer, rein synthetischer Gegenprobe. Ausgangspunkt ist [4ade021](https://github.com/AlexanderR1991/Vera/tree/4ade021830a14eb823337b127c4a2e57f88720af). Die Verbindung ist kein trainiertes Vera-Modell, keine Messung eines inneren Zustands und kein Wirksamkeitsnachweis.
 
 ## In einer Minute ausprobieren
 
@@ -17,7 +19,7 @@ node scripts/vera-begegnung.mjs de
 node --test tests/vera-encounter.test.mjs
 ~~~
 
-Die [Gegenprobe](../scripts/vera-begegnung.mjs) gibt acht beschriftete Momentaufnahmen mit Eingaben und Ergebnissen als JSON aus. Alle Personen, Quellen und Antworten sind erfunden.
+Die [Gegenprobe](../scripts/vera-begegnung.mjs) gibt acht beschriftete Momentaufnahmen mit Eingaben und Ergebnissen als JSON aus. Alle Personen, Quellen und Antworten sind erfunden. Die Fälle zeigen Varianten derselben Ausgangslage. Beim fünften Fall beginnt der Vergleich wieder mit den ursprünglichen Angaben zum Raum.
 
 | Moment | Was die Rechnung sichtbar hält |
 | --- | --- |
@@ -27,9 +29,10 @@ Die [Gegenprobe](../scripts/vera-begegnung.mjs) gibt acht beschriftete Momentauf
 | Die Aussage wird geändert | Alte Belegzuordnungen passen nicht automatisch zur neuen Fassung. Zwei abhängige Knoten kommen auf die Prüfliste; eine Analogie allein nicht. |
 | Beide Beispielrollen sagen Ja | Im Datensatz liegt Zustimmung genau zu diesem Vorschlag vor. Das authentifiziert keine realen Menschen. |
 | Aus einem Besuch wird eine Jahresbuchung | Auch bei vergessener Versionsänderung passen die alten Antworten nicht mehr zum neuen Wortlaut. |
-| Pause oder Stopp | Die Auswertung endet vor dem Lesen weiterer Inhaltsfelder. |
+| Pause | Nur der Status wird ausgewertet. Die Ergebnisfelder bleiben leer. |
+| Stopp | Die Auswertung endet ebenfalls vor dem Lesen weiterer Inhaltsfelder. |
 
-Ein Verein sucht einen Raum. Eine Ankündigung nennt einen stufenlosen Eingang; eine fiktive Ortsbeobachtung meldet eine Stufe. Die richtigen Eingaben kommen nicht automatisch aus der Welt. Genau dort liegt eine Grenze der Rechnung.
+Auch den Gegenbeleg lohnt es sich zu prüfen. Eine Ankündigung nennt einen stufenlosen Eingang. Jemand hat eine Stufe gesehen. Gibt es einen zweiten Eingang? Die Rechnung übernimmt die Zuordnung als Gegenbeleg aus dem Datensatz. Ob die Beobachtung die Ankündigung tatsächlich widerlegt, müsste jemand vor Ort prüfen.
 
 ## 1. Vera als zusammengesetzter Zustand
 
@@ -41,7 +44,7 @@ $$
 
 $G_t$ ist der Graph aus Fragen, Aussagen, Quellen und typisierten Beziehungen. $L_t$ hält Entwürfe, Einwände und Entscheidungen fest. $\Pi_t$ bezeichnet die offenliegenden Prüf- und Verfahrensregeln. $\nu_t$ ist die Git-Revision. Der Index $t$ ordnet Fassungen; ein späterer Stand kann schlechter sein.
 
-Eine Begegnung führt einen davon getrennten Zustand
+Eine Begegnung beschreiben wir auf der Ebene des Berichts durch
 
 $$
 X=(q,p,A,B,U,C,J).
@@ -57,10 +60,10 @@ $$
 | $C$ | Antworten auf einen konkreten Handlungsvorschlag | Bestehende Prüfung der versionsgebundenen Vereinbarung |
 | $J$ | Von einer geänderten Aussage abhängige Knoten | Bestehende Verfolgung von Abhängigkeiten |
 
-Für $p=\mathrm{fortsetzen}$ liefert die Zusammensetzung
+Im Code sind $B,U,C,J$ erst Ergebnisse der Berechnung. Sei $Y$ der vollständige Eingabedatensatz mit Aussage, Vorschlag, Quellen, Antworten und gegebenenfalls einem Graphen. Für $p=\mathrm{fortsetzen}$ liefert die Zusammensetzung
 
 $$
-\mathcal V(X)=(A,B,U,C,J).
+\mathcal V(Y)=\big(A(Y),B(Y),U(Y),C(Y),J(Y)\big).
 $$
 
 Bei Pause oder Stopp liefert sie nur diesen Zustand und keine weiteren Auswertungen. **Das Tupel wird nicht zu einer Gesamtpunktzahl addiert.** Ein erreichbarer Link beweist kein Verständnis. Eine genaue Wiedergabe erteilt keine Zustimmung. Zustimmung liefert keinen neuen Wirkungsbeleg.
@@ -89,6 +92,12 @@ Dies ist eine Aussage über ein nicht eindeutiges Beobachtungsmodell, keine voll
 
 ### Wiedergabe
 
+![Ein Punkt A links unten und ein Punkt B rechts oben liegen je vier Antwortstufen auseinander. Um beide Punkte liegt je ein passender Ring.](../public/images/m02-positions.svg)
+
+Die waagerechte Achse $Q_1$ fragt, wie wichtig der Besuch heute ist. Die senkrechte Achse $Q_2$ fragt, wie wichtig die eigene Prüfung des Eingangs vor jeder Buchung ist. Beide Skalen reichen von 0 (unwichtig) bis 4 (unverzichtbar). Die Punkte zeigen die Antworten, die Ringe die jeweilige Wiedergabe durch das Gegenüber. Beide Ringe treffen. Zwischen den eigenen Antworten liegen trotzdem vier Schritte nach rechts und vier nach oben, also acht von acht möglichen Schritten.
+
+Wie passt das zum Nein? Im erfundenen Fall hält B eine eigene Prüfung für unverzichtbar und lehnt den **gemeinsamen** Besuch ab. Aus den Zahlen lässt sich der Grund dafür nicht ablesen. [Eine Frage selbst verändern](https://alexanderr1991.github.io/Vera/de/die-bruecke/#experiment)
+
 Für $m>0$ gemeinsame Fragen mit Antworten aus $\{0,1,2,3,4\}$ gilt im bestehenden M-02-Modell
 
 $$
@@ -108,6 +117,13 @@ Setze $a=(0,0)$, $b=(4,4)$, $\hat a_B=a$, $\hat b_A=b$. Dann ist $U_{B\to A}=U_{
 Die [Beispieldaten](examples/vera-encounter.json) benennen beide Fragen und die gemeinsamen Skalenanker. Gleich große Abstände zwischen den Stufen sind eine Annahme. Die Rechnung prüft Zahlen und Vektorlängen; gemeinsame Bedeutung, Ehrlichkeit, Freiwilligkeit und tatsächliches Erleben prüft sie nicht. [M-02 und Grenzen](mathematik-des-dazwischen.md)
 
 ### Beleglage und Herkunft
+
+| Zugeordnete Einträge | Stütze | Einwand | Status |
+| --- | ---: | ---: | --- |
+| Ankündigung | 1 | 0 | gestützt |
+| Zusätzlich die Kopie der Ankündigung | 1 | 0 | gestützt |
+| Zusätzlich die Beobachtung der Stufe | 1 | 1 | Konflikt |
+| Neuer Satz zum Eingang, noch keine Neuzuordnung | 0 | 0 | offen |
 
 Für die zur aktuellen Fassung passend zugeordneten Belege $E_v$ definieren wir
 
@@ -131,7 +147,7 @@ $$
 \kappa(x)=(\mathrm{id},\mathrm{version},\mathrm{wortlaut},\mathrm{aussageart?}).
 $$
 
-Der Code serialisiert es als JSON-Array; bei Handlungsvorschlägen ist die Aussageart **null**. Eine Veränderung von Wortlaut oder Aussageart verändert die Kennung auch bei gleichbleibender Versionsnummer. Das verhindert einfache Zuordnungsfehler. **Die Kennung ist keine Signatur.**
+Der Code serialisiert es als JSON-Array; im Beispiel ist die Aussageart beim Handlungsvorschlag **null**. Eine Veränderung von Wortlaut oder Aussageart verändert die Kennung auch bei gleichbleibender Versionsnummer. Das verhindert einfache Zuordnungsfehler. **Die Kennung ist keine Signatur.**
 
 Nur Belege mit passender Kennung gehen in $B(E_v)$ ein. Andere bleiben unter **unmatched_ids** sichtbar und müssen erneut auf ihre Zuordnung geprüft werden. Das automatische Austauschen einer Kennung wäre kein Nachweis, dass der Beleg inhaltlich passt.
 
@@ -209,7 +225,7 @@ Aufgaben, Bezugslösungen, Mindestnutzen, zulässige Fehler, Abbruchregel und Au
 
 ## English
 
-**A person arrives with a question and should be able to leave with understandable reasons, their own judgment and a possible next step.** Disagreement, uncertainty, pausing and stopping are valid outcomes.
+**“I know exactly what you mean. And I say no.”** Two people are considering a club venue. A agrees to visit together, B declines. Each can reproduce the other’s answers exactly. What would one combined score conceal?
 
 This proposed composition of existing Vera components includes an executable synthetic demonstration. It does not claim a trained Vera model or validated human benefits.
 
@@ -220,13 +236,17 @@ node --test tests/vera-encounter.test.mjs
 
 Labels and notes switch to English; fictional source wording stays German so both runs evaluate identical inputs. Eight snapshots contain both inputs and results.
 
-The public project state is $R_t=(G_t,L_t,\Pi_t,\nu_t)$: typed graph, inquiry ledger, review rules and Git revision. Encounter state $X=(q,p,A,B,U,C,J)$ keeps question, participation, access, evidence, restatement, scoped agreement and revision queue separate. Active participation produces $(A,B,U,C,J)$. Pause and stop return before evaluating further content. There is no combined human or moral score. This is a stateless per-call gate, not a persistent session controller or a stop mechanism for external actions.
+The public project state is $R_t=(G_t,L_t,\Pi_t,\nu_t)$: typed graph, inquiry ledger, review rules and Git revision. The encounter report $X=(q,p,A,B,U,C,J)$ keeps question, participation, access, evidence, restatement, scoped agreement and revision queue separate. During active participation the program computes $(A,B,U,C,J)$ from raw claims, evidence, responses and dependencies. Pause and stop return before evaluating further content. There is no combined human or moral score. This is a stateless per-call gate, not a persistent session controller or a stop mechanism for external actions.
 
 **Limits of inference.** If two different inner states produce the same observed click, no function of that click can recover both uniquely. A visit cannot establish comprehension, belief or consent. The proposed transferable method asks: What am I claiming? What could show an error? What could I check next? Continued support can be valuable, too.
 
+![Two points A and B differ by four steps along each axis. A ring marks each accurate estimate.](../public/images/m02-positions.svg)
+
+$Q_1$ asks how important a visit today is. $Q_2$ asks how important personal inspection is before any booking. Both axes run from 0 (unimportant) to 4 (indispensable). Dots mark self-reports, rings the other person's estimates. The dots are eight steps apart along the axes, yet both rings match. B values a personal inspection and declines the joint visit. The numbers give no reason for that decision. [Try changing a single answer](https://alexanderr1991.github.io/Vera/en/die-bruecke/#experiment)
+
 **Separate calculations.** Existing M-02 functions compute response distances on an assumed equally spaced 0–4 scale. Both fixture restatement accuracies are 1 while position agreement is 0. An explicit refusal of the proposed action remains a refusal. Common questions and scale anchors are stated in the fixture; arithmetic cannot validate their meaning or voluntary use.
 
-The evidence pair records whether current, assigned support and challenge records exist. A copied source changes neither bit. Counterevidence yields conflict rather than a majority vote. Declared source families are counted without claiming actual independence.
+The evidence pair records whether current, assigned support and challenge records exist. A copied source changes neither bit. Counterevidence yields conflict rather than a majority vote. Declared source families are counted without claiming actual independence. A reported step challenges a notice about a step-free entrance in the fixture. Could the venue have another entrance? The program accepts the assigned polarity. Someone still needs to check the building.
 
 **Exact snapshots.** Comparison keys serialize ID, version, wording and optional claim type. Changed wording or type breaks the match even with a reused version number. Unmatched evidence remains visible for reassessment. Old replies cannot become assent to a new proposal. Keys are not signatures; the fixture does not authenticate people, verify evidence or confer rights.
 

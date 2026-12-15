@@ -102,15 +102,15 @@ const labels = [
   tbody th label { white-space:nowrap; display:flex; gap:.3rem; align-items:center; font-size:.89rem; }
   tbody th select { min-width:0; width:100%; font-size:.94rem; }
   tr[data-state="unused"] td { opacity:.6; }
-  tr[data-state="lost"] { background:#fae8e3; }
+  tr[data-state="lost"] { background:var(--tool-warm-wash); }
   td label { display:grid; place-items:center; min-height:2.7rem; cursor:pointer; }
-  input { width:1.14rem; height:1.14rem; cursor:pointer; margin:0; accent-color:#274744; }
+  input { width:1.14rem; height:1.14rem; cursor:pointer; margin:0; accent-color:var(--tool-cool); }
   select,button { max-width:100%; cursor:pointer; color:inherit; border:1px solid var(--muted); background:var(--vera-panel); font:inherit; border-radius:3px; padding:.45rem; }
-  :is(input,select,button,summary):focus-visible { outline:2px solid #274744; outline-offset:3px; }
+  :is(input,select,button,summary):focus-visible { outline:2px solid var(--tool-cool); outline-offset:3px; }
   .loss { margin:.9rem 0 0; font-size:.99rem; font-weight:600; }
   .loss select { font-weight:400; }
-  .result { background:#e3ece8; border-left:3px solid #274744; padding:1.1rem clamp(.8rem,2.4vw,1.45rem); }
-  .result strong { color:#274744; display:block; font:500 clamp(1.4rem,3vw,1.85rem)/1.18 var(--sans); }
+  .result { background:var(--tool-cool-wash); border-left:3px solid var(--tool-cool); padding:1.1rem clamp(.8rem,2.4vw,1.45rem); }
+  .result strong { color:var(--tool-cool); display:block; font:500 clamp(1.4rem,3vw,1.85rem)/1.18 var(--sans); }
   .critical { border-top:1px solid var(--vera-line); padding-top:.85rem; }
   .result p,.result dl { font-size:.97rem; }
   dl { margin:.6rem 0 0; }
@@ -118,7 +118,7 @@ const labels = [
   dd { margin:0; }
   .small,details { font-size:.93rem; color:var(--vera-dim); }
   button { padding:.65rem .95rem; font-size:.96rem; font-weight:600; }
-  button:first-child { background:var(--vera-signal); color:#fff; border-color:var(--vera-signal); }
+  button:first-child { background:var(--tool-cool); color:var(--vera-ink); border-color:var(--tool-cool); }
   summary { cursor:pointer; color:var(--tool-accent); font-weight:650; padding:.85rem 0; }
   code { display:block; white-space:pre-wrap; overflow-wrap:anywhere; font-size:.88rem; }
   @media(max-width:50rem) { .workspace { grid-template-columns:minmax(0,1fr); } }

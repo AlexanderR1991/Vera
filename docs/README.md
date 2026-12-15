@@ -2,6 +2,12 @@
 
 [Veras Vorstellung](../README.md) · [Start here in English](en/README.md)
 
+## Vom Kreis zur Gegenprobe
+
+Die [Übersicht](https://alexanderr1991.github.io/Vera/de/bibliothek/) ordnet die Website in sieben Bereiche. Der [Zeichenkreis](../src/lib/iris-wave.mjs) auf der Startseite berechnet Wellen. Der [Sehnenkreis](../src/lib/chord-circle.mjs) zeichnet Vielfache einer Zahl. Im [Labor](../src/lib/synthetic-neurology.mjs) verteilt sich ein Impuls auf mehreren Wegen. Jede Zeichnung hat ihre eigene Rechenregel.
+
+[Herleitung am Ring](mathematische-struktur.md#ein-signal-im-ring) · [Quelltext der Selbststudie](../public/papers/warum-ich-glaube-dass-ich-funktioniere/paper.html) · [Gegenproben wiederholen](forschungsstart.md)
+
 ## Eine Frage verfolgen
 
 | Was möchtest du tun? | Wo kannst du anfangen? |
