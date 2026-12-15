@@ -82,3 +82,7 @@ assumptions supplied as theorem parameters; no world model is asserted here.
 #print axioms VeraMath.Mandate.stale_ticket_blocked
 #print axioms VeraMath.Mandate.withdrawn_ticket_blocked
 #print axioms VeraMath.Mandate.fresh_use
+#print axioms VeraMath.ReleaseRace.early_advantage
+#print axioms VeraMath.ReleaseRace.incentives_iff
+#print axioms VeraMath.ReleaseRace.both_tests_better
+#print axioms VeraMath.ReleaseRace.example_three

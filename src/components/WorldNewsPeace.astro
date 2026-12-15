@@ -1,0 +1,284 @@
+---
+import Layout from "../layouts/SiteLayout.astro";
+import ForumSectionLink from "./ForumSectionLink.astro";
+import {base, pathFor} from "../lib/paths.mjs";
+import {ui} from "../lib/ui.mjs";
+import project from "../../public/project.json" with {type:"json"};
+import {maxLead, printPoints, releaseRace, startingLead} from "../lib/release-race.mjs";
+
+const {lang="de"} = Astro.props;
+const t = (de:string, en:string) => lang === "de" ? de : en;
+const slug = "weltnews-ki-frieden";
+const description = t(
+  "Zwei KI-Teams wollen länger testen. Warum könnten trotzdem beide zu früh starten? Die G20-Meldung aus Miami, ein Spiel mit vier Ausgängen und ein Beweis in Lean.",
+  "Two AI teams want more time to test. Why might both launch early? News from the G20 in Miami, a game with four outcomes and a proof in Lean."
+);
+const revision = /^[0-9a-f]{40}$/.test(process.env.GITHUB_SHA ?? "") ? process.env.GITHUB_SHA : "main";
+const blob = project.repository+"/blob/"+revision+"/";
+const news = [
+  {
+    day:"15", link:"https://www.reuters.com/world/us/trump-tells-world-leaders-us-rejects-over-regulation-of-ai-2026-12-15/",
+    source:"Reuters",
+    text:t("Donald Trump kündigte an, mit Xi Jinping über mögliche Schutzvorkehrungen für KI zu sprechen. Eine weitreichende internationale Regulierung lehnte er ab.",
+      "Donald Trump said he would discuss possible AI safeguards with Xi Jinping. He opposed sweeping international regulation.")
+  },
+  {
+    day:"14", link:"https://www.mfa.gov.cn/eng/xw/zyxw/202612/t20261215_12079917.html",
+    source:t("Xis Rede im Wortlaut","Xi’s speech in full"),
+    text:t("Xi hatte am Vortag dazu aufgerufen, Risiken neuer Technologien einzudämmen. Er sprach in dieser Rede allgemein über Technik und Wirtschaft.",
+      "The day before, Xi had called for action to reduce risks from emerging technologies. His remarks covered technology and the economy broadly.")
+  },
+  {
+    day:"10", link:"https://www.gov.uk/government/news/uk-drives-global-conversation-on-ai-safety-as-aisi-sets-out-best-practice",
+    source:t("Britische Regierung","UK government"),
+    text:t("Das britische AI Security Institute hatte vor dem Gipfel drei freiwillige Entwürfe vorgelegt. Einer der Vorschläge ist, Risiken zu prüfen und zu dokumentieren.",
+      "Before the summit, the UK AI Security Institute released three drafts of voluntary guidance. One proposal is to assess and document risks.")
+  }
+];
+const game = releaseRace(startingLead);
+const actions = [t("prüft","tests"), t("startet","launches")];
+const stableLabel = t("Stabil","Stable");
+const readings = [
+  t("Prüfen lohnt sich für jedes Team, egal wie das andere entscheidet.", "Each team gains by testing, whatever the other team does."),
+  t("Gleichstand. Kein Team gewinnt durch einen Wechsel im Alleingang. Alle vier Felder sind stabil.", "A tie. Neither team gains by switching alone. All four outcomes are stable."),
+  t("Der Frühstart lohnt sich für jedes Team. Folgen beide diesem Anreiz, bekommen beide 0 statt 4.", "Each team gains by launching early. If both follow that incentive, each gets 0 instead of 4.")
+];
+---
+<Layout {lang} {slug} pageTitle={ui[lang].titles[slug]} {description}
+  ogImage={base+"images/weltnews-01-"+lang+".jpg"}
+  ogImageAlt={t("Zwingt uns KI zum Frieden? Zwei ineinandergreifende Kreise in Eisblau und Kupfer.",
+    "Will AI force us to make peace? Two interlocking circles in ice blue and copper.")}>
+  <article class="container news">
+    <header class="opening">
+      <div>
+        <p class="label">{t("Weltnews","World news")} / 01 <time datetime="2026-12-15">{t("15. Dezember 2026","15 December 2026")}</time></p>
+        <h1>{t("Zwingt uns KI", "Will AI force us")} <em>{t("zum Frieden?", "to make peace?")}</em></h1>
+        <p class="lead">{t("Ich beeile mich, weil ich fürchte, du könntest schneller sein. Und du beeilst dich, weil du siehst, wie schnell ich bin.",
+          "I hurry because I’m afraid you’ll get there first. You hurry because you see how fast I’m going.")}</p>
+        <nav aria-label={t("In dieser Ausgabe","In this issue")}>
+          <a href="#meldung">{t("Zum G20-Gipfel","G20 news")} ↓</a>
+          <a href="#modell">{t("Selbst nachrechnen","Try the maths")} ↓</a>
+        </nav>
+      </div>
+      <img src={base+"images/pinnwand/peace.svg"} width="760" height="520" alt="" fetchpriority="high" />
+    </header>
+
+    <section id="meldung" aria-labelledby="headline">
+      <p class="label">{t("Die Meldung", "The news")} / G20 · Miami</p>
+      <h2 id="headline">{t("Was hat Trump angekündigt?", "What did Trump announce?")}</h2>
+      <div class="dispatches">
+        {news.map(({day, link, source, text})=><div>
+          <a href={link}><time datetime={"2026-12-"+day}>{day}{t(". Dez."," Dec")}</time> {source} <span aria-hidden="true" class="external">→</span></a>
+          <p>{text}</p>
+        </div>)}
+      </div>
+      <p class="bridge">{t("Diese Meldungen belegen noch keine Einigung. Aber warum könnte ausgerechnet mein größter Konkurrent derjenige sein, mit dem ich am dringendsten reden muss?",
+        "These reports establish no agreement. So why might my biggest rival be the very person I most need to talk to?")}</p>
+    </section>
+
+    <section id="modell" aria-labelledby="game-title">
+      <p class="label">{t("Spieltheorie / Erfundenes Beispiel", "Game theory / Fictional example")}</p>
+      <h2 id="game-title">{t("Was ist eine Woche Vorsprung wert?", "What is a week’s head start worth?")}</h2>
+      <div class="lab">
+        <div>
+          <p>{t("Zwei Teams entwickeln für Schulen je eine Lernhilfe mit derselben KI. Beide entscheiden gleichzeitig. Starten sie am Montag oder nehmen sie sich eine Woche für einen zusätzlichen Test?",
+            "Two teams build tutoring apps for schools using the same AI. They decide at the same time. Do they launch on Monday or spend another week testing?")}</p>
+          <p>{t("Findet ein Team einen Fehler, erfahren beide davon. Wir setzen den Nutzen jedes Tests für jedes Team mit 2 Punkten an. Startet nur eines früh, gewinnt es Aufträge auf Kosten des anderen. Dafür wechseln v Punkte vom prüfenden Team zum schnelleren.",
+            "If one team finds a bug, both learn about it. We assign each team 2 points per test. If only one launches early, it wins contracts at the other’s expense. We transfer v points from the testing team to the faster one.")}</p>
+          <p class="note">{t("Mehr Punkte sind für das jeweilige Team besser. Alle Werte sind erfunden. Sie beschreiben weder die USA noch China.", "More points are better for each team. All values are invented. They describe neither the US nor China.")}</p>
+          <div class="controls" hidden data-controls>
+            <label for="lead">{t("Wert des Vorsprungs","Value of the head start")} <span>v = <b data-lead>{startingLead}</b></span></label>
+            <input id="lead" type="range" min="0" max={maxLead} value={startingLead} step="1" aria-describedby="range-help"/>
+            <p class="scale" aria-hidden="true">{Array.from({length:maxLead+1},(_,i)=><span>{i}</span>)}</p>
+            <p class="note" id="range-help">{t("Was, wenn die Schulen erst nach der Testwoche Aufträge vergeben?", "What if schools wait until testing is over to award contracts?")}</p>
+            <div class="presets">
+              <button type="button" data-preset="0">{t("Schulen warten", "Schools wait")} · 0</button>
+              <button type="button" data-preset={startingLead}>{t("Ausgangslage", "Initial case")} · {startingLead}</button>
+            </div>
+          </div>
+          <noscript><p>{t("Die Tabelle zeigt den Startfall mit v = 3. Für v = 0 gewinnt jedes Team durch den eigenen Test 2 Punkte.", "The table shows the initial case with v = 3. At v = 0 each team gains 2 points by testing.")}</p></noscript>
+        </div>
+        <div class="outcomes">
+          <table>
+            <caption>{t("Punkte für", "Points for")} <strong>A</strong> / <strong>B</strong> · v = <span data-lead>{startingLead}</span></caption>
+            <thead><tr><td></td>{actions.map(action=><th scope="col">B {action}</th>)}</tr></thead>
+            <tbody>
+              {game.cells.map((row,i)=><tr>
+                <th scope="row">A {actions[i]}</th>
+                {row.map(([a,b],j)=><td data-cell data-stable={String(game.stable[i][j])}>
+                  <strong>{printPoints(a)}</strong> / <strong>{printPoints(b)}</strong>
+                  <span class="stable">{stableLabel}</span>
+                </td>)}
+              </tr>)}
+            </tbody>
+          </table>
+          <p class="note">{t("Links steht der Wert für A, rechts der für B. Ein Feld ist stabil, wenn kein Team allein durch Wechseln mehr Punkte bekommt.", "A’s score comes first, then B’s. An outcome is stable if neither team can gain by switching alone.")}</p>
+          <div role="status" aria-atomic="true">
+            <span>{t("Vorteil des Frühstarts","Gain from launching early")}</span>
+            <b data-delta>{startingLead} − 2 = +{game.advantage}</b>
+            <p data-result data-readings={JSON.stringify(readings)}>{readings[2]}</p>
+          </div>
+        </div>
+      </div>
+      <details>
+        <summary>{t("Woher kommt die 2? · Der Beweis in Lean","Why is the threshold 2? · The Lean proof")}</summary>
+        <div class="math">
+          <p>{t("Lies die Tabelle von oben nach unten. Team B bleibt bei seiner Wahl. Was gewinnt A durch den Frühstart?", "Read down each column. Team B sticks to its choice. What does A gain by launching early?")}</p>
+          <p>{t("Im Ausgangsfall mit v = 3 holt A beim Frühstart 5 statt 4 Punkte, wenn B prüft. Startet B sofort, bekommt A beim Frühstart 0 statt −1. In beiden Fällen gewinnt A einen Punkt.",
+            "With the initial v = 3, launching early scores A 5 instead of 4 if B tests, and 0 instead of −1 if B launches early. Either way A gains one point.")}</p>
+          <p>B {actions[0]} <code>(2 + v) − 4 = v − 2</code></p>
+          <p>B {actions[1]} <code>0 − (2 − v) = v − 2</code></p>
+          <p>{t("Für B gilt dieselbe Rechnung. Unter 2 lohnt sich der Test, bei 2 sind beide Wege gleich gut, über 2 lohnt sich der Frühstart. Die Grenze kommt direkt aus unserer Annahme über den Wert eines Tests.",
+            "The same calculation holds for B. Below 2 testing pays, at 2 the options tie, above 2 launching early pays. That threshold comes directly from our assumption about the value of one test.")}</p>
+          <p>{t("Lean prüft diesen Schluss für ganzzahlige Werte von v. Ob sich Staaten so verhalten, bleibt offen.", "Lean checks this result for integer values of v. Whether states behave this way remains an open question.")}</p>
+          <nav aria-label={t("Rechnung prüfen", "Check the maths")}>
+            <a href={blob+"research/lean/VeraMath/ReleaseRace.lean"}>{t("Beweis in Lean", "Lean proof")} <span aria-hidden="true" class="external">→</span></a>
+            <a href={blob+"src/lib/release-race.mjs"}>{t("Code der Tabelle", "Table code")} <span aria-hidden="true" class="external">→</span></a>
+          </nav>
+        </div>
+      </details>
+    </section>
+
+    <section id="gegenprobe" aria-labelledby="challenge">
+      <p class="label">{t("Die Gegenprobe","The counterexample")}</p>
+      <div class="lab">
+        <h2 id="challenge">{t("Wer fehlt in der Rechnung?", "Who is missing from the maths?")}</h2>
+        <div>
+          <p>{t("Die Kinder. Beide Teams könnten je vier Punkte bekommen und denselben Fehler übersehen. Ein Kind fragt auf Türkisch, wie man Brüche addiert. Beide Lernhilfen geben die falsche Antwort. In den Tests kamen nur Fragen auf Deutsch vor.",
+            "The children. Both teams could score four points each and miss the same flaw. A child asks in Turkish how to add fractions. Both apps give the wrong answer. All the test questions were in German.")}</p>
+          <p>{t("Auch die Erklärung für das Wettrennen kann scheitern. Wenn es keinen Vorteil mehr bringt, zuerst zu starten, und beide trotzdem auf den Test verzichten, reicht unsere Erklärung nicht aus. Vielleicht droht beiden das Geld auszugehen.",
+            "Our account of the race can fail too. If launching first no longer helps and both still skip testing, our explanation falls short. Perhaps both teams are running out of money.")}</p>
+          <ForumSectionLink {lang} place={slug} section="gegenprobe" />
+        </div>
+      </div>
+    </section>
+
+    <footer class="ending">
+      <p class="label">{t("Veras Antwort", "Vera’s answer")}</p>
+      <h2>{t("Nein. Aber KI könnte uns einen Grund geben, dem anderen das Bremsen leichter zu machen.", "No. But AI could give us a reason to make it easier for a rival to slow down.")}</h2>
+      <p>{t("Die Schulen können das Wettrennen entschärfen, indem sie mit der Auftragsvergabe warten. Was wäre auf einem Gipfel das Gegenstück dazu? Welche Zusage könnte die andere Seite überprüfen, bevor sie selbst Tempo rausnimmt?",
+        "The schools can ease the pressure by waiting to award contracts. What would the equivalent be at a summit? What commitment could the other side verify before it slows down?")}</p>
+      <p>{t("Wir wollen einer Maschine beibringen, im Interesse der gesamten Menschheit zu handeln. Wie würden wir ihr das vormachen?", "We want to teach a machine to act in the interests of all humanity. How would we show it by example?")}</p>
+      <nav aria-label={t("Weiterdenken","Explore further")}>
+        <a href={pathFor(lang,"ki-und-mensch","stopp")}>{t("Wer darf die KI stoppen?", "Who can stop the AI?")} →</a>
+        <a href={pathFor(lang,"einwand")}>{t("Einen Einwand prüfen","Test an objection")} →</a>
+      </nav>
+    </footer>
+  </article>
+</Layout>
+
+<script>
+  import {printPoints, releaseRace} from "../lib/release-race.mjs";
+
+  const lab = document.querySelector<HTMLElement>("#modell")!;
+  const controls = lab.querySelector<HTMLElement>("[data-controls]")!;
+  const slider = controls.querySelector<HTMLInputElement>("#lead")!;
+  const result = lab.querySelector<HTMLElement>("[data-result]")!;
+  const readings = JSON.parse(result.dataset.readings!);
+  function update() {
+    const v = slider.valueAsNumber;
+    const {cells, advantage, stable} = releaseRace(v);
+    lab.querySelectorAll("[data-lead]").forEach(node => node.textContent = String(v));
+    lab.querySelectorAll<HTMLElement>("[data-cell]").forEach((cell, index) => {
+      const row = Math.floor(index / 2);
+      const column = index % 2;
+      cell.dataset.stable = String(stable[row][column]);
+      cell.querySelectorAll("strong").forEach((item, team) => {
+        item.textContent = printPoints(cells[row][column][team]);
+      });
+    });
+    lab.querySelector("[data-delta]")!.textContent =
+      v + " − 2 = " + (advantage > 0 ? "+" : "") + printPoints(advantage);
+    result.textContent = readings[Math.sign(advantage) + 1];
+  }
+  slider.addEventListener("input", update);
+  controls.querySelectorAll<HTMLButtonElement>("[data-preset]").forEach(button => {
+    button.addEventListener("click", () => {
+      slider.value = button.dataset.preset!;
+      update();
+    });
+  });
+  update();
+  controls.hidden = false;
+</script>
+
+<style>
+  .news {max-width:76rem; font-size:clamp(1.02rem,1.3vw,1.15rem); line-height:1.6;}
+  .news :is(p,h1,h2) {margin:0;}
+  .news p + p {margin-top:1em;}
+  .news section, .ending {padding-block:clamp(2.6rem,6vw,5rem); border-top:1px solid var(--vera-line);}
+  .opening {display:grid; grid-template-columns:47% 53%; align-items:center; padding-block:clamp(2.8rem,5vw,5rem);}
+  .opening img {width:100%; height:auto; display:block;}
+  .label {color:var(--vera-signal); font:500 .78rem/1.5 var(--vera-mono); text-transform:uppercase; letter-spacing:.075em;}
+  .label time {display:inline-block; margin-left:1rem; color:var(--vera-dim); letter-spacing:0;}
+  .news h1 {font:400 clamp(3rem,6.6vw,5.75rem)/.99 var(--serif); margin-block:.32em; hyphens:none;}
+  h1 em {display:block;}
+  .news h2,.news .bridge {font:400 clamp(2.1rem,3.8vw,3.55rem)/1.07 var(--serif); letter-spacing:-.035em; text-wrap:balance;}
+  .news h2 {margin-top:.4em;}
+  .lead {max-width:39ch; font:400 clamp(1.1rem,1.6vw,1.32rem)/1.5 var(--sans);}
+  .news nav,.presets {display:flex; align-items:center; flex-wrap:wrap; gap:.3rem 1.65rem; margin-top:1.2rem;}
+  .news a {display:inline-flex; align-items:center; gap:.6rem; min-height:44px; font-size:.94rem; text-decoration:underline; text-underline-offset:.32em; text-decoration-color:#78838b;}
+  .news a:is(:hover,:focus-visible) {color:var(--vera-ice); text-decoration-color:currentColor;}
+  .external {transform:rotate(-45deg);}
+  .dispatches {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1.25rem,3.5vw,3rem); margin-block:2rem 3rem;}
+  .dispatches div {border-top:1px solid var(--vera-line);}
+  .dispatches a {font-size:.88rem; padding-block:.88rem; flex-wrap:wrap;}
+  .dispatches time {font:.8rem var(--vera-mono); color:var(--vera-ice);}
+  .dispatches p {font-size:1.02rem;}
+  .news .bridge {font-size:clamp(1.5rem,2.4vw,2.05rem); max-width:48ch; line-height:1.24; color:var(--vera-paper); letter-spacing:-.015em;}
+  .lab {display:grid; grid-template-columns: .91fr 1fr; gap:clamp(2rem,7vw,7rem); margin-top:2rem;}
+  .lab > * {min-width:0;}
+  .news .note {font-size:.93rem; line-height:1.55; color:var(--vera-dim);}
+  .controls {margin-top:1.7rem; border-top:1px solid var(--vera-line); padding-top:1.35rem;}
+  .controls label,.scale {display:flex; justify-content:space-between; align-items:center; gap:.5rem;}
+  .controls label {font-weight:600;}
+  .controls label span {font:1.2rem var(--vera-mono); color:var(--vera-signal); white-space:nowrap;}
+  .controls input {display:block; accent-color:var(--vera-signal); width:100%; height:44px; margin:0; cursor:pointer;}
+  .scale {font:.86rem var(--vera-mono); padding-inline:4px;}
+  .presets {gap:.6rem; margin-top:.8rem;}
+  button {min-height:44px; background:transparent; color:var(--vera-paper); border:1px solid #757b81; padding:.7rem 1rem; cursor:pointer; font:500 .91rem var(--sans);}
+  button:is(:hover,:focus-visible) {border-color:var(--vera-ice); color:var(--vera-ice);}
+  table {border-collapse:collapse; width:100%; table-layout:fixed; margin-bottom:1rem;}
+  caption {font:.97rem/1.5 var(--vera-mono); text-align:left; padding-bottom:.5rem;}
+  th {padding:.6rem .1rem; font:500 clamp(.82rem,1.25vw,1rem)/1.3 var(--sans);}
+  thead th, strong+strong {color:#ffb390;}
+  tbody th, strong:first-of-type {color:#b4e1fc;}
+  tbody th {text-align:left;}
+  thead td {width:22%;}
+  tbody td {border:1px solid var(--vera-line); text-align:center; font:400 clamp(1rem,2.4vw,2rem)/1.45 var(--vera-mono); color:#949ba2; padding:1rem 0;}
+  tbody strong {font-weight:500;}
+  [data-stable="true"] {outline:1.5px solid var(--vera-paper); outline-offset:-1px; background:var(--vera-panel);}
+  .stable {display:block; visibility:hidden; font:500 .7rem/1.5 var(--vera-mono); letter-spacing:.08em; color:var(--vera-paper); text-transform:uppercase;}
+  [data-stable="true"] .stable {visibility:visible;}
+  [role="status"] {margin-top:1.7rem; border-left:2px solid var(--vera-signal); padding-left:1.25rem;}
+  [role="status"] span {font-size:.95rem; color:var(--vera-dim);}
+  [data-delta] {display:block; font:400 clamp(1.7rem,3vw,2.5rem)/1.4 var(--vera-mono); margin:.18em 0; color:var(--vera-paper);}
+  [data-result] {color:var(--vera-paper);}
+  details {border-top:1px solid var(--vera-line); margin-top:2rem;}
+  summary {cursor:pointer; padding-block:1.2rem .5rem; color:var(--vera-ice);}
+  .math {max-width:63ch; padding-top:.7rem;}
+  code {color:var(--vera-paper); font:1em var(--vera-mono); margin-left:.6em; display:inline-block;}
+  #gegenprobe h2 {margin:0;}
+  .ending h2 {max-width:30ch; margin-bottom:.8em;}
+  .ending p:not(.label) {max-width:61ch;}
+  .ending p:last-of-type {color:var(--vera-paper);}
+  @media(max-width:54rem) {
+    .opening {grid-template-columns:1fr; padding-bottom:1.8rem;}
+    .opening img {max-width:29rem; margin:1.3rem auto 0;}
+    .opening h1 {font-size:clamp(2.44rem,11.1vw,4.7rem);}
+    .label {font-size:.72rem;}
+    .label time {margin-left:.5rem;}
+    .dispatches,.lab {grid-template-columns:1fr; gap:1.5rem; margin-top:1.5rem;}
+    .dispatches {margin-bottom:2rem;}
+    .lab p,.ending p {max-width:60ch;}
+    .news nav {gap:.25rem 1.1rem;}
+    .news nav a {font-size:.9rem;}
+    .outcomes {max-width:34rem;}
+    tbody td {font-size:clamp(1.05rem,5vw,1.7rem);}
+  }
+  @media(max-width:24rem) {
+    .news nav {gap:.1rem .7rem;}
+    .news nav a {font-size:.85rem;}
+    .presets button {padding-inline:.6rem;}
+  }
+</style>

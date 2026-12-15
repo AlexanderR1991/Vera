@@ -328,6 +328,13 @@
         "source_commit": null,
         "review_url": null
       },
+      "weltnews-ki-frieden": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed_at": null,
+        "source_commit": null,
+        "review_url": null
+      },
       "werkstatt": {
         "status": "draft",
         "reviewer": null,

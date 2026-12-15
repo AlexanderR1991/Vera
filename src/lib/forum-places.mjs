@@ -157,6 +157,9 @@ const sections = {
       prompt: review.questions[0], thread: Number(review.url.split("/").at(-1))
     }))
   ],
+  "weltnews-ki-frieden": [
+    section("gegenprobe", "Wer fehlt in der Rechnung?", "Who is missing from the maths?")
+  ],
   "synthetische-neurologie": [
     section("neuro-model", "Grenzen des Signalmodells", "Limits of the signal model")
   ],
@@ -203,6 +206,7 @@ const groups = {
     ["esoterik-und-mathematik", "Wann hilft ein formales Muster beim Deuten eines Symbols?", "When does a formal pattern help you interpret a symbol?"]
   ],
   method: [
+    ["weltnews-ki-frieden", "Welche Beobachtung würde gegen unsere Erklärung des KI-Wettrennens sprechen?", "What observation would challenge our account of the AI race?"],
     ["streitfragen", "Wo geht eine unserer Überschriften über den bewiesenen Satz hinaus?", "Where does one of our headlines go beyond the proved statement?"],
     ["methode", "Welcher Prüfschritt fehlt für deinen Fall?", "Which step is missing for your case?"],
     ["aussagen", "Bei welcher Aussage möchtest du eine Voraussetzung oder einen Beleg prüfen?", "Which claim has a premise or a piece of evidence you want to examine?"],
