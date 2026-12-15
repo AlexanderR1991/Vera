@@ -1,0 +1,28 @@
+---
+// Two sets of arcs exchange the same set of points on opposite sides.
+// This is an ornament. It encodes no data about the participants.
+const strand = (i: number) => {
+  const phase = i * 2 * Math.PI / 96;
+  const x = Math.round(63 * Math.cos(phase));
+  const y = Math.round(87 * Math.sin(phase));
+  return 'M-143 0C' + (-53+x) + ' ' + (2*y-72) + ' ' + (53-x) + ' ' + (72-y) + ' 143 0';
+};
+const bundle = Array.from({length: 96}, (_, i) => strand(i)).join("");
+---
+<svg viewBox="-170 -114 340 228" aria-hidden="true" focusable="false" fill="none">
+  <g stroke="var(--tool-edge)" stroke-width=".75">
+    <circle r="100" stroke-dasharray="1 5"/>
+    <path d="M-164 0H164M0 -107V107" stroke-dasharray="10 4 2 4" opacity=".6"/>
+  </g>
+  {["var(--tool-cool)", "var(--tool-accent)"].map((tone, i) => (
+    <g transform={i ? "rotate(180)" : undefined} stroke={tone}>
+      <path d={bundle} stroke-width=".65" opacity=".35"/>
+      <path d={strand(0)}/>
+      <circle cx="-143" r="10" stroke-dasharray="56 8" transform="rotate(-20 -143 0)" />
+      <circle cx="-143" r="3" fill={tone}/>
+    </g>
+  ))}
+</svg>
+<style>
+  svg { width:100%; display:block; height:auto; }
+</style>

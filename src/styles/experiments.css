@@ -1,0 +1,66 @@
+/* Reading and experiment pages share the shell's paper, ink and line colours.
+   Keep the same two accents in the diagrams, answer keys and controls. */
+.vera-experiment {
+  --tool-cool: var(--vera-ice);
+  --tool-accent: var(--vera-signal);
+  --tool-cool-wash: #182a34;
+  --tool-warm-wash: #37231f;
+  --tool-edge: #879398;
+  overflow-wrap: anywhere;
+}
+.vera-site--inner .vera-experiment :is(h1, h2) {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -.032em;
+  text-wrap: balance;
+  hyphens: auto;
+}
+.vera-experiment :is(.motor-kicker, .section-kicker, .repo-kicker, .kicker, .eyebrow, .reason-kicker) {
+  font-family: var(--vera-mono);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+.vera-experiment summary { cursor: pointer; }
+.vera-experiment .board-back { margin-top:2rem; }
+.vera-experiment details > section[id] { scroll-margin-block-start:5rem; }
+.vera-experiment :is(summary, button, a, select, textarea, input):focus-visible {
+  outline: 2px solid var(--tool-accent);
+  outline-offset: 4px;
+}
+.vera-experiment summary::marker { color: var(--tool-accent); }
+.vera-experiment :is(a, summary):hover { text-decoration-thickness: .12em; }
+
+@media print {
+  body:has(.vera-experiment) { background: white; }
+  .vera-experiment {
+    --vera-paper: #161616;
+    --vera-dim: #393939;
+    --vera-line: #b1b1b1;
+    --vera-ink: #fff;
+    --vera-panel: #f6f6f6;
+    --tool-cool: #124a66;
+    --tool-accent: #863712;
+    --vera-signal: var(--tool-accent);
+    --vera-ice: var(--tool-cool);
+    --tool-cool-wash: #e8f4fa;
+    --tool-warm-wash: #fbefe8;
+    --tool-edge: #606060;
+    --text: var(--vera-paper);
+    --text-soft: var(--vera-dim);
+    --ink: var(--vera-ink);
+    --ink2: var(--vera-panel);
+    --ink3: #eeeeee;
+    --line: var(--vera-line);
+    --muted: var(--vera-dim);
+    --signal: var(--tool-accent);
+    color-scheme: light;
+    color: var(--vera-paper);
+    background: var(--vera-ink);
+  }
+  .vera-experiment :is(h1, h2, h3, summary) { break-after: avoid; }
+  .vera-experiment :is(svg, tr, figure) { break-inside: avoid; }
+  .vera-experiment :is(button, input, select, textarea) { color: var(--vera-paper); }
+  .vera-experiment :is(.batch, .sheets, .pay-bar, .ballot-dots, .score-track, .trial) { print-color-adjust:exact; }
+  .vera-experiment :is(.step-buttons, .repo-map-controls) { display: none; }
+  .vera-experiment .step-panel[hidden] { display: grid !important; }
+}

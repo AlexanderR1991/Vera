@@ -181,3 +181,10 @@ body.vera-site--home .vera-practice .vera-practice__result h3 {
     gap: 1.75rem;
   }
 }
+body.vera-site--home .container.entity-lab h2 {font:400 clamp(2.2rem,4vw,3.8rem)/1.07 var(--serif);letter-spacing:-.04em;}
+body.vera-site--home .entity-lab__intro details {border-block:0;}
+body.vera-site--home .container.entity-lab summary {font-weight:400;min-height:44px;padding:.65rem .15rem;}
+body.vera-site--home .entity-lab__answer .entity-lab__sources summary {font-size:.92rem;}
+body.vera-site--home .entity-lab__answer :is(p,dl,ul) {margin:0 0 .45rem;}
+body.vera-site--home .entity-lab__answer p {line-height:1.5;}
+body.vera-site--home .entity-lab__card .home-link {font-weight:400;}

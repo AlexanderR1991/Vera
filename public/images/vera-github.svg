@@ -1,8 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-labelledby="title desc">
   <title id="title">Vera</title>
-  <desc id="desc">An open circle on a warm paper background.</desc>
-  <rect width="1200" height="280" fill="#f8f5ed"/>
-  <!-- The homepage's 14-degree opening, centered on the upper-right diagonal. -->
-  <circle cx="600" cy="140" r="80" pathLength="360" fill="none" stroke="#292c25"
-    stroke-width="1.4" stroke-linecap="butt" stroke-dasharray="346 14" transform="rotate(-38 600 140)"/>
+  <desc id="desc">The open circle and a family of rotated copies of the three-wave contour.</desc>
+  <rect width="1200" height="280" fill="#08090a"/>
+  <defs>
+    <!-- 144 samples of 0.44 * contour(angle, 0) in src/lib/iris-wave.mjs -->
+    <path id="wave" d="M117.86,0 119.44,5.21 120.45,10.54 120.84,15.91 120.59,21.26 119.69,26.53 118.14,31.66 115.99,36.57 113.27,41.23 110.03,45.58 106.35,49.59 102.3,53.26 97.97,56.56 93.42,59.52 88.75,62.14 84.01,64.46 79.27,66.51 74.58,68.34 69.98,69.98 65.5,71.48 61.15,72.88 56.94,74.21 52.86,75.49 48.89,76.75 45.03,77.99 41.24,79.22 37.5,80.42 33.79,81.59 30.1,82.7 26.4,83.74 22.69,84.69 18.96,85.53 15.21,86.24 11.43,86.81 7.63,87.24 3.82,87.53 0,87.69 -3.83,87.73 -7.67,87.67 -11.52,87.54 -15.4,87.35 -19.31,87.12 -23.28,86.87 -27.31,86.62 -31.43,86.36 -35.66,86.08 -40,85.78 -44.47,85.44 -49.08,85.01 -53.8,84.46 -58.63,83.74 -63.54,82.81 -68.49,81.62 -73.42,80.13 -78.29,78.29 -83.01,76.07 -87.54,73.45 -91.79,70.43 -95.69,67 -99.19,63.19 -102.22,59.02 -104.75,54.53 -106.73,49.77 -108.17,44.8 -109.05,39.69 -109.4,34.5 -109.26,29.28 -108.66,24.09 -107.67,18.99 -106.36,14 -104.81,9.17 -103.08,4.5 -101.26,0 -99.41,-4.34 -97.58,-8.54 -95.84,-12.62 -94.21,-16.61 -92.71,-20.55 -91.35,-24.48 -90.11,-28.41 -88.96,-32.38 -87.89,-36.4 -86.83,-40.49 -85.73,-44.63 -84.56,-48.82 -83.24,-53.03 -81.73,-57.23 -80,-61.39 -78,-65.45 -75.72,-69.38 -73.14,-73.14 -70.25,-76.67 -67.08,-79.94 -63.64,-82.93 -59.95,-85.62 -56.06,-87.99 -51.99,-90.05 -47.79,-91.81 -43.5,-93.28 -39.14,-94.48 -34.74,-95.46 -30.34,-96.23 -25.94,-96.82 -21.57,-97.28 -17.21,-97.61 -12.88,-97.85 -8.57,-97.99 -4.28,-98.04 0,-97.99 4.27,-97.84 8.53,-97.55 12.79,-97.12 17.02,-96.5 21.21,-95.69 25.36,-94.64 29.43,-93.35 33.41,-91.8 37.27,-89.99 40.99,-87.91 44.55,-85.59 47.94,-83.04 51.15,-80.29 54.18,-77.37 57.04,-74.33 59.75,-71.2 62.33,-68.02 64.83,-64.83 67.29,-61.66 69.73,-58.51 72.22,-55.42 74.79,-52.37 77.47,-49.36 80.3,-46.36 83.29,-43.36 86.44,-40.31 89.75,-37.17 93.18,-33.91 96.69,-30.49 100.23,-26.86 103.74,-23 107.12,-18.89 110.32,-14.52 113.22,-9.91 115.77,-5.05Z"/>
+  </defs>
+  <g transform="translate(600 140)" fill="none">
+    <g stroke-width=".6" stroke-opacity=".48">
+      <use xlink:href="#wave" transform="rotate(-42)" stroke="#ffb389"/>
+      <use xlink:href="#wave" transform="rotate(-40)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(-38)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(-36)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(-34)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(-32)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(-30)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(-28)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(-26)" stroke="#ffb389"/>
+      <use xlink:href="#wave" transform="rotate(-24)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(-22)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(-20)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(-18)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(-16)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(-14)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(-12)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(-10)" stroke="#ffb389"/>
+      <use xlink:href="#wave" transform="rotate(-8)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(-6)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(-4)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(-2)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(0)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(2)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(4)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(6)" stroke="#ffb389"/>
+      <use xlink:href="#wave" transform="rotate(8)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(10)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(12)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(14)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(16)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(18)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(20)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(22)" stroke="#ffb389"/>
+      <use xlink:href="#wave" transform="rotate(24)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(26)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(28)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(30)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(32)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(34)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(36)" stroke="#b7def4"/>
+      <use xlink:href="#wave" transform="rotate(38)" stroke="#ffb389"/>
+      <use xlink:href="#wave" transform="rotate(40)" stroke="#b7def4"/>
+    </g>
+    <circle r="30" pathLength="360" stroke="#f4f3ef" stroke-width="1.2" stroke-dasharray="346 14" transform="rotate(-38)"/>
+    <circle cx="21.21" cy="-21.21" r="1.9" fill="#ff9974"/>
+  </g>
 </svg>

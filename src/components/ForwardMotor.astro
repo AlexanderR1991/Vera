@@ -1,4 +1,5 @@
 ---
+import "../styles/experiments.css";
 import Layout from "../layouts/SiteLayout.astro";
 import ForumSectionLink from "./ForumSectionLink.astro";
 import {base, pathFor} from "../lib/paths.mjs";
@@ -98,12 +99,14 @@ const steps = [
   }
 ];
 const directionCopy = {
-  toward: ["↗", t("Hin zum Ziel", "Toward the goal"), t("Kein Kriterium schlechter; wenigstens eines besser.", "No criterion worsens; at least one improves.")],
-  away: ["↘", t("Vom Ziel weg", "Away from the goal"), t("Kein Kriterium besser; wenigstens eines schlechter.", "No criterion improves; at least one worsens.")],
-  unchanged: ["=", t("Unverändert", "Unchanged"), t("Die betrachteten Werte bleiben gleich.", "The considered values remain equal.")],
-  conflict: ["↔", t("Zielkonflikt", "Conflicting goals"), t("Ein Kriterium gewinnt, ein anderes verliert.", "One criterion gains while another loses.")],
-  unknown: ["?", t("Offen", "Unknown"), t("Ein benötigter Wert fehlt.", "A required value is missing.")]
+  toward: [t("Hin zum Ziel", "Toward the goal"), t("Kein Kriterium wird schlechter. Mindestens eines verbessert sich.", "Neither criterion worsens. At least one improves.")],
+  away: [t("Vom Ziel weg", "Away from the goal"), t("Kein Kriterium wird besser. Mindestens eines verschlechtert sich.", "Neither criterion improves. At least one worsens.")],
+  unchanged: [t("Unverändert", "Unchanged"), t("Die betrachteten Werte bleiben gleich.", "Both values stay the same.")],
+  conflict: [t("Zielkonflikt", "Conflicting goals"), t("Ein Kriterium gewinnt, ein anderes verliert.", "One criterion gains while another loses.")],
+  unknown: [t("Offen", "Unknown"), t("Der Ausgangspunkt fehlt.", "The starting point is missing.")]
 };
+// Draw the exported examples on the same square grid, with y increasing upwards.
+const pos = ([x, y]) => ({x: 16 + 30 * x, y: 76 - 30 * y});
 const pair = value => value === null ? "?" : "(" + value.join(", ") + ")";
 const guarantees = [
   ["01", t("Ein Nein bleibt wirksam.", "A refusal remains effective."),
@@ -123,29 +126,33 @@ const proofSnippet = `theorem not_permitted_blocks (p : Problem State Action)
   have hp := (recommend_spec p s h).2.1.1
   simp [refused] at hp`;
 ---
-<Layout lang={lang} slug="vorausgerichteter-motor" theme="light" ogImage={ogImage} ogImageAlt={ogImageAlt}
+<Layout lang={lang} slug="vorausgerichteter-motor" ogImage={ogImage} ogImageAlt={ogImageAlt}
   pageTitle={t("Der vorausgerichtete Motor · Lean 4", "The forward engine · Lean 4")}
   description={t("Warum Lean Veras Philosophie überprüfbar macht: Ein kleiner Motor mit bewiesenen Eigenschaften, sichtbaren Grenzen und einer Korrektur zum Ausprobieren.", "How Lean makes Vera’s philosophy checkable: a small engine with proved properties, visible limits and a correction you can explore.")}>
-  <div class="motor-page">
+  <div class="motor-page vera-experiment">
     <header class="motor-hero motor-wrap">
       <p class="motor-kicker">{t("Der vorausgerichtete Motor", "The forward engine")} <span>· LEAN 4</span></p>
       <h1>{t("Ein Gedanke", "A thought")}<br/><em>{t("muss tragen.", "has to hold.")}</em></h1>
       <div class="hero-introduction">
-        <p class="motor-lead">{t("Wir geben unserer Philosophie eine überprüfbare Form. Damit eine gute Idee auch dann trägt, wenn wir sie beim Wort nehmen.", "We are giving our philosophy a checkable form, so a good idea can hold up when we take it at its word.")}</p>
+        <p class="motor-lead">{t("Eine Handlung verspricht den größten Vorteil. Jemand sagt Nein. Kann Vera sie trotzdem empfehlen?", "One choice promises the greatest benefit. Someone says no. Can Vera still recommend it?")}</p>
         <div class="hero-aside">
-          <p>{t("Was setzen wir voraus? Was folgt daraus? Und welche neue Beobachtung verpflichtet uns zur Korrektur?", "What do we assume? What follows? And which new observation requires us to revise?")}</p>
+          <p>{t("Im Lean-Modell schließt eine verweigerte Erlaubnis die Handlung aus. Ob ein echtes Nein im Modell ankommt, ist die nächste Frage.", "The Lean model excludes actions when permission is denied. Does a real refusal reach the model? That is a separate question.")}</p>
           <div class="motor-actions">
-            <a class="motor-button" href="#versuch">{t("Korrektur ausprobieren", "Explore a correction")} <span aria-hidden="true">↓</span></a>
-            <a class="motor-text-link" href="#warum-lean">{t("Warum Lean?", "Why Lean?")} <span aria-hidden="true">↗</span></a>
+            <a class="motor-button" href="#versuch">{t("Versuch starten", "Try the example")} <span aria-hidden="true">↓</span></a>
+            <a class="motor-text-link" href="#warum-lean">{t("Warum Lean?", "Why Lean?")} <span aria-hidden="true">↓</span></a>
+            <a class="motor-text-link" href="#richtungen">{t("Fünf Richtungen", "Five directions")} <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </div>
-      <figure class="motor-art">
-        <img src={base + "images/motor/lean-proof-bridge.webp"} width="1536" height="1024"
-          alt={t("Künstlerische Darstellung einer steinernen Brücke auf warmem Papier.", "An artistic depiction of a stone bridge on warm paper.")}
-          fetchpriority="high" decoding="async" />
-        <figcaption><span>{t("Die Brücke der Gründe", "The bridge of reasons")}</span>{t("Eigenes KI-generiertes Bildmotiv. Eine Metapher für tragende Begründungen; kein statischer Nachweis.", "Original AI-generated artwork. A metaphor for supporting reasons; not a structural engineering proof.")}</figcaption>
-      </figure>
+      <details class="motor-details">
+        <summary>{t("Bildstudie · Die Brücke der Gründe", "Art study · The bridge of reasons")}</summary>
+        <figure class="motor-art">
+          <img src={base + "images/motor/lean-proof-bridge.webp"} width="1536" height="1024"
+            alt={t("Künstlerische Darstellung einer steinernen Brücke auf warmem Papier.", "An artistic depiction of a stone bridge on warm paper.")}
+            loading="lazy" decoding="async" />
+          <figcaption>{t("Mit KI gezeichnet. Die Brücke steht hier für die Gründe, die einen Schluss tragen.", "Drawn with AI. The bridge stands for reasons that support a conclusion.")}</figcaption>
+        </figure>
+      </details>
     </header>
 
     <section class="motor-section motor-wrap" id="warum-lean" aria-labelledby="why-lean-title">
@@ -203,15 +210,35 @@ const proofSnippet = `theorem not_permitted_blocks (p : Problem State Action)
       </div>
     </section>
 
-    <section class="motor-section motor-wrap" aria-labelledby="directions-title">
+    <section class="motor-section motor-wrap" id="richtungen" aria-labelledby="directions-title">
       <div class="motor-section-heading">
         <p class="motor-kicker">03 / {t("Richtung mit Bezugspunkt", "Direction with a reference point")}</p>
         <h2 id="directions-title">{t("Vorwärts hat Voraussetzungen.", "Forward depends on what we mean.")}</h2>
         <p>{t("Eine Veränderung bekommt ihre Richtung erst durch benannte Kriterien. Unser kleines Zwei-Kriterien-Modell lässt fünf Ergebnisse zu. Ein Zielkonflikt wird dabei nicht in einer Gesamtzahl versteckt.", "A change acquires direction through explicitly named criteria. Our small two-criterion model allows five outcomes. A conflict between goals remains visible.")}</p>
       </div>
-      <ul class="direction-list">
-        {snapshot.directions.map(direction => { const [symbol, title, explanation] = directionCopy[direction.id]; return <li><span class="direction-symbol" aria-hidden="true">{symbol}</span><div><h3>{title}</h3><p>{explanation}</p></div><code aria-label={t("Berechnetes Beispiel", "Computed example")}>{pair(direction.before)} → {pair(direction.after)}</code></li>; })}
-      </ul>
+      <figure class="direction-plot">
+        <figcaption>{t("Nach rechts wächst die Klarheit, nach oben der Handlungsspielraum. Das Raster zeigt jeweils 0 bis 2 Modellpunkte. Ein offener Kreis markiert den Anfang, ein voller Punkt das Ergebnis. Jede Zeile ist ein eigener Fall.", "Clarity increases to the right, agency upwards. Each grid runs from 0 to 2 model points. A hollow circle marks the start and a solid dot the outcome. Each row is a separate case.")}</figcaption>
+        <ul class="direction-list">
+          {snapshot.directions.map(direction => {
+            const [title, explanation] = directionCopy[direction.id];
+            const start = direction.before && pos(direction.before);
+            const end = pos(direction.after);
+            return <li>
+              <svg viewBox="0 0 92 92" fill="none" stroke="currentColor" aria-hidden="true">
+                <path d="M16 16H76V76H16ZM16 46H76M46 16V76" opacity=".48" />
+                <path d="M16 10V76H82M13 14L16 10L19 14M78 73L82 76L78 79" />
+                {start ? <>
+                  <line x1={start.x} y1={start.y} x2={end.x} y2={end.y} stroke-width="1.8" />
+                  <circle cx={start.x} cy={start.y} r="7" stroke-width="1.6" fill="var(--vera-ink)" />
+                </> : <text x="46" y="46" dy=".35em" stroke="var(--vera-ink)" stroke-width="6" paint-order="stroke" text-anchor="middle" fill="var(--motor-apricot)">?</text>}
+                <circle cx={end.x} cy={end.y} r="4" fill="var(--motor-apricot)" stroke="none" />
+              </svg>
+              <div><h3>{title}</h3><p>{explanation}</p></div>
+              <code>{pair(direction.before)} → {pair(direction.after)}</code>
+            </li>;
+          })}
+        </ul>
+      </figure>
       <p class="motor-small">{t("Die Zahlen illustrieren eine gewählte Vergleichsregel. Sie bewerten keine Menschen und begründen keine universelle Moral.", "The numbers illustrate a chosen comparison rule. They neither rank people nor establish a universal morality.")}</p>
     </section>
 
@@ -294,74 +321,75 @@ const proofSnippet = `theorem not_permitted_blocks (p : Problem State Action)
 </script>
 
 <style>
-  .motor-page{--motor-ink:#292c25;--motor-muted:#5b5c51;--motor-line:#d8d0bf;--motor-rust:#8a452e;--motor-green:#3d5a44;--motor-paper:#f7f3e9;color:var(--motor-ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.7;overflow-wrap:break-word}
+  .motor-page{--motor-ink:var(--vera-paper);--motor-muted:var(--vera-dim);--motor-line:var(--vera-line);--motor-apricot:var(--tool-accent);--motor-blue:var(--tool-cool);color:var(--motor-ink);font-family:var(--sans);line-height:1.7;overflow-wrap:break-word}
   .motor-wrap{width:min(1120px,calc(100% - 3.5rem));margin-inline:auto}
   .motor-page :is(h1,h2,h3,p,figure,ul,ol,dl){margin-top:0}
   .motor-page :is(h1,h2,h3){color:var(--motor-ink)}
-  .motor-page a{color:inherit;text-underline-offset:.2em}
+  .motor-page a{color:var(--motor-blue);text-decoration:underline;text-underline-offset:.2em}
   .motor-page a:hover{text-decoration-thickness:2px}
-  .motor-page :is(a,button,summary):focus-visible{outline:3px solid var(--motor-rust);outline-offset:5px}
+  .motor-page :is(a,button,summary):focus-visible{outline:3px solid var(--motor-apricot);outline-offset:5px}
   .motor-page [id]{scroll-margin-top:6rem}
   .motor-hero{padding-top:clamp(2.5rem,6vw,5.5rem)}
-  .motor-kicker{font-size:.72rem;font-weight:650;letter-spacing:.13em;line-height:1.5;text-transform:uppercase;color:var(--motor-rust);margin-bottom:1.35rem}
+  .motor-kicker{font-family:var(--vera-mono);font-size:.72rem;font-weight:650;letter-spacing:.13em;line-height:1.5;text-transform:uppercase;color:var(--motor-apricot);margin-bottom:1.35rem}
   .motor-kicker span{color:var(--motor-muted);white-space:nowrap}
-  .motor-hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(3.2rem,7.8vw,7.5rem);font-weight:400;line-height:1.01;letter-spacing:-.05em;margin:0 0 2.4rem;max-width:13ch}
-  .motor-hero h1 em{font-weight:400;color:var(--motor-rust)}
+  .motor-hero h1{font-family:var(--serif);font-size:clamp(3.2rem,7.8vw,7.5rem);font-weight:400;line-height:1.01;letter-spacing:-.05em;margin:0 0 2.4rem;max-width:13ch}
+  .motor-hero h1 em{font-weight:400;color:var(--motor-apricot)}
   .hero-introduction{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,6vw,7rem);margin-bottom:3rem}
-  .motor-lead{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.48;letter-spacing:-.012em;margin-bottom:0}
+  .motor-lead{font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.48;letter-spacing:-.012em;margin-bottom:0}
   .hero-aside>p{margin:0 0 1.4rem;color:var(--motor-muted);font-size:1.04rem}
-  .motor-actions{display:flex;align-items:center;gap:1.2rem 1.6rem;flex-wrap:wrap}
-  .motor-button{display:inline-flex;align-items:center;justify-content:space-between;gap:1.6rem;padding:.8rem 1.15rem;background:var(--motor-green);color:#fff!important;font-size:.95rem;line-height:1.4;font-weight:600;text-decoration:none;border:1px solid var(--motor-green);transition:background .15s}
-  .motor-button:hover{background:#2c4433}
+  .motor-actions{display:flex;align-items:center;gap:.6rem 1.2rem;flex-wrap:wrap}
+  .motor-page .motor-button{display:inline-flex;align-items:center;justify-content:space-between;gap:1.6rem;padding:.8rem 1.15rem;background:var(--motor-blue);color:var(--vera-ink);font-size:.95rem;line-height:1.4;font-weight:600;text-decoration:none;border:1px solid var(--motor-blue);transition:background .15s}
+  .motor-page .motor-button:hover{background:var(--vera-paper)}
   .motor-text-link{font-weight:600;font-size:.94rem}
-  .motor-art{margin:0}
-  .motor-art img{width:100%;height:auto;max-height:660px;object-fit:cover;display:block;background:#e8dfcb}
-  .motor-art figcaption{display:grid;grid-template-columns:1fr 2fr;gap:2rem;padding:1rem 0 0;color:var(--motor-muted);font-size:.75rem;line-height:1.6}
-  .motor-art figcaption span{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.05rem;color:var(--motor-ink)}
+  .motor-art{margin:1rem 0 0}
+  .motor-art img{width:100%;height:auto;max-height:660px;object-fit:contain;display:block;background:var(--vera-panel)}
+  .motor-art figcaption{padding:1rem 0 0;color:var(--motor-muted);font-size:.75rem;line-height:1.6}
   .motor-section{padding-block:clamp(3.6rem,7vw,6.6rem)}
   .motor-section-heading{max-width:48rem;margin-bottom:2.5rem}
-  .motor-page h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,4.2vw,3.55rem);font-weight:400;line-height:1.12;letter-spacing:-.035em;margin-bottom:1.3rem}
+  .motor-page h2{font-family:var(--serif);font-size:clamp(2rem,4.2vw,3.55rem);font-weight:400;line-height:1.12;letter-spacing:-.035em;margin-bottom:1.3rem}
   .motor-section-heading>p:last-child{color:var(--motor-muted);margin-bottom:0;max-width:44rem}
   .motor-columns{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,6vw,5rem)}
-  .motor-body-lead{font-family:Georgia,"Times New Roman",serif;font-size:1.55rem;line-height:1.5}
+  .motor-body-lead{font-family:var(--serif);font-size:1.55rem;line-height:1.5}
   .motor-prose p{font-size:1rem;color:var(--motor-muted);margin-bottom:1.15rem}
   .motor-prose a{font-size:.87rem}
   .proof-chain{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin:2.5rem 0 2rem}
-  .proof-chain li{position:relative;padding:1.6rem 1.5rem 1.3rem;border:1px solid var(--motor-line);border-bottom:4px solid #b0ab93;background:#fbf8ef;min-width:0}
-  .proof-number{font-family:Georgia,"Times New Roman",serif;color:var(--motor-rust);font-size:1rem}
-  .proof-chain h3{font-family:Georgia,"Times New Roman",serif;font-size:1.6rem;font-weight:400;margin:.3rem 0 .6rem}
+  .proof-chain li{position:relative;padding:1.25rem 0;border-top:1px solid var(--motor-line);min-width:0}
+  .proof-number{font-family:var(--serif);color:var(--motor-apricot);font-size:1rem}
+  .proof-chain h3{font-family:var(--serif);font-size:1.6rem;font-weight:400;margin:.3rem 0 .6rem}
   .proof-chain p{font-size:.92rem;margin:0 0 .4rem;line-height:1.5}
   .proof-chain small{font-size:.8rem;color:var(--motor-muted)}
   .proof-arrow{position:absolute;right:-1.55rem;top:45%;font-size:1.3rem;color:var(--motor-muted)}
-  .motor-boundary{border-left:3px solid var(--motor-rust);padding-left:1.3rem;margin:2.2rem 0 0;font-size:.97rem;color:var(--motor-muted);max-width:60rem}
-  .motor-experiment{background:#eee8da;border-block:1px solid var(--motor-line);padding-block:clamp(3.6rem,7vw,6rem)}
+  .motor-boundary{border-left:3px solid var(--motor-apricot);padding-left:1.3rem;margin:2.2rem 0 0;font-size:.97rem;color:var(--motor-muted);max-width:60rem}
+  .motor-experiment{background:var(--vera-panel);border-block:1px solid var(--motor-line);padding-block:clamp(3.6rem,7vw,6rem)}
   .experiment-disclosure{font-weight:650;color:var(--motor-ink)!important;font-size:.92rem}
   .experiment-context{font-size:.98rem;margin-top:1rem}
   .step-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--motor-line);margin-bottom:1.3rem}
   .step-buttons[hidden],.step-panel[hidden]{display:none}
-  .step-buttons button{font:600 .93rem/1.4 "Segoe UI",Arial,sans-serif;text-align:left;background:#f8f4eb;color:var(--motor-ink);cursor:pointer;padding:1rem;border:0;min-height:4rem;border-right:1px solid var(--motor-line);transition:background .15s,color .15s}
+  .step-buttons button{font:600 .93rem/1.4 var(--sans);text-align:left;background:var(--vera-panel);color:var(--motor-ink);cursor:pointer;padding:1rem;border:0;min-height:4rem;border-right:1px solid var(--motor-line);transition:background .15s,color .15s}
   .step-buttons button:last-child{border-right:0}
   .step-buttons button span{font-size:.72rem;font-weight:400;display:block;margin-bottom:.3rem;letter-spacing:.07em}
-  .step-buttons button[aria-pressed=true]{background:var(--motor-green);color:#fff}
-  .step-buttons button:hover:not([aria-pressed=true]){background:#e2dac8}
-  .step-panel{display:grid;grid-template-columns:1.05fr 1fr;gap:1.5rem 4rem;padding:clamp(1.3rem,3.7vw,3rem);background:#fcf9f1;border:1px solid var(--motor-line);margin-bottom:1rem}
-  .step-number{text-transform:uppercase;letter-spacing:.12em;font-size:.7rem;color:var(--motor-rust);margin-bottom:1rem}
-  .step-explanation h3{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.7rem,2.7vw,2.4rem);font-weight:400;line-height:1.2;letter-spacing:-.025em;margin-bottom:1.1rem}
+  .step-buttons button[aria-pressed=true]{background:var(--motor-blue);color:var(--vera-ink)}
+  .step-buttons button:hover:not([aria-pressed=true]){background:var(--ink3)}
+  .step-panel{display:grid;grid-template-columns:1.05fr 1fr;gap:1.5rem 4rem;padding:clamp(1.3rem,3.7vw,3rem);background:var(--vera-ink);border:1px solid var(--motor-line);margin-bottom:1rem}
+  .step-number{text-transform:uppercase;letter-spacing:.12em;font-size:.7rem;color:var(--motor-apricot);margin-bottom:1rem}
+  .step-explanation h3{font-family:var(--serif);font-size:clamp(1.7rem,2.7vw,2.4rem);font-weight:400;line-height:1.2;letter-spacing:-.025em;margin-bottom:1.1rem}
   .step-explanation>p:last-child{color:var(--motor-muted);font-size:.98rem;line-height:1.75;margin-bottom:0}
-  .step-result{padding:1.6rem;background:#efefdf;align-self:start;min-width:0}
+  .step-result{padding:1.6rem;background:var(--tool-cool-wash);align-self:start;min-width:0}
   .result-label{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--motor-muted);margin-bottom:.4rem}
-  .result-value{font-family:Georgia,"Times New Roman",serif;font-size:1.8rem;line-height:1.25;color:var(--motor-green);margin-bottom:1.2rem}
+  .result-value{font-family:var(--serif);font-size:1.8rem;line-height:1.25;color:var(--motor-blue);margin-bottom:1.2rem}
   .step-result dl{margin:0}
-  .step-result dl>div{border-top:1px solid #cdd1bd;padding:.65rem 0;display:grid;grid-template-columns:1fr 1fr;gap:.8rem;font-size:.83rem;line-height:1.45}
+  .step-result dl>div{border-top:1px solid var(--vera-line);padding:.65rem 0;display:grid;grid-template-columns:1fr 1fr;gap:.8rem;font-size:.83rem;line-height:1.45}
   .step-result dl>div:last-child{padding-bottom:0}
   .step-result dt{color:var(--motor-muted)}
   .step-result dd{margin:0;text-align:right;font-weight:600}
   .step-note{grid-column:1/-1;font-size:.8rem;line-height:1.65;color:var(--motor-muted);margin:0;padding-top:1rem;border-top:1px solid var(--motor-line)}
   .experiment-source{font-size:.79rem;color:var(--motor-muted);max-width:55rem;margin:1.3rem 0 0}
   .motor-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .direction-plot{margin:0}
+  .direction-plot figcaption{max-width:70ch;margin-bottom:1.3rem;color:var(--motor-muted);font-size:.94rem}
+  .direction-plot svg{width:100%;height:auto;color:var(--motor-blue)}
   .direction-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--motor-line)}
-  .direction-list li{display:grid;grid-template-columns:3rem 1fr auto;align-items:center;gap:1rem;border-bottom:1px solid var(--motor-line);padding:1.2rem .2rem}
-  .direction-symbol{font-family:Georgia,"Times New Roman",serif;font-size:1.8rem;color:var(--motor-rust)}
+  .direction-list li{display:grid;grid-template-columns:6rem minmax(0,1fr) auto;align-items:center;gap:1rem;border-bottom:1px solid var(--motor-line);padding:1.2rem .2rem}
   .direction-list h3{font-size:.98rem;font-weight:650;margin-bottom:.15rem}
   .direction-list p{font-size:.87rem;line-height:1.5;color:var(--motor-muted);margin:0}
   .direction-list code{font-size:.8rem;white-space:nowrap;color:var(--motor-muted);background:transparent;padding:0}
@@ -369,31 +397,31 @@ const proofSnippet = `theorem not_permitted_blocks (p : Problem State Action)
   .motor-guarantees{padding-block:0 clamp(3.6rem,7vw,6rem)}
   .guarantee-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.7rem 3.4rem;margin-bottom:3.5rem}
   .guarantee-grid article{border-top:1px solid var(--motor-line);padding-top:1.1rem;min-width:0}
-  .guarantee-grid article>span{font-size:.7rem;color:var(--motor-rust);letter-spacing:.08em}
-  .guarantee-grid h3{font-family:Georgia,"Times New Roman",serif;font-size:1.55rem;font-weight:400;line-height:1.25;margin:.6rem 0 .8rem}
+  .guarantee-grid article>span{font-size:.7rem;color:var(--motor-apricot);letter-spacing:.08em}
+  .guarantee-grid h3{font-family:var(--serif);font-size:1.55rem;font-weight:400;line-height:1.25;margin:.6rem 0 .8rem}
   .guarantee-grid p{font-size:.95rem;color:var(--motor-muted);margin-bottom:.8rem}
   .guarantee-grid a{font-size:.8rem}
   .guarantee-grid code{font-size:.72rem;overflow-wrap:anywhere;background:transparent;padding:0}
-  .counterchecks{padding:2rem;background:#e9ecdf;display:grid;grid-template-columns:.6fr 1.4fr;gap:3rem}
-  .check-count strong{font-family:Georgia,"Times New Roman",serif;font-size:4.7rem;font-weight:400;line-height:1.1;color:var(--motor-green);white-space:nowrap}
+  .counterchecks{padding:2rem;background:var(--tool-cool-wash);display:grid;grid-template-columns:.6fr 1.4fr;gap:3rem}
+  .check-count strong{font-family:var(--serif);font-size:4.7rem;font-weight:400;line-height:1.1;color:var(--motor-blue);white-space:nowrap}
   .check-count strong span{font-size:2rem;color:var(--motor-muted)}
   .check-count p{font-size:.85rem;max-width:12rem;color:var(--motor-muted);margin:.65rem 0 0}
-  .counterchecks h3{font-family:Georgia,"Times New Roman",serif;font-size:1.5rem;font-weight:400;line-height:1.3;margin:0 0 .75rem}
+  .counterchecks h3{font-family:var(--serif);font-size:1.5rem;font-weight:400;line-height:1.3;margin:0 0 .75rem}
   .counterchecks>div>p{font-size:.9rem;color:var(--motor-muted)}
   .motor-details{border-top:1px solid var(--motor-line);padding-top:.85rem}
   .motor-details summary{cursor:pointer;font-size:.94rem;font-weight:600;line-height:1.5;padding:.3rem .1rem}
   .check-list{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1.4rem;list-style:none;padding:1.2rem 0 0;margin:0}
   .check-list li{display:flex;align-items:flex-start;gap:.6rem;font-size:.8rem;line-height:1.5}
-  .check-mark{color:var(--motor-green);font-weight:700}
-  .check-mark--failed{color:#8c302c}
+  .check-mark{color:var(--motor-blue);font-weight:700}
+  .check-mark--failed{color:var(--tool-accent)}
   .objection-block{border-top:1px solid var(--motor-line);padding-top:2.7rem;max-width:52rem}
   .objection-block p:not(.motor-kicker){color:var(--motor-muted);font-size:1.02rem}
   .technical-details{margin-top:3rem;padding-block:1.1rem;border-bottom:1px solid var(--motor-line)}
   .technical-inner{padding:1.5rem 0 .5rem;max-width:54rem}
-  .technical-inner h3{font-family:Georgia,"Times New Roman",serif;font-size:1.45rem;font-weight:400;margin:1rem 0 .75rem}
+  .technical-inner h3{font-family:var(--serif);font-size:1.45rem;font-weight:400;margin:1rem 0 .75rem}
   .technical-inner p{font-size:.9rem;color:var(--motor-muted)}
-  .technical-inner pre{background:#eee8da;border:1px solid var(--motor-line);padding:1.25rem;overflow-x:auto;margin:1.2rem 0;font-size:.81rem;line-height:1.7;max-width:100%}
-  .technical-inner pre code{font-family:"SFMono-Regular",Consolas,monospace;color:var(--motor-ink);background:transparent;padding:0}
+  .technical-inner pre{background:var(--vera-panel);border:1px solid var(--motor-line);padding:1.25rem;overflow-x:auto;margin:1.2rem 0;font-size:.81rem;line-height:1.7;max-width:100%}
+  .technical-inner pre code{font-family:var(--vera-mono);color:var(--motor-ink);background:transparent;padding:0}
   .motor-sources{margin-top:3rem}
   .motor-sources h3{font-size:.95rem;font-weight:650;margin-bottom:1rem}
   .motor-sources ul{display:grid;grid-template-columns:1fr 1fr;gap:.65rem 2rem;list-style:none;padding:0;margin:0}
@@ -403,7 +431,6 @@ const proofSnippet = `theorem not_permitted_blocks (p : Problem State Action)
     .motor-hero h1{font-size:clamp(3.4rem,10vw,6rem)}
     .motor-lead{max-width:28rem}
     .hero-aside{max-width:34rem}
-    .motor-art figcaption{grid-template-columns:1fr;gap:.25rem}
     .proof-chain{gap:1rem}
     .proof-chain li{padding:1.2rem .9rem}
     .proof-arrow{right:-.9rem;font-size:1rem}
@@ -425,7 +452,6 @@ const proofSnippet = `theorem not_permitted_blocks (p : Problem State Action)
     .motor-actions{gap:1rem 1.4rem}
     .motor-button{padding:.75rem .9rem;font-size:.89rem;gap:1rem}
     .motor-text-link{font-size:.87rem}
-    .motor-art img{min-height:250px;object-fit:cover}
     .motor-art figcaption{font-size:.69rem}
     .motor-section-heading{margin-bottom:1.8rem}
     .motor-page h2{font-size:2rem}
@@ -443,9 +469,9 @@ const proofSnippet = `theorem not_permitted_blocks (p : Problem State Action)
     .step-note{font-size:.74rem}
     .step-explanation h3{font-size:1.8rem}
     .step-explanation>p:last-child{font-size:.92rem}
-    .direction-list li{grid-template-columns:2rem 1fr;gap:.5rem .7rem;padding-block:1rem}
+    .direction-list li{grid-template-columns:4.7rem 1fr;gap:.5rem .7rem;padding-block:1rem}
     .direction-list code{grid-column:2;font-size:.75rem}
-    .direction-symbol{align-self:start;font-size:1.5rem}
+    .direction-list svg{grid-row:1/3;align-self:start}
     .direction-list p{font-size:.83rem}
     .guarantee-grid{grid-template-columns:1fr}
     .counterchecks{grid-template-columns:1fr;gap:1.5rem;padding:1.3rem}

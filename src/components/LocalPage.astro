@@ -1,4 +1,5 @@
 ---
+import ShelfIndex from "./ShelfIndex.astro";
 import Layout from "../layouts/SiteLayout.astro";
 import MethodDiagram from "./MethodDiagram.astro";
 import MethodCase from "./MethodCase.astro";
@@ -23,7 +24,7 @@ const followUp = {
 }[slug] ?? [];
 ---
 <Layout lang={lang} slug={slug}>
-  <Fragment set:html={before} />
+  {slug==="bibliothek" ? <ShelfIndex lang={lang}/> : <Fragment set:html={before} />}
   {slug === "methode" && <><MethodDiagram lang={lang} /><MethodCase lang={lang} /></>}
   {slug === "bibliothek" &&
     <section id="kapitel" class="container chapter-shelf" aria-labelledby="chapter-title">

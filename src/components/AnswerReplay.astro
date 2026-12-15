@@ -93,7 +93,7 @@ const calculator = examples.some(item=>item.id==="R4"&&item.rent);
   .samples legend {font:500 1.38rem/1.3 var(--sans);padding:0 0 .7rem;}
   .samples input {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;}
   .samples label {padding:.58rem .85rem;font-size:.95rem;font-weight:600;cursor:pointer;border:1px solid var(--muted);border-radius:.2rem;}
-  .samples input:checked+label {background:var(--vera-signal);color:white;border-color:var(--vera-signal);box-shadow:inset 0 -3px var(--tool-edge);}
+  .samples input:checked+label {background:var(--tool-cool);color:var(--vera-ink);border-color:var(--tool-cool);box-shadow:inset 0 -3px var(--tool-edge);}
   .samples input:focus-visible+label {outline:3px solid var(--tool-accent);outline-offset:3px;}
   .response {display:none;order:1;flex:1 1 100%;background:var(--ink3);border-left:3px solid var(--tool-accent);padding:.35rem 1.25rem .7rem;margin-top:.35rem;}
   .response a {padding:.15rem 0;}
@@ -104,10 +104,10 @@ const calculator = examples.some(item=>item.id==="R4"&&item.rent);
   th,td {padding:.78rem .45rem; line-height:1.35; border-bottom:1px solid var(--vera-line); text-align:left; overflow-wrap:anywhere; hyphens:auto;}
   th {font-size:clamp(.83rem,2vw,1rem);}
   caption {font-size:.92rem; color:var(--vera-dim); text-align:left; margin-bottom:.45rem;}
-  tr:last-child td,tr:last-child th[scope="row"] {background:#e3ece8;}
+  tr:last-child td,tr:last-child th[scope="row"] {background:var(--tool-cool-wash);}
   td span,td i {display:block;height:.38rem;background:var(--ink3);}
   td span {margin-top:.35rem;}
-  td i {background:var(--vera-signal);}
+  td i {background:var(--tool-cool);}
   td:last-child i {background:var(--tool-accent);}
   a,summary {color:var(--tool-accent);font-weight:600;}
   a {text-decoration:underline;text-underline-offset:.2em;display:inline-block;padding-block:1rem;}

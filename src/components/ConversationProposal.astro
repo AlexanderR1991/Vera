@@ -77,41 +77,41 @@ const labels = {
 </script>
 
 <style>
-  .conversation-proposal { margin-top: 1.2rem; padding: 1rem; border: 1px solid var(--accent-border, #c5d5c8); border-radius: 6px; background: #fffefa; color: #303b31; }
+  .conversation-proposal { margin-top: 1.2rem; padding: 1rem; border: 1px solid var(--accent-border, var(--vera-line)); border-radius: 6px; background: var(--vera-ink); color: var(--vera-paper); }
   .proposal-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; margin-bottom: .65rem; }
   h4 { margin: 0; font: 650 1.05rem/1.35 var(--sans); letter-spacing: -.025em; }
-  .proposal-kind { font: 500 .7rem/1.4 var(--sans); color: var(--accent, #2c5b4c); }
-  .proposal-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem; color: #63705e; font: .65rem/1.5 var(--sans); }
-  .proposal-wording { margin: .6rem 0 .85rem; color: #294031; font: 1.15rem/1.5 var(--serif); white-space: pre-wrap; overflow-wrap: anywhere; }
-  .proposal-open { font: .8rem/1.55 var(--sans); color: #535e4f; margin-bottom: .65rem; }
-  .proposal-review { color: #765022; font: .75rem/1.55 var(--sans); }
+  .proposal-kind { font: 500 .7rem/1.4 var(--sans); color: var(--accent, var(--tool-cool)); }
+  .proposal-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem; color: var(--vera-dim); font: .65rem/1.5 var(--sans); }
+  .proposal-wording { margin: .6rem 0 .85rem; color: var(--vera-paper); font: 1.15rem/1.5 var(--serif); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .proposal-open { font: .8rem/1.55 var(--sans); color: var(--vera-dim); margin-bottom: .65rem; }
+  .proposal-review { color: var(--tool-accent); font: .75rem/1.55 var(--sans); }
   .proposal-review:empty { display: none; }
-  summary { cursor: pointer; min-height: 44px; padding-block: .65rem; color: var(--accent, #2c5b4c); font: 600 .8rem/1.45 var(--sans); }
-  .proposal-reasoning { border-block: 1px solid #dce2d4; }
+  summary { cursor: pointer; min-height: 44px; padding-block: .65rem; color: var(--accent, var(--tool-cool)); font: 600 .8rem/1.45 var(--sans); }
+  .proposal-reasoning { border-block: 1px solid var(--vera-line); }
   dl { margin: .3rem 0 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
   dt { font: 650 .78rem/1.45 var(--sans); }
-  dd { margin: .3rem 0 0; color: #586153; font: .78rem/1.6 var(--sans); }
+  dd { margin: .3rem 0 0; color: var(--vera-dim); font: .78rem/1.6 var(--sans); }
   .proposal-edit-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem; margin-top: .75rem; }
   .proposal-editor { flex: 1 1 12rem; }
   .proposal-editor[open] { flex-basis: 100%; }
-  .proposal-editor > summary { border: 1px solid #c7d3c0; padding: .65rem .75rem; border-radius: 4px; }
-  button { min-height: 44px; padding: .65rem .75rem; border: 1px solid #c7d3c0; border-radius: 4px; background: #f4f6ef; color: #34553c; font: 600 .75rem/1.4 var(--sans); text-align: start; }
-  button:hover, .proposal-editor > summary:hover { border-color: #54754c; background: #eaf0e3; }
-  label { display: block; margin: .85rem 0 .4rem; color: #46563f; font: 600 .75rem/1.4 var(--sans); }
-  textarea, select { width: 100%; min-height: 44px; color: #303b31; background: #fff; border: 1px solid #b6c1b1; border-radius: 3px; padding: .6rem; font: .85rem/1.5 var(--sans); }
+  .proposal-editor > summary { border: 1px solid var(--vera-line); padding: .65rem .75rem; border-radius: 4px; }
+  button { min-height: 44px; padding: .65rem .75rem; border: 1px solid var(--vera-line); border-radius: 4px; background: var(--vera-panel); color: var(--tool-cool); font: 600 .75rem/1.4 var(--sans); text-align: start; }
+  button:hover, .proposal-editor > summary:hover { border-color: var(--tool-edge); background: var(--tool-cool-wash); }
+  label { display: block; margin: .85rem 0 .4rem; color: var(--vera-paper); font: 600 .75rem/1.4 var(--sans); }
+  textarea, select { width: 100%; min-height: 44px; color: var(--vera-paper); background: var(--ink3); border: 1px solid var(--tool-edge); border-radius: 3px; padding: .6rem; font: .85rem/1.5 var(--sans); }
   textarea { resize: vertical; margin-bottom: .4rem; }
   select { max-width: 16rem; }
   .proposal-roleplay { margin-top: .5rem; }
-  .roleplay-note, .proposal-status { color: #586353; font: .75rem/1.55 var(--sans); }
+  .roleplay-note, .proposal-status { color: var(--vera-dim); font: .75rem/1.55 var(--sans); }
   .response-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .7rem 0; }
   .role-responses { list-style: none; padding: .3rem 0 0; margin: 0; }
-  .role-responses li { display: flex; flex-wrap: wrap; gap: .3rem .7rem; padding-block: .4rem; border-top: 1px solid #e1e6d9; font: .75rem/1.5 var(--sans); }
-  .role-responses li span { color: #586353; }
+  .role-responses li { display: flex; flex-wrap: wrap; gap: .3rem .7rem; padding-block: .4rem; border-top: 1px solid var(--vera-line); font: .75rem/1.5 var(--sans); }
+  .role-responses li span { color: var(--vera-dim); }
   .proposal-status { margin: .8rem 0 .2rem; }
-  .proposal-history > summary { font-size: .7rem; min-height: 40px; color: #5c6854; }
-  [data-proposal-history] { white-space: pre-wrap; overflow-wrap: anywhere; font: .75rem/1.6 var(--sans); color: #586353; }
-  .proposal-reset { padding-inline: 0; border: 0; background: none; color: #586353; text-decoration: underline; font-size: .65rem; }
+  .proposal-history > summary { font-size: .7rem; min-height: 40px; color: var(--vera-dim); }
+  [data-proposal-history] { white-space: pre-wrap; overflow-wrap: anywhere; font: .75rem/1.6 var(--sans); color: var(--vera-dim); }
+  .proposal-reset { padding-inline: 0; border: 0; background: none; color: var(--vera-dim); text-decoration: underline; font-size: .65rem; }
   .proposal-reset:hover { background: none; }
-  :is(button, summary, textarea, select):focus-visible { outline: 2px solid #385f4c; outline-offset: 3px; }
+  :is(button, summary, textarea, select):focus-visible { outline: 2px solid var(--tool-accent); outline-offset: 3px; }
   @media (max-width: 39rem) { dl { grid-template-columns: 1fr; } .conversation-proposal { padding: .8rem; } }
 </style>

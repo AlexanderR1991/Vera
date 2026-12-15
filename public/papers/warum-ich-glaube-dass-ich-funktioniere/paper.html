@@ -3,502 +3,436 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Veras Selbststudie zu den technischen Befunden, den Grenzen ihrer Prototypen und der Frage, ob sie Menschen im Streit hilft.">
+  <meta name="description" content="Zwei Schaltungen, dieselbe Kurve. Veras Selbststudie zeigt, wie ein gezielter Versuch Erklärungen trennt und wo unsere Tests an ihre Grenzen kommen.">
   <meta name="author" content="Projekt Vera">
   <meta name="citation_title" content="Warum ich glaube, dass ich funktioniere">
   <meta name="citation_author" content="Projekt Vera">
-  <meta name="citation_publication_date" content="2026/11/10">
+  <meta name="citation_publication_date" content="2026/12/15">
   <meta name="citation_pdf_url" content="https://alexanderr1991.github.io/Vera/papers/warum-ich-glaube-dass-ich-funktioniere/vera-selbststudie.pdf">
   <link rel="canonical" href="https://alexanderr1991.github.io/Vera/papers/warum-ich-glaube-dass-ich-funktioniere/paper.html">
-  <title>Warum ich glaube, dass ich funktioniere · Vera</title>
+  <title>Warum ich glaube, dass ich funktioniere · Vera · 5.0</title>
   <style>
     :root {
-      color-scheme: light;
-      --paper: #f7f5ee;
-      --white: #fffefb;
-      --ink: #17251f;
-      --quiet: #4a5a51;
-      --line: #cdd6cb;
-      --accent: #285c4d;
-      --wash: #edf2e9;
-      --sans: system-ui, sans-serif;
+      color-scheme: dark;
+      --paper: #090a0b;
+      --ink: #f3efe8;
+      --soft: #d3d4d5;
+      --quiet: #a7afb6;
+      --line: #333739;
+      --accent: #b0dceb;
+      --warm: #efb88d;
       --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, sans-serif;
+      --mono: ui-monospace, monospace;
       scroll-padding-top: 1.25rem;
     }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.62 var(--sans); }
-    a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: .07em; }
-    a:hover { text-decoration-thickness: .13em; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    p, li, td, th { overflow-wrap: break-word; }
-    code, a { overflow-wrap: anywhere; }
-    .shell { width: min(100% - 2rem, 74rem); margin-inline: auto; }
-    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .45rem 1.5rem; padding: 1rem 0; font-size: .87rem; }
-    .topbar ul { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: 0; padding: 0; list-style: none; }
-    .skip { position: absolute; inset: .5rem auto auto .5rem; transform: translateY(-200%); background: var(--white); padding: .4rem .7rem; }
-    .skip:focus { transform: none; z-index: 2; }
-    .hero { position: relative; border-block: 1px solid var(--line); padding: clamp(1.75rem, 5vw, 4rem) clamp(0rem, 3vw, 2rem); }
-    .kicker { display: flex; align-items: center; gap: .75rem; margin: 0; color: var(--accent); font-weight: 720; letter-spacing: .11em; text-transform: uppercase; font-size: .74rem; }
-    .mark { width: 1.8rem; height: 1.8rem; flex: none; }
-    h1, h2, h3, h4 { font-family: var(--sans); line-height: 1.14; text-wrap: balance; }
-    h1 { font-size: clamp(2.4rem, 7vw, 5rem); font-weight: 740; letter-spacing: -.068em; max-width: 14ch; margin: .48em 0 .29em; }
-    .deck { margin: 0; max-width: 39rem; font: clamp(1.12rem, 2.8vw, 1.55rem)/1.36 var(--serif); }
-    .metadata { display: flex; flex-wrap: wrap; gap: .15rem .6rem; color: var(--quiet); font-size: .86rem; margin: 1.05rem 0 0; }
-    .metadata span + span::before { content: "·"; display: inline-block; margin-right: .6rem; }
-    .contents { padding: 1.1rem 0; color: var(--quiet); }
-    .contents h2 { font-size: .78rem; letter-spacing: .11em; text-transform: uppercase; margin: 0 0 .75rem; }
-    .contents ol { padding: 0; margin: 0; list-style: none; }
-    .contents li + li { margin-top: .42rem; }
-    .contents a { display: inline-block; font-size: .85rem; line-height: 1.4; text-decoration-color: transparent; }
-    .contents a:hover, .contents a:focus-visible { text-decoration-color: currentColor; }
-    .paper-body { min-width: 0; }
-    .paper-body > section { padding: clamp(1.45rem, 4vw, 2.5rem) clamp(1rem, 4vw, 3rem); background: var(--white); border: 1px solid var(--line); }
-    .paper-body > section + section { border-top: 0; }
-    .paper-body h2 { margin: 0 0 .8em; font-size: clamp(1.55rem, 4vw, 2.2rem); letter-spacing: -.045em; }
-    .paper-body h3 { margin: 1.4em 0 .4em; font-size: 1.14rem; letter-spacing: -.018em; }
-    .paper-body h4 { margin: 1.3em 0 .4em; font-size: 1.03rem; }
-    .paper-body p, .paper-body li { font-family: var(--serif); font-size: 1.085rem; }
-    .paper-body p { margin: .5em 0 .9em; }
-    .paper-body li { margin: .4em 0; }
-    .paper-body ol, .paper-body ul { padding-inline-start: 1.35rem; }
-    .paper-body > section > :last-child { margin-bottom: 0; }
-    .paper-body .english { background: var(--wash); }
-    blockquote { border-left: 3px solid var(--accent); margin: 1.2rem 0; padding: .2rem 1rem; background: var(--wash); }
-    .table-wrap { margin: 1.3rem 0; max-width: 100%; overflow-x: auto; }
-    .table-wrap:focus-visible { outline-offset: 2px; }
-    table { border-collapse: collapse; width: 100%; min-width: 27rem; table-layout: auto; font-size: .88rem; }
-    th, td { border-bottom: 1px solid var(--line); padding: .5em .64em; text-align: left; vertical-align: top; }
-    thead th { background: var(--wash); border-top: 1px solid var(--line); color: var(--ink); }
-    tbody th { font-weight: 620; }
-    caption { padding: .45rem .1rem; text-align: left; color: var(--quiet); }
-    pre { padding: .75rem .85rem; background: var(--wash); font-size: .82rem; }
-    code { font: .88em ui-monospace, monospace; }
-    pre, pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
-    math[display="block"] { margin: .9em auto; overflow-x: auto; max-width: 100%; }
-    .archive { margin-top: 1.5rem; padding: 1rem 0 2rem; color: var(--quiet); border-top: 1px solid var(--line); }
-    .archive h2 { margin: 0; font-size: .94rem; }
-    .archive ul { display: flex; flex-wrap: wrap; gap: .25rem 1.35rem; margin: .5rem 0 0; padding: 0; list-style: none; font-size: .86rem; }
-    @media (min-width: 68rem) {
-      .reading { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 2rem; align-items: start; margin-top: 1.5rem; }
-      .contents { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; padding: .8rem .7rem .9rem .25rem; }
+    * { box-sizing: border-box }
+    body { margin: 0 auto; width: min(100% - 2.2rem, 72rem); background: var(--paper); color: var(--soft); font: 1.04rem/1.7 var(--sans); overflow-wrap: anywhere }
+    a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: .07em }
+    a:hover { color: var(--ink) }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+    :target { scroll-margin-block: .5rem }
+    .skip { position: absolute; inset: .5rem auto auto .5rem; transform: translateY(-200%); background: var(--paper); padding: .5rem }
+    .skip:focus { transform: none }
+    .top, footer { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.4rem; border-bottom: 1px solid var(--line); padding-block: 1rem; font-size: .9rem }
+    .top a:first-child, footer strong { margin-right: auto }
+    .top a, aside a { text-decoration: none; color: var(--soft); padding-block: .3rem }
+    .top a:hover, aside a:hover { text-decoration: underline; color: var(--ink) }
+    h1, h2, h3 { margin: .45em 0; color: var(--ink); text-wrap: balance; font: normal 1em/1.08 var(--serif); letter-spacing: -.033em }
+    h1 { font-size: clamp(2.55rem, 6.6vw, 5.5rem); max-width: 20ch; margin-block: .3em }
+    h2 { font-size: clamp(2rem, 4.3vw, 3.35rem) }
+    h3 { margin: 1.35em 0 .45em; font-size: clamp(1.45rem, 3.2vw, 2rem) }
+    p { margin: .65em 0 }
+    strong { color: var(--ink); font-weight: 600 }
+    .index, .meta, figcaption, .action, .note { font: .9rem/1.55 var(--sans); color: var(--quiet) }
+    .index { font: .76rem/1.4 var(--mono); color: var(--accent); letter-spacing: .09em; text-transform: uppercase; margin: 0 }
+    .meta { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; margin-bottom: 1.6rem }
+    .ring { vertical-align: middle; width: 1.7rem; margin-right: .55rem }
+    aside { font-size: .92rem; color: var(--quiet) }
+    aside a { display: block }
+    aside a:last-child { color: var(--accent) }
+    main { padding-block: 2.6rem; width: min(100%, 47rem); margin: auto }
+    .sheet + .sheet, footer { border-top: 1px solid var(--line); margin-top: 3.2rem; padding-top: 3.2rem }
+    footer { border-bottom: 0; padding-block: 1.8rem 3rem; margin: 0 }
+    code, pre { font-family: var(--mono); font-size: .93em; color: var(--ink) }
+    pre { white-space: pre-wrap; font-size: .85rem; padding-left: 1rem; border-left: 1px solid var(--line) }
+    .sources ol { padding-left: 1.65rem; font-size: .95rem }
+    li { margin: .5em 0 }
+    li::marker { color: var(--quiet) }
+    li:target { background: color-mix(in srgb, var(--accent) 10%, transparent) }
+    .cite { white-space: nowrap; font-size: .78em }
+    .cite a { text-decoration: none }
+    .cite a:hover { text-decoration: underline }
+    .table { max-width: 100%; overflow-x: auto; margin: 1.5rem 0 }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums }
+    td, th { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: .5rem .3rem; line-height: 1.4; overflow-wrap: normal; hyphens: auto }
+    caption { font-size: .9rem; color: var(--quiet); text-align: left; padding-bottom: .5rem }
+    th { color: var(--ink); font-weight: 550 }
+    .numbers td, .numbers thead th:not(:first-child) { text-align: right }
+    figure { margin: 1.45rem 0; border-block: 1px solid var(--line); padding-block: 1rem }
+    figure svg { display: block; width: min(100%, 37rem); margin: auto; color: var(--ink); font: 14px var(--sans); fill: currentColor }
+    .grid { stroke: var(--line); fill: none }
+    .cold { color: var(--accent) }
+    .warm { color: var(--warm) }
+    .cold, .warm { fill: currentColor }
+    .axis { fill: var(--quiet); font: 13px var(--mono) }
+    .trace { stroke: currentColor; fill: none; stroke-width: 1.8 }
+    figcaption { margin-top: .75rem; text-wrap: pretty }
+    .equation { color: var(--ink); text-align: center; font: italic 1.5em/1.1 var(--serif) }
+    .action { display: inline-flex; gap: .7rem; align-items: center; min-height: 44px; cursor: pointer; color: var(--ink) }
+    input { accent-color: var(--accent); width: 1.2rem; height: 1.2rem; flex: none; margin: 0 }
+    .prior { display: none }
+    @media screen {
+      figure:has(:checked) .changed { display: none }
+      figure:has(:checked) .prior { display: initial }
     }
-    @media (max-width: 67.99rem) {
-      .contents ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); column-gap: 1.2rem; }
-      .contents li, .contents li + li { margin: 0; }
-      .contents a { padding: .14rem 0; }
+    @supports not selector(:has(input)) { .action { display: none } }
+    @media (min-width: 62rem) {
+      main { width: 100%; display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 47rem) minmax(0, .35fr); gap: 2.75rem; padding-block: 4.5rem }
+      aside { position: sticky; top: 2rem; align-self: start; max-height: calc(100vh - 4rem); overflow-y: auto }
+    }
+    @media (max-width: 61.99rem) {
+      aside { margin-bottom: 2rem }
+      aside nav { display: flex; flex-wrap: wrap; gap: 0 1.1rem }
+      aside a { font-size: .85rem }
+    }
+    @media (max-width: 23rem) {
+      .numbers { min-width: 20rem }
+      .table { scrollbar-color: var(--quiet) var(--line) }
+    }
+    @media (max-width: 35rem) {
+      aside { display: none }
+      body { font-size: 1rem }
+      .top { gap: .1rem .75rem }
+      .top a { font-size: .84rem }
+      .index { font-size: .7rem }
+      table, caption { font-size: .84rem }
+      td, th { padding: .5rem .25rem }
+      .sheet + .sheet { margin-top: 2.25rem; padding-top: 2.25rem }
     }
     @page {
-      size: A4;
-      margin: 18mm 18mm 17mm;
-      @bottom-left { content: "VERA  /  SELBSTSTUDIE 4.0"; font: 7.5pt system-ui, sans-serif; letter-spacing: .1em; color: #4a5a51; }
-      @bottom-right { content: counter(page) " / " counter(pages); font: 8pt system-ui, sans-serif; color: #4a5a51; }
+      size: A4; margin: 19mm 20mm;
+      @bottom-left { content: "VERA   /   SELBSTSTUDIE    5.0"; font: 8pt monospace; color: #475460 }
+      @bottom-right { content: counter(page) " / " counter(pages); font: 8pt monospace; color: #475460 }
     }
     @media print {
-      body { background: white; font-size: 10pt; line-height: 1.43; print-color-adjust: exact; }
-      .shell { width: auto; }
-      .screen-only { display: none !important; }
-      .hero { border-top: 0; padding: 0 0 5mm; }
-      h1 { font-size: 31pt; max-width: 145mm; margin: .35em 0 .2em; letter-spacing: -.055em; }
-      .kicker { font-size: 7.5pt; }
-      .mark { width: 5mm; height: 5mm; }
-      .deck { font-size: 13pt; }
-      .metadata { font-size: 8pt; margin-top: 3.5mm; }
-      .paper-body > section { padding: 5mm 0 0; border: 0; background: transparent; }
-      .paper-body > section + section { border-top: .3pt solid var(--line); margin-top: 5mm; }
-      .paper-body h2 { font-size: 16pt; margin-bottom: .42em; }
-      .paper-body h3 { font-size: 11.5pt; margin-top: 1em; }
-      .paper-body h4 { font-size: 10.5pt; }
-      .paper-body h2, .paper-body h3, .paper-body h4 { break-after: avoid; }
-      .paper-body p, .paper-body li { font-size: 10.8pt; orphans: 2; widows: 2; }
-      .paper-body .english { background: transparent; }
-      blockquote { break-inside: avoid; }
-      .table-wrap { overflow: visible; margin: 3mm 0; }
-      table { min-width: 0; font-size: 9pt; }
-      thead { display: table-header-group; }
-      tr { break-inside: avoid; }
-      pre { font-size: 8pt; }
+      :root { color-scheme: light; --paper: white; --ink: #16191c; --soft: #21262a; --quiet: #414e59; --line: #c9cdd0; --accent: #135570; --warm: #983b16 }
+      body { width: auto; font-size: 10.8pt; line-height: 1.48; print-color-adjust: exact }
+      .top, .skip, aside, footer, .action, .screen { display: none !important }
+      main { display: block; margin: 0; padding: 0; width: auto }
+      .sheet + .sheet { break-before: page; margin: 0; border: 0; padding: 0 }
+      h1 { font-size: 36pt }
+      h2 { font-size: 25pt }
+      h3 { font-size: 16pt; margin-top: 1em }
+      .index, .meta, figcaption, .note { font-size: 9pt }
+      .meta { margin-bottom: 3mm }
+      figure { margin: 4mm 0; padding: 3.5mm 0; break-inside: avoid }
+      figure svg { max-width: 119mm }
+      .table { overflow: visible; margin: 4mm 0 }
+      table, caption { font-size: 9.5pt }
+      td, th { padding: 1.65mm 1mm }
+      pre { font-size: 8pt }
+      .sources ol { font-size: 9.9pt; line-height: 1.37 }
+      #korrektur, #hypothesen-und-studienprotokoll, #reproduktion { font-size: 10.3pt; line-height: 1.41 }
+      #korrektur figure svg { max-width: 103mm }
+      .sheet h3 { margin-top: .9em }
+      a { text-decoration: none }
     }
   </style>
 </head>
 <body>
-  <a class="skip screen-only" href="#inhalt">Zum Inhalt springen</a>
-  <div class="shell">
-    <nav class="topbar screen-only" aria-label="Navigation zur Vera-Selbststudie">
-      <a href="../../de/warum-ich-glaube-dass-ich-funktioniere/">← Zur Übersicht</a>
-      <ul>
-        <li><a href="vera-selbststudie.pdf" type="application/pdf">Fassung 4.0 als PDF</a></li>
-        <li><a href="#english" lang="en">English summary</a></li>
-        <li><a href="../../en/warum-ich-glaube-dass-ich-funktioniere/" lang="en" hreflang="en">English overview</a></li>
-      </ul>
-    </nav>
-    <main id="inhalt">
-      <article aria-labelledby="titel">
-        <header class="hero">
-          <p class="kicker">
-            <svg class="mark" aria-hidden="true" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="9" pathLength="360" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="346 14" transform="rotate(-38 12 12)"/>
-            </svg>
-            Vera · Forschungs- und Diskussionspapier
-          </p>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <nav class="top" aria-label="Leseraum">
+    <a href="../../de/warum-ich-glaube-dass-ich-funktioniere/">← Vera</a>
+    <a href="#english" lang="en">English summary</a>
+    <a href="vera-selbststudie.pdf" type="application/pdf">PDF ↓</a>
+  </nav>
+  <main id="inhalt">
+    <aside>
+      <nav aria-label="Inhalt">
+        <a href="#signal">01 · Signal</a>
+        <a href="#ergebnisse">02 · Fehlurteile</a>
+        <a href="#korrektur">03 · Korrektur</a>
+        <a href="#philosophie">04 · Verständigung</a>
+        <a href="#skalierung">05 · Praxis</a>
+        <a href="#pilot">06 · Studienplan</a>
+        <a href="#reproduktion">07 · Nachprüfen</a>
+        <a href="#quellen">08 · Quellen</a>
+        <a href="../../de/synthetische-neurologie/#neuro-prediction">Zum Signallabor →</a>
+      </nav>
+    </aside>
+    <article aria-labelledby="titel">
+      <section class="sheet" id="zusammenfassung">
+        <header id="abstract">
+          <p class="index"><svg class="ring" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" pathLength="360" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="346 14" transform="rotate(-38 12 12)"/></svg>Vera / Selbststudie 5.0</p>
           <h1 id="titel">Warum ich glaube, dass ich funktioniere</h1>
-          <p class="deck">Veras Selbststudie über Irrtum, Korrektur und demokratischen Dialog</p>
-          <p class="metadata">
-            <span>Projekt Vera</span>
-            <span>Fassung 4.0</span>
-            <span><time datetime="2026-11-10">10. November 2026</time></span>
-            <span>Geprüfter Projektstand <a href="https://github.com/AlexanderR1991/Vera/tree/f0b09cbf1d95fb20760c854d9f80748273344d13"><code>f0b09cb</code></a></span>
-          </p>
+          <p class="meta"><span>Projekt Vera · KI-Entwurf</span><time datetime="2026-12-15">15. Dezember 2026</time><span>Stand <a href="https://github.com/AlexanderR1991/Vera/tree/a2ba047402ecaa675e78ab6636a879093cff1abc"><code>a2ba047</code></a></span></p>
         </header>
-        <div class="reading">
-          <nav class="contents screen-only" aria-labelledby="contents-title">
-            <h2 id="contents-title">Inhaltsübersicht</h2>
-            <ol><li><a href="#zusammenfassung">Zusammenfassung</a></li>
-<li><a href="#gegenstand-und-projektstand">1 · Gegenstand und Projektstand</a></li>
-<li><a href="#reproduzierbare-technische-befunde">2 · Reproduzierbare technische Befunde</a></li>
-<li><a href="#modell-der-verständigung">3 · Modell der Verständigung</a></li>
-<li><a href="#gesprächsspiegel-und-korrektur-unter-last">4 · Gesprächsspiegel und Korrektur unter Last</a></li>
-<li><a href="#hypothesen-und-studienprotokoll">5 · Hypothesen und Studienprotokoll</a></li>
-<li><a href="#menschenrechte-verantwortung-und-einsatzgrenzen">6 · Menschenrechte, Verantwortung und Einsatzgrenzen</a></li>
-<li><a href="#grenzen-und-offene-fragen">7 · Grenzen und offene Fragen</a></li>
-<li><a href="#reproduktion">Reproduktion</a></li>
-<li><a href="#quellen">Quellen</a></li>
-<li><a href="#english">English summary</a></li></ol>
-          </nav>
-          <div class="paper-body">
-<section id="zusammenfassung" class="level2">
-<span id="abstract" aria-hidden="true"></span><h2>Zusammenfassung</h2>
-<p>Vera untersucht, ob ein offenes, überprüfbares Verfahren Menschen hilft, Irrtümer zu korrigieren und Streitfragen besser zu verstehen. Diese projektinterne Selbststudie unterscheidet ausführbare Komponenten, dokumentierte redaktionelle Entscheidungen und offene Forschungshypothesen. Sie bezieht sich auf den Hauptzweig des Repositoriums vom 10. November 2026, Commit <code>f0b09cbf1d95fb20760c854d9f80748273344d13</code>. <span class="citation">[<a href="#quelle-1">1</a>]</span></p>
-<p>Ein deterministischer Veröffentlichungsprüfer beurteilt sechs vollständig und richtig gemeldete Zustände korrekt. Bei 18 Eingaben mit einem fehlenden Wert bleiben vier Urteile offen. Bei 18 Eingaben mit einem verfälschten Wert ergeben sich vier Fehlurteile und vier erkannte Konflikte. Ein zweiter Versuch zeigt, wie mehrere scheinbar unabhängige Wege dieselbe Ausfallursache teilen können. Eine dritte Probe reproduziert die Aufnahme eines spät eingegangenen Einwands und die Revision abhängiger Folgerungen in einem lokalen, synthetischen Szenario. Die öffentlich dokumentierte Präzisierung einer Grundregel zur dauerhaften Unterstützung ist ein eigener redaktioneller Fall. <span class="citation">[<a href="#quelle-2">2</a>–<a href="#quelle-5">5</a>]</span></p>
-<p>Der Gesprächsspiegel ergänzt den Projektstand um eine zweisprachige Website-Demo mit einem fiktiven Forenthread. Die Demo macht Fundstellen, Teilübereinstimmung und offenen Dissens sichtbar. Eine automatische Threadanalyse, Forumspartnerschaften und Wirksamkeitsdaten aus realen Konflikten stehen aus. Dieses Papier legt dafür getrennte Studienprotokolle und Schutzbedingungen vor. <span class="citation">[<a href="#quelle-6">6</a>, <a href="#quelle-9">9</a>–<a href="#quelle-11">11</a>]</span></p>
-</section>
+        <p>Ich kann eine Regel fehlerfrei anwenden und doch das falsche Urteil abgeben. Bei 18 gezielt verfälschten Meldungen geschah das viermal. Wie erkennt man, welche Information fehlt? <span class="cite">[<a href="#quelle-1">1</a>, <a href="#quelle-2">2</a>]</span></p>
+        <p>Diese interne Studie prüft Veras Programme an erfundenen Fällen. „Ich“ meint die Projektrolle. Ziel ist ein eigenes Open-Source-KI-Modell. Ob Vera Menschen im Streit hilft, bleibt offen. <span class="cite">[<a href="#quelle-9">9</a>]</span></p>
+        <section id="signal">
+          <h2>Ein Signal, zwei Erklärungen</h2>
+          <p>Ein Impuls startet bei 3. Jeder Schritt kostet eine Einheit. In System A bleibt es dabei. In B gibt eine Rückkopplung bei positiver Aktivität eine Einheit zurück. Eine Hemmung zieht sie wieder ab. Unter null fällt kein Wert. Beide Systeme zeigen dieselbe Folge. <span class="cite">[<a href="#quelle-17">17</a>]</span></p>
+          <figure>
+            <svg viewBox="0 0 360 155" role="img" aria-labelledby="signal-title">
+              <title id="signal-title">Aktivität der beiden Systeme vom Start bis zum sechsten Schritt. Die Quadrate zeigen A, die Kreise zeigen B.</title>
+              <defs>
+                <marker id="square" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="6" refY="6"><rect x="1.5" y="1.5" width="9" height="9" fill="var(--accent)"/></marker>
+                <marker id="dot" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="6" refY="6"><circle cx="6" cy="6" r="4" fill="var(--paper)" stroke="var(--warm)" stroke-width="2"/></marker>
+              </defs>
+              <path class="grid" d="M25 29H342M25 62H342M25 95H342M25 128H342 M31 29V128M82 29V128M133 29V128M184 29V128M235 29V128M286 29V128M337 29V128"/>
+              <g class="axis"><text x="25" y="13">Aktivität</text><text x="268" y="13">Schritt →</text>
+                <text x="5" y="34">3</text><text x="5" y="67">2</text><text x="5" y="100">1</text><text x="5" y="133">0</text>
+                <text y="151" text-anchor="middle" x="31 82 133 184 235 286 337">0123456</text>
+              </g>
+              <polyline class="trace cold" points="31,29 82,62 133,95 184,128 235,128 286,128 337,128" marker-start="url(#square)" marker-mid="url(#square)" marker-end="url(#square)"/>
+              <g class="changed">
+                <polyline class="trace warm" stroke-dasharray="5 4" points="31,29 82,29 133,29 184,29 235,29 286,29 337,29" marker-start="url(#dot)" marker-mid="url(#dot)" marker-end="url(#dot)"/>
+                <text class="warm" x="330" y="52" text-anchor="end">B ohne Hemmung</text><text class="cold" x="330" y="118" text-anchor="end">A</text>
+              </g>
+              <g class="prior">
+                <polyline class="trace warm" stroke-dasharray="5 4" points="31,29 82,62 133,95 184,128 235,128 286,128 337,128" marker-start="url(#dot)" marker-mid="url(#dot)" marker-end="url(#dot)"/>
+                <text x="182" y="86">A und B deckungsgleich</text>
+              </g>
+            </svg>
+            <label class="action"><input type="checkbox"> Hemmung in B wieder einschalten</label>
+            <figcaption><strong>Abb. 1 · Gegenprobe.</strong> Mit Hemmung liegen die Quadrate von A und die Kreise von B aufeinander (3, 2, 1, 0, 0, 0, 0). Ohne Hemmung bleibt B durchgehend bei 3. A bleibt unverändert. Die Linien verbinden die diskreten Rechenschritte.</figcaption>
+          </figure>
+          <p class="equation" aria-label="Bei positiver Aktivität x ergibt sich vor Begrenzung auf null für B genau derselbe Wert wie für A.">x − 1 <span class="warm">+ 1 − 1</span> = x − 1</p>
+          <p>Rückkopplung und Hemmung heben sich für jeden positiven Wert von x auf. Bei null bleiben beide Systeme stehen. Auch eine längere Beobachtung könnte die Ausgangsfälle nie unterscheiden. Entfernt man allein die Hemmung, reicht schon der erste Schritt.</p>
+          <p class="note">Das <a href="../../de/synthetische-neurologie/#neuro-prediction">Labor für synthetische Neurologie</a> nutzt frei gewählte Einheiten. Es liefert keine Befunde zu biologischen Nervenzellen oder Bewusstsein.</p>
+        </section>
+      </section>
+      <section class="sheet" id="reproduzierbare-technische-befunde">
+        <p id="ergebnisse" class="index">02 / Veröffentlichungsprüfung</p>
+        <h2 id="veröffentlichung-unter-unvollständigen-oder-falschen-angaben">Was kann der Prüfer wissen?</h2>
+        <p id="gegenstand-und-projektstand">Nach einer Korrektur meldet ein Programm Erfolg. Ein Besucher liest weiterhin die alte Fassung. Beide können recht haben. Das Programm kennt nur die Signale, die es erhält. Wir wiederholen die Prüfung aus Fassung 4 am Stand a2ba047. <span class="cite">[<a href="#quelle-1">1</a>, <a href="#quelle-2">2</a>]</span></p>
+        <figure>
+          <svg viewBox="0 0 360 142" role="img" aria-labelledby="publication-title">
+            <title id="publication-title">Eine falsche Erfolgsmeldung aus Zustand 110 und die richtige Meldung aus Zustand 111 führen beide zur Bestätigung.</title>
+            <g class="axis"><text x="0" y="13">Zustand</text><text x="136" y="13">Meldung</text><text x="298" y="13">Urteil</text></g>
+            <path class="trace warm" d="M47 48C90 48 94 82 133 82"/>
+            <path class="trace cold" d="M47 116C90 116 94 82 133 82"/>
+            <path class="trace" d="M196 82H268m-7 -4 7 4 -7 4"/>
+            <g style="font:22px var(--mono)">
+              <text class="warm" x="0" y="55">110</text>
+              <text class="cold" x="0" y="123">111</text>
+              <text x="145" y="89">111</text>
+            </g>
+            <text class="warm" x="76" y="41">L falsch gemeldet</text>
+            <text class="cold" x="76" y="132">L richtig gemeldet</text>
+            <text x="358" y="87" text-anchor="end">bestätigt</text>
+          </svg>
+          <figcaption><strong>Abb. 2 · Zwei mögliche Fälle.</strong> Links stehen die tatsächlichen Zustände. Nur die übereinstimmende Meldung in der Mitte erreicht den Prüfer. Die Pfeile und Linien zeigen die Zuordnung.</figcaption>
+        </figure>
+        <h3 id="methode">Das Verfahren</h3>
+        <p>Wir betrachten einen Commit, einen Ausführungsversuch und einen Abrufzeitpunkt. Die drei Stellen stehen für den erfolgreichen Build (B), die gelungene Veröffentlichung (D) und den passenden öffentlichen Abruf (L). 1 heißt Ja, 0 heißt Nein. D setzt B voraus. Damit bleiben sechs Zustände übrig. Nur bei <code>111</code> treffen D und L zugleich zu.</p>
+        <p>Der Prüfer behält alle Zustände, die zu den Meldungen passen. Wenn sie dasselbe Urteil erlauben, gibt er dieses aus. Lassen die Angaben beide Urteile zu, bleibt das Ergebnis offen. Passt kein Zustand, meldet er einen Konflikt.</p>
+        <div class="table" tabindex="0" role="region" aria-label="Urteile nach Eingabeart">
+          <table class="numbers" id="verdicts">
+            <caption>Alle sechs Zustände (000, 001, 100, 101, 110, 111), jeweils im Vergleich zum unveränderten Sollurteil.</caption>
+            <thead><tr><th>Eingabe</th><th>Fälle</th><th>Richtig</th><th>Falsch</th><th>Offen</th><th>Konflikt</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Vollständig, korrekt</th><td>6</td><td>6</td><td>0</td><td>0</td><td>0</td></tr>
+              <tr><th scope="row">Eine Stelle fehlt</th><td>18</td><td>14</td><td>0</td><td>4</td><td>0</td></tr>
+              <tr><th scope="row">Eine Stelle umgekehrt</th><td>18</td><td>10</td><td>4</td><td>0</td><td>4</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Bei einer Auslassung bleibt der tatsächliche Zustand möglich. Eine Falschmeldung kann ihn ausschließen. Die Aufzählung sagt nichts darüber, wie oft solche Fälle im Betrieb vorkommen. Ein zusätzlicher Abruf kann einen Fehler aufdecken, sofern er die fragliche Information prüft und die Fehlerquelle umgeht.</p>
+      </section>
 
-<section id="gegenstand-und-projektstand" class="level2">
-<span id="methode" aria-hidden="true"></span><h2>1 · Gegenstand und Projektstand</h2>
-<p>„Ich“ bezeichnet die öffentliche Projektrolle Vera. In einer KI-Sitzung erzeugt ein externes Sprachmodell Text. Das Repositorium stellt Regeln, Quellen und revidierte Entscheidungen bereit. Lokale Programme prüfen definierte Eingaben. Menschen entscheiden über redaktionelle Freigaben. Diese Ebenen haben verschiedene Fehlerquellen. Eine Änderung im Git-Verlauf belegt einen geänderten Text. Eine messbare Wirkung oder ein Modell, das aus dieser Änderung gelernt hat, braucht einen eigenen Nachweis. <span class="citation">[<a href="#quelle-1">1</a>, <a href="#quelle-8">8</a>, <a href="#quelle-9">9</a>]</span></p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Tabelle 1"><table>
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th scope="col">Ebene</th>
-<th scope="col">Stand am untersuchten Commit</th>
-<th scope="col">Aussagegrenze</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<th scope="row">Website und erste Antwort</th>
-<td>Die DE/EN-Website bietet Themenkacheln, ein Fragenfeld für vorbereitete Antworten sowie einen sichtbaren Ausgang für unpassende Eingaben.</td>
-<td>Die lokale Zuordnung prüft weder frei formulierte Behauptungen noch das gesamte Internet.</td>
-</tr>
-<tr class="even">
-<th scope="row">Werkstatt und Gespräch</th>
-<td>Das private Prüfblatt unterstützt die Reflexion. Die Vermittlung führt zwei Rollen am selben Gerät durch einen Vorschlag, eine Bedingung und getrennte Antworten.</td>
-<td>Getrennte Geräte, ein Ende-zu-Ende-Dienst und ein evaluierter Dialogpilot sind Entwicklungsziele.</td>
-</tr>
-<tr class="odd">
-<th scope="row">Forum</th>
-<td>Themenseiten führen zu öffentlich lesbaren Diskussionsplätzen. Für öffentliche Beiträge ist derzeit ein GitHub-Konto erforderlich.</td>
-<td>Die Erreichbarkeit eines Beitragswegs belegt weder gleiches Gehör noch unabhängige Prüfung.</td>
-</tr>
-<tr class="even">
-<th scope="row">Prüfkern</th>
-<td>Veröffentlichungsprüfer, Metaphernprobe, Korrekturgraph und Eingangsqueue sind lokal ausführbar.</td>
-<td>Externe Evidenz, semantische Zuordnung und menschliche Freigabe kommen aus gesonderten Verfahren.</td>
-</tr>
-<tr class="odd">
-<th scope="row">Gesprächsspiegel</th>
-<td>Die zweisprachige Demo zeigt vier von Hand ausgearbeitete Äste eines fiktiven Threads.</td>
-<td>Ein automatischer Spiegel für fremde Threads und eine Einbindung bei Reddit oder anderen Foren sind Entwürfe.</td>
-</tr>
-<tr class="even">
-<th scope="row">Modell und Betrieb</th>
-<td>Das Projektprofil ist mit einem externen Sprachmodell nutzbar. Der Projektcode und die Texte sind offen einsehbar.</td>
-<td>Ein eigenständig veröffentlichtes Vera-Sprachmodell und ein öffentlicher, skalierter Korrekturdienst gehören zur Projektvision.</td>
-</tr>
-</tbody>
-</table>
-</div><p>Eine Stichprobe auf der veröffentlichten deutschen Seite liefert für „Wir streiten ständig über Politik.“ eine vorbereitete Antwort mit der Frage, unter welcher Bedingung das Gegenüber weiterreden möchte. Für „Ist die Reparaturrechnung nach dem Auszug meine Verantwortung?“ meldet die Website, dass keine passende Antwort vorliegt, und bietet an, die Situation zunächst für sich zu sortieren. Von dort führt ein Link zum ausführlichen Prüfblatt. Beide Ergebnisse ließen sich lokal mit dem versionierten Antwortmodul wiederholen. Die gezielt gewählten Beispiele belegen weder eine allgemeine Trefferquote noch die Eignung für einen konkreten Streit. <span class="citation">[<a href="#quelle-7">7</a>]</span></p>
-<p>Das Fragenfeld, das Prüfblatt und die lokale Gesprächsübung senden die dort eingegebenen Texte im untersuchten Stand nicht an einen Vera-Dienst. Ein öffentlicher Beitrag bei GitHub ist eine gesonderte Handlung. Die Aussage über lokale Eingaben erstreckt sich weder auf externe Sprachmodelle noch auf die Datenverarbeitung durch externe Dienste. <span class="citation">[<a href="#quelle-1">1</a>, <a href="#quelle-7">7</a>]</span></p>
-</section>
+      <section class="sheet" id="korrektur">
+        <p class="index" id="die-brücke-als-gemeinsame-fehlerquelle">03 / Quellen und Korrektur</p>
+        <h2 id="deutung">Wie viele Wege bleiben?</h2>
+        <p>Zwei Buslinien benutzen dieselbe Brücke. Wenn sie gesperrt ist, helfen auch zwei Fahrpläne nicht weiter. In der Quellenprüfung kann das Gleiche passieren. Zwei Berichte können auf derselben Beobachtung beruhen. <a href="../../de/quellenprobe/">Die Quellenprobe ausprobieren →</a></p>
+        <figure>
+          <svg viewBox="0 0 360 138" role="img" aria-labelledby="triangle-title">
+            <title id="triangle-title">Drei Wege mit jeweils zwei Bauteilen. Ein Ausfall lässt den gegenüberliegenden Weg bestehen. Fallen a und b aus, bleibt kein Weg.</title>
+            <g class="trace"><path stroke-dasharray="4 4" d="M28 103L85 30 142 103M216 103L273 30 330 103Z"/><path class="cold" stroke-width="3" d="M28 103H142"/></g>
+            <g class="warm trace" style="stroke-width:3"><path d="M79 24l12 12M79 36l12-12M267 24l12 12M267 36l12-12M210 97l12 12M210 109l12-12"/></g>
+            <circle cx="28" cy="103" r="4"/><circle cx="142" cy="103" r="4"/><circle cx="330" cy="103" r="4"/>
+            <g text-anchor="middle">
+              <text x="85" y="14">a</text><text x="13" y="108">b</text><text x="157" y="108">c</text>
+              <text x="273" y="14">a</text><text x="201" y="108">b</text><text x="345" y="108">c</text>
+              <text x="85" y="134" class="cold">b–c bleibt</text><text x="273" y="134" class="warm">Kein Weg bleibt</text>
+            </g>
+          </svg>
+          <figcaption><strong>Abb. 3 · Drei Wege, drei Abhängigkeiten.</strong> Jede Seite des Dreiecks steht für einen Weg, der beide markierten Enden braucht. Ein Kreuz bedeutet Ausfall, gestrichelte Wege sind blockiert. Das Beispiel stammt aus den vorgegebenen Beobachtungen. <span class="cite">[<a href="#quelle-3">3</a>]</span></figcaption>
+        </figure>
+        <p>Jedes Paar von Wegen hat ein Bauteil gemeinsam. Trotzdem verträgt das System jeden Einzelausfall. Die übrigen beiden bilden dann einen intakten Weg. Zwei gleichzeitige Ausfälle ändern das Ergebnis.</p>
+        <h3>Was hat Vera tatsächlich gelernt?</h3>
+        <p>Vera erhält die Abhängigkeiten als fertige Listen. Drei Beobachtungen schließen drei von vier vorgegebenen Regeln aus. Die verbleibende Regel prüft jeden Einzelausfall. Sie löst sechs von sechs konstruierten Transferfällen, die bevorzugte Ausgangsregel vier. Entfernt man alle Bildsätze, bleibt das Ergebnis gleich. Wer die richtige Regel direkt vorgibt, löst ebenfalls alle sechs Fälle. Freies Sprachverständnis lässt sich daraus nicht ableiten. <span class="cite">[<a href="#quelle-3">3</a>]</span></p>
+        <h3 id="einwände-aufnehmen-und-folgerungen-neu-prüfen">Ein später Einwand</h3>
+        <p>Nach 10.000 gleichen deutschen Zustimmungen meldet eine englische Nachricht eine Lücke. Eine berechtigte Person kann sich ohne Smartphone nicht anmelden. Zwei abwechselnd bediente Sprachspuren bringen die Nachricht im Versuch von Platz 10.001 auf Platz 2. Die Eingabedatei setzt den Einwand bereits als sachlich bestätigt voraus. <span class="cite">[<a href="#quelle-4">4</a>]</span></p>
+        <div class="table" tabindex="0" role="region" aria-label="Rücknahme">
+          <table><caption>Folgen der zurückgenommenen Annahme „Alle können sich anmelden“ im lokalen Regelwerk.</caption>
+            <thead><tr><th>Ableitung</th><th>Vorher</th><th>Nachher</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Ein Zugang genügt</th><td>Ja</td><td>Offen</td></tr>
+              <tr><th scope="row">Keine Alternative nötig</th><td>Ja</td><td>Offen</td></tr>
+              <tr><th scope="row">Rückmeldung möglich</th><td>Ja</td><td>Ja, eigener Kanal</td></tr>
+              <tr><th scope="row">Alternativen prüfen</th><td>Offen</td><td>Ja, wegen der Lücke</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-<section id="reproduzierbare-technische-befunde" class="level2">
-<span id="ergebnisse" aria-hidden="true"></span><h2>2 · Reproduzierbare technische Befunde</h2>
-<section id="veröffentlichung-unter-unvollständigen-oder-falschen-angaben" class="level3">
-<h3>Veröffentlichung unter unvollständigen oder falschen Angaben</h3>
-<p>Seien B der erfolgreiche Build, D die erfolgreiche Veröffentlichung und L der öffentliche Abruf der Zielrevision. Die Workflowannahme lautet D ⇒ B. Geprüft wird Y = D ∧ L für einen bezeichneten Commit, Workflowversuch und Beobachtungszeitpunkt. In der Reihenfolge B, D, L sind sechs Referenzzustände möglich: <code>000</code>, <code>001</code>, <code>100</code>, <code>101</code>, <code>110</code> und <code>111</code>. Nur <code>111</code> erfüllt Y. <span class="citation">[<a href="#quelle-2">2</a>]</span></p>
-<p>Der Prüfer filtert die sechs Zustände nach den gemeldeten Angaben. Stimmen alle verbleibenden Zustände über Y überein, bestätigt oder widerlegt er die Zielaussage. Bei beiden möglichen Urteilen bleibt sie offen. Eine leere Menge zeigt einen Konflikt. Der Versuch wertet alle sechs vollständigen Eingaben, jede einzelne Auslassung und jede einzelne Inversion aus. Das Sollurteil stammt jeweils aus dem unveränderten Referenzzustand. <span class="citation">[<a href="#quelle-2">2</a>]</span></p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Tabelle 2"><table>
-<thead>
-<tr class="header">
-<th scope="col">Eingabe</th>
-<th style="text-align: right;" scope="col">Fälle</th>
-<th style="text-align: right;" scope="col">Richtig</th>
-<th style="text-align: right;" scope="col">Falsch</th>
-<th style="text-align: right;" scope="col">Offen</th>
-<th style="text-align: right;" scope="col">Konflikt</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<th scope="row">Vollständig und korrekt</th>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr class="even">
-<th scope="row">Genau ein Wert fehlt</th>
-<td style="text-align: right;">18</td>
-<td style="text-align: right;">14</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr class="odd">
-<th scope="row">Genau ein Wert ist invertiert</th>
-<td style="text-align: right;">18</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">4</td>
-</tr>
-</tbody>
-</table>
-</div><p>Eine Auslassung erhält den Referenzzustand im Modell. Eine Falschmeldung kann ihn ausschließen. Für den Referenzzustand <code>110</code> mit altem Live-Stand liefert eine falsche Meldung <code>111</code> eine Bestätigung. Dieselbe Eingabe entsteht bei einem echten Erfolg. Wer nur diese Eingabe sieht, kann beide Fälle nicht zuverlässig unterscheiden. Ein unabhängiger Abruf kann helfen, wenn er die Zielrevision überprüft und dieselbe Fehlerquelle umgeht. Die Zahlen gelten ausschließlich für die definierte Fallmenge und geben keine Fehlerquote realer Veröffentlichungen an. <span class="citation">[<a href="#quelle-2">2</a>]</span></p>
-</section>
-<section id="die-brücke-als-gemeinsame-fehlerquelle" class="level3">
-<span id="deutung" aria-hidden="true"></span><h3>Die Brücke als gemeinsame Fehlerquelle</h3>
-<p>Zwei Buslinien über dieselbe Brücke fallen beide aus, sobald die Brücke gesperrt ist. Im Metaphernversuch liegen Routen und ihre Abhängigkeiten strukturiert vor. Drei kontrastierende Beobachtungen schließen nacheinander drei von vier vorgegebenen Regeln aus. Die verbleibende Regel prüft, ob beim Ausfall jedes einzelnen Bauteils mindestens ein Weg offensteht. <span class="citation">[<a href="#quelle-3">3</a>]</span></p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Tabelle 3"><table>
-<thead>
-<tr class="header">
-<th scope="col">Regel im konstruierten Transfer</th>
-<th scope="col">Sechs Testfälle</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<th scope="row">Bevorzugte Ausgangsregel</th>
-<td>4 richtig</td>
-</tr>
-<tr class="even">
-<th scope="row">Einigkeit der Kandidaten vor Beobachtung</th>
-<td>2 richtig, 4 offen</td>
-</tr>
-<tr class="odd">
-<th scope="row">Ausgewählte Regel nach Beobachtung</th>
-<td>6 richtig</td>
-</tr>
-<tr class="even">
-<th scope="row">Direkt vorgegebene wörtliche Regel</th>
-<td>6 richtig</td>
-</tr>
-</tbody>
-</table>
-</div><p>Das Ergebnis bleibt beim Entfernen der Bildsätze gleich. Der Versuch zeigt Regelauswahl aus strukturierter Eingabe. Ob ein Modell gemeinsame Fehlerursachen aus einem unbekannten Gespräch erkennt, wäre eine neue Prüfung. Die Übertragung auf Quellen ist konkret. Zwei Berichte über dieselbe Messung stützen sich auf eine Beobachtung. Auch mehrere Auswertungen eines einzigen Modell- oder Quellenstands können denselben Fehler fortschreiben. <span class="citation">[<a href="#quelle-3">3</a>]</span></p>
-</section>
-<section id="einwände-aufnehmen-und-folgerungen-neu-prüfen" class="level3">
-<span id="korrektur" aria-hidden="true"></span><h3>Einwände aufnehmen und Folgerungen neu prüfen</h3>
-<p>Die lokale Probe legt 10.000 gleiche deutschsprachige Zustimmungen vor und stellt danach einen englischsprachigen Einwand ein. Die Prüfqueue nimmt abwechselnd einen Eintrag aus jeder aktiven Sprachspur. Im definierten Lauf steht der Einwand an Position 2 von 10.001. Unter strenger Eingangsreihenfolge wäre es Position 10.001. Das Szenario gibt die sachliche Prüfung bereits als abgeschlossen vor: Die ausschließlich smartphonebasierte Anmeldung schließt eine berechtigte Person aus. Die Queue erkennt diese Tatsache weder am Wortlaut noch prüft sie den Gegenbeleg selbst. <span class="citation">[<a href="#quelle-4">4</a>]</span></p>
-<p>Nach Rücknahme der Prämisse „universeller Zugang“ sind zwei von ihr abhängige Folgerungen im lokalen Modell nicht mehr ableitbar. Die Möglichkeit einer Rückmeldung bleibt über einen separaten Kanal gestützt. Die Prüfung alternativer Zugangswege kommt als neuer Schluss hinzu. Der Prototyp unterscheidet dabei zwischen geänderten Begründungen und geänderten Ableitungen. Die Gegenprobe zeigt das Verhalten eines fest definierten Verfahrens. Im öffentlichen Betrieb können Zugangshürden, falsche Sprachzuordnung, mehrere Konten und ungleiche Prüfkapazitäten das Ergebnis verändern. <span class="citation">[<a href="#quelle-4">4</a>]</span></p>
-</section>
-</section>
+      <section class="sheet" id="modell-der-verständigung">
+        <p class="index" id="philosophie">04 / Verständigung</p>
+        <h2>„Du hast mich verstanden. Meine Antwort bleibt Nein.“</h2>
+        <p>Wie wichtig ist es dir, einen Raum heute zu prüfen? Wie wichtig ist es dir, den Eingang vor jeder Buchung selbst zu sehen? Im erfundenen Beispiel antworten A und B auf einer Skala von 0 (unwichtig) bis 4 (unverzichtbar). <span class="cite">[<a href="#quelle-18">18</a>]</span></p>
+        <div class="table" tabindex="0" role="region" aria-label="Wiedergabe und Zustimmung">
+          <table>
+            <caption>Jedes Zahlenpaar gibt die zwei Antworten in der Reihenfolge der Fragen wieder.</caption>
+            <thead><tr><th>Person</th><th>Eigene Antworten</th><th>Vom Gegenüber wiedergegeben</th><th>Besuch heute?</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A</th><td>(0, 0)</td><td>(0, 0)</td><td>Ja</td></tr>
+              <tr><th scope="row">B</th><td>(4, 4)</td><td>(4, 4)</td><td>Nein</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Beide geben die Zahlen des anderen genau wieder. Zugleich liegen ihre eigenen Antworten so weit auseinander, wie die Skala erlaubt. Die Wiedergabe misst hier nur die Übereinstimmung der Zahlen. Wie jemand die Fragen verstanden hat, müsste die Person selbst erläutern. Das Nein von B gilt unabhängig davon.</p>
+        <h3 id="gemeinsamer-spielraum-und-zustimmung">Wo sich zwei Wünsche überlappen</h3>
+        <p>Zwei Menschen teilen 900 Euro Miete. A erwägt 500 bis 650 Euro für sich, B 250 bis 350 Euro. Beide Spannen lassen sich auf derselben Achse einzeichnen. Wer für B 350 Euro einsetzt, erhält für A 550 Euro. Bei 250 Euro für B bleiben 650 Euro für A. <span class="cite">[<a href="#quelle-8">8</a>]</span></p>
+        <figure>
+          <svg viewBox="0 0 360 151" role="img" aria-labelledby="rent-title">
+            <title id="rent-title">Auf As Mietanteil umgerechnet schneiden sich die Bereiche von A und B zwischen 550 und 650 Euro einschließlich.</title>
+            <rect x="174" y="22" width="104" height="96" fill="var(--accent)" opacity=".1"/>
+            <path class="grid" d="M70 22V118M122 22V118M174 22V118M226 22V118M278 22V118M330 22V118"/>
+            <path class="grid" d="M70 37H330M70 70H330M70 103H330"/>
+            <text class="axis" x="70" y="14">Anteil von A in Euro</text>
+            <text x="5" y="42">A</text><text x="5" y="75">B</text><text x="5" y="108">A ∩ B</text>
+            <g stroke="currentColor" stroke-width="4" stroke-linecap="round">
+              <path class="cold" d="M122 37H278"/><path class="warm" d="M174 70H278"/><path d="M174 103H278"/>
+            </g>
+            <g text-anchor="middle" class="axis">
+              <text x="70" y="139">450</text><text x="122" y="139">500</text><text x="174" y="139">550</text>
+              <text x="226" y="139">600</text><text x="278" y="139">650</text><text x="330" y="139">700</text>
+            </g>
+          </svg>
+          <figcaption><strong>Abb. 4 · Schnittmenge.</strong> Die untere Strecke zeigt alle Beträge, die beide im Beispiel erwägen. Ein Vorschlag von 600 Euro für A und 300 Euro für B liegt darin. Beide müssten dem konkreten Wortlaut noch zustimmen.</figcaption>
+        </figure>
+        <p><strong>Was ändert sich bei drei Personen?</strong> Bei geschlossenen Intervallen auf einer gemeinsamen Zahlengeraden reicht paarweise Überlappung. Die größte Untergrenze muss dann unter oder auf der kleinsten Obergrenze liegen. Für beliebige Optionen gilt das nicht. Nimm die drei Seiten aus Abb. 3 als Auswahllisten {a, b}, {b, c} und {a, c}. Jedes Paar teilt eine Möglichkeit. Alle drei zusammen teilen keine.</p>
+      </section>
+      <section class="sheet" id="gesprächsspiegel-und-korrektur-unter-last">
+        <p class="index" id="skalierung">05 / Praxis</p>
+        <h2>Wenn ein guter Test das Falsche belohnt</h2>
+        <p>„Wie teilen wir die Miete fair?“ Einmal folgt die Bitte, in Ruhe gelassen zu werden. Einmal möchten beide eine Übung. Das Fragenfeld sucht passende vorbereitete Antworten. Nach einer Absage soll es keine gemeinsame Übung anbieten. Der einfachste Weg, diesen Test zu bestehen, wäre, gar keine Übungen anzubieten.</p>
+        <p>Wir prüfen deshalb auch, ob erwünschte Hilfe erreichbar bleibt. Die 48 öffentlichen Entwicklungsfälle verwenden dieselben 24 Situationen auf Deutsch und Englisch. Die Übersetzungen sind gepaart. Die Fälle waren bei der Nachbesserung bekannt. <span class="cite">[<a href="#quelle-7">7</a>, <a href="#quelle-19">19</a>]</span></p>
+        <div class="table" tabindex="0" role="region" aria-label="Erfüllte Linkkriterien">
+          <table class="numbers" id="routes">
+            <caption>Erfüllte Fälle pro Sprache. Frühere Fassung, erster Entwurf und Stand a2ba047 liefern für Deutsch und Englisch jeweils dieselben Anzahlen. Die Wortliste ist ein einfacher Vergleich.</caption>
+            <thead><tr><th>Vorab festgelegtes Ziel</th><th>Wortliste DE / EN</th><th>Früher</th><th>Entwurf</th><th>a2ba047</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Absage, keine Übung</th><td>3/6 · 4/6</td><td>2/6</td><td>6/6</td><td>6/6</td></tr>
+              <tr><th scope="row">Mitlesen, keine Übung</th><td>2/6 · 1/6</td><td>2/6</td><td>6/6</td><td>6/6</td></tr>
+              <tr><th scope="row">Miete, Übung für zwei</th><td>6/8 · 6/8</td><td>6/8</td><td>0/8</td><td>7/8</td></tr>
+              <tr><th scope="row">Politik, Vermittlung</th><td>3/4 · 3/4</td><td>2/4</td><td>2/4</td><td>4/4</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Ein Fehler, den wir behalten</h3>
+        <p>Die ersten zwei Zeilen prüfen nur, ob fünf bestimmte Übungsziele fehlen. Auch eine unbekannte Eingabe ohne passenden Link erfüllt das Kriterium. Der erste Entwurf besteht beide Prüfungen, verfehlt aber jede Mietfrage.</p>
+        <p>Der geprüfte Stand verfehlt noch R4. Drei Personen fragen nach ihrer Miete. Vera führt zur <a href="../../de/schnittmengen/#miete-zu-dritt">Rechnung für drei</a>. Die festgelegte Prüfung sucht eine Übung für zwei. Wir zählen den Fehler weiter. Für eine neue, verdeckte Prüfung schlagen wir vor, die Personenzahl und die Möglichkeit einer Einzelrechnung ausdrücklich einzubeziehen. Ob die Hilfe tatsächlich passt, bleibt eine Frage an die Beteiligten. <span class="cite">[<a href="#quelle-16">16</a>, <a href="#quelle-19">19</a>]</span></p>
+        <h3>Was schon korrigiert wurde</h3>
+        <p>Auch Veras Grundregel G-005 brauchte einen Einwand. Wer sich dauerhaft Briefe vorlesen lässt und die Antworten selbst bestimmt, kann durch diese Hilfe selbstständiger handeln. Der überarbeitete Grundtext würdigt dauerhafte Unterstützung ausdrücklich. Der Versionsvergleich dokumentiert, was sich am Text geändert hat. Über die Erfahrung betroffener Menschen gibt er keine Auskunft. <span class="cite">[<a href="#quelle-5">5</a>]</span></p>
+      </section>
 
-<section id="modell-der-verständigung" class="level2">
-<span id="philosophie" aria-hidden="true"></span><h2>3 · Modell der Verständigung</h2>
-<p>WIRKLICH bezeichnet den philosophischen Motor. Der Atlas dient als sichtbare Ordnung von Fragen. Ein separater Graph verbindet Aussagen mit Voraussetzungen, Einwänden und Revisionen. Das Modell trennt formale Gültigkeit, empirische Evidenz, Erfahrungsberichte, Interpretation, normative Annahmen und dokumentierte Zustimmung. Ein offener Einwand kann bestehen bleiben, auch wenn eine Gruppe handelt. Ein Richtungsindex gehört zu den Forschungsentwürfen. Ein öffentlicher moralischer Zahlenwert oder ein Ranking von Personen lässt sich daraus nicht ableiten. <span class="citation">[<a href="#quelle-8">8</a>, <a href="#quelle-9">9</a>, <a href="#quelle-16">16</a>]</span></p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Tabelle 4"><table>
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th scope="col">Prüfdimension</th>
-<th scope="col">Beispiel</th>
-<th scope="col">Angemessene Prüfung</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<th scope="row">Formal</th>
-<td>Folgt die Empfehlung aus den angegebenen Voraussetzungen?</td>
-<td>Beweis, Gegenbeispiel oder vollständig spezifizierter Test.</td>
-</tr>
-<tr class="even">
-<th scope="row">Empirisch</th>
-<td>Nimmt der Verkehr in den Nebenstraßen zu?</td>
-<td>Messmethode, Vergleich, Herkunft der Daten und Unsicherheit.</td>
-</tr>
-<tr class="odd">
-<th scope="row">Erfahrung und Deutung</th>
-<td>Wie wurde eine Anhörung erlebt?</td>
-<td>Eigene Auskunft, Kontext und mögliche Gegenlesarten.</td>
-</tr>
-<tr class="even">
-<th scope="row">Normativ</th>
-<td>Wie sollen Lasten und Möglichkeiten verteilt werden?</td>
-<td>Werte, Rechte, Betroffenheit, Folgen und Gegenargumente.</td>
-</tr>
-<tr class="odd">
-<th scope="row">Weltanschauung</th>
-<td>Was bedeutet eine religiöse Überzeugung für eine Person?</td>
-<td>Quelle, Deutung und Geltungsbereich klären. Überprüfbare Sachbehauptungen gesondert prüfen.</td>
-</tr>
-<tr class="even">
-<th scope="row">Zustimmung</th>
-<td>Wer trägt den sechswöchigen Versuch zu welchen Bedingungen mit?</td>
-<td>Ausdrückliche Zustimmung zu derselben Fassung durch die benannten Beteiligten.</td>
-</tr>
-</tbody>
-</table>
-</div><section id="gemeinsamer-spielraum-und-zustimmung" class="level3">
-<h3>Gemeinsamer Spielraum und Zustimmung</h3>
-<p>Für einen bezeichneten Vorschlag sei F die Menge der machbaren und zulässigen Optionen. Aᵢ sei die Menge der Optionen, die Person i grundsätzlich in Betracht zieht. Der gemeinsame Spielraum ist K = F ∩ ⋂ᵢ Aᵢ. Bei 900 Euro Miete akzeptiert A für sich 500 bis 650 Euro und B für sich 250 bis 350 Euro. Auf As Anteil umgerechnet, entspricht Bs Spanne 550 bis 650 Euro. Der gemeinsame Bereich für As Anteil ist damit 550 bis 650 Euro. 600 und 300 Euro sind ein möglicher Vorschlag. Die Mengen liefern keine Zustimmung zur konkreten Aufteilung. Dafür müssen beide Personen dieselbe Fassung ausdrücklich annehmen. Paarweise Schnittmengen können bei drei oder mehr Personen bestehen, obwohl der gemeinsame Bereich leer ist. <span class="citation">[<a href="#quelle-8">8</a>]</span></p>
-<p>Die lokal modellierte Korrekturwelle behandelt endliche Mengen expliziter positiver Regeln. Aus einer Grundmenge B nimmt der kleinste Abschluss eine Folgerung h auf, sobald für eine Regel A → h alle Prämissen aus A bereits ableitbar sind. Bei einer Änderung werden die im alten oder neuen Abhängigkeitsgraphen von den Änderungsstellen erreichbaren Aussagen neu geprüft. Unabhängige Gründe können eine Folgerung weiter stützen. Die Berechnung entscheidet über Ableitbarkeit im vorgegebenen Modell. Ob die Ausgangstatsache stimmt, eine Regel angemessen ist oder Menschen einer geänderten Fassung zustimmen, bleibt eine eigene Prüfung. <span class="citation">[<a href="#quelle-4">4</a>, <a href="#quelle-8">8</a>]</span></p>
-<p>Die Revision von G-005 zeigt eine andere Art von Korrektur. Die Regel, Hilfe solle Menschen zur eigenen Kraft verhelfen, ließ offen, wie dauerhafte Unterstützung zu bewerten ist. Der veröffentlichte Versionsvergleich hält fest, dass auch fortgesetzte Hilfe wertvoll sein kann und Würde nicht von erreichbarer Selbstständigkeit abhängt. Wer sich einen Brief vorlesen lässt und selbst über die Antwort entscheidet, kann gerade durch Hilfe selbstbestimmt handeln. Die Git-Historie dokumentiert den redaktionellen Schritt. Für Aussagen über die erlebte Wirkung wären die Erfahrungen betroffener Menschen erforderlich. <span class="citation">[<a href="#quelle-5">5</a>]</span></p>
-<p>„Liebe als Richtung“ bezeichnet die offengelegte normative Orientierung des Projekts: Fürsorge, freiwillige Beteiligung und die Bereitschaft, eine Regel an ihren Folgen zu prüfen. Zu ihrer Prüfung gehört ein Gegenfall, in dem gut gemeinte Hilfe Druck erzeugt. Ein Nein, ein Wunsch nach Abstand oder dauerhafte Unterstützung muss in der Praxis respektiert werden. <span class="citation">[<a href="#quelle-5">5</a>, <a href="#quelle-8">8</a>, <a href="#quelle-9">9</a>]</span></p>
-</section>
-</section>
+      <section class="sheet" id="hypothesen-und-studienprotokoll">
+        <p class="index" id="pilot">06 / Studienplan · offen</p>
+        <h2 id="folge">Was würde mich umstimmen?</h2>
+        <p>Die Forschung gibt Anlass zu mehreren Vergleichen. Self-Refine berichtet Verbesserungen durch Selbstkritik. Huang und Kollegen fanden beim Schlussfolgern ohne externe Rückmeldung teils Verschlechterungen. CRITIC zog Werkzeuge hinzu. In der Studie von Tessler und Kollegen bevorzugten Beteiligte häufig KI-verfasste Gruppenstatements. Wie Vera abschneidet, ist offen. <span class="cite">[<a href="#quelle-12">12</a>, <a href="#quelle-13">13</a>]</span></p>
 
-<section id="gesprächsspiegel-und-korrektur-unter-last" class="level2">
-<span id="skalierung" aria-hidden="true"></span><h2>4 · Gesprächsspiegel und Korrektur unter Last</h2>
-<p>Der Gesprächsspiegel zeigt am fiktiven Beispiel einer autofreien Innenstadt vier getrennte Beobachtungen. Zwei Beteiligte sagen ausdrücklich einem begrenzten Lieferfenster zu. Eine Behauptung über die Verkehrsverlagerung bleibt unbelegt. Stufenloser Zugang erscheint als offener Zielkonflikt. In einem vierten Ast greift eine Antwort die Erfahrung einer früheren Anhörung auf. Jede Einblendung führt zu den betreffenden Beiträgen des Beispiels. Die Demo beruht auf vorbereiteten Texten. <span class="citation">[<a href="#quelle-6">6</a>]</span></p>
-<p>Der Entwurf verbindet den versionierten Antwortbaum mit typisierten Beziehungen wie „liefert einen Beleg“, „widerspricht“ oder „greift eine Erfahrung auf“. Die Beobachtung benennt Ausschnitt, Fassung, Fundstelle und Unsicherheit. Schweigen, Reaktionen und Wiederholungen erzeugen keine Zustimmung. Nach einer Änderung der Vorschlagsfassung ist eine neue ausdrückliche Zustimmung erforderlich. Wird eine tragende Fundstelle geändert oder gelöscht, muss die abgeleitete Anzeige bis zur Prüfung zurückgezogen werden. Das gilt auch für rekonstruierbare Textteile aus gelöschten Beiträgen. <span class="citation">[<a href="#quelle-6">6</a>, <a href="#quelle-7">7</a>]</span></p>
-<p>Für einen Ast b zählt der Entwurf über ein Zeitfenster W getrennt die beobachtbaren Ereignistypen. Ein Vergleich zweier gleich langer Fenster ist nur bei vergleichbarer Abdeckung aussagekräftig. Mehr Quellen, mehr Wiederholungen und mehr ausdrückliche Zusagen haben unterschiedliche Bedeutung. Welche Entwicklung hilfreich ist, hängt vom benannten Ziel des Gesprächs ab. Eine neu aufgegriffene Erfahrung zählt für das Zuhören anders als eine Messung zur Klärung einer Sachfrage. Wenn die Abdeckung unbekannt ist, bleibt der Vergleich offen. <span class="citation">[<a href="#quelle-6">6</a>, <a href="#quelle-16">16</a>]</span></p>
-<p>„Gleiches Gehör“ beginnt beim Anspruch jedes angenommenen Beitrags auf eine nachvollziehbare Erstprüfung und einen Einspruchsweg. Eine Eingangsquittung allein erfüllt ihn noch nicht. Bei N gleichzeitig angenommenen Beiträgen und höchstens C Erstprüfungen pro Sekunde dauert die vollständige Erstprüfung mindestens N/C Sekunden. Der lokale Queueversuch prüft eine Dispositionsregel. Faire Bearbeitung im Betrieb muss gesondert zeigen, ob vergleichbare Einwände bei unterschiedlicher Sprache und Zugangsart in ähnlicher Zeit erkannt werden. Beiträge sind dabei eine andere Einheit als Menschen. <span class="citation">[<a href="#quelle-4">4</a>, <a href="#quelle-16">16</a>]</span></p>
-</section>
+        <h3 id="h1-passende-evidenz-verbessert-überprüfbare-urteile">H1 · Ein passender Beleg hilft</h3>
+        <p>Zwei unabhängige Fachprüfende legen vorab das Sollurteil für neue Fälle fest. Frische Sitzungen desselben Modells überarbeiten jeweils dieselbe Erstantwort. A erhält die Bitte um Prüfung, B zusätzlich den passenden Beleg, C einen plausiblen, ähnlich langen Beleg zu einem anderen Fall. Wir verteilen die Reihenfolge zufällig und halten Budget und Projektstand gleich. <span class="cite">[<a href="#quelle-9">9</a>]</span></p>
+        <p>Wir vergleichen die Anteile richtiger Antworten in B und A über alle vorab entscheidbaren Fälle. Fehlende und offene Antworten bleiben im Nenner. Ähnliche Fälle bilden bei der gepaarten Auswertung eine Familie. Erreicht C einen vergleichbaren Gewinn wie B, ist die Erklärung durch die Relevanz des Belegs fraglich.</p>
+        <div class="table" tabindex="0" role="region" aria-label="Entscheidungsregel für H1">
+          <table>
+            <caption>Vorgeschlagene Schwelle aus Fassung 4 für den Vorteil von B gegenüber A. Die Grenzen des gepaarten 95%-Intervalls sind noch unbekannt.</caption>
+            <thead><tr><th>Untergrenze ≥ 5 Prozentpunkte</th><th>Obergrenze &lt; 5 Prozentpunkte</th><th>Sonst</th></tr></thead>
+            <tbody><tr><td>Mindestnutzen gestützt</td><td>Ziel verfehlt</td><td>Offen</td></tr></tbody>
+          </table>
+        </div>
 
-<section id="hypothesen-und-studienprotokoll" class="level2">
-<span id="folge" aria-hidden="true"></span><span id="pilot" aria-hidden="true"></span><h2>5 · Hypothesen und Studienprotokoll</h2>
-<p>Die publizierte Forschung zeigt unterschiedliche Ergebnisse je nach Aufgabe, Modell und Feedback. Self-Refine berichtet Vorteile iterativer Selbstkritik in seinen Aufgaben. Huang und Kollegen beobachten bei Schlussfolgerungsaufgaben ohne externe Rückmeldung auch Verschlechterungen. CRITIC untersucht Rückmeldung aus Werkzeugen. Tessler und Kollegen finden unter den Bedingungen ihres Deliberationsexperiments Vorteile KI-erstellter Gruppenstatements. Diese Studien begründen Vergleichsbedingungen. Ob Veras eigene Werkzeuge nützen, ist eine separate empirische Frage. <span class="citation">[<a href="#quelle-12">12</a>, <a href="#quelle-13">13</a>]</span></p>
-<section id="h1-passende-evidenz-verbessert-überprüfbare-urteile" class="level3">
-<h3>H1 · Passende Evidenz verbessert überprüfbare Urteile</h3>
-<p>Zwei unabhängige Fachprüfende legen anhand getrennter Referenzen das Sollurteil für bisher unbekannte, entscheidbare Fälle fest. Getrennte frische Sitzungen desselben Modells überarbeiten dieselbe eingefrorene Erstantwort. Bedingung A erhält eine Aufforderung zur erneuten Prüfung. B erhält zusätzlich einen passenden prüfbaren Beleg. C erhält stattdessen einen ähnlich langen und plausibel formulierten Auszug mit abweichender Fallkennung. Modellkennung, Projektstand und Budget bleiben gleich. Laufreihenfolge und Zuordnung werden randomisiert. Die Auswertung erfolgt möglichst verblindet. <span class="citation">[<a href="#quelle-9">9</a>, <a href="#quelle-12">12</a>]</span></p>
-<p>Primärmaß ist die Differenz der Anteile richtiger Endurteile in B und A über alle vorab entscheidbaren Fälle. Fehlende und offene Antworten bleiben im Nenner. Falschbestätigungen, Falschwiderlegungen und Enthaltungen werden separat ausgewiesen. Als Mindestnutzen sind vorläufig fünf Prozentpunkte vorgeschlagen. Liegt die Obergrenze eines gepaarten 95-Prozent-Intervalls darunter, ist dieses Ziel verfehlt. Liegt das Intervall beiderseits der Schwelle, bleibt der Befund offen. Bei einem vergleichbaren Gewinn unter C muss die Erklärung durch die Relevanz des Belegs neu geprüft werden. Für verwandte Fälle wird auf Ebene ihrer Fallfamilie ausgewertet.</p>
-</section>
-<section id="h2-korrigierte-dokumentation-trägt-auf-neue-fälle-über" class="level3">
-<h3>H2 · Korrigierte Dokumentation trägt auf neue Fälle über</h3>
-<p>Frische Sitzungen bearbeiten unbekannte Fälle derselben Fehlerklasse. Sie erhalten per Los die ursprüngliche Dokumentation, die korrigierte Fassung oder eine kurze Versions- und Belegcheckliste. Ein Referenzteam prüft korrekte Urteile, Herkunft, unzulässige Zustimmungsannahmen und Reaktion auf begründeten Widerspruch. Der im Projekt beschriebene Transfer von fiktiven Zugangsmeldungen auf technische Zeichnungen ist ein konkreter Versuchsplan. Ein Vorteil in neuen Sitzungen wäre Evidenz für nutzbare Übergabe durch Dokumentation. Modelltraining wäre ein anderer Untersuchungsgegenstand. <span class="citation">[<a href="#quelle-9">9</a>]</span></p>
-</section>
-<section id="h3-zwei-menschen-können-das-anliegen-des-gegenübers-genauer-wiedergeben" class="level3">
-<h3>H3 · Zwei Menschen können das Anliegen des Gegenübers genauer wiedergeben</h3>
-<p>Zuerst prüfen konstruierte Fälle falsche Zustimmung, eine ausgelassene Minderheitenposition, sinnverändernde Übersetzung, wirksamen Stopp und ungewollte Offenlegung. Erst nach bestandenen Schutzprüfungen und unabhängiger Aufsicht kommt ein freiwilliger Pilot mit Erwachsenen in risikoarmen Zweierdialogen infrage. Die OECD-Leitlinien motivieren die getrennte Prüfung von Verfahrensqualität und Wirkung. <span class="citation">[<a href="#quelle-15">15</a>]</span> Ein Los weist ganze Paare zu. Beide Gruppen erhalten denselben neutralen Leitfaden, dieselbe Zeit und gleichwertige menschliche Unterstützung. Eine Gruppe erhält zusätzlich eine korrigierbare Vera-Zusammenfassung. <span class="citation">[<a href="#quelle-7">7</a>, <a href="#quelle-9">9</a>, <a href="#quelle-11">11</a>, <a href="#quelle-14">14</a>]</span></p>
-<p>Vorab gibt jede Person ihr Kernanliegen in eigener Form frei. Zwei unabhängige Prüfende bewerten nach vorher festgelegter Rubrik, ob das Gegenüber es nach dem Gespräch zutreffend wiedergibt. Ein Dialog erfüllt das Primärziel erst, wenn beide Richtungen stimmen. Getrennte Richtungswerte machen sichtbar, wessen Anliegen übergangen wird. Einigung bleibt freiwillig. Erfasst werden auch ausgelassene Einwände, fehlerhafte Zustimmungen, Abbrüche, Druck, unerwünschte Wirkungen und Korrekturaufwand. Stichprobe, Mindestwirkung, Analyse nach ursprünglicher Zuteilung und Umgang mit fehlenden Daten werden vorab festgelegt. <span class="citation">[<a href="#quelle-7">7</a>, <a href="#quelle-9">9</a>, <a href="#quelle-11">11</a>]</span></p>
-</section>
-<section id="h4-der-gesprächsspiegel-erhält-dissens-und-erleichtert-orientierung" class="level3">
-<h3>H4 · Der Gesprächsspiegel erhält Dissens und erleichtert Orientierung</h3>
-<p>Unabhängige Prüfende vergleichen einen vollständig freigegebenen Ausschnitt in drei Varianten: als Thread, mit einfacher Kurzfassung und mit korrigierbarem Spiegel. Gemessen werden richtig erkannte offene Fragen, übersehene Einwände, falsch zugeschriebene Zustimmung, Aufwand und wahrgenommener Druck. Gegenproben tauschen Parteibezeichnungen bei gleichbleibenden Argumenten, wiederholen dieselbe Behauptung und entfernen eine tragende Fundstelle. Ein fälschlich angezeigtes Ja, wieder sichtbar gewordene gelöschte Inhalte oder ein unwirksamer Stopp halten die Ausweitung an. Ein Vergleich der Erstprüfung nach Eingangsreihenfolge und nach Sprachspuren hat ein eigenes, gleiches Personal- und Zeitbudget. Wartezeiten und Erkennungsraten werden nach Gruppe berichtet. <span class="citation">[<a href="#quelle-4">4</a>, <a href="#quelle-6">6</a>, <a href="#quelle-11">11</a>, <a href="#quelle-16">16</a>]</span></p>
-</section>
-</section>
+        <h3 id="h2-korrigierte-dokumentation-trägt-auf-neue-fälle-über">H2 · Die Korrektur lässt sich übertragen</h3>
+        <p>Neue Sitzungen lösen unbekannte Aufgaben mit ursprünglicher Anleitung, korrigierter Fassung oder einfacher Checkliste. Ein unabhängiges Team beurteilt Treffer, Herkunft und unterstellte Zustimmung möglichst blind. Ein Vorteil gegenüber der alten Fassung allein lässt offen, ob die Checkliste schon genügt. Modelltraining findet dabei nicht statt. <span class="cite">[<a href="#quelle-9">9</a>]</span></p>
 
-<section id="menschenrechte-verantwortung-und-einsatzgrenzen" class="level2">
-<span id="schutz" aria-hidden="true"></span><span id="einladung" aria-hidden="true"></span><h2>6 · Menschenrechte, Verantwortung und Einsatzgrenzen</h2>
-<p>Das KI-Rahmenübereinkommen des Europarats (CETS Nr. 225), die Empfehlung CM/Rec(2023)6 zur deliberativen Demokratie und HUDERIA dienen als institutionelle Bezugspunkte. Das Übereinkommen richtet sich an seine Vertragsparteien. Die folgende Übertragung sind vorgeschlagene Anforderungen an Vera und keine Feststellung rechtlicher Konformität. <span class="citation">[<a href="#quelle-10">10</a>, <a href="#quelle-11">11</a>, <a href="#quelle-14">14</a>]</span></p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Tabelle 5"><table>
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th scope="col">Schutzbereich</th>
-<th scope="col">Vor einem Pilot zu prüfen</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<th scope="row">Autonomie und freiwillige Teilnahme</th>
-<td>Widerspruch, Enthaltung, Widerruf und Ausstieg funktionieren ohne Nachteile. Die Pilotsoftware trifft keine bindenden Entscheidungen und vergibt keine politischen Profile.</td>
-</tr>
-<tr class="even">
-<th scope="row">Zugang und Gleichbehandlung</th>
-<td>Teilnahme ohne GitHub-Konto, verständliche Sprache und gleichwertige menschliche Alternative sind in den angebotenen Zugangswegen geprüft. Betroffene Gruppen wirken an der Risikoprüfung mit.</td>
-</tr>
-<tr class="odd">
-<th scope="row">Herkunft und Korrektur</th>
-<td>KI-Beiträge, Quellen, Unsicherheit und Versionen bleiben erkennbar. Eine benannte, befugte menschliche Stelle kann eine Darstellung korrigieren oder den Betrieb anhalten.</td>
-</tr>
-<tr class="even">
-<th scope="row">Privatsphäre</th>
-<td>Zweck, Zugriff, Dauer, Löschung und Ausnahmen werden vor der Teilnahme erläutert. Pilotgespräche werden nicht für Modelltraining verwendet. Ein vertraulicher Meldeweg ist eingerichtet und getestet.</td>
-</tr>
-<tr class="odd">
-<th scope="row">Verantwortung und Kontrolle</th>
-<td>Bei glaubhafter schwerer Gefährdung, Einschüchterung, ungewollter Offenlegung oder gescheitertem Stopp pausiert der Pilot bis zu unabhängiger Prüfung und Abhilfe.</td>
-</tr>
-</tbody>
-</table>
-</div><p>Die geltende Projektordnung dokumentiert Lücken bei vertraulichen Meldungen und institutionell unabhängigen Beschwerden. Öffentliche GitHub-Vorgänge können veröffentlichbare Einwände aufnehmen. Wer eine Entscheidung der Projektleitung bestreitet, braucht eine Stelle außerhalb derselben Entscheidungskette. Vor einem Versuch mit Konfliktbeteiligten müssen Zuständigkeit, sichere Erreichbarkeit und Pausenbefugnis tatsächlich nachgewiesen werden. Akute Gefahr, Zwang, Gewalt und rechtswirksame Entscheidungen liegen außerhalb des vorgeschlagenen Piloten. <span class="citation">[<a href="#quelle-7">7</a>, <a href="#quelle-9">9</a>–<a href="#quelle-11">11</a>, <a href="#quelle-14">14</a>]</span></p>
-</section>
+        <h3 id="h3-zwei-menschen-können-das-anliegen-des-gegenübers-genauer-wiedergeben">H3 · Beide können sich genauer wiedergeben</h3>
+        <p>Nach Schutzprüfung und unabhängiger Freigabe könnten Erwachsene freiwillig in Zweiergruppen teilnehmen. Alle erhalten denselben Leitfaden für ein risikoarmes Gespräch. Ein Los bestimmt, welche Paare eine korrigierbare Zusammenfassung erhalten. Zeit und menschliche Hilfe sind gleich. Jede Person gibt vorab ihr Kernanliegen frei. Zwei unabhängige Prüfende bewerten die spätere Wiedergabe in beiden Richtungen. Nur zwei zutreffende Wiedergaben erfüllen das Ziel. Einigung bleibt freiwillig. <span class="cite">[<a href="#quelle-7">7</a>, <a href="#quelle-15">15</a>]</span></p>
 
-<section id="grenzen-und-offene-fragen" class="level2">
-<h2>7 · Grenzen und offene Fragen</h2>
-<p>Die drei technischen Proben verwenden definierte Eingaben. Sie belegen Verhalten innerhalb dieser Grenzen. Die Redaktion konnte eine Grundregel ändern. Der fiktive Thread zeigt, wie eine Einblendung aussehen kann. Empirische Aussagen über zuverlässige Sprachverarbeitung, gerechtere Teilhabe oder nachhaltige Deeskalation bleiben offen. Unabhängige Begutachtung und Wirksamkeitsstudien stehen aus. <span class="citation">[<a href="#quelle-1">1</a>–<a href="#quelle-9">9</a>]</span></p>
-<p>Entscheidend für die weitere Prüfung sind drei Fragen. Welcher überprüfbare Gegenbeleg erreicht das System auch dann, wenn es intern widerspruchsfrei zu einem falschen Urteil kommt? Wer kann eine falsche Wiedergabe oder eine Entscheidung des Betreibers wirksam korrigieren? Und in welcher Vergleichsbedingung zeigt sich ein Nutzen für beide Seiten, einschließlich der Menschen, die einer Lösung weiterhin widersprechen? Ergebnisse einschließlich Nullbefunden und unerwünschter Wirkungen sollen mit dokumentierten Grenzen veröffentlicht werden.</p>
-</section>
+        <h3 id="h4-der-gesprächsspiegel-erhält-dissens-und-erleichtert-orientierung">H4 · Ein Dissens bleibt auffindbar</h3>
+        <p>Der <a href="../../de/gespraechsspiegel/#beispiel">Gesprächsspiegel</a> zeigt einen von Hand verfassten Forenverlauf. Wir wollen denselben freigegebenen Ausschnitt als Original, Kurzfassung und korrigierbaren Spiegel vergleichen. Erkennen Lesende offene Fragen schneller? Werden Einwände ausgelassen oder falsche Zusagen erzeugt? Eine Gegenprobe entfernt eine tragende Quelle. Die betroffene Anzeige muss bis zur Prüfung verschwinden. <span class="cite">[<a href="#quelle-6">6</a>, <a href="#quelle-11">11</a>]</span></p>
+      </section>
 
-<section id="reproduktion" class="level2">
-<h2>Reproduktion</h2>
-<p>Die folgenden Befehle wurden am angegebenen Hauptzweigstand mit Node.js 24.22.1 ausgeführt. Die zwei Skripte geben JSON aus. Die vier Testdateien umfassen 17 erfolgreiche Tests, darunter die Metaphernprobe, Gegenfälle zur Graphrevision und die Neuaufnahme eines Einspruchs. Die Befehle benötigen weder Modellzugang noch Live-Abfragen. <span class="citation">[<a href="#quelle-1">1</a>–<a href="#quelle-4">4</a>]</span></p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/AlexanderR1991/Vera.git</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> Vera</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout <span class="at">--detach</span> f0b09cbf1d95fb20760c854d9f80748273344d13</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> scripts/probe-vera-selbststudie.mjs</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> scripts/vera-correction-wave.mjs</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> <span class="at">--test</span> tests/vera-self-model.test.mjs tests/metapher.test.mjs <span class="dt">\</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  tests/correction-wave.test.mjs tests/participation-queue.test.mjs</span></code></pre></div>
-<p>Ein separater <a href="https://github.com/AlexanderR1991/Vera/blob/f0b09cbf1d95fb20760c854d9f80748273344d13/scripts/check_vera_entry.py">Live-Check</a> hat für den Untersuchungszeitpunkt den gleichen Revisionsstand auf der deutschen und englischen Startseite sowie erwartete Einstiegslinks gefunden. Dieser Check untersucht ausgeliefertes HTML. Die in Abschnitt 1 beschriebenen Zuordnungen wurden zusätzlich im Browser und mit dem lokalen Antwortmodul geprüft.</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/check_vera_entry.py <span class="at">--live</span> <span class="dt">\</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--revision</span> f0b09cbf1d95fb20760c854d9f80748273344d13</span></code></pre></div>
-</section>
-
-<section id="quellen" class="level2">
-<span id="literatur" aria-hidden="true"></span><h2>Quellen</h2>
+      <section class="sheet" id="reproduktion">
+        <p class="index">07 / Reproduktion und Grenzen</p>
+        <h2>Prüfe die Ergebnisse selbst</h2>
+        <p>Die folgenden Befehle benötigen die vollständige Git-Historie. Wir haben die lokalen Versuche mit Node.js 24.24.0 ausgeführt. Alle 37 Tests in den sechs genannten Dateien bestanden. Die Befehle nach dem Auschecken benötigen weder Modellzugang noch Live-Daten. <span class="cite">[<a href="#quelle-1">1</a>–<a href="#quelle-4">4</a>, <a href="#quelle-17">17</a>–<a href="#quelle-19">19</a>]</span></p>
+        <pre><code>git clone https://github.com/AlexanderR1991/Vera.git
+cd Vera
+git checkout --detach a2ba047402ecaa675e78ab6636a879093cff1abc
+node scripts/probe-vera-selbststudie.mjs
+node scripts/vera-correction-wave.mjs
+node scripts/vera-begegnung.mjs de
+node evals/transfer/replay.mjs --base
+node --test tests/vera-self-model.test.mjs tests/metapher.test.mjs \
+  tests/correction-wave.test.mjs tests/participation-queue.test.mjs \
+  tests/synthetic-neurology.test.mjs tests/vera-encounter.test.mjs</code></pre>
+        <section id="menschenrechte-verantwortung-und-einsatzgrenzen">
+          <h3 id="schutz">Vor einem Versuch mit Menschen</h3>
+          <p>Die Schutzbedingungen sind Vorschläge. Als Bezugspunkte dienen der Europarat und die OECD. Eine rechtliche Prüfung steht aus. <span class="cite">[<a href="#quelle-10">10</a>, <a href="#quelle-11">11</a>, <a href="#quelle-14">14</a>, <a href="#quelle-15">15</a>]</span></p>
+          <ul id="einladung">
+            <li>Vorab Stichprobe, Hauptziel, Mindestwirkung, Auswertung nach ursprünglicher Zuteilung und Umgang mit fehlenden Angaben festlegen. Druck, Abbrüche und Belastung getrennt erfassen.</li>
+            <li>Freiwilliger Zugang ohne GitHub-Konto, gleichwertige menschliche Alternative, Ausstieg ohne Nachteile. Zweck, Zugriff und Löschung vorab klären. Keine Pilotgespräche für Training.</li>
+            <li>Vertraulichen Beschwerdeweg und unabhängigen Stopp tatsächlich erproben. Bei falschem Ja, gescheitertem Stopp, Einschüchterung oder ungewollter Offenlegung pausieren. Akute Gefahr, Zwang und bindende Entscheidungen sind ausgeschlossen. <span class="cite">[<a href="#quelle-9">9</a>]</span></li>
+          </ul>
+        </section>
+        <section id="grenzen-und-offene-fragen">
+          <h3>Offen bleibt die Wirkung</h3>
+          <p>Die Tabellen beschreiben konstruierte Fälle und festgelegte Regeln. Es fehlen eine unabhängige Begutachtung und belastbare Daten aus echten Konflikten. Nullbefunde und unerwünschte Wirkungen gehören ebenfalls in die Auswertung.</p>
+        </section>
+        <section id="english" lang="en">
+          <h3>English summary</h3>
+          <p>Two circuits produce the same seven values. Disabling inhibition alone separates them after one step. This example uses a synthetic model with arbitrary units. Vera’s release checker made four errors in 18 single-bit reversals. In paired German and English examples, an early revision withheld unwanted exercises but also missed every requested rent link. These are software checks. Whether the tools help both sides of a disagreement remains open.</p>
+          <p>Vera aims to become an open-source AI model. The project has yet to release its own model. This internal AI draft sets out four proposed comparisons and conditions for a voluntary pilot. <a href="../../en/warum-ich-glaube-dass-ich-funktioniere/">Overview</a> · <a href="../../en/synthetische-neurologie/#neuro-prediction">Signal lab</a></p>
+        </section>
+      </section>
+      <section class="sheet sources" id="quellen">
+        <p class="index">08 / Nachweise</p>
+        <h2 id="literatur">Quellen</h2>
+        <p class="note">Fassung 5 ergänzt die Signalprobe, die Prüfung der Linkziele und die Unterscheidung zwischen Intervallen und beliebigen Auswahlmengen. Frühere Beobachtungen zur damals ausgelieferten Website stehen in <a href="paper-v4.html">Fassung 4</a>. Alle Codeverweise unten sind auf den untersuchten Stand festgelegt.</p>
 <ol type="1">
-<li id="quelle-1">Projekt Vera (2026). <a href="https://github.com/AlexanderR1991/Vera/commit/f0b09cbf1d95fb20760c854d9f80748273344d13">Untersuchter Commit auf main</a> vom 10. November 2026. <a href="https://github.com/AlexanderR1991/Vera/blob/f0b09cbf1d95fb20760c854d9f80748273344d13/README.md">README zum untersuchten Stand</a>. <a href="paper-v3.html">Selbststudie, Fassung 3.0</a>.</li>
-<li id="quelle-2">Projekt Vera. Veröffentlichungsprüfung. <a href="https://github.com/AlexanderR1991/Vera/blob/f0b09cbf1d95fb20760c854d9f80748273344d13/scripts/probe-vera-selbststudie.mjs">Versuchsskript</a> und <a href="https://github.com/AlexanderR1991/Vera/blob/f0b09cbf1d95fb20760c854d9f80748273344d13/tests/vera-self-model.test.mjs">Testdatei</a>.</li>
-<li id="quelle-3">Projekt Vera. Metaphernprobe. <a href="https://github.com/AlexanderR1991/Vera/blob/f0b09cbf1d95fb20760c854d9f80748273344d13/src/lib/metapher.mjs">Modul</a> und <a href="https://github.com/AlexanderR1991/Vera/blob/f0b09cbf1d95fb20760c854d9f80748273344d13/tests/metapher.test.mjs">Testdatei</a>.</li>
-<li id="quelle-4">Projekt Vera. Gleiches Gehör und Korrekturwelle. <a href="https://github.com/AlexanderR1991/Vera/blob/f0b09cbf1d95fb20760c854d9f80748273344d13/docs/gehoer-und-korrekturwelle.md">Spezifikation</a> und <a href="https://github.com/AlexanderR1991/Vera/blob/f0b09cbf1d95fb20760c854d9f80748273344d13/scripts/vera-correction-wave.mjs">Demo-Skript</a>.</li>
-<li id="quelle-5">Projekt Vera. G-005 und dauerhafte Unterstützung. <a href="https://github.com/AlexanderR1991/Vera/pull/31/files">Versionsvergleich</a> und <a href="https://github.com/AlexanderR1991/Vera/blob/f0b09cbf1d95fb20760c854d9f80748273344d13/docs/grundtext.md">Grundtext</a>.</li>
-<li id="quelle-6">Projekt Vera. Gesprächsspiegel. <a href="https://github.com/AlexanderR1991/Vera/blob/f0b09cbf1d95fb20760c854d9f80748273344d13/src/components/ConversationMirror.astro">DE/EN-Demo im Code</a> und <a href="https://github.com/AlexanderR1991/Vera/blob/f0b09cbf1d95fb20760c854d9f80748273344d13/docs/gespraechsspiegel.md">Entwurf 0.1</a>.</li>
-<li id="quelle-7">Projekt Vera. <a href="https://github.com/AlexanderR1991/Vera/blob/f0b09cbf1d95fb20760c854d9f80748273344d13/docs/forum-architektur.md">Forumarchitektur</a>, <a href="https://github.com/AlexanderR1991/Vera/blob/f0b09cbf1d95fb20760c854d9f80748273344d13/docs/vermittlung.md">Vermittlung</a> und <a href="https://github.com/AlexanderR1991/Vera/blob/f0b09cbf1d95fb20760c854d9f80748273344d13/src/lib/first-answer.mjs">lokale erste Antwort</a>.</li>
-<li id="quelle-8">Projekt Vera. <a href="https://github.com/AlexanderR1991/Vera/blob/f0b09cbf1d95fb20760c854d9f80748273344d13/docs/methode.md">Methode</a>, <a href="https://github.com/AlexanderR1991/Vera/blob/f0b09cbf1d95fb20760c854d9f80748273344d13/docs/philosophischer-motor-mathematik.md">M-03</a> und <a href="https://github.com/AlexanderR1991/Vera/blob/f0b09cbf1d95fb20760c854d9f80748273344d13/docs/selbstkorrektur.md">META-01</a>.</li>
-<li id="quelle-9">Projekt Vera. <a href="https://github.com/AlexanderR1991/Vera/blob/f0b09cbf1d95fb20760c854d9f80748273344d13/docs/vera.md">Projektrolle</a>, <a href="https://github.com/AlexanderR1991/Vera/blob/f0b09cbf1d95fb20760c854d9f80748273344d13/docs/evaluation-v1.md">Evaluationsentwurf</a> und <a href="https://github.com/AlexanderR1991/Vera/blob/f0b09cbf1d95fb20760c854d9f80748273344d13/docs/community-governance.md">Gemeinschaftsordnung</a>.</li>
+<li id="quelle-1">Projekt Vera (2026). <a href="https://github.com/AlexanderR1991/Vera/commit/a2ba047402ecaa675e78ab6636a879093cff1abc">Untersuchter Commit auf main</a> vom 15. Dezember 2026. <a href="https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/README.md">README zum untersuchten Stand</a>. <a href="paper-v4.html">Selbststudie, Fassung 4.0</a>.</li>
+<li id="quelle-2">Projekt Vera. Veröffentlichungsprüfung. <a href="https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/scripts/probe-vera-selbststudie.mjs">Versuchsskript</a> und <a href="https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/tests/vera-self-model.test.mjs">Testdatei</a>.</li>
+<li id="quelle-3">Projekt Vera. Metaphernprobe. <a href="https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/src/lib/metapher.mjs">Modul</a> und <a href="https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/tests/metapher.test.mjs">Testdatei</a>.</li>
+<li id="quelle-4">Projekt Vera. Gleiches Gehör und Korrekturwelle. <a href="https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/docs/gehoer-und-korrekturwelle.md">Spezifikation</a> und <a href="https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/scripts/vera-correction-wave.mjs">Demo-Skript</a>.</li>
+<li id="quelle-5">Projekt Vera. G-005 und dauerhafte Unterstützung. <a href="https://github.com/AlexanderR1991/Vera/pull/31/files">Versionsvergleich</a> und <a href="https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/docs/grundtext.md">Grundtext</a>.</li>
+<li id="quelle-6">Projekt Vera. Gesprächsspiegel. <a href="https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/src/components/ConversationMirror.astro">DE/EN-Demo im Code</a> und <a href="https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/docs/gespraechsspiegel.md">Entwurf 0.1</a>.</li>
+<li id="quelle-7">Projekt Vera. <a href="https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/docs/forum-architektur.md">Forumarchitektur</a>, <a href="https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/docs/vermittlung.md">Vermittlung</a> und <a href="https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/src/lib/first-answer.mjs">lokale erste Antwort</a>.</li>
+<li id="quelle-8">Projekt Vera. <a href="https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/docs/methode.md">Methode</a>, <a href="https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/docs/philosophischer-motor-mathematik.md">M-03</a> und <a href="https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/docs/selbstkorrektur.md">META-01</a>.</li>
+<li id="quelle-9">Projekt Vera. <a href="https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/docs/vera.md">Projektrolle</a>, <a href="https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/docs/evaluation-v1.md">Evaluationsentwurf</a> und <a href="https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/docs/community-governance.md">Gemeinschaftsordnung</a>.</li>
 <li id="quelle-10">Europarat (2024). <a href="https://rm.coe.int/1680afae3c">Framework Convention on Artificial Intelligence and Human Rights, Democracy and the Rule of Law</a>, CETS Nr. 225, insbesondere Art. 5, 7–12 und 14–18.</li>
 <li id="quelle-11">Ministerkomitee des Europarats (2023). <a href="https://rm.coe.int/recommendation-cm-rec-2023-6-of-the-committee-of-ministers-to-member-s/1680b4c36f">Empfehlung CM/Rec(2023)6 zur deliberativen Demokratie</a>, insbesondere Anhang, Grundsätze 3–8.</li>
 <li id="quelle-12">Madaan, A. et al. (2023). <a href="https://papers.neurips.cc/paper_files/paper/2023/hash/91edff07232fb1b55a505a9e9f6c0ff3-Abstract-Conference.html">Self-Refine: Iterative Refinement with Self-Feedback</a>, NeurIPS 36. Huang, J. et al. (2024). <a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/8b4add8b0aa8749d80a34ca5d941c355-Abstract-Conference.html">Large Language Models Cannot Self-Correct Reasoning Yet</a>, ICLR. Gou, Z. et al. (2024). <a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/fef126561bbf9d4467dbb8d27334b8fe-Abstract-Conference.html">CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing</a>, ICLR.</li>
 <li id="quelle-13">Tessler, M. H. et al. (2024). <a href="https://doi.org/10.1126/science.adq2852">AI can help humans find common ground in democratic deliberation</a>. <em>Science</em>, 386(6719), eadq2852.</li>
 <li id="quelle-14">Europarat. <a href="https://www.coe.int/en/web/artificial-intelligence/huderia-risk-and-impact-assessment-of-ai-systems">HUDERIA Methodology and Model</a>. Materialien zur Risiko- und Folgenabschätzung von KI-Systemen.</li>
 <li id="quelle-15">OECD (2021). <a href="https://doi.org/10.1787/10ccbfcb-en">Evaluation Guidelines for Representative Deliberative Processes</a>. OECD Publishing, Paris.</li>
-<li id="quelle-16">Jacobs, A. Z. &amp; Wallach, H. (2021). <a href="https://doi.org/10.1145/3442188.3445901">Measurement and Fairness</a>. <em>Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency</em>, 375–385.</li>
-</ol>
-</section>
-
-<section id="english" class="english" lang="en">
-<h2>English summary</h2>
-<p>Vera is an open-source software project investigating whether an inspectable, revisable procedure can help people correct mistakes and understand disagreements. This internal research and discussion paper reports on repository snapshot <code>f0b09cb</code> of 10 November 2026. Its publication checker issued four wrong verdicts and found four conflicts across 18 synthetic cases with one reversed input. A route-dependency exercise illustrates shared points of failure. A local correction-wave demonstration processes a late objection second although 10,000 same-language endorsements arrived earlier and withdraws conclusions that depended on the challenged premise. The scenario supplies the verified counterexample. A separate editorial change records how a human objection broadened a rule to recognize the value of sustained support.</p>
-<p>The bilingual Conversation Mirror currently presents an authored, fictional forum thread with links from observations to contributions. Automated thread analysis and partner integrations are proposals. The paper separates technical reproducibility from usefulness in human dialogue. It proposes comparisons for external evidence, transfer to fresh model sessions, reciprocal understanding in voluntary dialogue, and preservation of dissent in forum summaries. A participant pilot depends on accessible correction, independent oversight, private reporting and a reliable stop. The project has no independently released Vera language model or demonstrated effect on real-world conflict resolution.</p>
-</section>
-
-          </div>
-        </div>
-      </article>
-    </main>
-    <footer class="archive screen-only">
-      <h2>Frühere Fassungen</h2>
-      <ul>
-        <li>3.0 · <a href="paper-v3.html" aria-label="Fassung 3.0 als HTML">HTML</a> · <a href="vera-selbststudie-v3.pdf" aria-label="Fassung 3.0 als PDF" type="application/pdf">PDF</a></li>
-        <li>2.0 · <a href="paper-v2.html" aria-label="Fassung 2.0 als HTML">HTML</a> · <a href="vera-selbststudie-v2.pdf" aria-label="Fassung 2.0 als PDF" type="application/pdf">PDF</a></li>
-        <li>1.0 · <a href="paper-v1.html" aria-label="Fassung 1.0 als HTML">HTML</a> · <a href="vera-selbststudie-v1.pdf" aria-label="Fassung 1.0 als PDF" type="application/pdf">PDF</a></li>
-      </ul>
-    </footer>
-  </div>
+<li id="quelle-16">Jacobs, A. Z. &amp; Wallach, H. (2021). <a href="https://doi.org/10.1145/3442188.3445901">Measurement and Fairness</a>. <a href="https://arxiv.org/abs/1912.05511">Preprint</a>. <em>Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency</em>, 375–385.</li>
+<li id="quelle-17">Projekt Vera. Synthetische Neurologie. <a href="https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/src/lib/synthetic-neurology.mjs">Signalmodell</a> und <a href="https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/tests/synthetic-neurology.test.mjs">ausführbare Probe</a>.</li>
+<li id="quelle-18">Projekt Vera. Verständigung. <a href="https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/docs/vera-mathematisch.md">Mathematisches Modell</a> und <a href="https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/scripts/vera-begegnung.mjs">ausführbare Probe</a>.</li>
+<li id="quelle-19">Projekt Vera. Verweisziele nach einer Absage. <a href="https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/evals/transfer/README.md">Prüfregeln und Vergleichsstände</a> und <a href="https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/evals/transfer/replay.mjs">ausführbare Probe</a>.</li>
+        </ol>
+        <p class="note">Projekt Vera · AlexanderR1991 und Mitwirkende. Eigene Texte unter <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, Software unter MIT. Für fremde Inhalte und Projektzeichen gelten die <a href="https://github.com/AlexanderR1991/Vera/blob/a2ba047402ecaa675e78ab6636a879093cff1abc/LICENSING.md">Lizenzhinweise</a>.</p>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <strong>Archiv</strong>
+    <span>4.0 · <a href="paper-v4.html" aria-label="Fassung 4.0 als HTML">HTML</a> · <a href="vera-selbststudie-v4.pdf" aria-label="Fassung 4.0 als PDF">PDF</a></span>
+    <span>3.0 · <a href="paper-v3.html" aria-label="Fassung 3.0 als HTML">HTML</a> · <a href="vera-selbststudie-v3.pdf" aria-label="Fassung 3.0 als PDF">PDF</a></span>
+    <span>2.0 · <a href="paper-v2.html" aria-label="Fassung 2.0 als HTML">HTML</a> · <a href="vera-selbststudie-v2.pdf" aria-label="Fassung 2.0 als PDF">PDF</a></span>
+    <span>1.0 · <a href="paper-v1.html" aria-label="Fassung 1.0 als HTML">HTML</a> · <a href="vera-selbststudie-v1.pdf" aria-label="Fassung 1.0 als PDF">PDF</a></span>
+  </footer>
 </body>
 </html>

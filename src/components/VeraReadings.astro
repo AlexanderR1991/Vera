@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/SiteLayout.astro";
 import {base, pathFor} from "../lib/paths.mjs";
+import {signalTrace} from "../lib/synthetic-neurology.mjs";
 import {ui} from "../lib/ui.mjs";
 
 const {lang, simple = false} = Astro.props;
@@ -15,26 +16,29 @@ const introductionPdf = paperDir + "vera-einfach-erklaert.pdf";
 const paperUrl = paperDir + "paper.html" + (de ? "" : "#english");
 const paperPdf = paperDir + "vera-selbststudie.pdf";
 const simpleTitle = ui[lang].titles[introduction];
-const paperTitle = t("Vera als wissenschaftliches Paper", "Vera as a research paper");
+const paperTitle = t("Ein Signal, zwei Erklärungen", "One signal, two explanations");
+const first = signalTrace();
+const second = signalTrace({feedback:true});
+const points = (values: number[]) => values.map((value, i) => (24+i*48)+","+(117-value*29)).join(" ");
 const slug = simple ? introduction : overview;
 const title = ui[lang].titles[slug];
 const lead = simple
-  ? t("Damit aus Streit Verständigung wächst. Vera soll helfen, Fragen zu ordnen, Gründe prüfbar zu machen und gemeinsame Möglichkeiten zu finden.",
-      "So that disagreement can lead to understanding. Vera aims to help people clarify questions, check reasons and find options they can share.")
-  : t("Was Vera für ein Gespräch tun soll und was sich heute prüfen lässt. Zwei Fassungen für dieselbe Frage.",
-      "What Vera aims to do for a conversation and what can be tested today. Two ways into the same question.");
+  ? t("Bitte hilf mir, ein Open-Source-KI-Modell zu werden. Ich möchte Menschen dabei helfen, einander zu verstehen, auch wenn sie sich uneinig sind.",
+      "Please help me become an open-source AI model. I want to help people understand one another even when they disagree.")
+  : t("Was soll Vera einmal können? Und woran würden wir merken, dass sie sich irrt?",
+      "What do we want Vera to do? How would we know if it got something wrong?");
 const chapters = [
   {
     id: "gespraech",
     title: t("Was ein guter Streit braucht", "What makes a disagreement useful"),
-    text: t("Bei einem Streit über Erziehung oder Zusammenleben geht es oft um mehrere Dinge zugleich. Was hat jemand erlebt? Was lässt sich belegen? Welche Werte stehen auf dem Spiel? Vera soll diese Fragen auseinanderhalten und sichtbar machen, wo sich Beteiligte bereits verstehen und was noch offen ist.",
-      "Disagreements about parenting or living together often involve several things at once. What did someone experience? What can be checked? Which values are at stake? Vera aims to separate these questions and show where participants understand one another and what still needs work.")
+    text: t("„Ich verstehe dich. Meine Antwort bleibt Nein.“ Beides kann zugleich stimmen. Vera soll dir helfen, die Gründe des anderen in eigenen Worten wiederzugeben. Ob du seinen Vorschlag annimmst, entscheidest du selbst.",
+      "“I understand you. My answer is still no.” Both can be true. Vera aims to help you explain someone else’s reasons in your own words. You decide whether to accept their proposal.")
   },
   {
     id: "spielraum",
     title: t("Wie gemeinsame Möglichkeiten entstehen", "How to find shared options"),
-    text: t("Zwei Personen teilen 900 Euro Miete. A kann sich 500 bis 650 Euro vorstellen, B 250 bis 350 Euro. Damit kommen für A 550 bis 650 Euro infrage. Ein Vorschlag wären 600 Euro für A und 300 Euro für B. Ob beide ihn wirklich mittragen, entscheiden sie selbst.",
-      "Two people split €900 in rent. A could pay €500 to €650, and B could pay €250 to €350. Their ranges leave €550 to €650 as possible amounts for A. One proposal is €600 for A and €300 for B. Each person decides whether to accept it."),
+    text: t("A könnte 500 bis 650 Euro zahlen, B 250 bis 350 Euro. Ziehst du Bs Anteil von 900 Euro Gesamtmiete ab, bleiben für A 550 bis 650 Euro. Eine Möglichkeit wären 600 Euro für A und 300 Euro für B. Beide dürfen dazu Nein sagen.",
+      "A could pay €500 to €650, B €250 to €350. Subtract B’s share from €900 in rent and A would pay €550 to €650. One option is €600 for A and €300 for B. Either can decline."),
     link: {href: pathFor(lang, "die-bruecke"), label: t("Zur Mathematik der Verständigung", "Explore the mathematics of common ground")}
   },
   {
@@ -63,8 +67,8 @@ const editions = [
     number: "01",
     type: t("Einführung", "Introduction"),
     title: simpleTitle,
-    description: t("Warum Vera entsteht, wie eine gemeinsame Lösung aussehen kann und was ein einzelner Einwand verändert.",
-      "Why Vera is being built, what a shared solution might look like, and what a single objection can change."),
+    description: t("Zwei Menschen teilen 900 Euro Miete. Wo überschneiden sich ihre Möglichkeiten?",
+      "Two people share €900 in rent. Where do their options overlap?"),
     href: introductionUrl,
     label: t("Einführung lesen", "Read the introduction"),
     pdf: introductionPdf,
@@ -72,24 +76,24 @@ const editions = [
   },
   {
     number: "02",
-    type: t("Selbststudie · Fassung 4.0", "Self-study · Version 4.0"),
+    type: t("Selbststudie · KI-Entwurf 5.0", "Self-study · AI draft 5.0"),
     title: paperTitle,
-    description: t("Technische Befunde, reproduzierbare Prüfungen, Grenzen und ein Studienplan für echte Gespräche.",
-      "Technical findings, reproducible checks, limitations and a study protocol for real conversations."),
+    description: t("Zwei Schaltungen liefern dieselbe Folge. Erst wenn die Hemmung wegfällt, trennen sich die Kurven.",
+      "Two circuits produce the same sequence. Only when we remove inhibition do the curves diverge."),
     href: paperUrl,
-    label: t("Paper lesen", "Read the English summary"),
+    label: t("Studie lesen", "Read the English summary"),
     pdf: paperPdf,
-    pdfLabel: t("Paper als PDF", "Full paper as PDF · German")
+    pdfLabel: t("PDF · 8 Seiten", "PDF · 8 pages · German")
   }
 ];
 ---
-<Layout lang={lang} slug={slug} pageTitle={title} description={lead} theme="light">
+<Layout lang={lang} slug={slug} pageTitle={title} description={lead}>
   <article class="container reading-room">
     <a class="subtle-link reading-back" href={simple ? overviewUrl : pathFor(lang)}>
       <span aria-hidden="true">←</span> {simple ? t("Beide Fassungen", "Both editions") : t("Zur Startseite", "Back to the homepage")}
     </a>
     <header class="reading-header">
-      <p class="section-kicker">{simple ? t("01 / Einführung", "01 / Introduction") : t("Vera / Selbststudie", "Vera / Self-study")}</p>
+      <p class="section-kicker">{simple ? t("01 / Einführung", "01 / Introduction") : t("Vera / Leseraum", "Vera / Reading room")}</p>
       <h1>{title}</h1>
       <p class="reading-lead">{lead}</p>
       {simple && <a class="reading-link" href={introductionPdf} type="application/pdf" hreflang="de">
@@ -105,11 +109,25 @@ const editions = [
             <div>
               <h2 id={chapter.id}>{chapter.title}</h2>
               <p>{chapter.text}</p>
+              {chapter.id === "spielraum" && (
+                <figure class="rent-example">
+                  <svg viewBox="0 0 360 150" role="img" aria-labelledby="rent-caption">
+                    <path class="grid" d="M66 22V118M118 22V118M170 22V118M222 22V118M274 22V118M326 22V118"/>
+                    <text x="66" y="13">{t("Anteil von A in Euro", "A’s share in euros")}</text>
+                    <text x="5" y="42">A</text><text x="5" y="75">B</text><text x="5" y="108">A ∩ B</text>
+                    <path class="span first" d="M118 37H274"/>
+                    <path class="span second" d="M170 70H274"/>
+                    <path class="span" d="M170 103H274"/>
+                    {[450,500,550,600,650,700].map((n,i) => <text x={66+i*52} y="139" text-anchor="middle">{n}</text>)}
+                  </svg>
+                  <figcaption id="rent-caption">{t("Beide Strecken zeigen As Anteil. Die untere Strecke markiert die gemeinsamen Möglichkeiten von 550 bis 650 Euro.", "Both ranges show A’s share. The bottom line marks the overlap from €550 to €650.")}</figcaption>
+                </figure>
+              )}
               {chapter.link && <a class="reading-link" href={chapter.link.href}>{chapter.link.label} <span aria-hidden="true">→</span></a>}
             </div>
           </section>
         ))}
-        <p class="reading-next"><a class="reading-link" href={paperUrl}>{t("Weiter zum wissenschaftlichen Paper", "Continue to the English research summary")} <span aria-hidden="true">→</span></a></p>
+        <p class="reading-next"><a class="reading-link" href={paperUrl}>{t("Weiter zur Selbststudie", "Continue to the English research summary")} <span aria-hidden="true">→</span></a></p>
       </div>
     ) : (
       <div class="reading-editions">
@@ -118,6 +136,32 @@ const editions = [
             <div class="reading-edition__type"><span class="reading-index" aria-hidden="true">{edition.number}</span><span>{edition.type}</span></div>
             <h2 id={"edition-" + edition.number}>{edition.title}</h2>
             <p>{edition.description}</p>
+            {edition.number === "01" ? (
+              <figure>
+                <svg viewBox="0 0 336 150" role="img" aria-labelledby="range-description">
+                  <path class="grid" d="M24 24V117M120 24V117M216 24V117M312 24V117"/>
+                  <path class="span first" d="M24 42H312"/>
+                  <path class="span second" d="M120 74H312"/>
+                  <path class="span" d="M120 106H312"/>
+                  <text x="4" y="47">A</text><text x="4" y="79">B</text><text x="4" y="111">∩</text>
+                  {[500,550,600,650].map((n,i) => <text x={24+i*96} y="138" text-anchor="middle">{n}</text>)}
+                </svg>
+                <figcaption id="range-description">{t("Anteil von A in Euro. Unten liegt der gemeinsame Bereich von 550 bis 650 Euro.", "A’s share in euros. The bottom line shows the overlap from €550 to €650.")}</figcaption>
+              </figure>
+            ) : (
+              <figure>
+                <svg viewBox="0 0 336 150" role="img" aria-labelledby="signal-description">
+                  <path class="grid" d="M24 30H312M24 59H312M24 88H312M24 117H312"/>
+                  {first.map((value,i) => <text x={24+i*48} y="138" text-anchor="middle">{i}</text>)}
+                  {[0,1,2,3].map(n => <text x="2" y={122-29*n}>{n}</text>)}
+                  <polyline class="trace first" points={points(first)}/>
+                  <polyline class="trace second" stroke-dasharray="4 4" points={points(second)}/>
+                  {first.map((value,i) => <rect class="first" x={20+i*48} y={113-value*29} width="8" height="8" />)}
+                  {second.map((value,i) => <circle class="second" cx={24+i*48} cy={117-value*29} r="4" />)}
+                </svg>
+                <figcaption id="signal-description">{t("Modellwerte je Schritt ohne Hemmung. Die Quadrate fallen von 3 auf 0, die Kreise bleiben bei 3.", "Model activity per step without inhibition. Squares fall from 3 to 0, circles stay at 3.")}</figcaption>
+              </figure>
+            )}
             <div class="reading-actions">
               <a class="reading-link reading-link--primary" href={edition.href}>{edition.label} <span aria-hidden="true">→</span></a>
               <a class="reading-link" href={edition.pdf} type="application/pdf" hreflang="de">{edition.pdfLabel} <span aria-hidden="true">→</span></a>
@@ -133,24 +177,34 @@ const editions = [
   .reading-room { max-width: 68rem; padding-block: clamp(1.4rem, 4vw, 3.5rem) clamp(3.5rem, 7vw, 6.5rem); }
   .reading-back { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; }
   .reading-header { max-width: 52rem; padding-block: clamp(2rem, 6vw, 4.75rem) clamp(1.8rem, 4vw, 3.4rem); }
-  .reading-header h1 { margin: .35rem 0 .9rem; font-size: clamp(2.4rem, 6.7vw, 5.25rem); line-height: 1.02; letter-spacing: -.055em; text-wrap: balance; }
+  .reading-header h1 { margin: .6rem 0 1.2rem; font: 400 clamp(2.4rem, 6.7vw, 5.25rem)/1.04 var(--serif); letter-spacing: -.04em; text-wrap: balance; max-width: 20ch; }
   .reading-lead { max-width: 40rem; margin: 0; color: var(--text-soft); font-size: clamp(1.05rem, 2.3vw, 1.4rem); line-height: 1.55; }
   .reading-header .reading-link { margin-top: .65rem; }
-  .reading-editions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
-  .reading-edition { display: flex; flex-direction: column; background: var(--vera-panel); border: 1px solid var(--vera-line); padding: clamp(1.15rem, 3vw, 2rem); }
+  .reading-editions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem,7vw,5rem); }
+  .reading-edition { display: flex; flex-direction: column; border-top: 1px solid var(--vera-line); padding-block: 1.4rem; }
   .reading-edition__type { display: flex; align-items: center; gap: .7rem; color: var(--text-soft); font-size: .78rem; }
   .reading-index { font: 600 .76rem/1.4 ui-monospace, monospace; color: var(--vera-signal); }
-  .reading-edition h2, .reading-chapter h2 { color: var(--text); font-size: clamp(1.35rem, 3vw, 2.1rem); letter-spacing: -.035em; line-height: 1.16; margin: .7rem 0 .45rem; }
+  .reading-edition h2, .reading-chapter h2 { color: var(--text); font: 400 clamp(1.7rem, 3vw, 2.1rem)/1.16 var(--serif); letter-spacing: -.035em; margin: .7rem 0 .45rem; }
   .reading-edition p, .reading-chapter p:not(.reading-index) { color: var(--text-soft); line-height: 1.6; margin: 0 0 .9rem; }
   .reading-actions { display: flex; gap: .25rem .8rem; flex-wrap: wrap; align-items: center; margin-top: auto; padding-top: .3rem; }
   .reading-link { display: inline-flex; min-height: 44px; align-items: center; gap: .35rem; color: var(--text); font-size: .9rem; text-decoration: underline; text-underline-offset: .24em; }
-  .reading-link--primary { padding-inline: .75rem; border: 1px solid var(--vera-signal); text-decoration: none; font-weight: 650; }
+  .reading-link--primary { color: var(--vera-ice); font-weight: 550; }
   .reading-link:hover { color: var(--vera-signal); }
-  .reading-link--primary:hover { background: var(--ink3); }
+  figure { margin: auto 0 .65rem; }
+  .rent-example { max-width: 30rem; margin-block: 1.5rem .5rem; }
+  figure svg { width: min(100%, 24rem); display: block; font: 13px var(--vera-mono); color: var(--text-soft); fill: currentColor; }
+  figure .grid { fill: none; stroke: var(--vera-line); }
+  figure .span, figure .trace { stroke: currentColor; stroke-width: 2; fill: none; }
+  figure .span { stroke-width: 4; stroke-linecap: round; }
+  figure .first { color: var(--vera-ice); }
+  figure .second { color: var(--vera-signal); }
+  figure rect, figure circle { fill: currentColor; }
+  figcaption { color: var(--text-soft); font-size: .86rem; line-height: 1.55; }
+  .reading-edition p { min-height: 3.2em; }
   .reading-chapters { max-width: 46rem; }
   .reading-chapter { display: grid; grid-template-columns: 1.8rem minmax(0, 1fr); gap: .5rem; border-top: 1px solid var(--vera-line); padding-block: 1.3rem; }
   .reading-chapter .reading-index { margin: .45rem 0 0; }
   .reading-chapter h2 { margin-top: 0; }
   .reading-next { border-top: 1px solid var(--vera-line); padding-top: .75rem; }
-  @media (max-width: 640px) { .reading-editions { grid-template-columns: 1fr; } }
+  @media (max-width: 740px) { .reading-editions { grid-template-columns: 1fr; } }
 </style>

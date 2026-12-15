@@ -13,7 +13,7 @@ const sections=place.sections.map(section=>({
 }));
 ---
 <nav class="discussion-widget" aria-label={de?"Diskussion zu dieser Seite":"Discussion about this page"} data-discussion-widget data-discussion-sections={JSON.stringify(sections)}>
-  <a class="discussion-widget__link" href={href} data-discussion-link title={de?"Mitdiskutieren":"Join the discussion"}>
+  <a class="discussion-widget__link" href={href} data-discussion-link aria-label={de?"Mitdiskutieren":"Join the discussion"} title={de?"Mitdiskutieren":"Join the discussion"}>
     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
       <path d="M20.5 4.5h-17v12h4v4l5-4h8zM8 9h8m-8 3h5"/>
     </svg>

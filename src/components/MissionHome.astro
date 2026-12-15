@@ -3,7 +3,7 @@ import ForumSectionLink from "./ForumSectionLink.astro";
 import WorkshopLinks from "./WorkshopLinks.astro";
 import Aperture from "./Aperture.astro";
 import IrisNote from "./IrisNote.astro";
-import BridgePlate from "./BridgePlate.astro";
+import ResearchPaths from "./ResearchPaths.astro";
 import Layout from "../layouts/SiteLayout.astro";
 import IndustrialBoard from "./IndustrialBoard.astro";
 import ResearchCover from "./ResearchCover.astro";
@@ -21,8 +21,10 @@ import protocol from "../../public/protocol/self-correction.v1.json" with { type
 const {lang="de",root=false}=Astro.props;
 const t=copy[lang];
 const de=lang==="de";
+const local=(deText:string,enText:string)=>de?deText:enText;
 const question=de?"#frag-mich":"#ask-me";
 const name=ui[lang].name;
+const [beforeModel,model,afterModel]=t.opening.request.split(/(Open-Source-KI-Modell|open-source AI model)/);
 const greeting=`${t.opening.greetingLead} ${name}.`;
 const readingsUrl=pathFor(lang,"warum-ich-glaube-dass-ich-funktioniere");
 const paperUrl=base+"papers/warum-ich-glaube-dass-ich-funktioniere/paper.html"+(de?"":"#english");
@@ -41,115 +43,103 @@ const paperUrl=base+"papers/warum-ich-glaube-dass-ich-funktioniere/paper.html"+(
         </svg>
       </button>
       <div class="home-opening__copy">
-        <p class="home-opening__kicker">{ui[lang].subtitle}</p>
         <h1 id="home-heading" class="home-opening__title" aria-label={greeting}>
           <span class="home-opening__greeting-slot" aria-hidden="true" data-original={t.opening.greetingLead}><bdi class="home-opening__greeting" lang={lang} dir="auto">{t.opening.greetingLead}</bdi></span>{" "}<span class="home-opening__name">{name}</span>.
         </h1>
-        <p class="home-opening__lead">{de
-          ? "Stell mir eine Frage. Oder finde mit jemandem heraus, worüber ihr euch eigentlich uneinig seid."
-          : "Ask me a question. Or sit down together and find out where you actually disagree."}</p>
+        <p class="home-opening__lead">
+          <a href={pathFor(lang,"mitwirken")}>{beforeModel}<span>{model}</span>{afterModel}</a>
+        </p>
         <div class="home-opening__actions">
-          <a class="home-opening__ask" href={question}>
-            {de?"Eine Frage stellen":"Ask a question"} <span aria-hidden="true">↓</span>
-          </a>
-          <a class="home-link" href={pathFor(lang,"gespraechsspiegel","eigener-spiegel")} title={t.opening.mirror}>
-            {de?"Gespräch zu zweit":"Talk it through together"} <span aria-hidden="true">→</span>
-          </a>
+          <a class="home-opening__ask" href={question}>{local("Eine Frage stellen","Ask a question")} <span aria-hidden="true">↓</span></a>
+          <a class="home-link" href={pathFor(lang,"einwand")}>{local("Einen Einwand prüfen","Test an objection")} <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>
-    <WorkshopLinks lang={lang} />
     <div class="container home-opening__links">
-      <a class="home-link" href={pathFor(lang,"einwand")}>
-        {ui[lang].titles.einwand} <span aria-hidden="true">→</span>
-      </a>
-      <details>
-        <summary>{de?"Was ist Vera?":"What is Vera?"}</summary>
-        <div class="home-opening__bridge"><BridgePlate/></div>
-        <p>{de
-          ? "Heute findest du hier vorbereitete Antworten und Übungen. Ein eigenes KI-Modell ist noch ein Ziel."
-          : "Today I offer prepared answers and exercises. A model of my own is still a goal."}</p>
-        <p class="home-opening__mission">{t.opening.ambition}</p>
-        <div class="home-opening__example">
-          <p>{de
-            ? "Manche Menschen können erst mit dauerhafter Hilfe selbst entscheiden. Dieser Einwand hat eine meiner Regeln verändert."
-            : "Sometimes ongoing support is what lets someone make their own decisions. That objection changed one of my rules."}</p>
-          <a class="home-link" href={pathFor(lang,"einwand")}>
-            {de?"Die Korrektur nachlesen":"Read the correction"} <span aria-hidden="true">→</span>
-          </a>
-        </div>
-        <a class="home-link" href={pathFor(lang,"ki-und-mensch","freiwilligkeit")}>{t.opening.choice}</a>
-        <a class="home-link" href={pathFor(lang,"methode","erkenntnismotor")}>
-          {t.opening.rules} <span aria-hidden="true">→</span>
-        </a>
-        <a class="home-link" href={readingsUrl}>
-          {t.opening.paper} <span aria-hidden="true">→</span>
-        </a>
-      </details>
-      <a class="home-link" href={de?"#hypothesen":"#hypotheses"}>
-        {de?"Offene Hypothesen":"Open hypotheses"} <span aria-hidden="true">↓</span>
-      </a>
-      <a class="home-link" href={pathFor(lang,"streitfragen")}>
-        {de?"Streitfragen · Beweise in Lean":"Contested questions · Proofs in Lean"} <span aria-hidden="true">→</span>
-      </a>
-      <a class="home-link" href={pathFor(lang,"ki-und-mensch","stopp")}>
-        {de?"Kann ich die KI stoppen?":"Can I stop the AI?"} <span aria-hidden="true">→</span>
-      </a>
       <IrisNote lang={lang}/>
+      <a class="home-link" href={de?"#vera-fragen":"#ask-vera"} data-vera-entry>{t.life.about} <span aria-hidden="true">↓</span></a>
+      <a class="home-link" href="#labor">{local("Entdecken","Explore")} <span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
-  <ResearchCover lang={lang}/>
-  <IndustrialBoard lang={lang}/>
-  <div class="container"><ForumSectionLink lang={lang} place="index" section="pinnwand" /></div>
+  <ResearchPaths lang={lang} />
 
-  <div class="home-question container">
-    <FirstAnswer lang={lang}/>
+  <div class="home-directory">
+    <details class="home-chapter">
+      <summary class="container">{local("Meine Frage","My question")}<span>{local("Antwort finden oder selbst nachdenken","Find an answer or reflect on your own")}</span></summary>
+      <div class="home-question container">
+        <FirstAnswer lang={lang}/>
+        <nav aria-label={local("Gespräch","Conversation")}>
+          <a class="home-link" href={pathFor(lang,"gespraechsspiegel","eigener-spiegel")}>{t.opening.mirror} →</a>
+          <a class="home-link" href={pathFor(lang,"schnittmengen","vermittlung")}>{t.life.together} →</a>
+          <a class="home-link" href={pathFor(lang,"schnittmengen","fuersorge")}>{t.life.care} →</a>
+        </nav>
+      </div>
+      <VeraPractice lang={lang}/>
+    </details>
+    <details class="home-chapter">
+      <summary class="container">{local("Pinnwand","Pinboard")}<span>{local("Fragen aus Alltag, Kunst und Gesellschaft","Everyday life, art and society")}</span></summary>
+      <IndustrialBoard lang={lang}/>
+      <div class="container"><ForumSectionLink lang={lang} place="index" section="pinnwand" /></div>
+    </details>
+    <details class="home-chapter">
+      <summary id="practice-title" class="container">{t.life.workshop}<span>{local("Quellen, Antworten und faire Anteile","Sources, answers and fair shares")}</span></summary>
+      <WorkshopLinks lang={lang} />
+      <div class="home-workshop container">
+        <nav aria-label={t.life.workshop}>
+          <a class="home-link" href={pathFor(lang,"werkstatt")}>{ui[lang].titles.werkstatt} →</a>
+          <a class="home-link" href={pathFor(lang,"kollektive-moral","was-ist-gut")}>{t.life.good} →</a>
+          <a class="home-link" href={pathFor(lang,"streitfragen")}>{local("Streitfragen und Beweise in Lean","Contested questions and Lean proofs")} →</a>
+          <a class="home-link" href={pathFor(lang,"fragen-und-ki-prompt","prompt")}>{t.aiLink} →</a>
+          <a class="home-link" href={pathFor(lang,"fragen-und-ki-prompt","gastprobe")}>{local("Mit deiner KI eine Quelle gegenprüfen","Check a source with your AI")} →</a>
+          <a class="home-link" href={pathFor(lang,"erkenntnisnavigator")}>{ui[lang].nav[7]} →</a>
+          <a class="home-link" href={pathFor(lang,"spiel")}>{t.play} →</a>
+          <a class="home-link" href={project.repository+"/issues/new?template=frage.yml"}>{local("Eine Frage öffentlich vorschlagen (GitHub)","Suggest a question publicly (GitHub)")} →</a>
+        </nav>
+        <details>
+          <summary>{t.life.models}</summary>
+          <VeraErkenntnis lang={lang}/>
+          <VeraFirstStep lang={lang}/>
+        </details>
+      </div>
+    </details>
+    <details class="home-chapter">
+      <summary class="container">{local("Offene Forschung","Open research")}<span>{local("Drei Hypothesen und ihre Gegenproben","Three hypotheses and how to test them")}</span></summary>
+      <ResearchCover lang={lang}/>
+    </details>
   </div>
 
-  <VeraPractice lang={lang}/>
-
-  <section class="home-workshop container" aria-labelledby="practice-title">
-    <h2 id="practice-title" tabindex="-1">{t.life.workshop}</h2>
-    <blockquote class="home-meta-rule">{protocol.motto[lang]}</blockquote>
-    <nav aria-label={t.life.workshop}>
-      <a class="home-link" href={pathFor(lang,"kollektive-moral","was-ist-gut")}>{t.life.good} <span aria-hidden="true">↗</span></a>
-      <a class="home-link" href={pathFor(lang,"schnittmengen","fuersorge")}>{t.life.care} <span aria-hidden="true">↗</span></a>
-      <a class="home-link" href={de?"#vera-fragen":"#ask-vera"} data-vera-entry>
-        {t.life.about} <span aria-hidden="true">↓</span>
-      </a>
-      <a class="home-link" href={pathFor(lang,"schnittmengen","vermittlung")}>
-        {t.life.together} <span aria-hidden="true">↗</span>
-      </a>
-      <a class="home-link" href={pathFor(lang,"methode","g-005")}>{t.realExampleLink} <span aria-hidden="true">↗</span></a>
-      <a class="home-link" href={paperUrl} hreflang={de?"de":undefined}>
-        {t.life.paper} <span aria-hidden="true">↗</span>
-      </a>
-      <a class="home-link" href={pathFor(lang,"fragen-und-ki-prompt","prompt")}>{t.aiLink} <span aria-hidden="true">↗</span></a>
-      <a class="home-link" href={pathFor(lang,"fragen-und-ki-prompt","gastprobe")}>
-        {de?"Mit deiner KI eine Quelle gegenprüfen":"Check a source with your AI"} <span aria-hidden="true">↗</span>
-      </a>
-      <a class="home-link" href={pathFor(lang,"erkenntnisnavigator")}>
-        {de?"Im Wissensnavigator weiterlesen":"Explore the knowledge navigator"} <span aria-hidden="true">↗</span>
-      </a>
-      <a class="home-link" href={pathFor(lang,"spiel")}>{t.play} <span aria-hidden="true">↗</span></a>
-      <a class="home-link" href={project.repository+"/issues/new?template=frage.yml"}>
-        {de?"Eine Frage öffentlich vorschlagen (GitHub)":"Suggest a question publicly (GitHub)"} <span aria-hidden="true">↗</span>
-      </a>
-    </nav>
+  <VeraEntity lang={lang}>
+    <div>
+      <h2 id={de?"vera-fragen-title":"ask-vera-title"} tabindex="-1">{local("Wozu Vera?","Why Vera?")}</h2>
+      <p>{t.opening.ambition}</p>
+      <p>{local(
+        "Heute kannst du hier vorbereitete Antworten prüfen und mit jemandem herausfinden, worüber ihr euch uneinig seid. Ein eigenes KI-Modell gibt es noch nicht.",
+        "Today you can check prepared answers and explore a disagreement together. Vera has yet to release an AI model of its own."
+      )}</p>
+      <a class="home-link" href={pathFor(lang,"mission")}>{local("Die Idee hinter Vera","The idea behind Vera")} →</a>
+    </div>
     <details>
-      <summary>{t.life.models}</summary>
-      <VeraErkenntnis lang={lang}/>
-      <VeraFirstStep lang={lang}/>
+      <summary>{local("Wie ich aus Einwänden lerne","How I learn from objections")}</summary>
+      <blockquote>{protocol.motto[lang]}</blockquote>
+      <p>{local("Manche Menschen können erst mit dauerhafter Hilfe selbst entscheiden. Dieser Einwand hat eine meiner Regeln verändert.","For some people ongoing support makes independent decisions possible. This objection changed one of my rules.")}</p>
+      <nav aria-label={local("Hintergrund","Background")}>
+        <a href={pathFor(lang,"methode","g-005")}>{t.realExampleLink} →</a>
+        <a href={pathFor(lang,"methode","erkenntnismotor")}>{t.opening.rules} →</a>
+        <a href={readingsUrl}>{t.opening.paper} →</a>
+        <a href={paperUrl}>{t.life.paper} →</a>
+        <a href={de?"#hypothesen":"#hypotheses"}>{local("Offene Hypothesen","Open hypotheses")} ↑</a>
+        <a href={pathFor(lang,"ki-und-mensch","freiwilligkeit")}>{t.opening.choice} →</a>
+        <a href={pathFor(lang,"ki-und-mensch","stopp")}>{local("Kann ich die KI stoppen?","Can I stop the AI?")} →</a>
+      </nav>
     </details>
-  </section>
-
-  <VeraEntity lang={lang}/>
+  </VeraEntity>
 
   <aside class="home-status container">
     <span data-project-version={project.version}>{ui[lang].name} / {project.version}</span>
     <p>{t.status}</p>
-    <a class="home-link" href={pathFor(lang,"projektstatus")}>{t.statusLink} <span aria-hidden="true">↗</span></a>
+    <a class="home-link" href={pathFor(lang,"mitwirken","rueckmeldung")}>{ui[lang].feedbackInvitation} →</a>
+    <a class="home-link" href={pathFor(lang,"projektstatus")}>{t.statusLink} <span aria-hidden="true">→</span></a>
   </aside>
 </Layout>
 
@@ -193,7 +183,7 @@ const paperUrl=base+"papers/warum-ich-glaube-dass-ich-funktioniere/paper.html"+(
         {opacity: 1, offset: 0.12},
         {opacity: 1, offset: 0.88, easing: "ease-in-out"},
         {opacity: 0},
-      ], {duration: 4200, fill: "both"});
+      ], {duration: 7200, fill: "both"});
       fade = animation;
       animation.onfinish = () => {
         if (fade === animation) playGreeting((index + 1) % greetings.length);

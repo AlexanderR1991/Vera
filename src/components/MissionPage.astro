@@ -1,82 +1,213 @@
 ---
 import Layout from "../layouts/SiteLayout.astro";
-import copy from "../lib/mission-copy.json" with { type: "json" };
+import MissionOpening from "./MissionOpening.astro";
 import {pathFor} from "../lib/paths.mjs";
-import project from "../../public/project.json" with {type: "json"};
-import "../styles/mission.css";
+import {signalTrace} from "../lib/synthetic-neurology.mjs";
+import project from "../../public/project.json" with {type:"json"};
+import engine from "../../public/ai/philosophy-engine.v0.json" with {type:"json"};
+
 const {lang="de"}=Astro.props;
 const en=lang==="en";
 const t=(de,english)=>en?english:de;
-const sections = [
- ["regelkreis", t("Regelkreis", "Correction loop")], ["kollektiv", t("Kollektive Intelligenz", "Collective intelligence")], ["menschen", t("Menschen", "People")], ["philosophie", t("Philosophie", "Philosophy")],
- ["forschung", t("Forschung", "Research")], ["erkenntnis", t("Aussagearten", "Kinds of claim")],
- ["entscheidungen", t("Entscheidungen", "Decisions")], ["offenheit", t("Offenheit", "Openness")], ["ki-motor", t("KI und Mensch", "AI and humanity")], ["opensource-ki", t("Open-Source-KI", "Open-source AI")], ["stand", t("Verantwortung", "Accountability")]
+const doc=path=>project.repository+"/blob/main/docs/"+path;
+const chapters=[
+  ["regelkreis",t("Ein Einwand","An objection")],
+  ["forschung",t("Ein Versuch","An experiment")],
+  ["stand",t("Was noch fehlt","Open questions")]
 ];
+// The same state machine supplies the lab, the chart and its text equivalent.
+const reference=signalTrace();
+const comparison=[true,false].map(inhibition=>signalTrace({feedback:true,inhibition}));
+const x=i=>36+i*54;
+const y=value=>164-value*44;
+const points=values=>values.map((v,i)=>x(i)+","+y(v)).join(" ");
 ---
-<Layout lang={lang} slug="mission">
-<article class="container mission-document">
- <header><p class="section-kicker">{t(project.name,project.english_name)} · {t("UNSERE MISSION","OUR MISSION")}</p>
- <h1>{t("Was können wir gemeinsam herausfinden?", "What can we find out together?")}</h1>
- <p class="mission-lead">{t("Am Anfang steht eine Frage, die für jemanden etwas bedeutet. Wir bringen Erfahrungen, Fachwissen und Einwände zusammen. Unsere Aufgabe ist, eine Antwort so zu begründen, dass ein anderer Mensch sie prüfen und ändern kann.", "We start with a question that matters to someone. We bring experience, expertise and objections together. Our job is to give reasons for an answer that another person can examine and revise.")}</p>
- <nav class="mission-toc" aria-label={t("Auf dieser Seite","On this page")}>{sections.map(([id,label])=><a href={"#"+id}>{label}</a>)}</nav></header>
- <section id="regelkreis"><h2>{t("Nicht Recht behalten. Aus Irrtümern lernen.","Not to be right. To learn from mistakes.")}</h2>
- <p>{t("Unser selbstkorrigierender Grundsatz META-01 ist eine anfechtbare Arbeitsregel: Jede Frage bekommt eine faire Prüfung, ein besserer Einwand kann die Antwort ändern, und die alte Fassung bleibt nachvollziehbar. Dieses Verfahren ist eine Hypothese über gutes gemeinsames Lernen, kein bereits erbrachter Wirksamkeitsnachweis.","Our contestable meta-rule META-01 treats every question as open to fair examination, better objections as reasons to reconsider, and old versions as part of the record. This is a hypothesis about collective learning, not evidence that the method already works.")}</p>
- <a class="subtle-link" href={pathFor(lang,"regelkreis")}>{t("Zehn Arbeitsregeln und den Regelkreis ansehen","Read the ten working rules and correction loop")} →</a></section>
- <section id="kollektiv"><h2>{t("Kollektive Intelligenz: eine prüfbare Grundidee.","Collective intelligence: a testable founding idea.")}</h2>
- <p>{t("Die sechs Atlasfelder ordnen Themen, keine Gehirnmodule. Menschen bringen Fragen ein; das Projekt bewahrt Aussagen und Einwände; der Navigator schlägt Verbindungen vor; angemessene Methoden prüfen sie; Menschen verantworten Revisionen. Diese Rückkopplung könnte gemeinsames Lernen ermöglichen. Ob sie bessere Erkenntnisse hervorbringt, ist noch ungeprüft.","The six atlas fields organize topics, not brain modules. People contribute questions; the project preserves claims and objections; the navigator suggests links; appropriate methods examine them; accountable people revise. This loop may enable collective learning, but its benefits remain unproven.")}</p>
- <a class="subtle-link" href={pathFor(lang,"kollektive-intelligenz")}>{t("Architektur und Gegenproben ansehen","Explore architecture and challenges")} →</a></section>
- <section id="menschen"><h2>{t("Wir sind Menschen.", "We are people.")}</h2>
- <p>{t("Zwei Menschen können dieselbe Situation erleben und Verschiedenes daran wichtig finden. Wer betroffen ist, kann uns sagen, was in unserer Beschreibung fehlt. Wer widerspricht, soll zeigen können, an welcher Stelle sich unsere Antwort ändern müsste. Manchmal verstehen wir danach genauer, worüber wir uns weiterhin uneinig sind.", "Two people can live through the same situation and find different things important about it. Someone affected can tell us what our account leaves out. Someone who disagrees can point to the part of our answer that needs to change. Sometimes what we gain is a clearer understanding of where we still disagree.")}</p>
- <a class="subtle-link" href={pathFor(lang,"methode")+"#g-005"}>{t("Wie ein Einwand unsere fünfte These verändert hat", "How an objection changed our fifth thesis")} →</a></section>
- <section id="philosophie"><h2>{t("Wir sind Philosophie.","We are philosophy.")}</h2>
- <p><strong>{copy[lang].motto}</strong></p>
- <p>{t("Würde, freiwillige Teilnahme und das Recht zum Widerspruch sind Entscheidungen, für die wir einstehen. Wenn wir eine religiöse oder philosophische Praxis in Worte fassen, wählen wir aus, was dabei sichtbar wird. Wer die Praxis kennt, kann unserer Beschreibung widersprechen oder benennen, was sich dieser Form entzieht.", "We choose to uphold dignity, voluntary participation and the right to object. When we put a religious or philosophical practice into words, we choose which parts to bring into view. People who know the practice can challenge our account or describe what this form leaves out.")}</p>
- <p>{t("Angenommen, eine Maschine verkürzt einen Arbeitsschritt von zwei Stunden auf eine. Für einen Kollegen heißt Fortschritt, dass er einen weiteren Auftrag schafft. Für eine Kollegin heißt es, dass sie pünktlich nach Hause kommt. Was meinen die beiden, wenn sie dasselbe Wort benutzen?", "Suppose a machine cuts a two-hour task to one hour. To one worker, progress means being able to finish another order. To a colleague, it means getting home on time. What does each of them mean by the same word?")}</p>
- <p>{t("Vielleicht finden beide, dass die Beschäftigten mitentscheiden sollten, wie sie die gewonnene Stunde nutzen. Dann teilen sie einen Grundsatz, auch wenn sie sich über den nächsten Auftrag weiter streiten. Wie viel Zeit die Maschine im Alltag tatsächlich spart, können sie gemeinsam nachmessen.", "They might agree that the people who operate the machine should have a say in how to use the hour they save. They would then share a principle, even if they still disagree about taking on the next order. They can measure together how much time the machine actually saves on the job.")}</p>
- <a class="subtle-link" href={pathFor(lang,"schnittmengen","sprachprobe")}>{t("An welchem Beispiel merken wir, ob wir dasselbe meinen?", "What example would show whether we mean the same thing?")} →</a>
- </section>
- <section id="forschung"><h2>{t("Wir sind Forschung!", "We are research!")}</h2>
- <p>{t("Aus vorhandenem Wissen kann eine neue Frage entstehen. Im Beispiel mit der Maschine könnte man vermuten, dass Beschäftigte die gewonnene Zeit nur dann selbst nutzen können, wenn sie ihre Aufträge mitplanen. Welche Beobachtung würde diese Erklärung stützen? Was würden wir sehen, wenn allein die Auftragslage entscheidend wäre?", "Existing knowledge can lead to a new question. In the example above, we might suspect that workers can use the time they save only when they help schedule their tasks. What observation would support that explanation? What would we see if the volume of incoming work were all that mattered?")}</p>
- <p>{t("Das ist eine Hypothese. Zur Untersuchung gehören ein Vergleich, ein Kriterium, das vor der Auswertung feststeht, und ein Platz für Ergebnisse, die uns überraschen. Für unsere eigene Methode gibt es bereits einen Vergleichsentwurf.", "That is a hypothesis. To investigate it we need a comparison, a criterion agreed in advance and room for surprising results. We have drafted such a comparison for our own method.")}</p>
- <a class="subtle-link" href={project.repository+"/blob/main/docs/evaluation-v1.md"}>{t("Den geplanten Methodenvergleich prüfen", "Examine the proposed comparison")} ↗</a></section>
- <section id="erkenntnis"><h2>{t("Was würde hier als guter Grund gelten?", "What would count as a good reason here?")}</h2>
- <p>{t("Eine Tatsachenbehauptung braucht passende Beobachtungen. Ein formaler Schluss braucht klare Voraussetzungen und gültige Schritte. Bei einem Werturteil fragen wir, welchen Maßstab jemand wählt und wer mit den Folgen lebt. Bei einer Deutung vergleichen wir Lesarten. Bei einer Metapher prüfen wir, was das Bild sichtbar macht und wo es versagt.", "A factual claim calls for relevant observations. A formal conclusion needs explicit premises and valid steps. For a value judgment, we ask whose standard applies and who lives with the consequences. We compare interpretations with other plausible readings. With a metaphor, we ask what it reveals and where the comparison breaks down.")}</p>
- <a class="subtle-link" href={pathFor(lang,"methode")}>{t("Die Methode im Detail", "Explore the method")} →</a></section>
- <section id="entscheidungen"><h2>{t("Wer entscheidet, was hier steht?", "Who decides what appears here?")}</h2>
- <p>{t("Menschen verantworten die Veröffentlichung. Wer eine Aussage ändern möchte, benennt die Stelle und legt den Einwand offen. Die Redaktion kann sie mit Gründen beibehalten, eingrenzen, korrigieren oder zurückziehen. Die frühere Fassung bleibt nachvollziehbar. Für eine offene Frage darf das Urteil offenbleiben.", "People take responsibility for publication. To change a claim, identify the passage and give your objection. The editors can give reasons for keeping, narrowing, revising or withdrawing it. Readers can trace the earlier version. An open question can remain open.")}</p>
- <p id="vertrauen">{t("Wenn du eine Aussage aus der Werkstatt zitierst, verlinke den Eintrag. Dort kannst du die Begründung, ihren Geltungsbereich und den Stand der Prüfung nachlesen.", "When you cite a claim from the workshop, link to its record. There you can read the reasoning, see where it applies and check its review status.")}</p>
- <a class="subtle-link" href={pathFor(lang,"aussagen")}>{t("Aussagen und Änderungsgeschichte", "Claims and revision history")} →</a></section>
- <section id="offenheit"><h2>{t("Warum soll Vera Open Source bleiben?", "Why should Vera remain open source?")}</h2>
- <p><strong>{t("Weil unser Interessenmaßstab die Menschheit ist – nicht ein einzelner Eigentümer, ein Unternehmen, ein Staat oder eine KI.", "Because humanity is the interest we seek to serve—not a single owner, company, state or AI.")}</strong></p>
- <p>{t("Ein Werkzeug, das Gründe und vielleicht eines Tages Richtungsbewertungen für Menschen anbietet, muss seine eigenen Regeln, Maßstäbe und Korrekturen öffentlich prüfen lassen. Offene Lizenzen ermöglichen unabhängiges Weiterdenken; sie allein verhindern aber keine Vereinnahmung. Wir vertreten nicht die Menschheit und besitzen dafür kein Mandat. Über die offizielle Ausgabe entscheidet derzeit der Repository-Eigentümer.", "A tool that offers people reasoning and perhaps future directional assessments must allow public scrutiny of its own rules, standards and corrections. Open licenses enable independent continuation but do not by themselves prevent capture. We do not represent humanity or claim a mandate to do so. The repository owner currently controls the official edition.")}</p>
- <p>{t("Was wir veröffentlichen, soll prüfbar und weiterführbar sein; persönliche Daten, fremde Rechte und sicherheitsrelevante Informationen bleiben geschützt. Auch dieses Offenheitsprinzip darf angegriffen werden.", "What we publish should be inspectable and reusable, while personal data, others' rights and sensitive security information remain protected. This openness commitment itself can be challenged.")}</p>
- <p><strong>{t("Wir sind Open Source – nach vorn gerichtet.", "We are open source—looking forward.")}</strong> {t("Wir öffnen nicht nur den heutigen Stand: Andere sollen unsere Aussagen prüfen, neue Erkenntnisse einbringen und eines Tages eigene, kompatible Werkzeuge auf einem offen dokumentierten Protokoll bauen können. Die dafür nötige Spezifikation und unabhängige Implementierung existieren noch nicht.", "We open up more than today's work: others should be able to challenge our claims, contribute new knowledge and, eventually, build independent, compatible tools on an openly documented protocol. That specification and independent implementation do not yet exist.")}</p>
- <p>{t("Neue Technologie allein ist kein Fortschrittsbeweis. Nutzen, Risiken, menschliche Kontrolle und die Möglichkeit zum Widerspruch müssen mitwachsen.", "New technology alone does not prove progress. Benefits, risks, human oversight and the ability to object must develop alongside it.")}</p>
- <a class="subtle-link" href={project.repository+(en?"/blob/main/docs/en/openness.md":"/blob/main/docs/offenheit.md")}>{t("OPEN-01: Begründung, stärksten Einwand und Grenzen lesen", "OPEN-01: Read the rationale, strongest objection and limits")} ↗</a>
- </section>
+<Layout lang={lang} slug="mission" description={t(
+  "Vera soll ein Open-Source-KI-Modell werden. Wie ein Einwand eine Regel verändert hat und was ein künstliches Signal über Gewissheit verrät.",
+  "Vera aims to become an open-source AI model. See how one objection changed a rule and what a synthetic signal can tell us about certainty."
+)}>
+  <article class="container mission">
+    <MissionOpening lang={lang} label={t("Vera · Unsere Mission","Vera · Our mission")}
+      title={t("Eine KI, der du widersprechen kannst.","An AI you can challenge.")}
+      lead={t("Vera soll ein Open-Source-KI-Modell werden, das Menschen in Konflikten hilft. Du sollst sehen können, wie eine Antwort zustande kommt und welcher Einwand sie ändern würde.",
+        "Vera aims to become an open-source AI model that helps people in conflict. You should be able to trace an answer to its sources and see what might change it.")}
+      links={chapters}>
+      <p class="status" id="opensource-ki">
+        {t("Heute gibt es hier eine offene Werkstatt mit Texten und Experimenten. Noch keine eigenständig veröffentlichte Vera-KI.",
+          "Today you can explore texts and experiments in an open workshop. Vera has yet to release its own AI model.")}
+        <a href={doc(en?"en/open-source-ai.md":"open-source-ki.md")}>{t("Der Weg zum Modell","The path to a model")} →</a>
+      </p>
+    </MissionOpening>
 
- <section id="ki-motor"><h2>{t("Der philosophische Motor der KI.","The philosophical engine for AI.")}</h2>
-  <p>{t("Wir erforschen, was KI für Menschen sein MUSS. Ihre Fähigkeit zu antworten beantwortet nicht, welche Ziele und Grenzen gerechtfertigt sind. Menschen formulieren und prüfen die Maßstäbe; KI kann beim Gegenangriff helfen, aber keine Moral durch Stimmenzahl erzeugen.","We ask what AI MUST be for people. The ability to answer does not establish justified goals or limits. People propose and test the standards; AI may help challenge them but cannot create ethical truth by majority vote.")}</p>
-  <p>{t("Sieben erste Leitthesen über Wahrheit, Würde, Freiheit und Verantwortung sind öffentliche, anfechtbare Vorschläge – keine fertige oder durchsetzbare KI-Ethik.","Seven initial propositions on truth, dignity, liberty and responsibility are public, contestable proposals, not a final or enforceable AI ethics standard.")}</p>
-  <a class="subtle-link" href={pathFor(lang,"ki-und-mensch")}>{t("Charta und Gegenproben lesen","Read the charter and challenge cases")} →</a></section>
-  <section id="opensource-ki"><h2>{t("Eine Open-Source-KI – mit Menschen, für Menschen.","Open-source AI — with people, for people.")}</h2>
-  <p>{t("Vera möchte eine eigenständig prüfbare und langfristig unabhängig betreibbare Open-Source-KI entwickeln. Unser Ausgangspunkt ist kein fertiges Modell, sondern ein offener philosophischer Motor aus Fragen, Belegen, Widerspruch und Revision. Niemand muss einer KI zustimmen, um mitmachen zu können.","Vera aims to develop inspectable, eventually independently runnable open-source AI. We do not start with a finished model, but with an open philosophical engine of questions, evidence, objections and revision. Nobody must agree with an AI to take part.")}</p>
-  <p>{t("Aktueller Stand: Website, offene Verfahren und erste technische Prototypen. Noch keine eigenständig veröffentlichte Vera-KI, kein allgemeingültiger KI-Konsens und kein autonomer Entscheidungsanspruch. Menschen vor Skalierung.","Current status: a website, open methods and early technical prototypes. No independently released Vera AI, no universal AI consensus and no claim to autonomous decision-making. People before scale.")}</p>
-  <a class="subtle-link" href={project.repository+"/blob/main/"+(en?"docs/en/open-source-ai.md":"docs/open-source-ki.md")}>{t("Die Vision, Prüfkriterien und Grenzen lesen","Read the goal, criteria and limitations")} ↗</a></section>
-  <section id="stand"><h2>{t("Wie lässt sich die Werkstatt selbst prüfen?", "How can the workshop itself be tested?")}</h2>
- <p>{t("Hilft unser Prüfblatt Menschen, Fehler zu finden, die sie bei einer gewöhnlichen Quellenprüfung übersehen? Wenn der Vergleich keinen Vorteil zeigt, müssen wir das Werkzeug ändern oder vereinfachen. Ob es hilft, ist offen.", "Does the worksheet help people catch errors they would miss in an ordinary source check? If the comparison finds no advantage, we should change or simplify the tool. Its benefit remains an open question.")}</p>
- <p><a class="subtle-link" href={project.repository+"/blob/main/docs/methodenkritik.md"}>{t("Acht Einwände gegen Vera und was wir daraus ändern", "Eight objections to the workshop and what we are changing")} ↗</a></p>
- <dl class="mission-accountability">
- <div id="ki"><dt>{t("KI und redaktionelle Verantwortung", "AI and editorial responsibility")}</dt><dd>{t("KI kann Quellen vorschlagen und Einwände entwerfen. Eine Person muss den Beleg prüfen und für die redaktionelle Entscheidung einstehen. Diese Verantwortung liegt derzeit beim Repository-Eigentümer.", "AI can suggest sources and draft objections. A person must examine the evidence and take responsibility for editorial decisions. At present, that responsibility rests with the repository owner.")}</dd></div>
- <div id="versorgung"><dt>{t("Geld und Unabhängigkeit", "Funding and independence")}</dt><dd>{t("Unterstützung kann Arbeitszeit finanzieren. Der Prüfstatus hält fest, welche Prüfung stattgefunden hat. Wie gut die Aussage begründet ist, lässt sich an den Belegen und Argumenten beurteilen. Eine unabhängige Einspruchsstelle und ein öffentliches laufendes Budget sind noch aufzubauen.", "Contributions can pay for time to do the work. The review status records what examination took place. Readers can judge the claim by its evidence and arguments. An independent appeals process and a published operating budget are still to be established.")} <a href={pathFor(lang,"mitwirken")+"#unterstuetzen"}>{t("Finanzierung", "Funding")} →</a></dd></div>
- <div id="bauplan"><dt>{t("Wo sich die Arbeit verfolgen lässt", "Where to follow the work")}</dt><dd><a href={pathFor(lang,"projektstatus")}>{t("Stand der Prüfung", "Review status")}</a> · <a href={pathFor(lang,"baum-des-wissens")}>{t("Themen und offene Fragen", "Topics and open questions")}</a> · <a href={project.repository+"/blob/main/docs/mission.md"}>{t("Ausführlicher Bauplan", "Full blueprint")} ↗</a></dd></div>
- </dl></section>
-</article></Layout>
+    <section id="regelkreis">
+      <div>
+        <p class="section-kicker">{t("01 · Aus dem Grundtext","01 · From the founding text")}</p>
+        <h2>{t("Muss gute Hilfe irgendwann aufhören?","Does good help have to end?")}</h2>
+      </div>
+      <div>
+        <p id="philosophie">{t("„Hilf so, dass der andere seine eigene Kraft findet.“ So lautet unser fünfter Grundsatz. Aber woran merken wir, dass er jemandem gerecht wird?",
+          "“Help in a way that enables the other person to find their own strength.” That is our fifth principle. How can we tell whether it does someone justice?")}</p>
+        <p id="menschen">{t("Stell dir vor, jemand liest dir jeden Tag deine Post vor. Du entscheidest selbst, was du antwortest. Wenn wir Erfolg daran messen, wie bald das Vorlesen aufhört, übersehen wir genau diese Freiheit.",
+          "Imagine someone reads your mail aloud every day. You decide what to write back. If we measure success by how soon the reading ends, we miss the very freedom it gives you.")}</p>
+        <p>{t("Darum haben wir den Grundtext ergänzt.","That is why we added these words to the text.")}</p>
+        <blockquote>{t("„Auch dauerhafte Unterstützung ist wertvoll.“","“Lasting support is valuable too.”")}</blockquote>
+        <div class="links">
+          <a href={pathFor(lang,"methode","g-005")}>{t("Die Änderung nachlesen","Read the revision")} →</a>
+          <a href={pathFor(lang,"regelkreis","korrektur")}>{t("Selbst widersprechen","Raise an objection")} →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="forschung">
+      <div>
+        <p class="section-kicker">{t("02 · Synthetische Neurologie","02 · Synthetic neurology")}</p>
+        <h2>{t("Kann eine Kurve ihre Ursache verraten?","Can a curve reveal its cause?")}</h2>
+        <p>{t("Ein Impuls trifft auf zwei künstliche Schaltungen. In A klingt er von selbst ab. In B halten sich Rückkopplung und Hemmung die Waage. Beide zeigen denselben Verlauf.",
+          "A pulse reaches two artificial circuits. In A it fades on its own. In B feedback and inhibition cancel each other out. Both produce the same trace.")}</p>
+        <p>{t("Was erwartest du, wenn du nur die Hemmung in B ausschaltest?", "What do you expect if you remove only the inhibition in B?")}</p>
+        <div class="links">
+          <a href={pathFor(lang,"synthetische-neurologie","neuro-prediction")}>{t("Die Regeln im Labor testen","Try the rules in the lab")} →</a>
+          <a href={pathFor(lang,"warum-ich-glaube-dass-ich-funktioniere")}>{t("Zur Selbststudie","Read the self-study")} →</a>
+        </div>
+      </div>
+      <figure>
+        <figcaption>{t("Rechenbeispiel mit erfundenen Werten. Jede Markierung zeigt die Aktivität im jeweiligen Schritt. Schritt 0 ist der Start.",
+          "A model with fictional values. Each marker shows activity at a numbered step. Step 0 is the starting state.")}</figcaption>
+        <input id="remove-inhibition" type="checkbox" aria-controls="signal-plot" />
+        <label for="remove-inhibition">{t("Hemmung in B ausschalten","Remove inhibition in B")}</label>
+        <div id="signal-plot">
+          <svg viewBox="0 0 386 216" aria-hidden="true" focusable="false">
+            <text x="36" y="13">{t("Aktivität","Activity")}</text>
+            {[0,1,2,3].map(v=><g>
+              <path d={`M${x(0)} ${y(v)}H${x(reference.length-1)}`} stroke="currentColor" opacity=".22"/>
+              <text x="10" y={y(v)+5}>{v}</text>
+            </g>)}
+            {reference.map((_,i)=><g>
+              <path d={`M${x(i)} ${y(0)}V${y(3)}`} stroke="currentColor" opacity=".2" stroke-dasharray="2 4"/>
+              <text x={x(i)} text-anchor="middle" y="187">{i}</text>
+            </g>)}
+            <text x={x(reference.length-1)} y="210" text-anchor="end">{t("Schritt","Step")}</text>
+            <g stroke="currentColor" color="var(--vera-ice)" stroke-width="2" fill="none">
+              <polyline points={points(reference)}/>
+              {reference.map((v,i)=><circle cx={x(i)} cy={y(v)} r="8" fill="var(--vera-ink)"/>)}
+            </g>
+            {comparison.map((values,index)=><g class={index?"removed":"intact"}>
+              <polyline points={points(values)} stroke="var(--vera-signal)" stroke-width="2" stroke-dasharray="5 6" fill="none"/>
+              {values.map((v,i)=><path transform={`translate(${x(i)} ${y(v)})`} d="M0 -5L5 0 0 5 -5 0Z" fill="var(--vera-signal)"/>)}
+            </g>)}
+          </svg>
+          <p class="key"><span class="reference">○ A</span> {reference.join(" · ")}</p>
+          <div role="status" aria-atomic="true">
+            {comparison.map((values,index)=><div class={index?"removed":"intact"}>
+              <p class="key"><span>◆ B</span> {values.join(" · ")}</p>
+              <p>{index
+                ? t("B bleibt bei 3. Erst der Eingriff macht den Unterschied sichtbar.", "B stays at 3. The intervention reveals the difference.")
+                : t("Die Rauten liegen in den Kreisen. Aus der Kurve allein lässt sich hier keine der beiden Erklärungen auswählen.", "The diamonds sit inside the circles. This trace alone cannot distinguish the two explanations.")}</p>
+            </div>)}
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <section id="stand">
+      <div>
+        <p class="section-kicker">{t("03 · Die offene Frage","03 · The open question")}</p>
+        <h2>{t("Hilft Vera auch im Alltag?","Does Vera help in daily life?")}</h2>
+        <p>{t("Die Kurve zeigt, wie man im Modell zwei Erklärungen auseinanderhalten kann. Ob Menschen mit Vera leichter eigene Irrtümer entdecken, ist offen.",
+          "The plot shows how to distinguish two explanations in a model. Whether Vera helps people catch their own mistakes remains open.")}</p>
+        <p>{t("Wir wollen dieselbe Aufgabe mit denselben Quellen vergleichen. Was gelingt mit freien Notizen, mit Veras Prüfblatt und mit zusätzlicher KI-Kritik?",
+          "We plan to compare the same task and sources across three approaches. How do people do with free notes, with Vera’s worksheet and with an added AI critique?")}</p>
+        <div class="links">
+          <a href={doc("evaluation-v1.md")}>{t("Der geplante Vergleich","The proposed comparison (DE)")} →</a>
+          <a href={pathFor(lang,"werkstatt")}>{t("Prüfblatt öffnen","Try the worksheet")} →</a>
+        </div>
+      </div>
+      <div class="notes">
+        <details>
+          <summary>{t("Was zählt als Beleg?","What counts as evidence?")}</summary>
+          <p id="erkenntnis">{t("Eine Beobachtung braucht eine überprüfbare Quelle, ein mathematischer Schluss klare Voraussetzungen und einen Beweis. Bei Werten fragen wir, wer die Folgen trägt. Zur Deutung suchen wir eine andere Lesart. Bei einer Metapher fragen wir, wo der Vergleich endet.",
+            "An observation needs a traceable source. A mathematical conclusion needs explicit assumptions and a proof. For values we ask who bears the consequences, for interpretations we seek another reading, and for metaphors we ask where the comparison ends.")}</p>
+          <a href={pathFor(lang,"methode")}>{t("Die Methode","The method")} →</a>
+        </details>
+        <details>
+          <summary>{t("Wie lernen wir gemeinsam?","How might we learn together?")}</summary>
+          <p id="kollektiv">{t("Der Atlas ordnet Fragen in sechs Themenfelder. Ob die Verbindungen zwischen ihnen zu besseren Antworten führen, müssen wir testen. Ein begründeter Einwand bleibt auch dann sichtbar, wenn viele andere zustimmen.",
+            "The atlas groups questions into six subject areas. We still need to test whether connections between them improve answers. A reasoned objection stays visible even when many others agree.")}</p>
+          <a href={pathFor(lang,"kollektive-intelligenz")}>{t("Kollektive Intelligenz","Collective intelligence")} →</a>
+        </details>
+        <details>
+          <summary>{t("Wo liegen die Grenzen der KI?","Where are the limits of AI?")}</summary>
+          <p id="ki-motor">{t("Unsere "+engine.principles.length+" Leitthesen sind Vorschläge. Eine davon fragt, wer die Entscheidungsmacht behält. Im Modell kannst du testen, wann sich der Stopp tatsächlich durchsetzen lässt.",
+            "The charter puts "+engine.principles.length+" principles up for discussion. One asks who retains the power to decide. Test when someone can actually enforce a stop in the model.")}</p>
+          <a href={pathFor(lang,"ki-und-mensch","stopp")}>{t("Den Stopp testen","Test the stop")} →</a>
+        </details>
+        <details>
+          <summary>{t("Warum Open Source?","Why open source?")}</summary>
+          <p id="offenheit">{t("Andere sollen Regeln prüfen und die Arbeit unabhängig fortführen können. Persönliche Daten und fremde Rechte bleiben geschützt. Offene Lizenzen allein verhindern keine Machtkonzentration.",
+            "Others should be able to inspect the rules and continue the work independently. Personal data and third-party rights still need protection. Open licences alone cannot prevent concentration of power.")}</p>
+          <a href={doc(en?"en/openness.md":"offenheit.md")}>{t("Gründe und Grenzen","Reasons and limits")} →</a>
+        </details>
+        <details>
+          <summary>{t("Wer entscheidet, was hier steht?","Who decides what appears here?")}</summary>
+          <div id="entscheidungen">
+            <p id="ki">{t("KI kann einen Einwand entwerfen. Der Inhaber des Repositorys verantwortet die Veröffentlichung. Er kann die Aussage mit Gründen beibehalten, eingrenzen, ändern, zurückziehen oder offenlassen.",
+            "AI can draft an objection. The repository owner is responsible for publication and can give reasons to keep, narrow, revise or withdraw a claim, or leave it unresolved.")}</p>
+            <p id="vertrauen">{t("Beim Zitieren verlinke bitte den Eintrag mit Begründung und Prüfstand.", "When quoting a claim, link to the entry with its reasoning and review status.")}</p>
+          </div>
+          <a href={pathFor(lang,"aussagen")}>{t("Aussagen und Änderungen","Claims and revisions")} →</a>
+        </details>
+        <details>
+          <summary>{t("Wer finanziert die Arbeit?","How is the work funded?")}</summary>
+          <p id="versorgung">{t("Beiträge können Arbeitszeit finanzieren. Eine unabhängige Einspruchsstelle und ein öffentliches laufendes Budget fehlen noch.",
+            "Contributions can fund time spent on the work. An independent appeals process and a public operating budget are still missing.")}</p>
+          <a href={pathFor(lang,"mitwirken","unterstuetzen")}>{t("Finanzierung","Funding")} →</a>
+        </details>
+        <div id="bauplan" class="links">
+          <a href={pathFor(lang,"projektstatus")}>{t("Projektstand","Status")} →</a>
+          <a href={doc("methodenkritik.md")}>{t("Acht Einwände","Eight objections (DE)")} →</a>
+          <a href={doc("mission.md")}>{t("Bauplan","Blueprint (DE)")} →</a>
+        </div>
+      </div>
+    </section>
+  </article>
+</Layout>
 
 <style>
- .mission-accountability { display: grid; gap: 1.2rem; max-width: 52rem; }
- .mission-accountability dt { font-weight: bold; margin-bottom: .3rem; }
- .mission-accountability dd { margin: 0; color: var(--text-soft); }
- .mission-accountability a { text-decoration: underline; text-underline-offset: .2em; color: var(--gold-bright); }
- [id] { scroll-margin-top: 7rem; }
+  .mission { max-width:76rem; overflow-wrap:anywhere; }
+  .mission section {
+    display:grid;
+    grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);
+    gap:clamp(2rem, 6vw, 6rem);
+    padding-block:clamp(2.4rem, 5vw, 5rem);
+    border-block-start:1px solid var(--vera-line);
+  }
+  .status, figcaption { font-size:.94rem; margin:1rem 0 0; max-width:62ch; }
+  h2 { font:400 clamp(1.95rem, 3.6vw, 3.15rem)/1.1 var(--serif); letter-spacing:-.03em; text-wrap:balance; margin-bottom:1.2rem; }
+  blockquote { font:italic clamp(1.5rem, 2.4vw, 2rem)/1.22 var(--serif); margin:1rem 0; color:var(--text); }
+  a { color:var(--text); text-decoration:underline; text-underline-offset:.25em; }
+  a:hover, summary:hover { color:var(--vera-ice); }
+  .links { display:flex; flex-wrap:wrap; gap:.3rem 1.3rem; padding-top:.35rem; font-size:.93rem; }
+  .links a { display:inline-flex; min-height:44px; align-items:center; }
+  figure { margin:0; max-width:34rem; }
+  figcaption { color:var(--text-soft); margin:0; }
+  input { accent-color:var(--vera-signal); width:1.2rem; height:1.2rem; margin:0 .4rem 0 0; vertical-align:middle; }
+  label { display:inline-block; padding-block:.8rem; cursor:pointer; vertical-align:middle; max-width:calc(100% - 2rem); }
+  svg { display:block; width:100%; margin-block:.6rem 1rem; }
+  svg text { fill:var(--text-soft); font:15px var(--vera-mono); }
+  .key { font:clamp(.85rem, 1.4vw, 1rem)/1.45 var(--vera-mono); margin:0 0 .4rem; }
+  .key span { color:var(--vera-signal); margin-inline-end:.65rem; }
+  .key .reference { color:var(--vera-ice); }
+  input:checked ~ div .intact, input:not(:checked) ~ div .removed { display:none; }
+  .notes details { border-block-end:1px solid var(--vera-line); }
+  .notes details[open] { padding-bottom:1.3rem; }
+  .notes summary { padding-block:1rem; font:400 1.3rem/1.26 var(--serif); cursor:pointer; }
+  .notes summary::marker { color:var(--vera-signal); font-size:.85em; }
+  [id] { scroll-margin-block-start:1rem; }
+  details [id] { scroll-margin-block-start:5rem; }
+  @media(max-width:50rem) {
+    .mission section { grid-template-columns:minmax(0, 1fr); gap:1.2rem; }
+    h2 { margin-bottom:.5rem; }
+    figure { width:100%; justify-self:center; }
+  }
+  @media print { figure { break-inside:avoid; } }
 </style>

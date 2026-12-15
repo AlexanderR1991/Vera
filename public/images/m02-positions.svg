@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="570" height="420" viewBox="0 0 570 420" role="img" aria-labelledby="title description">
+  <title id="title">M-02 · Q₁ × Q₂</title>
+  <desc id="description">Fiktive Antworten / Synthetic answers. A = (0,0), B = (4,4). d = (4 + 4) / 8 = 1. K = 0.</desc>
+  <defs>
+    <g id="row" fill="#91a2ae">
+      <circle r="3"/><circle cx="76" r="3"/><circle cx="152" r="3"/><circle cx="228" r="3"/><circle cx="304" r="3"/>
+    </g>
+  </defs>
+  <rect width="570" height="420" fill="#080a0c"/>
+  <g transform="translate(118 49)">
+    <path d="M0 0H304M0 76H304M0 152H304M0 228H304M0 304H304M0 0V304M76 0V304M152 0V304M228 0V304M304 0V304" stroke="#445259" stroke-width="1.1"/>
+    <use href="#row"/><use href="#row" y="76"/><use href="#row" y="152"/><use href="#row" y="228"/><use href="#row" y="304"/>
+    <path d="M0 304H304V0" fill="none" stroke="#aecfdb" stroke-width="3"/>
+    <path d="M76 298v12M152 298v12M228 298v12M298 228h12M298 152h12M298 76h12" stroke="#aecfdb" stroke-width="3"/>
+    <g stroke="#ffbf90" stroke-width="2" fill="none">
+      <circle cy="304" r="16"/><circle cx="304" r="16"/>
+    </g>
+    <g fill="#ffbf90">
+      <circle cy="304" r="6"/><circle cx="304" r="6"/>
+    </g>
+  </g>
+  <g font-family="monospace" font-size="21" fill="#becdd4">
+    <g text-anchor="middle">
+      <text x="118" y="394">0</text><text x="194" y="394">1</text><text x="270" y="394">2</text>
+      <text x="346" y="394">3</text><text x="422" y="394">4</text>
+    </g>
+    <g text-anchor="end">
+      <text x="82" y="361">0</text><text x="82" y="285">1</text><text x="82" y="209">2</text>
+      <text x="82" y="133">3</text><text x="82" y="57">4</text>
+    </g>
+  </g>
+  <g font-family="serif" font-size="26" fill="#f3f5ef">
+    <text x="495" y="394">Q₁</text><text x="20" y="57">Q₂</text>
+    <g fill="#ffbf90"><text x="138" y="328">A</text><text x="452" y="57">B</text></g>
+    <g fill="#bcecf7"><text x="253" y="333">+4</text><text x="449" y="210">+4</text></g>
+  </g>
+</svg>

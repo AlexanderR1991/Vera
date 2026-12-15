@@ -1,4 +1,6 @@
 ---
+import "../styles/experiments.css";
+import BrewChart from "./BrewChart.astro";
 import Layout from "../layouts/SiteLayout.astro";
 import {pathFor} from "../lib/paths.mjs";
 const {lang = "de"} = Astro.props;
@@ -6,11 +8,9 @@ const de = lang === "de";
 const t = (german, english) => de ? german : english;
 const heading = t("Wann bringt schneller wirklich mehr?", "When does faster really mean more?");
 const description = t("Teste an einem Kaffeestand, warum eine schnellere erste Lieferung nicht immer mehr Durchsatz bedeutet.", "Use a coffee stall to see why a faster first batch doesn’t always mean higher throughput.");
-const cases = [[1,12,10,5,6],[2,12,10,10,10]];
 ---
-<Layout lang={lang} slug="systemdenken-im-alltag" theme="light" pageTitle={heading} description={description}>
-  <article class="container systems-chapter">
-    <a class="subtle-link" href={pathFor(lang, "index", de ? "leben" : "life")}><span aria-hidden="true">←</span> {t("Zur Pinnwand", "Back to the pinboard")}</a>
+<Layout lang={lang} slug="systemdenken-im-alltag" pageTitle={heading} description={description}>
+  <article class="container systems-chapter vera-experiment">
     <header>
       <p class="section-kicker">{t("Alltag & Arbeit · Denkexperiment", "Everyday life & work · Thought experiment")}</p>
       <h1>{heading}</h1>
@@ -26,41 +26,45 @@ const cases = [[1,12,10,5,6],[2,12,10,10,10]];
       <p>{t("Mit einer Kanne muss jeder Schritt warten, bis sie wieder frei ist. Mit zwei Kannen könnt ihr an verschiedenen Schritten gleichzeitig arbeiten. Die Maschine brüht trotzdem nur eine Kanne auf einmal. Was ändert sich in beiden Fällen?", "With one pot, each step waits for the pot to come back. With two pots, you can work at different steps at the same time. The machine still brews only one pot at a time. What changes in each case?")}</p>
       <details>
         <summary>{t("Meine Vermutung prüfen", "Check my prediction")}</summary>
-        <dl class="systems-results">
-          {cases.map(([pots, firstBefore, firstAfter, hourlyBefore, hourlyAfter])=><div>
-            <dt>{pots===1 ? t("Eine Kanne", "One pot") : t("Zwei Kannen", "Two pots")}</dt>
-            <dd>{t("Erste fertige Kanne", "First pot served")}: <strong>{firstBefore} → {firstAfter} min</strong></dd>
-            <dd>{t("Kannen pro Stunde im laufenden Betrieb", "Pots per hour once up and running")}: <strong>{hourlyBefore} → {hourlyAfter}</strong></dd>
-          </div>)}
-        </dl>
+        <p>{t("Lies von links nach rechts. Jede Zeile zeigt die ersten 24 Minuten einer Kanne (A oder B). Die Schraffur endet, sobald eine Kanne ausgegeben ist. Für die Stundenrate zählt der Abstand zwischen zwei fertigen Kannen im laufenden Betrieb.", "Read from left to right. Each row shows the first 24 minutes for one pot (A or B). The hatching ends when serving is complete. The hourly rate depends on the interval between consecutive completions once the stall is running.")}</p>
+        <BrewChart lang={lang} pots={1} brewers={1} />
+        <BrewChart lang={lang} pots={2} brewers={1} />
         <p>{t("Bei zwei Kannen ist die erste früher fertig. Danach bleibt die Brühmaschine der Engpass: Sie schafft alle sechs Minuten eine Kanne. Bei einer einzigen Kanne profitiert dagegen jeder Umlauf von der kürzeren Vorbereitung.", "With two pots, the first is ready sooner. After that, the brewer is still the bottleneck: it finishes one pot every six minutes. With just one pot, every full cycle benefits from the shorter prep time.")}</p>
         <p>{t("Das ist ein Modell: Es gibt genug Nachfrage und Personal, jeder Schritt bearbeitet eine Kanne gleichzeitig, und für Übergabe, Rückweg und Reinigung fällt keine zusätzliche Zeit an. Im echten Betrieb können solche Zeiten das Ergebnis ändern.", "This is a model: there’s enough demand and staff, each step handles one pot at a time, and handoffs, returns and cleaning take no additional time. In real life those times can change the result.")}</p>
       </details>
     </section>
     <section aria-labelledby="gegenversuch">
-    <h2 id="gegenversuch">{t("Gegenversuch: Was ändert eine zweite Maschine?", "Counterexample: What changes with a second brewer?")}</h2>
-    <p>{t("Bleib bei zwei Kannen. Ändere nur eines: Zwei Maschinen können jetzt parallel brühen. Die Brühzeit pro Kanne bleibt bei sechs Minuten. Bringt die schnellere Vorbereitung jetzt mehr Kannen pro Stunde?", "Keep both pots. Change one thing: a second brewer can now work in parallel. Each pot still takes six minutes to brew. Does faster prep now increase output per hour?")}</p>
-    <details>
-      <summary>{t("Gegenversuch auflösen", "Reveal the counterexample")}</summary>
-      <p>{t("Mit einer Maschine bleiben es 10 Kannen pro Stunde. Mit zwei Maschinen steigt die Menge von 10 auf 12. Die erste Kanne ist in beiden Fällen nach 10 statt nach 12 Minuten fertig.", "With one brewer, output stays at 10 pots per hour. With two, it rises from 10 to 12. In both cases the first pot is ready after 10 rather than 12 minutes.")}</p>
-      <p>{t("Warum? Jede der zwei Kannen ist für Vorbereitung, Brühen und Ausgabe mindestens 12 Minuten gebunden, nach der Verbesserung nur noch 10. Mit zwei Maschinen sind Startabstände von 6 beziehungsweise 5 Minuten möglich. Daraus folgen im laufenden Betrieb 10 beziehungsweise 12 Kannen pro Stunde.", "Why? Each of the two pots is tied up for at least 12 minutes across prep, brewing and serving, or 10 after the improvement. With two brewers, starts can be spaced 6 or 5 minutes apart, respectively. That gives steady-state rates of 10 or 12 pots per hour.")}</p>
-      <p>{t("Das ist ein Modell, keine Messung. Es setzt unter anderem voraus, dass die zweite Maschine gleichzeitig bedient werden kann und Reinigung und Rückweg keine zusätzliche Zeit kosten.", "This is a model, not a measurement. It assumes, among other things, that both brewers can be operated at once and that cleaning and returns take no extra time.")}</p>
-    </details>
-  </section>
-  <section aria-labelledby="weiterdenken">
+      <h2 id="gegenversuch">{t("Was ändert eine zweite Maschine?", "What changes with a second brewer?")}</h2>
+      <p>{t("Bleib bei zwei Kannen. Jetzt können zwei Maschinen parallel brühen. Jede Kanne braucht weiter sechs Minuten zum Brühen. Bringt die schnellere Vorbereitung jetzt mehr Kannen pro Stunde?", "Keep both pots. Two brewers can now work in parallel. Each pot still takes six minutes to brew. Does faster prep now increase output per hour?")}</p>
+      <details>
+        <summary>{t("Gegenversuch auflösen", "Reveal the counterexample")}</summary>
+        <p>{t("Hier siehst du die ersten 24 Minuten. Wenn die zweite Maschine fünf Minuten nach der ersten startet, überlappen sich die Brühzeiten für A und B um genau eine Minute. Eine einzelne Maschine könnte das nicht.", "Look at the first 24 minutes. If the second brewer starts five minutes after the first, the brewing phases for A and B overlap by exactly one minute. One brewer could not do that.")}</p>
+        <BrewChart lang={lang} pots={2} brewers={2} />
+        <p>{t("Bei zwölf Minuten pro Durchlauf können die beiden Kannen abwechselnd alle sechs Minuten starten. Bei zehn Minuten reichen fünf Minuten Abstand. So steigt die Stundenrate von 60 ÷ 6 = 10 auf 60 ÷ 5 = 12. Das setzt voraus, dass genug Personal beide Maschinen gleichzeitig bedienen kann und beim Rückweg und Reinigen keine Zeit verloren geht.", "With a twelve-minute cycle, the two pots can alternate every six minutes. With a ten-minute cycle they can start five minutes apart. The hourly rate rises from 60 ÷ 6 = 10 to 60 ÷ 5 = 12. This assumes enough staff to operate both brewers at once and no time lost in cleaning or returns.")}</p>
+      </details>
+    </section>
+    <section aria-labelledby="weiterdenken">
       <h2 id="weiterdenken">{t("Woran würdest du die Verbesserung merken?", "How would you notice the improvement?")}</h2>
       <p>{t("Wenn Kunden auf die erste Kanne warten, zählen die zwei Minuten. Wenn den ganzen Vormittag mehr Menschen Kaffee wollen, zählt die Menge pro Stunde. Frag bei deinem nächsten Ablauf: Was soll sich für wen verbessern, und woran würden wir es sehen?", "If customers are waiting for the first pot, those two minutes matter. If more people want coffee all morning, hourly output matters. Next time you improve a process, ask what should improve for whom, and what would show that it has.")}</p>
       <a class="subtle-link" href={pathFor(lang,"werkstatt")}>{t("Einen eigenen Ablauf im privaten Prüfblatt prüfen", "Try it with your own process in the private worksheet")} <span aria-hidden="true">→</span></a>
     </section>
+    <div class="board-back">
+      <a class="subtle-link" href={pathFor(lang, "index", de ? "leben" : "life")}><span aria-hidden="true">←</span> {t("Zur Pinnwand", "Back to the pinboard")}</a>
+    </div>
   </article>
 </Layout>
 <style>
-  .systems-chapter{max-width:48rem;padding-block:2.5rem 4rem}
-  header,section{margin-block:2rem}
-  .systems-flow,.systems-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.75rem;padding:0}
-  .systems-flow li,.systems-results div{list-style:none;padding:.75rem;border:1px solid currentColor}
-  .systems-flow strong{display:block}
-  .systems-results dt{font-weight:bold}
-  .systems-results dd{margin:.25rem 0 0}
-  summary{cursor:pointer}
+  .systems-chapter { max-width:48rem; padding-block:2.5rem 4rem; }
+  header { margin-bottom:2.5rem; }
+  section { margin-block:2.5rem; }
+  h1 { margin:.25em 0; font-size:clamp(2.4rem,6.6vw,4.7rem); line-height:1.05; }
+  header p:last-child { font:1.35rem/1.48 var(--serif); }
+  section { border-top:1px solid var(--line); padding-top:2rem; }
+  h2 { font-size:clamp(1.7rem,3.8vw,2.4rem); line-height:1.2; margin-bottom:.65em; }
+  .systems-flow { display:flex; flex-wrap:wrap; gap:.75rem 1.5rem; padding:0; list-style:none; }
+  .systems-flow li { flex:1 1 8rem; font: .85rem/1.4 var(--vera-mono); }
+  .systems-flow strong { display:block; font:1.35rem/1.6 var(--serif); color:var(--tool-cool); }
+  .systems-flow li:nth-child(2) strong { color:var(--tool-accent); }
+  summary { padding-block:.7rem; font-weight:600; }
+  summary:hover, details[open] summary { color:var(--tool-cool); }
 </style>

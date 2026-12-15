@@ -1,6 +1,7 @@
 ---
 import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
+import {shelfFor} from "../lib/sections.mjs";
 import {ui,navigation} from "../lib/ui.mjs";
 import SiteSearch from "../components/SiteSearch.astro";
 import DiscussionWidget from "../components/DiscussionWidget.astro";
@@ -13,18 +14,15 @@ const {lang="de",slug="index",root=false}=Astro.props;
 const t=ui[lang];
 const de=lang==="de";
 const home=slug==="index";
-const paper=Astro.props.theme==="light";
+const shelf=shelfFor(slug);
 const discussionPlace=getForumPlaceForSource(slug);
 const primaryLabel=de?"Hauptnavigation":"Main navigation";
-const primaryLinks = [
-  { href: pathFor(lang,"repository"), label: t.titles.repository, current: slug==="repository" },
-  { href: home ? (de?"#leben":"#life") : pathFor(lang,"index",de?"leben":"life"), label: de?"Pinnwand":"Pinboard" },
-  { href: pathFor(lang,"einwand"), label: de?"Einwand prüfen":"Test an objection", current: slug==="einwand" },
-  ...navigation.map(([destination,i])=>({ href: pathFor(lang,destination), label: t.nav[i], current: slug===destination }))
-];
+const primaryLinks=navigation.map(([destination,i])=>({
+  href: pathFor(lang,destination), label: t.nav[i], current: slug===destination
+}));
 const footerGroups = [
-  { title: t.explore, routes: ["werkstatt", "einwand", "quellenprobe", "streitfragen", "erkenntnisnavigator", "atlas", "baum-des-wissens", "esoterik-katalog", "bibliothek", "aussagen", "forum", "pruefstand", "die-bruecke", "philosophischer-motor", "grundfragen", "forschungsstrom"] },
-  { title: t.project, routes: ["mission", "kollektive-intelligenz", "regelkreis", "entitaet", "methode", "ki-und-mensch", "kollektive-moral", "projektstatus", "projektobservatorium", "repository", "mitwirken"] }
+  { title: t.explore, routes: ["bibliothek", "werkstatt", "einwand", "baum-des-wissens", "aussagen", "grundfragen"] },
+  { title: t.project, routes: ["mission", "regelkreis", "repository", "projektstatus", "mitwirken"] }
 ];
 const description = Astro.props.description ?? t.description;
 const title = Astro.props.pageTitle ?? (root ? "Choose your language / Sprache wählen" : t.titles[slug]);
@@ -42,7 +40,7 @@ const jsRevision=assetRevision("site.js");
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="theme-color" content="#08090a" />
-<meta name="color-scheme" content={paper?"light":"dark"} />
+<meta name="color-scheme" content="dark" />
 <meta name="description" content={description} />
 <meta property="og:type" content="website" />
 <meta property="og:title" content={title+" · "+t.name} />
@@ -65,7 +63,7 @@ const jsRevision=assetRevision("site.js");
 <title>{title} · {t.name}</title>
 <script is:inline src={base+"assets/site.js?v="+jsRevision} defer></script>
 </head>
-<body class:list={["vera-site",home?"vera-site--home":"vera-site--inner",paper&&"vera-site--paper"]}>
+<body class:list={["vera-site",home?"vera-site--home":"vera-site--inner"]}>
 <a class="skip-link" href="#inhalt">{lang==="de"?"Zum Inhalt springen":"Skip to content"}</a>
 <header class="vera-header">
   <div class="container vera-header__inner">
@@ -96,9 +94,31 @@ const jsRevision=assetRevision("site.js");
   </div>
 </header>
 <script>
+  // A fragment can name a whole shelf, a tool or a paragraph inside a disclosure.
+  // Leave native navigation and history intact, including a repeated link to the same hash.
+  function reveal(target: Element | null) {
+    for (let node=target; node; node=node.parentElement) {
+      if (node instanceof HTMLDetailsElement) node.open = true;
+    }
+  }
+  function fragment(hash: string) {
+    if (!hash) return null;
+    try { return document.getElementById(decodeURIComponent(hash.slice(1))); }
+    catch { return null; }
+  }
+  const revealHash = () => reveal(fragment(location.hash));
+  window.addEventListener("hashchange", revealHash);
+  document.addEventListener("click", event => {
+    const link = event.target instanceof Element && event.target.closest("a");
+    if (link instanceof HTMLAnchorElement && link.hash && link.origin===location.origin && link.pathname===location.pathname) {
+      reveal(fragment(link.hash));
+    }
+  });
+  revealHash();
+
   // Keep the native disclosures usable without JS. Escape dismisses search
   // suggestions first, then the disclosure, returning to its toggle.
-  for (const panel of document.querySelectorAll<HTMLDetailsElement>(".vera-header details[name=vera-header-panel]")) {
+  for (const panel of document.querySelectorAll<HTMLDetailsElement>(".vera-header details[name=vera-header-panel], .chapter-path details")) {
     panel.addEventListener("keydown", event => {
       if (event.key !== "Escape" || !panel.open || panel.querySelector("[data-site-search-panel]:not([hidden])")) return;
       panel.open = false;
@@ -114,40 +134,40 @@ const jsRevision=assetRevision("site.js");
     document.addEventListener("focusin", closeOutside);
   }
 </script>
-{!home&&<aside class="edition-line" aria-label={de?"Projektstand":"Project status"}><div class="container edition-line__inner">
-  <a href={pathFor(lang,"projektstatus")} data-project-version={project.version}>{t.name} / VERSION {project.version} ↗</a>
-  <p class="edition-line__descriptor">{t.subtitle}</p>
-  <p class="edition-line__motto">{t.motto}</p>
-</div></aside>}
-{!de&&!home&&<aside class="translation-notice" aria-label="Translation status"><div class="container">
-  <span class="translation-notice__label">{t.status}</span>
-  <a href={pathFor(lang,"projektstatus","sprachfassungen")}>Translation review ↗</a>
-  <a href={pathFor("de",slug)}>Deutsch →</a>
-</div></aside>}
+{shelf&&<nav class="chapter-path container" aria-label={de?"In der Bibliothek":"In the library"}>
+  <a href={pathFor(lang,"bibliothek")}>{t.nav[9]}</a>
+  <span aria-hidden="true">/</span>
+  <a href={pathFor(lang,"bibliothek",shelf.id)}>{shelf[lang]}</a>
+  <details>
+    <summary>{de?"Im selben Bereich":"In this section"}</summary>
+    <div>{shelf.routes.map(route=>
+      <a href={pathFor(lang,route)} aria-current={route===slug?"page":undefined}>{t.titles[route]}</a>)}</div>
+  </details>
+</nav>}
 <main id="inhalt" tabindex="-1"><slot /><UniversalQuestionsContext lang={lang} slug={slug}/></main>
 <footer class="footer">
   <div class="container footer__grid">
     <div class="footer__identity">
-      <p class="footer__name">{t.name}</p>
+      <a class="footer__name" href={pathFor(lang,"projektstatus")} data-project-version={project.version}>{t.name} / {project.version}</a>
       <h2>{t.footerTitle}</h2>
-      <p>{t.footerDescription}</p>
+      {!de&&<p><a href={pathFor(lang,"projektstatus","sprachfassungen")}>{t.status}</a></p>}
       <p><a class="subtle-link" href={pathFor(lang,"mitwirken","rueckmeldung")}>{t.feedbackInvitation} <span aria-hidden="true">→</span></a></p>
-      <p class="footer__ai-goal">{de?"Unser Ziel: eine Open-Source-KI mit Menschen bauen · im Aufbau.":"Our goal: build open-source AI with people · in development."} <a href={pathFor(lang,"ki-und-mensch")}>{de?"Ziel und Grenzen prüfen":"Read the goal and its limits"} ↗</a></p>
+      <p class="footer__ai-goal">{de?"Unser Ziel: eine Open-Source-KI mit Menschen bauen · im Aufbau.":"Our goal: build open-source AI with people · in development."} <a href={pathFor(lang,"ki-und-mensch")}>{de?"Ziel und Grenzen prüfen":"Read the goal and its limits"} →</a></p>
     </div>
     <nav class="footer__links" aria-label={de?"Weitere Seiten":"More pages"}>
       {footerGroups.map(group=><div><strong>{group.title}</strong>
         {group.routes.map(route=><a href={pathFor(lang,route)}>{t.titles[route]}</a>)}
-        {group.title===t.project&&<a href={project.repository}>{t.source} ↗</a>}
+        {group.title===t.project&&<a href={project.repository}>{t.source} →</a>}
       </div>)}
     </nav>
   </div>
   <div class="container footer__bottom">
     <div class="footer__credits"><span>{t.copyright}</span><span>{t.disclosure}</span></div>
     <div class="footer__utility">
-      <a class="footer__donate" href={pathFor(lang,"mitwirken","unterstuetzen")}>{de?"Spenden":"Donate"} <span aria-hidden="true">↗</span></a>
+      <a class="footer__donate" href={pathFor(lang,"mitwirken","unterstuetzen")}>{de?"Spenden":"Donate"} <span aria-hidden="true">→</span></a>
       <a href={pathFor(lang,"impressum")}>{de?"Impressum":"Legal notice"}</a>
       <a href={pathFor(lang,"datenschutz")}>{de?"Datenschutz":"Privacy"}</a>
-      <a href={project.repository+"/blob/main/LICENSING.md"} target="_blank" rel="noopener noreferrer">{de?"Lizenzdetails & Ausnahmen ↗":"License details & exceptions ↗"}</a>
+      <a href={project.repository+"/blob/main/LICENSING.md"} target="_blank" rel="noopener noreferrer">{de?"Lizenzdetails & Ausnahmen →":"License details & exceptions →"}</a>
     </div>
   </div>
 </footer>

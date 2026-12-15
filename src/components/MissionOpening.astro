@@ -1,0 +1,73 @@
+---
+interface Props {
+  lang: "de" | "en";
+  label: string;
+  title: string;
+  lead: string;
+  links: string[][];
+  charter?: boolean;
+}
+const {lang, label, title, lead, links, charter = false} = Astro.props;
+const turns = Array.from({length: 48}, (_, i) => i * 360 / 48);
+---
+<header class="prelude">
+  <div>
+    <p class="section-kicker">{label}</p>
+    <h1>{title}</h1>
+    <p class="lead">{lead}</p>
+    <slot/>
+  </div>
+  <svg viewBox="-145 -145 290 290" width="290" height="290" aria-hidden="true" focusable="false" fill="none">
+    <defs>
+      <linearGradient id="thread" x1="0" x2="1" y1="0" y2="1">
+        <stop stop-color="#fafafa" stop-opacity=".85"/>
+        <stop offset=".48" stop-color="var(--vera-ice)" stop-opacity=".14"/>
+        <stop offset="1" stop-color="var(--vera-ice)" stop-opacity=".7"/>
+      </linearGradient>
+      <ellipse id="thread-loop" cx={charter ? 0 : 20} rx={charter ? 117 : 99} ry={charter ? 53 : 64}
+        stroke="url(#thread)" stroke-width=".58"/>
+    </defs>
+    {turns.map(angle => <use href="#thread-loop" transform={`rotate(${angle})`}/>)}
+    <circle r="132" stroke="currentColor" stroke-width=".8" pathLength="360" stroke-dasharray=".4 3.6" opacity=".5"/>
+    <g transform="rotate(-38)" stroke="currentColor">
+      <circle r="33" stroke-width="1.25" pathLength="360" stroke-dasharray="346 14"/>
+      <circle cx="33" r="3" fill="var(--vera-signal)" stroke="none"/>
+      <circle cx="132" r="2" fill="currentColor" stroke="none"/>
+    </g>
+  </svg>
+  <nav class:list={[{charter}]} aria-label={lang === "de" ? "Auf dieser Seite" : "On this page"}>
+    {links.map(([id, name], i) => <a href={"#" + id}><span aria-hidden="true">0{i + 1}</span> {name}</a>)}
+  </nav>
+</header>
+<style>
+  .prelude {
+    display:grid;
+    grid-template-columns:minmax(0, 1fr) min(26vw, 18rem);
+    gap:clamp(1rem, 3vw, 3rem) clamp(1.5rem, 4vw, 5rem);
+    align-items:center;
+    padding-top:clamp(2rem, 6vw, 5rem);
+  }
+  .prelude h1 {
+    font:400 clamp(2.5rem, 5.5vw, 4.9rem)/1.04 var(--serif);
+    margin:.32em 0;
+    max-width:22ch;
+    letter-spacing:-.04em;
+    text-wrap:balance;
+  }
+  .section-kicker { color:var(--vera-ice); margin-bottom:0; }
+  .lead { font-size:clamp(1.05rem, 1.6vw, 1.24rem); max-width:58ch; margin-bottom:0; }
+  svg { width:100%; height:auto; }
+  nav { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:.3rem clamp(1rem, 3.5vw, 3rem); margin-bottom:.75rem; }
+  nav a { display:inline-flex; min-height:44px; align-items:center; gap:.65rem; font-size:.94rem; }
+  nav span { color:var(--vera-signal); font:.75rem var(--vera-mono); }
+  nav a:is(:hover, :focus-visible) { text-decoration:underline; text-underline-offset:.25em; }
+  @media(max-width:42rem) {
+    .prelude { display:block; position:relative; }
+    .section-kicker { padding-right:4rem; min-height:2.5rem; display:flex; align-items:center; }
+    svg { position:absolute; top:1.55rem; right:0; width:3.4rem; }
+    nav { margin-block:1.2rem .65rem; gap:.1rem 1rem; }
+    nav a { font-size:.87rem; gap:.35rem; }
+  }
+  @media(max-width:32rem) { nav.charter { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media print { nav, svg { display:none; } .prelude { display:block; } }
+</style>

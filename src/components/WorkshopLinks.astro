@@ -8,7 +8,7 @@ const {lang}=Astro.props;
   {workshopLinks.map((item,i)=>
     <a href={pathFor(lang,item.route,item.anchor[lang])} data-workshop-link={item.id}>
       <div class="plate">
-        <img src={base+"images/objekte/"+item.plate+".webp"} alt="" width="720" height="480" />
+        <img src={base+"images/objekte/"+item.plate+".webp"} alt="" width="720" height="480" loading="lazy" />
         <span class="label"><span aria-hidden="true">0{i+1}</span> {item.category[lang]}</span>
       </div>
       <div class="title">{item.title[lang]}

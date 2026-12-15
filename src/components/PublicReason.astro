@@ -1,4 +1,5 @@
 ---
+import "../styles/experiments.css";
 import {execFileSync} from "node:child_process";
 import {readFileSync} from "node:fs";
 import Layout from "../layouts/SiteLayout.astro";
@@ -29,14 +30,11 @@ const auditUrl = `${repo}/blob/${revision}/research/lean/Audit.lean`;
 const toolchainUrl = `${repo}/blob/${revision}/research/lean/lean-toolchain`;
 const reproduction = `git clone ${repo}.git\ncd Vera\ngit checkout ${revision}\ncd research/lean\nlake build\nlake env lean Audit.lean`;
 ---
-<Layout lang={lang} slug="streitfragen" theme="light"
+<Layout lang={lang} slug="streitfragen"
   pageTitle={t("Streitfragen · Dann zeig den Beweis", "Hard questions · Show the proof")}
   description={t("Migration, Lohnlücke, Klimapolitik, Meinungsfreiheit, Mehrheiten und KI: sechs einfache Beispiele mit genau benannten Lean-Beweisen und sichtbaren Grenzen.", "Migration, pay gaps, climate policy, free speech, majorities and AI: six simple examples with precise Lean proofs and visible limits.")}>
-  <div class="reason-page" data-public-reason-page>
+  <div class="reason-page vera-experiment" data-public-reason-page>
     <header class="reason-hero reason-wrap">
-      <a class="reason-back" href={pathFor(lang, "index", de ? "leben" : "life")}>
-        <span aria-hidden="true">←</span> {t("Zur Pinnwand", "Back to the pinboard")}
-      </a>
       <div class="reason-hero__row">
         <div>
           <p class="reason-kicker">{t("Streitfragen", "Hard questions")} <span>· {t("Philosophie in Lean", "Philosophy in Lean")}</span></p>
@@ -59,7 +57,7 @@ const reproduction = `git clone ${repo}.git\ncd Vera\ngit checkout ${revision}\n
       </div>
     </header>
 
-    <nav class="reason-index reason-wrap" aria-label={t("Sechs Streitfragen auswählen", "Choose one of six questions")}>
+    <nav id="streitfragen" class="reason-index reason-wrap" aria-label={t("Sechs Streitfragen auswählen", "Choose one of six questions")}>
       <ol>
         {publicReasonCards.map(card => <li>
           <a href={`#${card.id}`} data-reason-jump={card.id}>
@@ -134,7 +132,7 @@ const reproduction = `git clone ${repo}.git\ncd Vera\ngit checkout ${revision}\n
         <footer class="reason-card__footer">
           <ForumSectionLink lang={lang} place="streitfragen" section={card.id}/>
           <a href={pathFor(lang, "mitwirken", "rueckmeldung")}>{t("Einen konkreten Fehler zeigen", "Point out a specific error")} <PublicReasonArrow /></a>
-          <a href="#inhalt">{t("Zur Übersicht", "Back to overview")} <span aria-hidden="true">↑</span></a>
+          <a href="#streitfragen">{t("Zur Übersicht", "Back to overview")} <span aria-hidden="true">↑</span></a>
         </footer>
       </article>)}
     </div>
@@ -156,5 +154,10 @@ const reproduction = `git clone ${repo}.git\ncd Vera\ngit checkout ${revision}\n
         </div>
       </details>
     </section>
+    <div class="reason-wrap">
+      <a class="reason-back" href={pathFor(lang, "index", de ? "leben" : "life")}>
+        <span aria-hidden="true">←</span> {t("Zur Pinnwand", "Back to the pinboard")}
+      </a>
+    </div>
   </div>
 </Layout>

@@ -1,0 +1,76 @@
+---
+interface Props {
+  lang: "de" | "en";
+  pots: 1 | 2;
+  brewers: 1 | 2;
+}
+const {lang, pots, brewers} = Astro.props;
+const t = (de: string, en: string) => lang === "de" ? de : en;
+const brew = 6, serve = 2, until = 24;
+const labels = [t("Vorbereitung", "Prep"), t("Brühen", "Brewing"), t("Ausgabe", "Serving")];
+
+// A regular schedule with alternating pots and (if present) alternating brewers.
+// Each resource is free in time for the next turn. No waiting inside a batch.
+const schedules = [4, 2].map(prep => {
+  const first = prep + brew + serve;
+  const interval = Math.max(prep, brew / brewers, serve, first / pots);
+  const batches = Array.from({length: Math.ceil(until / interval)}, (_, i) => {
+    const start = i * interval;
+    // Clip the last, unfinished batch at the edge of the 24 minute window.
+    const shown = Math.min(first, until - start);
+    const phases = [
+      Math.min(prep, shown),
+      Math.min(brew, Math.max(0, shown - prep)),
+      Math.max(0, shown - prep - brew)
+    ];
+    return {pot: i % pots, start, shown, phases};
+  });
+  return {prep, first, interval, batches};
+});
+const percent = (minutes: number) => 100 * minutes / until + "%";
+---
+<figure>
+  <figcaption>{pots === 1 ? t("Eine Kanne", "One pot") : t("Zwei Kannen", "Two pots")}
+    · {brewers === 1 ? t("eine Maschine", "one brewer") : t("zwei Maschinen", "two brewers")}
+  </figcaption>
+  <div class="key">{labels.map(label => <span>{label}</span>)}</div>
+  {schedules.map(({prep, first, interval, batches}) => <div class="schedule">
+    <p>{t("Vorbereitung", "Prep")} {prep} min
+      <strong>{60 / interval} {t("Kannen pro Stunde", "pots per hour")}</strong>
+    </p>
+    <div class="rows" aria-hidden="true">
+      {Array.from({length: pots}, (_, i) => <div class="track">
+        <b>{i ? "B" : "A"}</b>
+        {batches.filter(batch => batch.pot === i).map(batch => (
+          <span class="batch" style={{left:percent(batch.start),width:percent(batch.shown)}}>
+            {batch.phases.map(duration => duration > 0 && <i style={{width:100 * duration / batch.shown + "%"}}></i>)}
+          </span>
+        ))}
+      </div>)}
+      <div class="scale">{[0,6,12,18,24].map(tick => <span style={{left:percent(tick)}}>{tick}</span>)}</div>
+    </div>
+    <p class="note">{t("Erste Ausgabe fertig nach", "First pot served after")} {first} min · {t("danach alle", "then every")} {interval} min</p>
+  </div>)}
+</figure>
+<style>
+  figure { margin: 1rem 0 2rem; padding-block: 1.2rem; border-block: 1px solid var(--line); }
+  figcaption { font: 1.45rem/1.2 var(--serif); }
+  .key, .schedule > p:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.1rem; }
+  .key, .note { color:var(--text-soft); font-size:.9rem; }
+  .key { margin-block:.55rem 1rem; }
+  .key span::before { content:""; display:inline-block; width:.9rem; height:.5rem; margin-right:.45rem; }
+  .key span:first-child::before, i:first-child { background:var(--tool-cool); }
+  .key span:nth-child(2)::before, i:nth-child(2) { background:var(--tool-accent); }
+  .key span:last-child::before, i:nth-child(3) { background: repeating-linear-gradient(45deg, var(--vera-paper) 0 1px, transparent 1px 3px); }
+  .schedule p { color:var(--text-soft); margin:0; }
+  .schedule > p:first-child { justify-content:space-between; margin-block:1.35rem .7rem; }
+  .schedule strong { color:var(--vera-paper); }
+  .rows { margin-inline:1.75rem .75rem; font: .78rem/1 var(--vera-mono); }
+  .track, .scale { height:1.25rem; position:relative; }
+  .track { margin-bottom:.28rem; background:var(--ink2); }
+  .track b { position:absolute; left:-1.6rem; top:.25rem; }
+  .batch { position:absolute; display:flex; height:100%; }
+  .batch i { border-inline-end:1px solid var(--vera-ink); }
+  .scale span { position:absolute; white-space:nowrap; transform:translateX(-50%); }
+  @media print { .key, .track { print-color-adjust:exact; } }
+</style>

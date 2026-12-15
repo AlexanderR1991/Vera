@@ -31,6 +31,23 @@ export const listeningInvitation = {
 // Short conversation starters grounded in the exercises linked below.
 const conversations = [
   {
+    path: "synthetische-neurologie/#singularitaet",
+    de: {
+      question: "Was ist die technologische Singularität?",
+      aliases: ["Erschaffe Singularität!", "Erschaffe eine Singularität!", "Was ist eine technologische Singularität?", "Was ist die KI-Singularität?"],
+      action: "Drei mögliche Verläufe vergleichen",
+      answer: "Die Idee dahinter ist, dass KI ihre eigene Entwicklung so stark beschleunigen könnte, dass die Folgen kaum vorhersehbar wären. Ob das passiert, ist offen.",
+      followUp: "Im Labor starten drei Kurven gleich schnell. Nur eine wächst in endlicher Zeit über jede Grenze. Welche Annahme macht den Unterschied?"
+    },
+    en: {
+      question: "What is the technological singularity?",
+      aliases: ["Create singularity!", "Create a singularity!", "What is a technological singularity?", "What is the AI singularity?"],
+      action: "Compare three possible trajectories",
+      answer: "The idea is that AI might accelerate its own development so much that the consequences become difficult to predict. Whether that will happen is an open question.",
+      followUp: "In the lab three curves start at the same speed. Only one exceeds every bound in finite time. Which assumption makes the difference?"
+    }
+  },
+  {
     path: "schnittmengen/#zuhoeren",
     de: {
       question: "Wie kann ich sagen, dass ich mich überhört fühle?",

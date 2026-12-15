@@ -1,132 +1,155 @@
 ---
 import Layout from "../layouts/SiteLayout.astro";
 import ForumSectionLink from "./ForumSectionLink.astro";
-import { base, pathFor } from "../lib/paths.mjs";
-import { ui } from "../lib/ui.mjs";
+import ChordCircle from "./ChordCircle.astro";
+import { pathFor } from "../lib/paths.mjs";
+import "../styles/experiments.css";
 
 const { lang = "de" } = Astro.props;
 const de = lang === "de";
 const t = (german, english) => de ? german : english;
 const slug = "welt-mathematisch-abbilden";
 const description = t(
-  "Zwei Wege zur Bibliothek zeigen, wie ein mathematisches Modell Möglichkeiten vergleichbar macht, Vorhersagen erlaubt und sich durch neue Beobachtungen korrigieren lässt.",
-  "Two routes to the library show how a mathematical model helps us compare options, make predictions and revise them in light of new observations."
+  "Zeichne eine Herzkurve mit geraden Linien. Entdecke am Kreis und auf dem Weg zur Bibliothek, warum zwei verschiedene Rechnungen zum selben Ergebnis führen können.",
+  "Draw a heart with straight lines. On a circle and on the way to a library, discover how two different calculations can give the same result."
 );
 ---
 <Layout lang={lang} slug={slug} description={description}>
-  <article class="container world-model">
-    <a class="subtle-link" href={pathFor(lang, "index", de ? "leben" : "life")}>
-      <span aria-hidden="true">←</span> {t("Zur Pinnwand", "Back to the pinboard")}
-    </a>
-    <header class="model-hero">
-      <div>
-        <p class="section-kicker">{t("Mathematik im Alltag", "Everyday mathematics")}</p>
-        <h1>{ui[lang].titles[slug]}</h1>
-        <p class="model-lead">{t(
-          "Eine Karte lässt vieles weg, damit du den Weg siehst. Mit Zeiten und Hindernissen kannst du abschätzen, welcher Weg für dich infrage kommt und wann du ankommst. Vor Ort prüfst du, ob die Annahmen stimmen.",
-          "A map leaves things out so you can see the route. Add travel times and obstacles, and you can work out which routes might suit you and when you could arrive. On the ground, you can check your assumptions."
-        )}</p>
-      </div>
-      <img src={base + "images/pinnwand/world-model.svg"} width="240" height="240" alt="" />
-    </header>
+  <article class="container world-model vera-experiment">
+    <ChordCircle lang={lang} />
 
     <section aria-labelledby="modell-beispiel">
-      <h2 id="modell-beispiel">{t("Zwei Wege zur Bibliothek", "Two routes to the library")}</h2>
-      <p>{t(
-        "Du willst zur Bibliothek. Auf deiner Karte gibt es zwei Wege. Welcher ist schneller? Und welchen kannst du nehmen, wenn du stufenlos ans Ziel kommen musst?",
-        "You’re going to the library. Your map shows two routes. Which one is faster? And which can you take if you need a step-free route?"
-      )}</p>
-      <table>
-        <caption>{t("Erfundene Wege und Zeiten", "Fictional routes and times")}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{t("Weg", "Route")}</th>
-            <th scope="col">{t("Zeit ohne Warten", "Time without waiting")}</th>
-            <th scope="col">{t("Stufen", "Steps")}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">{t("A · Treppe", "A · Stairs")}</th><td>5 min</td><td>18</td></tr>
-          <tr><th scope="row">{t("B · Aufzug in Betrieb", "B · Working lift")}</th><td>8 min</td><td>0</td></tr>
-        </tbody>
-      </table>
-      <p>{t(
-        "Ohne Wartezeit dauert der Weg mit dem Aufzug laut Modell drei Minuten länger als der über die Treppe. Brauchst du einen stufenlosen Weg, kommt von den beiden nur der Aufzug infrage. Vier Minuten Wartezeit verlängern diesen Weg auf zwölf Minuten. Mit einer Uhr kannst du prüfen, ob die Schätzung für dich stimmt.",
-        "With no wait, the model says the lift route takes three minutes longer than the stairs. If you need step-free access, the lift is the only option shown. A four-minute wait brings that journey to twelve minutes. You can time the journey to check whether the estimate holds for you."
-      )}</p>
-      <details>
-        <summary>{t("Was ändert sich, wenn der Aufzug ausfällt?", "What changes if the lift breaks down?")}</summary>
+      <div>
+        <p class="section-kicker">02 &nbsp; / &nbsp; {t("Mathematik im Alltag", "Everyday mathematics")}</p>
+        <h2 id="modell-beispiel">{t("Zwei Wege zur Bibliothek", "Two routes to the library")}</h2>
         <p>{t(
-          "Mit den beiden eingezeichneten Wegen bleibt dann keine stufenlose Verbindung. Eine Anwohnerin weist auf einen dritten Weg über den Seiteneingang hin. Prüfe, ob der Eingang zu deiner Ankunftszeit offen und der Weg tatsächlich stufenlos ist. Wenn beides zutrifft, kannst du den Weg eintragen. Jetzt zeigt die Karte auch bei ausgefallenem Aufzug eine stufenlose Verbindung.",
-          "Neither of the two routes shown now offers step-free access. A local resident points out a third route through the side entrance. Check whether the entrance is open when you arrive and whether the route really is step-free. If both checks pass, you can add the route. The map now shows a step-free way in even when the lift is out of service."
+          "Am Kreis verrät dir der Endpunkt einer Linie nicht, wie viele Runden du gezählt hast. Was verrät dir die Ankunftszeit über deinen Weg zur Bibliothek?",
+          "The endpoint of a line on the circle can’t tell you how many turns you counted. What can your arrival time tell you about the journey to the library?"
         )}</p>
-      </details>
-      <ForumSectionLink lang={lang} place={slug} section="modell-beispiel" />
+        <p>{t(
+          "Ohne Wartezeit sparst du mit der Treppe drei Minuten. Wenn du einen stufenlosen Weg brauchst, kommt von den beiden nur der Aufzug infrage.",
+          "Without any waiting time, the stairs save you three minutes. If you need step-free access, only the lift works here."
+        )}</p>
+        <ForumSectionLink lang={lang} place={slug} section="modell-beispiel" />
+      </div>
+      <div>
+        <table>
+          <caption>{t("Erfundene Wege und Zeiten", "Fictional routes and times")}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{t("Weg", "Route")}</th>
+              <th scope="col">{t("Ohne Warten", "Without waiting")}</th>
+              <th scope="col">{t("Stufen", "Steps")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">{t("A · Treppe", "A · Stairs")}</th><td>5 min</td><td>18</td></tr>
+            <tr><th scope="row">{t("B · Aufzug", "B · Lift")}</th><td>8 min</td><td>0</td></tr>
+          </tbody>
+        </table>
+        <details>
+          <summary>{t("Was ändert sich, wenn der Aufzug ausfällt?", "What changes if the lift breaks down?")}</summary>
+          <p>{t(
+            "Auf deiner Karte fehlt jetzt ein stufenloser Weg. Eine Anwohnerin kennt einen Seiteneingang. Ist er zur Ankunftszeit offen und tatsächlich stufenlos? Prüfe beides, bevor du den neuen Weg einträgst.",
+            "The map now shows no step-free route. A neighbour knows a side entrance. Is it open when you arrive, and is it really step-free? Check both before adding the route."
+          )}</p>
+        </details>
+      </div>
     </section>
 
     <section aria-labelledby="modell-grenzen">
-      <h2 id="modell-grenzen">{t("Was in der Karte fehlt", "What the map leaves out")}</h2>
-      <p class="model-thesis" id="these">{t(
-        "Mathematik bildet die Wahrheit ab, aber sie ist sie nicht.",
-        "Mathematics represents truth, but it is not truth itself."
-      )}</p>
-      <p>{t(
-        "Die Rechnungen 8 + 4 = 12 und 9 + 3 = 12 stimmen beide. In beiden Fällen kommst du nach zwölf Minuten an, obwohl du unterschiedlich lang auf den Aufzug wartest. Miss Wegzeit und Wartezeit getrennt, um zu prüfen, welche Annahmen zu deinem Weg passen.",
-        "The calculations 8 + 4 = 12 and 9 + 3 = 12 are both correct. In either case, you arrive in twelve minutes, with a different wait for the lift. Measure time spent travelling and time spent waiting separately to check which assumptions fit your journey."
-      )}</p>
-      <p>{t(
-        "Auch ein stufenloser Weg kann zu steil sein. Jemand, der ihn gehen oder fahren will, bemerkt womöglich eine Hürde, die beim Zeichnen der Karte niemand bedacht hat. Die Frage bestimmt, was wir erfassen. Die Erfahrung vor Ort zeigt, wann wir noch etwas ergänzen müssen.",
-        "A step-free route can still be too steep. Someone trying to use it might spot a barrier nobody considered when drawing the map. The question determines what we record. Experience on the ground shows us when we need to add something."
-      )}</p>
-      <p>{t(
-        "Die Maße einer Tür und eines Regals helfen dir zu prüfen, ob das Regal durchpasst, bevor du es anhebst. In einem Streit über einen gemeinsam genutzten Raum kannst du ausrechnen, wer zu welchen Zeiten Zugang hätte. Welche Regel fair ist und sich gemeinsam tragen lässt, klären die Beteiligten im Gespräch. In Veras philosophischem Motor haben Beobachtungen, Annahmen und Wertmaßstäbe deshalb jeweils ihren eigenen Platz.",
-        "The dimensions of a doorway and a shelf unit help you check whether it will fit before you lift it. In a dispute over a shared room, you can work out who would have access and at what times. The people involved can then discuss which rule is fair and which they can all live with. Vera’s philosophical engine gives observations, assumptions and values their own place."
-      )}</p>
-      <ForumSectionLink lang={lang} place={slug} section="modell-grenzen" />
+      <div>
+        <p class="section-kicker">03 &nbsp; / &nbsp; {t("Beobachtung", "Observation")}</p>
+        <h2 id="modell-grenzen">{t("Was in der Karte fehlt", "What the map leaves out")}</h2>
+        <p>{t(
+          "Du kommst nach zwölf Minuten an. Hast du vier Minuten auf den Aufzug gewartet? Vielleicht bist du eine Minute langsamer gegangen und hast nur drei Minuten gewartet. Miss Wegzeit und Wartezeit getrennt, um die beiden Fälle zu unterscheiden.",
+          "You arrive after twelve minutes. Did you wait four minutes for the lift? Perhaps the walk took a minute longer and you waited only three. Time the journey and the wait separately to tell the two cases apart."
+        )}</p>
+        <p id="these">{t(
+          "Mathematik bildet die Wahrheit ab, aber sie ist sie nicht.",
+          "Mathematics represents truth, but it is not truth itself."
+        )}</p>
+        <ForumSectionLink lang={lang} place={slug} section="modell-grenzen" />
+      </div>
+      <figure class="journeys">
+        <figcaption>{t("Zwei mögliche Aufteilungen derselben zwölf Minuten", "Two possible ways to split the same twelve minutes")}</figcaption>
+        {[8, 9].map(time =>
+          <div class="journey" style={`--travel: ${time}fr; --wait: ${12-time}fr`}>
+            <span>{t("Weg", "Travel")}<b>{time} min</b></span>
+            <span>{t("Warten", "Wait")}<b>{12-time} min</b></span>
+          </div>
+        )}
+      </figure>
     </section>
 
     <section aria-labelledby="modell-ausprobieren">
-      <h2 id="modell-ausprobieren">{t("Welche Frage möchtest du prüfen?", "What question would you like to test?")}</h2>
-      <p>{t(
-        "Wähle eine Frage aus deinem Alltag. Was willst du vergleichen? Von welcher Annahme hängt deine Antwort ab? Welche Beobachtung würde dich dazu bringen, sie zu ändern?",
-        "Pick a question from your own life. What are you trying to compare? What assumption does your answer depend on? What observation would make you revise it?"
-      )}</p>
-      <nav class="model-links" aria-label={t("Weiterdenken", "Explore further")}>
-        <a class="subtle-link" href={pathFor(lang, "werkstatt")}>{t("Eine eigene Frage ins Prüfblatt nehmen", "Take your own question to the worksheet")} <span aria-hidden="true">→</span></a>
-        <a class="subtle-link" href={pathFor(lang, "philosophischer-motor")}>{t("Zum philosophischen Motor", "Explore the philosophical engine")} <span aria-hidden="true">→</span></a>
-      </nav>
+      <div>
+        <p class="section-kicker">04 &nbsp; / &nbsp; M-01 · Lean</p>
+        <h2 id="modell-ausprobieren">{t("Was geht beim Addieren verloren?", "What gets lost when you add?")}</h2>
+        <p>{t(
+          "Gib jedem Weg einen Punkt, wenn er ohne Wartezeit höchstens fünf Minuten dauert, und einen weiteren, wenn er stufenlos ist. Die Summe macht daraus ein Unentschieden. Für jemanden mit Kinderwagen kann der Unterschied entscheidend sein.",
+          "Give each route a point if it takes at most five minutes without waiting, and a second point if it is step-free. The sum gives a tie. For someone with a pushchair the difference can matter a great deal."
+        )}</p>
+        <p>{t(
+          "Keiner der Wege ist bei beiden Kriterien mindestens so gut wie der andere. Eine Rangliste mit Gleichständen vergleicht jedes Paar. Der Beweis in Lean zeigt, warum sie diesen Vergleich nach zwei Kriterien nie exakt wiedergeben kann.",
+          "Neither route is at least as good as the other on both criteria. A ranking that allows ties compares every pair. The Lean proof shows why such a ranking cannot reproduce this two-criterion comparison exactly."
+        )}</p>
+        <a class="subtle-link" href={pathFor(lang, "pruefstand", "m-01")}>{t("Zum Beweis in Lean", "Read the Lean proof")} →</a>
+      </div>
+      <table>
+        <caption>{t("Punkte nach zwei gewählten Kriterien", "Points for two chosen criteria")}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{t("Weg", "Route")}</th>
+            <th scope="col">≤ 5 min</th>
+            <th scope="col">{t("Stufenlos", "Step-free")}</th>
+            <th scope="col">{t("Summe", "Sum")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">A</th><td><strong>1</strong></td><td>0</td><td>1</td></tr>
+          <tr><th scope="row">B</th><td>0</td><td><strong>1</strong></td><td>1</td></tr>
+        </tbody>
+      </table>
     </section>
+
+    <nav class="model-links" aria-label={t("Weiterdenken", "Explore further")}>
+      <a class="subtle-link" href={pathFor(lang, "synthetische-neurologie")}>{t("Synthetische Neurologie", "Synthetic neurology")} →</a>
+      <a class="subtle-link" href={pathFor(lang, "philosophischer-motor")}>{t("Philosophischer Motor", "Philosophical engine")} →</a>
+      <a class="subtle-link" href={pathFor(lang, "werkstatt")}>{t("Eine eigene Frage prüfen", "Test your own question")} →</a>
+    </nav>
   </article>
 </Layout>
 
 <style>
-  .world-model { max-width: 64rem; padding-block: clamp(2rem, 5vw, 4.5rem); }
-  .model-hero {
+  .world-model { max-width: 76rem; }
+  .world-model > section {
+    border-top: 1px solid var(--line);
+    padding-block: clamp(2.5rem, 6vw, 5rem);
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(9rem, 14rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
-    gap: 1rem 2.5rem;
-    margin-block: 1.5rem 2.5rem;
+    gap: 1.5rem 8%;
   }
-  .model-hero img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 3px; }
-  h1 { font-size: clamp(1.8rem, 4.6vw, 3.55rem); line-height: 1.08; letter-spacing: -.035em; margin-block: .2em .4em; }
-  h2 { font-size: clamp(1.5rem, 3.8vw, 2.15rem); line-height: 1.15; margin-bottom: .7rem; }
-  p { max-width: 68ch; }
-  .model-lead, .model-thesis { color: var(--text); font: clamp(1.125rem, 2.35vw, 1.4rem)/1.5 var(--serif); }
-  .model-thesis { border-inline-start: 2px solid var(--gold); padding-inline-start: 1rem; }
-  .world-model > section { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1.4rem; }
-  table { width: min(100%, 36rem); border-collapse: collapse; margin-block: 1.1rem; }
-  caption { text-align: start; font-size: .9rem; margin-block-end: .35rem; }
-  th, td { border-bottom: 1px solid var(--line); text-align: start; padding: .55rem .65rem; }
-  thead th { color: var(--text); }
-  td { white-space: nowrap; font-variant-numeric: tabular-nums; }
-  details { max-width: 68ch; border-inline-start: 2px solid var(--gold); padding-inline: 1rem; margin-block: .8rem; }
-  summary { cursor: pointer; color: var(--text); padding-block: .55rem; }
-  summary:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
-  details p { margin-block: 0 .6rem; padding-block-end: .4rem; }
-  .model-links { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; }
-  @media (max-width: 42rem) {
-    .model-hero { grid-template-columns: minmax(0, 1fr); margin-block-end: 1.8rem; }
-    .model-hero img { width: min(36%, 7rem); }
+  .world-model h2 { font-size: clamp(1.95rem, 3.8vw, 3rem); line-height: 1.08; margin: .4em 0; }
+  #these { font: italic 1.28rem/1.4 var(--serif); color: var(--text); margin-bottom: .6rem; }
+  .section-kicker { color: var(--tool-cool); margin: 0; }
+  table { width: 100%; border-collapse: collapse; }
+  caption, figcaption { text-align: start; font-size: .95rem; color: var(--text-soft); margin-block-end: 1rem; }
+  th, td { border-bottom: 1px solid var(--line); text-align: start; padding: .8rem .25rem; }
+  th { font-weight: 400; }
+  td { font-family: var(--vera-mono); }
+  td strong { color: var(--tool-accent); }
+  details { margin-top: 1rem; }
+  summary { color: var(--tool-cool); padding-block: .6rem; }
+  .journeys { margin: 0; }
+  .journey { display: grid; grid-template-columns: var(--travel) var(--wait); margin-top: 1.5rem; }
+  .journey span { padding-top: .5rem; font-size: .95rem; color: var(--tool-cool); border-top: 6px solid currentColor; }
+  .journey span + span { color: var(--tool-accent); }
+  .journey b { display: block; font: 400 1rem/1.6 var(--vera-mono); }
+  .model-links { border-top: 1px solid var(--line); padding-block: 2rem; display: flex; flex-wrap: wrap; gap: .6rem 2rem; }
+  @media (max-width: 49rem) {
+    .world-model > section, .model-links { grid-template-columns: minmax(0, 1fr); max-width: 34rem; margin: auto; }
+    table { font-size: .9rem; }
   }
 </style>

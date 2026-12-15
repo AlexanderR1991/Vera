@@ -1,6 +1,7 @@
 import {execFileSync} from "node:child_process";
 import {access,readFile,readdir} from "node:fs/promises";
 import {join} from "node:path";
+import {shelves} from "../src/lib/sections.mjs";
 import missionCopy from "../src/lib/mission-copy.json" with {type:"json"};
 import {fields,topics,topicStates,selfReviews} from "../src/lib/tree.mjs";
 import {forumPlacePath,forumSourcePath,getForumPlaces} from "../src/lib/forum-places.mjs";
@@ -225,7 +226,8 @@ for (const [file, lang, id] of [
  const menus = [...header.matchAll(/<nav class="vera-primary"[^>]*>([\s\S]*?)<\/nav>/g)];
  if (!lead.includes(objection) || !lead.includes(question) ||
      !lead.includes('class="home-opening__mark"') ||
-     menus.length !== 2 || menus.some(([,nav]) => !nav.includes(objection))) {
+     menus.length !== 2 || menus.some(([,nav]) => !["bibliothek","welt-mathematisch-abbilden","synthetische-neurologie","forum","mitwirken"]
+       .every(slug => nav.includes(`href="/Vera/${lang}/${slug}/"`)))) {
   errors.push("Missing static opening, question or objection path on " + file);
  }
 
@@ -238,11 +240,16 @@ for (const [file, lang, id] of [
   errors.push("Incorrect static Collatz traces or starting choices on " + file);
  }
 
- const repositoryPath = `/Vera/${lang}/repository/`;
- const firstNavLinks = [...header.matchAll(/<nav class="vera-primary"[^>]*>\s*<a href="([^"]+)"/g)];
- if (firstNavLinks.length !== 2 || firstNavLinks.some(([, href]) => href !== repositoryPath)) {
-  errors.push("Repository tree must be the first link in both header menus on " + file);
+ const library = await readFile(join(out, lang, "bibliothek/index.html"), "utf8");
+ for (const shelf of shelves) {
+  const section = library.split('id="' + shelf.id + '"')[1]?.split("</details>")[0] ?? "";
+  for (const route of shelf.routes) {
+   if (!section.includes(`href="/Vera/${lang}/${route}/"`)) errors.push("Missing library route " + route + " in " + lang);
+   const page = await readFile(join(out, lang, route, "index.html"), "utf8");
+   if (!page.includes(`href="/Vera/${lang}/bibliothek/#${shelf.id}"`)) errors.push("Missing return path on " + route + " in " + lang);
+  }
  }
+ if (!html.includes(`href="/Vera/${lang}/repository/"`)) errors.push("Missing repository link on " + file);
  if (header.includes(`href="/Vera/${lang}/methode/#erkenntnismotor"`)) {
   errors.push("Philosophical engine still linked from the header on " + file);
  }
@@ -258,7 +265,7 @@ for (const [file, lang, id] of [
  }
 }
 if(errors.length){console.error(errors.join("\n"));process.exit(1);}
-console.log("Verified entity queries, static verdicts and repository tree navigation on all three home routes.");
+console.log("Verified entity queries, static verdicts and library navigation on all three home routes.");
 
 // Release identity and the new routes must agree with the published source data.
 const {summarizeProject}=await import("../src/lib/project-status.mjs");
@@ -269,10 +276,17 @@ for(const lang of ["de","en"]){
  const name=lang==="de"?project.name:project.english_name;
  const home=await readFile(join(out,lang,"index.html"),"utf8");
  const heading=home.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/)?.[0];
- const {greetingLead,ambition,rules,paper}=missionCopy[lang].opening;
- const [opening,hero,pinboard]=home.match(
-  /<section class="home-opening"[^>]*>([\s\S]*?)<\/section>\s*<section class="industrial-board"[^>]*>([\s\S]*?)<\/section>/
- )??["","",""];
+ const {greetingLead,request,ambition,rules,paper}=missionCopy[lang].opening;
+ // Test the independent regions rather than an accidental order of closing tags.
+ const hero=home.match(/<section class="home-opening"[^>]*>([\s\S]*?)<\/section>/)?.[1]??"";
+ const pinboard=home.match(/<section class="industrial-board"[^>]*>([\s\S]*?)<\/section>/)?.[1]??"";
+ const paths=home.match(/<nav class="paths container"[^>]*>([\s\S]*?)<\/nav>/)?.[1]??"";
+ const about=home.match(/<section[^>]*data-entity-lab[^>]*>[\s\S]*?<\/section>/)?.[0]??"";
+ if (!["welt-mathematisch-abbilden/#sehnenkreis","synthetische-neurologie/","warum-ich-glaube-dass-ich-funktioniere/"].every(
+    route=>paths.includes(`href="/Vera/${lang}/${route}"`)) || paths.match(/<svg\b/g)?.length!==3 ||
+    !hero.replace(/<[^>]+>/g,"").includes(request) || !hero.includes(`href="/Vera/${lang}/mitwirken/"`) ||
+    /data-board-card|data-workshop-link|data-first-answer|research-cover-heading/.test(hero))
+    errors.push("Missing central invitation or illustrated research paths for "+lang);
  const rulesHref=`href="/Vera/${lang}/methode/#erkenntnismotor"`;
  const studySlug="warum-ich-glaube-dass-ich-funktioniere";
  const studyPath=`/Vera/${lang}/${studySlug}/`;
@@ -290,8 +304,8 @@ for(const lang of ["de","en"]){
     ![studyPath,introductionPath].every(path=>sitemap.includes(path))){
    errors.push("Missing self-study reading path or download for "+lang);
  }
- const introOrder=["<circle ",greetingLead,ambition,rulesHref,rules,paperHref,paper].map(text=>hero.indexOf(text));
- if(!heading?.includes(`aria-label="${greetingLead} ${name}."`)||
+ const introOrder=[ambition,rulesHref,rules,paperHref,paper].map(text=>about.indexOf(text));
+ if(!hero.includes('<circle ')||hero.indexOf('<circle ')>=hero.indexOf(greetingLead)||!heading?.includes(`aria-label="${greetingLead} ${name}."`)||
     !heading.includes(`<bdi class="home-opening__greeting" lang="${lang}" dir="auto">${greetingLead}</bdi>`)||
     !heading.includes(`<span class="home-opening__name">${name}</span>.`)||
     introOrder.some((position,index)=>position<0||(index>0&&position<=introOrder[index-1])))
@@ -311,7 +325,7 @@ for(const lang of ["de","en"]){
    errors.push("Missing or inconsistent pinboard topics, opening cards or browsing controls for "+lang);
  const workshopRoutes={sources:"quellenprobe/",replies:"einwand/#nachpruefung",shares:"schnittmengen/#miete-zu-dritt"};
  for(const [id,path] of Object.entries(workshopRoutes)){
-  const item=hero.match(new RegExp('<a[^>]*data-workshop-link="'+id+'"[^>]*>'))?.[0]??"";
+  const item=home.match(new RegExp('<a[^>]*data-workshop-link="'+id+'"[^>]*>'))?.[0]??"";
   if(!linksTo(item,`/Vera/${lang}/${path}`)) errors.push("Missing workshop entry "+id+" in "+lang);
  }
  // Expose the artwork without script, and keep the wave control hidden
@@ -324,7 +338,7 @@ for(const lang of ["de","en"]){
  // smaller aperture served on mobile and the no-script workshop links.
  for(const id of ["iris-720","iris-1280",...Object.keys(workshopRoutes)]){
   const file="images/objekte/"+id+".webp";
-  if(!hero.includes("/Vera/"+file)||(!id.startsWith("iris-")&&!pinboard.includes("/Vera/"+file)))
+  if(!(id.startsWith("iris-")?hero:home).includes("/Vera/"+file)||(!id.startsWith("iris-")&&!pinboard.includes("/Vera/"+file)))
    errors.push("Missing illustration reference "+file+" in "+lang);
   try{await access(join(out,file));}catch{errors.push("Missing illustration file "+file);}
  }
@@ -369,7 +383,7 @@ for(const lang of ["de","en"]){
    try{await access(join(out,file));}catch{errors.push("Missing pinboard image file "+file);}
   }
  }
- const question=home.slice(home.indexOf(opening)+opening.length);
+ const question=home.slice(home.indexOf(hero)+hero.length);
  const sampleHref=`href="/Vera/${lang}/forum/#alltag-entscheidung"`;
  if(!pinboard.includes(`href="#${entry}"`)||!question.includes(`id="${entry}"`)||
     !question.includes('id="first-question"')||!question.includes('for="first-question"')||!question.includes(sampleHref))
@@ -409,7 +423,7 @@ for(const lang of ["de","en"]){
  }
  const mirrorPage=await readFile(join(out,lang,"gespraechsspiegel/index.html"),"utf8");
  const ownMirrorPath=`/Vera/${lang}/gespraechsspiegel/#eigener-spiegel`;
- if(!linksTo(hero,ownMirrorPath) || !mirrorPage.includes('id="eigener-spiegel"') || !mirrorPage.includes('data-reciprocal-mirror')){
+ if(!linksTo(question,ownMirrorPath) || !mirrorPage.includes('id="eigener-spiegel"') || !mirrorPage.includes('data-reciprocal-mirror')){
    errors.push("Missing entry to the two-person conversation mirror for "+lang);
  }
  for(const branch of ["deliveries","traffic","access","experience"]){

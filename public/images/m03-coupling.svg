@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="538" viewBox="0 0 600 538" role="img" aria-labelledby="title description">
+  <title id="title">M-03.2 · y = 0.2 − x</title>
+  <desc id="description">Gekoppelte Effekte / Coupled effects. (x + y)/2 = 0.1. (−0.5, −0.3) ausgeschlossen / excluded.</desc>
+  <defs>
+    <pattern id="grid" width="42" height="42" x="106" y="54" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" stroke="#535f64" fill="none"/>
+    </pattern>
+    <linearGradient id="field" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#ffab72" stop-opacity=".18"/>
+      <stop offset=".5" stop-color="#080a0c" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#b9efff" stop-opacity=".18"/>
+    </linearGradient>
+    <pattern id="levels" width="14" height="14" x="106" y="54" patternUnits="userSpaceOnUse">
+      <path d="M0 0L14 14" stroke="#cbe3eb" stroke-width=".65" opacity=".27"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="538" fill="#080a0c"/>
+  <rect x="106" y="54" width="420" height="420" fill="url(#field)"/>
+  <rect x="106" y="54" width="420" height="420" fill="url(#levels)"/>
+  <rect x="106" y="54" width="420" height="420" fill="url(#grid)" stroke="#70828a"/>
+  <path d="M106 348H526M316 54V474" fill="none" stroke="#99a9b0" stroke-width="1.5"/>
+  <g font-family="monospace" font-size="22" fill="#d2dbdf" text-anchor="end">
+    <text x="82" y="62">0.7</text><text x="82" y="272">0.2</text>
+    <text x="82" y="356">0</text><text x="82" y="482">−0.3</text>
+    <g text-anchor="middle">
+      <text x="106" y="515">−0.5</text><text x="316" y="515">0</text><text x="526" y="515">0.5</text>
+    </g>
+  </g>
+  <g font-family="serif" font-size="30" font-style="italic" fill="#f3f5ef">
+    <text x="306" y="30">y</text><text x="553" y="357">x</text>
+  </g>
+  <path d="M106 54L526 474" stroke="#bcecf7" stroke-width="4"/>
+  <g fill="#080a0c" stroke="#bcecf7" stroke-width="3">
+    <circle cx="106" cy="54" r="7"/><circle cx="316" cy="264" r="7"/><circle cx="526" cy="474" r="7"/>
+  </g>
+  <path d="M325 255L377 203H510" stroke="#bcecf7" fill="none"/>
+  <g fill="#bcecf7" font-size="25" font-family="serif">
+    <text x="441" y="157" text-anchor="middle">y = 0.2 − x</text>
+    <text x="441" y="188" text-anchor="middle">I = +0.1</text>
+  </g>
+  <path d="M96 464l20 20m0-20-20 20" fill="none" stroke="#ffbf90" stroke-width="4"/>
+  <path d="M115 465L160 420H277" fill="none" stroke="#ffbf90"/>
+  <text x="218" y="405" font-size="25" font-family="serif" fill="#ffbf90" text-anchor="middle">I = −0.4</text>
+</svg>

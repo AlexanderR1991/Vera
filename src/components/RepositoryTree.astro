@@ -1,4 +1,5 @@
 ---
+import "../styles/experiments.css";
 import Layout from "../layouts/SiteLayout.astro";
 import {publicRepositoryTree, repositoryEntryUrl} from "../lib/repository-tree.mjs";
 import {loadRepositorySnapshot} from "../lib/repository-tree-snapshot.mjs";
@@ -61,8 +62,8 @@ const rootEntries = snapshot.entries.filter(entry => !entry.path.includes("/"))
 const typeLabel = type => type === "tree" ? t.folder : type === "commit" ? t.submodule : t.file;
 ---
 
-<Layout lang={lang} slug="repository" theme="light" pageTitle={t.title} description={t.intro}>
-  <section class="container repository-tree" data-repository={repository} data-snapshot={JSON.stringify(snapshot)} data-copy={JSON.stringify(t)}>
+<Layout lang={lang} slug="repository" pageTitle={t.title} description={t.intro}>
+  <section class="container repository-tree vera-experiment" data-repository={repository} data-snapshot={JSON.stringify(snapshot)} data-copy={JSON.stringify(t)}>
     <header class="repo-intro">
       <svg class="repo-mark" viewBox="12 12 176 176" aria-hidden="true" focusable="false">
         <circle cx="100" cy="100" r="80" pathLength="360" fill="none" stroke="currentColor"
@@ -122,17 +123,18 @@ const typeLabel = type => type === "tree" ? t.folder : type === "commit" ? t.sub
     padding-block: clamp(32px, 6vw, 80px);
   }
   .repo-intro {
-    margin: 0 auto clamp(28px, 4vw, 52px);
+    margin: 0 auto clamp(22px, 3vw, 40px);
     text-align: center;
   }
   .repo-mark {
     display: block;
-    width: 52px;
-    height: 52px;
-    margin: 0 auto 22px;
+    width: 38px;
+    height: 38px;
+    margin: 0 auto 16px;
+    color: var(--tool-cool);
   }
   .repo-kicker, .repo-source, .repo-tile-kind, .repo-trail {
-    font: 500 .78rem/1.5 ui-monospace, monospace;
+    font: 500 .78rem/1.5 var(--vera-mono);
     color: var(--text-soft);
   }
   .repo-kicker {
@@ -142,7 +144,7 @@ const typeLabel = type => type === "tree" ? t.folder : type === "commit" ? t.sub
   }
   .repo-intro h1 {
     margin: 0;
-    font: 400 clamp(2.2rem, 6.6vw, 5rem)/1.05 Georgia, serif;
+    font: 400 clamp(2.2rem, 6.6vw, 5rem)/1.05 var(--serif);
     letter-spacing: -.055em;
     text-wrap: balance;
   }
@@ -160,7 +162,7 @@ const typeLabel = type => type === "tree" ? t.folder : type === "commit" ? t.sub
     gap: .25rem 1rem;
   }
   .repo-source p { margin: 0; }
-  .repo-source p[data-state="live"] { color: var(--signal); }
+  .repo-source p[data-state="live"] { color: var(--tool-accent); }
   .repo-control {
     min-width: 44px;
     min-height: 44px;
@@ -178,9 +180,9 @@ const typeLabel = type => type === "tree" ? t.folder : type === "commit" ? t.sub
     position: relative;
     margin-top: .55rem;
     border: 1px solid var(--line);
-    border-radius: 6px;
+    border-radius: 2px;
     overflow: hidden;
-    background: radial-gradient(circle, #756c5430 1px, transparent 1px) 0 0 / 18px 18px, var(--ink2);
+    background: radial-gradient(circle, #b7def41a 1px, transparent 1px) 0 0 / 18px 18px, var(--ink2);
   }
   .repo-map svg {
     display: block;
@@ -198,19 +200,19 @@ const typeLabel = type => type === "tree" ? t.folder : type === "commit" ? t.sub
   }
   .repo-map-controls .repo-control { font-size: 1.25rem; }
   .repo-map :global(.repo-graph-edge) {
-    stroke: #ada48f;
+    stroke: var(--tool-edge);
     stroke-width: 1;
     vector-effect: non-scaling-stroke;
   }
   .repo-map :global(.repo-graph-edge.is-ancestor) {
-    stroke: var(--signal);
+    stroke: var(--tool-accent);
     stroke-width: 1.7;
   }
   .repo-map :global(.repo-graph-node) { cursor: pointer; }
   .repo-map :global(.repo-graph-dot) { fill: var(--text-soft); }
   .repo-map :global(.repo-graph-label) {
     fill: var(--text);
-    font-family: ui-monospace, monospace;
+    font-family: var(--vera-mono);
     font-weight: 500;
     paint-order: stroke;
     stroke: var(--ink2);
@@ -218,54 +220,52 @@ const typeLabel = type => type === "tree" ? t.folder : type === "commit" ? t.sub
     stroke-linejoin: round;
   }
   .repo-map :global(.repo-graph-node:is(.is-selected, .is-ancestor, :hover, :focus-visible) .repo-graph-dot) {
-    fill: var(--signal);
-    stroke: var(--signal);
+    fill: var(--tool-accent);
+    stroke: var(--tool-accent);
     stroke-width: 2;
   }
   .repo-map :global(.repo-graph-node.is-selected .repo-graph-label) { font-weight: 750; }
   .repo-map :global(.repo-graph-focus) { fill: none; stroke: transparent; }
-  .repo-map :global(.repo-graph-node:focus-visible .repo-graph-focus) { stroke: var(--signal); }
+  .repo-map :global(.repo-graph-node:focus-visible .repo-graph-focus) { stroke: var(--tool-accent); }
   .repo-contents { margin-top: clamp(20px, 4vw, 48px); }
   .repo-trail { justify-content: flex-start; }
   .repo-trail :global(a) { color: inherit; text-underline-offset: .2em; }
   .repo-trail :global([aria-current]) { overflow-wrap: anywhere; }
   .repo-contents-header h2 {
-    font: 400 clamp(1.55rem, 3.5vw, 2.4rem)/1.2 Georgia, serif;
+    font: 400 clamp(1.55rem, 3.5vw, 2.4rem)/1.2 var(--serif);
     margin: .3rem 0;
     min-width: 0;
     overflow-wrap: anywhere;
   }
   .repo-tiles {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr));
-    gap: .65rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: 0 1.8rem;
     padding: 0;
     margin: .75rem 0 0;
     list-style: none;
   }
   .repo-tiles :global(.repo-tile) {
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: .65rem;
+    align-items: baseline;
+    gap: 1rem;
     height: 100%;
-    padding: .8rem;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    background: var(--ink2);
+    min-height: 44px;
+    padding: .8rem .35rem;
+    border-top: 1px solid var(--line);
     color: var(--text);
     text-decoration: none;
     overflow-wrap: anywhere;
   }
   .repo-tiles :global(.repo-tile[data-entry-type="tree"]) {
-    background: var(--ink3);
-    border-inline-start: 3px solid var(--signal);
+    color: var(--tool-cool);
   }
-  .repo-tiles :global(.repo-tile:hover) { border-color: var(--text); }
-  .repo-tiles :global(.repo-tile strong) { font: 650 .92rem/1.45 ui-monospace, monospace; }
+  .repo-tiles :global(.repo-tile:hover) { border-color: var(--text); background:var(--ink2); }
+  .repo-tiles :global(.repo-tile strong) { font: 650 .92rem/1.45 var(--vera-mono); }
   .repo-tiles :global(.repo-tile-kind) {
+    flex: 0 0 9ch;
     color: var(--text-soft);
-    font: 500 .78rem/1.5 ui-monospace, monospace;
+    font: 500 .78rem/1.5 var(--vera-mono);
   }
   .repo-scope {
     margin-block: 1rem 0;

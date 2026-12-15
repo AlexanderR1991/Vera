@@ -1,0 +1,135 @@
+---
+import { chordCircle, chordReading, examplePoint, radius } from "../lib/chord-circle.mjs";
+const { lang } = Astro.props;
+const t = (de, en) => lang === "de" ? de : en;
+const study = chordCircle(2);
+const reading = chordReading(study, lang);
+---
+<header id="sehnenkreis" class="chord-study" data-chord-study>
+  <div class="chord-title">
+    <p class="section-kicker">01 &nbsp; / &nbsp; {t("Mathematik am Kreis", "Mathematics in a circle")}</p>
+    <h1>{t("Woher kommt die Kurve?", "Where does the curve come from?")}</h1>
+    <p>{t(
+      "Auf Veras Kreis verbindet jede Linie eine Zahl mit ihrem Vielfachen. Zähle im Uhrzeigersinn von 0 bis 1.199, dann wieder ab 0.",
+      "On Vera’s circle, each line joins a number to a multiple of itself. Count clockwise from 0 to 1,199, then start again at 0."
+    )}</p>
+  </div>
+
+  <svg class="chord-plate" viewBox="-345 -345 690 690" fill="none" role="img"
+    aria-label={t(
+      "Veras Kreis mit 1.200 Punkten. Kurze Striche markieren Zehner, lange Hunderter. Die hervorgehobene Gerade führt vom offenen Punkt 700 zum ausgefüllten Zielpunkt.",
+      "Vera’s circle with 1,200 points. Short marks indicate tens and long marks hundreds. The highlighted line connects the open dot at 700 to the filled dot at the destination."
+    )} aria-describedby="chord-result">
+    <defs>
+      <linearGradient id="chord-light" x1="0%" y1="0%" x2="90%" y2="100%">
+        <stop stop-color="var(--vera-paper)" />
+        <stop offset="60%" stop-color="var(--tool-cool)" />
+        <stop offset="100%" stop-color="var(--tool-edge)" />
+      </linearGradient>
+    </defs>
+    <g stroke="url(#chord-light)" stroke-width=".76" stroke-opacity=".33">
+      {study.paths.map(d => <path data-strokes d={d} />)}
+    </g>
+    <g stroke="var(--tool-cool)" transform="rotate(90)">
+      <circle r={radius} stroke-width=".85" />
+      <circle r={radius + 7} pathLength="120" stroke-width="4" stroke-dasharray=".1 .9" />
+      <circle r={radius + 11} pathLength="12" stroke-width="10" stroke-dasharray=".01 .99" />
+    </g>
+    <path data-chord d={study.chord} stroke="var(--tool-accent)" stroke-width="2.1" />
+    <circle transform={`translate(${study.start})`} r="6" stroke="var(--tool-accent)" stroke-width="2.5" fill="var(--vera-ink)" />
+    <circle data-target transform={`translate(${study.end})`} r="6" fill="var(--tool-accent)" />
+    <g text-anchor="middle" dominant-baseline="central" fill="var(--tool-accent)" font-size="25">
+      <text y="302" fill="var(--vera-paper)">0</text>
+      <text transform={`translate(${study.startLabel})`}>{examplePoint}</text>
+      <text data-target-label transform={`translate(${study.endLabel})`}>{study.target}</text>
+    </g>
+  </svg>
+
+  <div class="chord-reading">
+    <div data-controls hidden>
+      <div class="chord-factor">
+        <label for="chord-factor">{t("Faktor", "Factor")}</label>
+        <input id="chord-factor" type="range" min="2" max="11" step="1" value="2" />
+        <span data-factor aria-hidden="true">2</span>
+      </div>
+      <label class="chord-turn">
+        <input id="chord-turn" type="checkbox" />
+        {t("1.200 zum Faktor addieren", "Add 1,200 to the factor")}
+      </label>
+    </div>
+    <output id="chord-result" for="chord-factor chord-turn">
+      <span data-equation>{reading.equation}</span>
+      <span data-route>{reading.route}</span>
+      <span data-shape>{reading.shape}</span>
+    </output>
+    <details>
+      <summary>{t("Warum zeichnen 2 und 1.202 dasselbe Bild?", "Why do 2 and 1,202 draw the same picture?")}</summary>
+      <p>{t(
+        "Bei Punkt 700 kommen genau 700 ganze Runden hinzu. Das gilt für jede Startzahl. Sie gibt an, wie viele Runden dazukommen. Alle Linien behalten ihre Endpunkte. Aus dem Bild allein kannst du den Faktor also nicht eindeutig bestimmen.",
+        "At point 700 you add exactly 700 full turns. For every starting number, that number tells you how many full turns you add. The endpoints stay put. The picture alone can’t tell you which factor was used."
+      )}</p>
+    </details>
+  </div>
+</header>
+
+<script>
+  import { chordCircle, chordReading, pointCount } from "../lib/chord-circle.mjs";
+
+  for (const study of document.querySelectorAll<HTMLElement>("[data-chord-study]")) {
+    const range = study.querySelector<HTMLInputElement>("#chord-factor")!;
+    const extra = study.querySelector<HTMLInputElement>("#chord-turn")!;
+    const strokes = study.querySelectorAll("path[data-strokes]");
+    const update = () => {
+      const factor = range.valueAsNumber + (extra.checked ? pointCount : 0);
+      const circle = chordCircle(factor);
+      const reading = chordReading(circle, document.documentElement.lang);
+      strokes.forEach((path, i) => path.setAttribute("d", circle.paths[i]));
+      study.querySelector("[data-chord]")!.setAttribute("d", circle.chord);
+      study.querySelector("[data-target]")!.setAttribute("transform", `translate(${circle.end})`);
+      const label = study.querySelector("[data-target-label]")!;
+      label.setAttribute("transform", `translate(${circle.endLabel})`);
+      label.textContent = String(circle.target);
+      range.setAttribute("aria-valuetext", String(factor));
+      study.querySelector("[data-factor]")!.textContent = String(factor);
+      study.querySelector("[data-equation]")!.textContent = reading.equation;
+      study.querySelector("[data-route]")!.textContent = reading.route;
+      study.querySelector("[data-shape]")!.textContent = reading.shape;
+    };
+    range.addEventListener("input", update);
+    extra.addEventListener("change", update);
+    if (range.valueAsNumber !== 2 || extra.checked) update();
+    study.querySelector<HTMLElement>("[data-controls]")!.hidden = false;
+  }
+</script>
+
+<style>
+  .chord-study {
+    display: grid;
+    grid-template-columns: minmax(0, .87fr) minmax(0, 1.25fr);
+    gap: 1.25rem 3%;
+    padding-block: clamp(2rem, 4svh, 4rem);
+    align-content: center;
+  }
+  .chord-title { align-self: end; }
+  .chord-study h1 { font-size: clamp(2.6rem, 5.2vw, 5rem); line-height: 1.03; margin: .2em 0 .36em; }
+  .chord-study p { max-width: 46ch; margin: 0; line-height: 1.55; }
+  .chord-study .section-kicker { color: var(--tool-cool); }
+  .chord-plate { width: 100%; max-width: clamp(28rem, 77svh, 45rem); grid-area: 1 / 2 / 3 / 3; place-self: center; font-family: var(--vera-mono); }
+  .chord-factor { display: flex; gap: 1rem; align-items: center; font: 1rem/1.3 var(--vera-mono); }
+  .chord-factor span { color: var(--tool-accent); min-width: 4ch; text-align: end; }
+  .chord-factor input { flex: 1; min-width: 0; height: 44px; margin: 0; }
+  .chord-turn { display: flex; gap: .7rem; align-items: center; min-height: 44px; cursor: pointer; font-size: .95rem; }
+  .chord-turn input { width: 1.1rem; height: 1.1rem; margin: 0; }
+  .chord-study input { accent-color: var(--tool-accent); cursor: pointer; }
+  .chord-study output { display: grid; gap: .25rem; padding-top: .9rem; }
+  [data-shape] { color: var(--text-soft); margin-top: 1rem; max-width: 46ch; }
+  [data-equation] { color: var(--tool-accent); font: clamp(1.05rem, 2.2vw, 1.55rem)/1.3 var(--vera-mono); }
+  .chord-study details { margin-top: .5rem; }
+  .chord-study summary { color: var(--tool-cool); padding-block: .7rem; }
+  .chord-study details p { font-size: .96rem; }
+  @media (max-width: 49rem) {
+    .chord-study { grid-template-columns: minmax(0, 1fr); gap: .25rem; max-width: 34rem; margin: auto; }
+    .chord-plate { grid-area: auto; max-width: 27rem; }
+  }
+  @media print { [data-controls] { display: none; } }
+</style>
