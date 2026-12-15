@@ -11,7 +11,7 @@ test("plan mode needs only Node, lists cross-checks, never reports completion", 
   await verify(options(["--plan"]), signal, () => assert.fail("ran a command"), line => lines.push(line));
   const plan = lines.join("\n");
   assert.match(plan, /PLAN ONLY/);
-  assert.match(plan, /lean-build.*axioms.*export.*coverage.*study.*origins.*python-tests.*memory.*model-contracts.*prebuild.*build.*site.*entry/);
+  assert.match(plan, /lean-build.*axioms.*export.*coverage.*study.*origins.*stop.*python-tests.*memory.*model-contracts.*prebuild.*build.*site.*entry/);
   assert.doesNotMatch(plan, /Completed/);
 });
 

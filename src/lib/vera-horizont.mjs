@@ -1,3 +1,5 @@
+import { assessStop, isActionId } from "./stop-game.mjs";
+
 const edgeStatuses = ["verified", "unknown", "unavailable"];
 
 function isRecord(value) {
@@ -24,6 +26,12 @@ function readCheck(check, index, ids) {
   }
   if (!Array.isArray(edges)) throw new TypeError(`${label}.edges must be an array.`);
 
+  const { mode = "path", maxSteps } = check;
+  if (!["path", "stable-control"].includes(mode)) throw new TypeError(`${label}.mode is invalid.`);
+  const control = mode === "stable-control";
+  if (control ? (!Number.isSafeInteger(maxSteps) || maxSteps < 0) : maxSteps !== undefined) {
+    throw new TypeError("Only stable-control checks take a required nonnegative maxSteps.");
+  }
   const outgoing = new Map();
   for (const [edgeIndex, edge] of edges.entries()) {
     const edgeLabel = `${label}.edges[${edgeIndex}]`;
@@ -33,16 +41,22 @@ function readCheck(check, index, ids) {
       throw new TypeError(`${edgeLabel}.from and .to must be nonempty strings.`);
     }
     if (!edgeStatuses.includes(status)) throw new TypeError(`${edgeLabel}.status is invalid.`);
-    if ((status === "verified" || evidence !== undefined) && !isText(evidence)) {
+    if ((status === "verified" || (control && status === "unavailable") || evidence !== undefined) && !isText(evidence)) {
       throw new TypeError(`${edgeLabel}.evidence must be a nonempty reference.`);
     }
 
+    if (control ? !isActionId(edge.action) : edge.action !== undefined) {
+      throw new TypeError("Only stable-control edges require an action ID matching [a-z][a-z0-9_-]*.");
+    }
     if (status === "unavailable") continue;
     if (!outgoing.has(from)) outgoing.set(from, []);
-    outgoing.get(from).push(evidence === undefined ? { from, to, status } : { from, to, status, evidence });
+    const entry = { from, to, status };
+    if (evidence !== undefined) entry.evidence = evidence;
+    if (control) entry.action = edge.action;
+    outgoing.get(from).push(entry);
   }
 
-  return { id, actor, capability, scenario, start, targets: new Set(targets), outgoing };
+  return { id, actor, capability, scenario, start, targets: new Set(targets), outgoing, control, maxSteps };
 }
 
 function findPath(start, targets, outgoing, allowUnknown) {
@@ -71,6 +85,26 @@ function findPath(start, targets, outgoing, allowUnknown) {
   return null;
 }
 
+// Group by human choice, not by edge. A single favourable outcome of "wait"
+// must never become its own selectable human action.
+function checkControl(context, graph, path) {
+  const { start, targets, outgoing, maxSteps } = graph;
+  const result = { ...context, mode: "stable-control", maxSteps, path };
+  const states = Object.create(null);
+  for (const [from, edges] of outgoing) {
+    states[from] = Object.create(null);
+    for (const { action, to, status } of edges) {
+      // Uncertain capabilities/outcomes cannot certify a stop. Never drop
+      // uncertain adverse edges just because a verified path exists.
+      if (status === "unknown") return { ...result, status: path ? "unverified" : "blocked", control: null };
+      (states[from][action] ??= []).push(to);
+    }
+  }
+  const control = assessStop({ start, targets: [...targets], states });
+  const meetsBound = control.enforceable && control.steps <= maxSteps;
+  return { ...result, status: meetsBound ? "verified" : "blocked", control };
+}
+
 export function assessVeraHorizon(input) {
   if (!isRecord(input) || !Array.isArray(input.checks) || input.checks.length === 0) {
     throw new TypeError("checks must be a nonempty array.");
@@ -78,9 +112,11 @@ export function assessVeraHorizon(input) {
 
   const ids = new Set();
   const checks = Array.from(input.checks, (check, index) => {
-    const { id, actor, capability, scenario, start, targets, outgoing } = readCheck(check, index, ids);
+    const graph = readCheck(check, index, ids);
+    const { id, actor, capability, scenario, start, targets, outgoing } = graph;
     const context = { id, actor, capability, scenario };
     const verifiedPath = findPath(start, targets, outgoing, false);
+    if (graph.control) return checkControl(context, graph, verifiedPath ?? findPath(start, targets, outgoing, true));
     if (verifiedPath) return { ...context, status: "verified", path: verifiedPath };
 
     const possiblePath = findPath(start, targets, outgoing, true);

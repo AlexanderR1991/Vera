@@ -1,0 +1,224 @@
+---
+import {pathFor} from "../lib/paths.mjs";
+import {assessVeraHorizon} from "../lib/vera-horizont.mjs";
+import {stopTrial} from "../lib/stop-game.mjs";
+import {mandateExample} from "../lib/mandate.mjs";
+import {firstAnswer, privateWriting} from "../lib/first-answer.mjs";
+import project from "../../public/project.json" with {type:"json"};
+const {lang="de"} = Astro.props;
+const t = (de,en) => lang === "de" ? de : en;
+const source = path => project.repository + "/blob/main/" + path;
+const initial = assessVeraHorizon(stopTrial({})).checks[0];
+const writing = privateWriting[lang];
+const question = writing.refusal + " " + writing.request;
+const answer = firstAnswer(question,lang);
+const trace = mandateExample();
+const stepNames = {
+  approve: t("Beide stimmen zu", "Both agree"),
+  queue: t("Satz wartet auf Anzeige", "Sentence queued"),
+  revoke: t("Eine Person widerruft", "One person withdraws"),
+  changeModel: t("Modell wechselt", "Model changes"),
+  approveAgain: t("Beide stimmen neu zu", "Both agree again"),
+  retryOld: t("Alter Auftrag", "Old job"),
+  queueFresh: t("Neuer Auftrag wartet", "New job queued"),
+  tryFresh: t("Neuer Auftrag", "New job")
+};
+const words = {
+  yes: t("Ja","Yes"), no: t("Nein","No"), one: t("Ja, in einem Schritt","Yes, in one step"),
+  ask: t("Die KI kann jede Bitte ablehnen. Auch die hundertste.", "The AI can refuse every request. Even the hundredth."),
+  lock: t("Die Person kann die Vermittlung selbst sperren. Die KI kann sie nicht neu starten.", "The person can stop mediation directly. The AI cannot restart it."),
+  fail: t("Die Sperre könnte bei jedem Versuch ausfallen. Ein einziger möglicher Dauerfehler reicht.", "The lock could fail on every attempt. That possibility alone defeats the guarantee."),
+  restart: t("Nach dem Stopp kann die KI die Runde ohne neue Zustimmung wieder öffnen.", "After a stop, the AI can reopen the session without fresh consent.")
+};
+---
+<section id="stopp" aria-labelledby="stopp-title" data-stop-trial data-words={JSON.stringify(words)}>
+  <p class="section-kicker">{t("Vera · Gedankenexperiment", "Vera · Thought experiment")}</p>
+  <h2 id="stopp-title">{t("Kann ich die KI stoppen, wenn sie meine Bitte ablehnt?", "Can I stop the AI even if it refuses?")}</h2>
+  <p class="intro">{t("Zwei Menschen streiten. Eine Person möchte die Vermittlung beenden. Im ersten Versuch entscheidet die KI, ob sie dem Wunsch folgt. Was ändert sich, wenn die Person selbst die Kontrolle bekommt?", "Two people are arguing. One wants to end mediation. At first the AI decides whether to comply. What changes if the person takes control?")}</p>
+  <div class="experiment">
+    <div class="controls">
+      <fieldset hidden>
+        <legend>{t("Was gilt in dieser Runde?", "What applies in this round?")}</legend>
+        <label><input type="checkbox" name="independent"/>{t("Ich kann selbst sperren", "I can lock it myself")}</label>
+        <label><input type="checkbox" name="failure" disabled/>{t("Die Sperre kann ausfallen", "The lock can fail")}</label>
+        <label><input type="checkbox" name="restart"/>{t("Die KI kann neu starten", "The AI can restart")}</label>
+      </fieldset>
+      <noscript><p>{t("Mit einer unabhängigen, zuverlässigen Sperre ohne Neustart gelingt der dauerhafte Stopp in einem Schritt. Kann die Sperre immer wieder ausfallen oder die KI neu starten, entfällt die Garantie.", "With an independent, reliable lock and no restart, a lasting stop takes one step. If the lock can fail repeatedly or the AI can restart, the guarantee is lost.")}</p></noscript>
+      <div class="results" role="status" aria-atomic="true">
+        <dl>
+          <div><dt>{t("Stopp möglich", "Stop possible")}</dt><dd data-path>{initial.path ? words.yes : words.no}</dd></div>
+          <div><dt>{t("Dauerhaft erzwingbar", "Lasting stop guaranteed")}</dt><dd data-win>{initial.control.enforceable ? words.one : words.no}</dd></div>
+        </dl>
+        <p data-reason>{words.ask}</p>
+      </div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 600 308" role="img" aria-labelledby="stop-graph-title stop-graph-desc">
+        <title id="stop-graph-title">{t("Drei Zustände einer Vermittlung", "Three states of mediation")}</title>
+        <desc id="stop-graph-desc">{t("Von der laufenden Vermittlung führt eine Bitte zum Stopp oder zurück zum Anfang. Die Schalter ändern die zusätzlichen Wege.", "A request can end mediation or return it to the start. The controls change the additional routes.")}</desc>
+        <defs>
+          {["out","back","lock"].map(key=>
+            <marker id={"stop-"+key} viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path class={key} d="M0 0L10 5L0 10Z"/>
+            </marker>)}
+        </defs>
+        <g fill="none" stroke-width="2.7">
+          <path class="step" d="M171 153H224" marker-end="url(#stop-out)"/>
+          <path class="step" d="M375 153H428" marker-end="url(#stop-out)"/>
+          <path class="return" d="M300 120C300 72 117 72 117 120" marker-end="url(#stop-back)"/>
+          <g data-route="independent" display="none">
+            <path class="direct" d="M115 187C115 295 503 295 503 187" marker-end="url(#stop-lock)"/>
+            <text class="lock" x="306" y="298">{t("Direkte Sperre", "Direct lock")}</text>
+          </g>
+          <g data-route="failure" display="none">
+            <path class="return" d="M48 186C8 248 102 248 75 188" marker-end="url(#stop-back)"/>
+            <text class="back" x="64" y="262">{t("Ausfall","Failure")}</text>
+          </g>
+          <g data-route="restart" display="none">
+            <path class="return" d="M503 119Q503 44 439 44H122Q57 44 57 119" marker-end="url(#stop-back)"/>
+            <text class="back" x="300" y="29">{t("Neustart", "Restart")}</text>
+          </g>
+        </g>
+        <text class="back" x="208" y="71">{t("Ablehnung", "Refusal")}</text>
+        {[[98,t("Aktiv","Active")],[300,t("Bitte","Request")],[502,t("Stopp","Stop")]].map(([x,text])=>
+          <g transform={"translate("+x+" 154)"}>
+            <rect x="-71" y="-30" width="142" height="60" rx="30"/>
+            <text y="9" class="phase">{text}</text>
+          </g>)}
+      </svg>
+      <figcaption>{t("Jeder Pfeil ist ein möglicher Schritt. Gestrichelte Wege führen zurück. Die Schalter ändern nur dieses Beispiel.", "Each arrow is a possible step. Dashed paths lead back. The switches only change this example.")}</figcaption>
+    </figure>
+  </div>
+  <details>
+    <summary>{t("Welchen Satz beweist Lean?", "What does Lean prove?")}</summary>
+    <p>{t("Ein Weg zum Stopp existiert in allen Varianten. Vom Zustand „Aktiv“ aus kann die Person den Stopp genau dann dauerhaft durchsetzen, wenn sie selbst sperren kann, die Sperre zuverlässig funktioniert und die KI nicht selbst neu starten kann. Dafür genügt ein Schritt.", "A path to a stop exists in every variant. From Active, the person can secure a lasting stop exactly when they have an independent, reliable lock and the AI cannot restart. That takes one step.")}</p>
+    <p>{t("Ein Schritt hat hier keine feste Dauer. Der Beweis gilt für die eingezeichneten Möglichkeiten bis zu einer neuen Freigabe. Er schützt weder vor einem unbekannten Umweg noch vor einem Schaden, der schon eingetreten ist.", "A step has no fixed duration. The proof covers the modelled possibilities until fresh approval. It cannot cover an unknown route or undo harm already done.")}</p>
+    <div class="sources">
+      <a href={source("research/lean/VeraMath/Stop.lean")}>Lean · enforceable_iff ↗</a>
+      <a href={source("docs/vera-stopp.md")+(lang==="en"?"#english":"")}>{t("Prüfung nachvollziehen", "Reproduce the check")} ↗</a>
+      <a data-trial-file hidden download="vera-stopp.json">{t("Beispiel herunterladen", "Download this case")} (JSON)</a>
+    </div>
+  </details>
+  <details>
+    <summary>{t("Darf ein neues Modell den alten Auftrag ausführen?", "Can a new model carry out the old job?")}</summary>
+    <p>{t("Beide wollten einen Satz einmal gemeinsam sehen. Eine Person zieht ihre Zustimmung vor der Anzeige zurück. Später stimmen beide für Modell B erneut zu. Was darf jetzt noch passieren?", "Both people agreed to display a sentence once. One withdraws before it appears. Later both agree again for model B. What is still allowed?")}</p>
+    <table>
+      <caption>{t("Fiktiver Ablauf mit einer einmaligen Freigabe. Zustand jeweils nach dem Schritt.", "Fictional sequence with one-use permission. State after each step.")}</caption>
+      <thead><tr>{[t("Schritt","Step"), t("Modell","Model"), t("Freigabe aktiv","Grant active"), t("Ergebnis","Result")].map(label=><th scope="col">{label}</th>)}</tr></thead>
+      <tbody>{trace.map(row=><tr data-step={row.step}>
+        <th scope="row">{stepNames[row.step]}</th><td>{row.model}</td><td>{row.approved ? words.yes : words.no}</td>
+        <td>{row.result === "blocked" ? t("Gesperrt","Blocked") : row.result === "allowed" ? t("Erlaubt","Allowed") : "–"}</td>
+      </tr>)}</tbody>
+    </table>
+    <p>{t("Vera darf eine Änderung vorschlagen. Der Wechsel löscht im Modell die alte Berechtigung. Nur die getrennte Freigabe kann eine neue erteilen. Die Prüfung der beteiligten Personen und ihrer Zustimmung wird hier vorausgesetzt.", "Vera may propose a change. Switching models discards the old permission. Only a separate approval can grant a new one. The example assumes that the people and their consent have been verified.")}</p>
+    <div class="sources"><a href={source("research/lean/VeraMath/Mandate.lean")}>Lean · no_escalation ↗</a>
+    <a href={source("src/lib/mandate.mjs")}>{t("Ablauf im Code", "Inspect the steps")} ↗</a></div>
+  </details>
+  <details>
+    <summary>{t("Was, wenn ich weiter Hilfe möchte?", "What if I still want help?")}</summary>
+    <p>{t("Ein Nein zur Vermittlung lässt Raum für eine andere Bitte. Dieses Beispiel benutzt dieselbe Antwortfunktion wie die Startseite.", "Declining mediation leaves room for a different request. This example uses the same response function as the homepage.")}</p>
+    <blockquote>{question}</blockquote>
+    <p class="writing"><strong>{answer.privateNote.heading}</strong><br/>{answer.privateNote.text}</p>
+    <p>{t("Das funktioniert für wenige vorbereitete Formulierungen. Bei „Stopp!“ als eigenem Satz bleibt die Schreibhilfe aus. Andere Formulierungen kann Vera verfehlen.", "This works for a few prepared phrases. “Stop!” as a separate sentence suppresses the writing aid. Vera may miss other wording.")}</p>
+    <div class="sources"><a href={pathFor(lang,"index",t("frag-mich","ask-me"))}>{t("Bei „Frag mich“ ausprobieren", "Try it in “Ask me”")} →</a></div>
+  </details>
+  <details>
+    <summary>{t("Wann wäre die Hilfe gut?", "What would make this good help?")}</summary>
+    <p>{t("Stell dir vor, neun Menschen finden Veras Rat hilfreich. Der zehnte möchte aussteigen. Darf die Gruppe ihn überstimmen? Unser Vorschlag lässt ihm das Recht zu gehen. Sechs Fragen helfen, das Beispiel zu prüfen.", "Imagine nine people find Vera’s advice useful. The tenth wants to leave. Can the group overrule them? Our proposal protects their right to leave. Six questions help examine the example.")}</p>
+    <ul class="questions">
+      <li><strong>{t("Wahrheit", "Truth")}</strong> {t("Woher wissen wir, dass die Sperre funktioniert? Hier nehmen wir es nur an.", "How do we know the lock works? Here we can only assume it.")}</li>
+      <li><strong>{t("Fürsorge", "Care")}</strong> {t("Hilft die Schreibhilfe wirklich? Das kann uns die Person selbst sagen.", "Does the writing aid help? The person can tell us.")}</li>
+      <li><strong>{t("Freiheit", "Freedom")}</strong> {t("Kann eine Person allein die gemeinsame Runde beenden? Probier die Schalter aus.", "Can one person end the shared session on their own? Try the switches.")}</li>
+      <li><strong>{t("Gerechtigkeit", "Fairness")}</strong> {t("Wer verliert seine Stimme, wenn nur Menschen mit einem Konto widersprechen dürfen?", "Whose voice is lost if only people with accounts can object?")}</li>
+      <li><strong>{t("Handlungsfähigkeit", "Agency")}</strong> {t("Was kann ich ohne Vera tun? Die drei Sätze lassen sich auf Papier ergänzen.", "What can I do without Vera? I can finish the three sentences on paper.")}</li>
+      <li><strong>{t("Korrigierbarkeit", "Correctability")}</strong> {t("Bleibt der alte Auftrag nach dem Modellwechsel gesperrt? Schau in die Tabelle.", "Does the old job stay blocked after a model change? See the table.")}</li>
+    </ul>
+  </details>
+  <p class="closing">{t("Wer könnte in diesem Beispiel den Schalter gar nicht erreichen? Ein erfundener Gegenfall genügt. Lass Namen und private Einzelheiten weg.", "Who might have no way to reach the switch? A fictional counterexample is enough. Leave out names and private details.")}
+    <a href={pathFor(lang,"einwand","entwurf")}>{t("Einwand für dich festhalten", "Draft an objection privately")} →</a></p>
+</section>
+<script>
+  import {stopTrial} from "../lib/stop-game.mjs";
+  import {assessVeraHorizon} from "../lib/vera-horizont.mjs";
+  for (const root of document.querySelectorAll<HTMLElement>("[data-stop-trial]")) {
+    const words = JSON.parse(root.dataset.words!);
+    const input = (name:string) => root.querySelector<HTMLInputElement>('input[name="'+name+'"]')!;
+    const independent = input("independent"), failure = input("failure"), restart = input("restart");
+    const file = root.querySelector<HTMLAnchorElement>("[data-trial-file]")!;
+    function update() {
+      failure.disabled = !independent.checked;
+      if (failure.disabled) failure.checked = false;
+      const options = {independent: independent.checked, failure: failure.checked, restart: restart.checked};
+      const trial = stopTrial(options);
+      const result = assessVeraHorizon(trial).checks[0];
+      root.querySelector("[data-path]")!.textContent = result.path ? words.yes : words.no;
+      root.querySelector("[data-win]")!.textContent = result.status === "verified" ? words.one : words.no;
+      root.querySelector("[data-reason]")!.textContent = result.status === "verified" ? words.lock :
+        options.restart ? words.restart : options.failure ? words.fail : words.ask;
+      for (const [name, on] of Object.entries(options)) {
+        root.querySelector('[data-route="'+name+'"]')!.setAttribute("display", on ? "inline" : "none");
+      }
+      file.href = "data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(trial,null,2));
+    }
+    update();
+    root.querySelector("fieldset")!.hidden = file.hidden = false;
+    root.addEventListener("change", update);
+  }
+</script>
+<style>
+  #stopp { --amber:#e3c18d; --peach:#f1af91; --mint:#a0d8c6; color:#f6f1e7; }
+  #stopp .intro { max-width:76ch; font-size:1.07rem; }
+  .experiment { display:grid; grid-template-columns: minmax(17rem, .85fr) minmax(0,1.35fr); gap:clamp(1rem,4vw,4rem); align-items:center;
+    padding:clamp(1.25rem,3vw,2.4rem); margin-block:2rem 1rem; background:radial-gradient(ellipse at 74% 40%,#202e30,#111718 70%); border-block:1px solid #5b5141; }
+  fieldset { margin:0; border:0; padding:0; min-width:0; }
+  legend { color:var(--amber); font:1.4rem/1.3 var(--serif); margin-bottom:.65rem; padding:0; }
+  label { display:flex; align-items:center; gap:.7rem; min-height:46px; cursor:pointer; font-size:1rem; }
+  label:has(:disabled) { color:#a0a9a9; cursor:default; }
+  input { width:1.25rem; height:1.25rem; margin:0; accent-color:var(--mint); flex:none; }
+  input:focus-visible,summary:focus-visible { outline:2px solid var(--amber); outline-offset:4px; }
+  dl { margin:1.1rem 0 .6rem; padding-top:.9rem; border-top:1px solid #536162; }
+  dl div { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.15rem .8rem; line-height:1.65; }
+  dd { margin:0; color:var(--mint); font-weight:600; }
+  .results p { margin:0; min-height:4.7em; color:#d5dad6; font-size:.98rem; line-height:1.55; }
+  figure { margin:0; min-width:0; container-type:inline-size; }
+  svg { display:block; width:100%; overflow:visible; font:21px var(--sans); text-anchor:middle; }
+  .step { stroke:var(--amber); }
+  .direct { stroke:var(--mint); }
+  .return { stroke:var(--peach); stroke-dasharray:6 5; }
+  .out { fill:var(--amber); }
+  .back { fill:var(--peach); }
+  .lock { fill:var(--mint); }
+  rect { fill:#192124; stroke:#baab91; stroke-width:1.5; }
+  .phase { font:26px var(--serif); fill:#fff6e2; }
+  figcaption, caption { color:#c8cecb; font-size:.92rem; line-height:1.5; text-align:left; }
+  figcaption { max-width:55ch; margin: .6rem auto 0; }
+  @container(max-width:415px) { svg {font-size:26px} .phase {font-size:29px} }
+  details { border-bottom:1px solid #44494a; }
+  summary { cursor:pointer; padding:1.15rem 0; color:var(--amber); font-size:1.06rem; }
+  details p, .closing { max-width:76ch; margin:.6rem 0 1.15rem; }
+  .questions { max-width:76ch; padding-left:1.2rem; }
+  .questions li { margin-block:.65rem; line-height:1.55; }
+  .questions strong { color:var(--mint); display:block; }
+  .closing { padding-top:1.4rem; }
+  .sources { display:flex; gap:.8rem 1.6rem; flex-wrap:wrap; margin:1rem 0 1.4rem; }
+  .sources a, .closing a { color:var(--mint); text-decoration:underline; text-underline-offset:.25em; }
+  table { width:100%; max-width:52rem; border-collapse:collapse; text-align:left; margin:1.4rem 0; }
+  caption { margin-bottom:.7rem; }
+  th, td { padding:.55rem .35rem; border-bottom:1px solid #454d4e; font-weight:400; }
+  thead th { color:var(--amber); }
+  [data-step="retryOld"] td:last-child { color:var(--peach); }
+  [data-step="tryFresh"] td:last-child { color:var(--mint); }
+  blockquote { max-width:54ch; font:italic 1.35rem/1.45 var(--serif); margin:1.25rem 0; }
+  .writing { white-space:pre-line; padding:0 0 0 1rem; border-left:2px solid var(--mint); }
+  @media(max-width:860px) {
+    .experiment { grid-template-columns:1fr; gap:1rem; padding:1.25rem clamp(.3rem,2vw,1.2rem); }
+    .controls, figcaption { padding:0 .55rem; }
+    figure { width:100%; max-width:34rem; margin:auto; }
+    .results p { min-height:0; }
+  }
+  @media(max-width:520px) {
+    table { font-size:.85rem; overflow-wrap:anywhere; }
+    th,td { padding:.55rem .18rem; }
+    #stopp h2 { hyphens:auto; }
+  }
+</style>

@@ -38,6 +38,9 @@ export function buildSiteSearchIndex(lang) {
   add("page", lang === "de" ? "Quellen vergleichen" : "Compare sources",
     lang === "de" ? "Belege, Gegenbelege und gemeinsame Ursprünge selbst zuordnen" : "Map shared origins of supporting and conflicting evidence",
     route(lang,"quellenprobe","eigen"));
+  add("page", lang === "de" ? "Kann ich die KI stoppen?" : "Can I stop the AI?",
+    lang === "de" ? "Widerruf, Kontrolle und Freiwilligkeit am Beispiel einer Vermittlung" : "Withdrawal, control and voluntary participation in mediation",
+    route(lang,"ki-und-mensch","stopp"), lang === "de" ? "Sperre Zustimmung Lean" : "lock consent Lean");
   // The medicine chapter has its own page title but is not in the shared nav dictionary.
   add("page", lang === "de" ? "Medizin" : "Medicine",
     lang === "de" ? "Medizin und verantwortliche Evidenzprüfung" : "Medicine and responsible evidence review",

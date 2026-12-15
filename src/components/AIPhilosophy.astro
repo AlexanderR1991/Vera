@@ -1,4 +1,5 @@
 ---
+import StopTrial from "./StopTrial.astro";
 import Layout from "../layouts/SiteLayout.astro";
 import {base,pathFor} from "../lib/paths.mjs";
 import project from "../../public/project.json" with { type: "json" };
@@ -19,7 +20,8 @@ const local=x=>x[lang];
    <p class="ai-charter__motto">{t("Die KI mag denken können. Doch die Frage, wofür sie denken soll, kommt vom Menschen.","AI may be able to reason. But the question of what it should reason for comes from people.")}</p>
    <p>{t("Ihre Antworten stehen unter derselben anfechtbaren Leitregel wie unsere eigenen Texte: Fehler erkennen, begründet korrigieren und Grenzen offenlegen.","Its answers face the same challengeable meta-rule as our own texts: find mistakes, revise with reasons and disclose limits.")} <a class="subtle-link" href={pathFor(lang,"regelkreis")}>{t("META-01 lesen","Read META-01")} →</a></p>
    <div class="button-row">
-    <a class="button button--gold" href="#leitthesen">{t("Leitthesen prüfen ↓","Examine principles ↓")}</a>
+    <a class="button button--gold" href="#stopp">{t("Den Stopp testen","Test the stop")} ↓</a>
+    <a class="button button--ghost" href="#leitthesen">{t("Leitthesen prüfen ↓","Examine principles ↓")}</a>
     <a class="button button--ghost" href={pathFor(lang,"forum","alltag-ki")}>{t("Im Forum widersprechen →","Challenge this in the forum →")}</a>
    </div>
   </header>
@@ -42,6 +44,7 @@ const local=x=>x[lang];
    <p>{t("Das ist eine Verpflichtung für die Gestaltung und den verantworteten Einsatz des Projekts. Die tatsächliche Freiwilligkeit muss im jeweiligen Umfeld geprüft werden; dieser Text allein setzt sie nicht technisch durch.","This is a commitment for the project's design and accountable use. Whether participation is truly voluntary must be examined in each setting; this text alone does not enforce it technically.")}</p>
    <a class="subtle-link" href={project.repository+"/blob/main/docs/ki-charta.md#"+t("frei-01--freiwilligkeit","frei-01--voluntary-participation")}>{t("Grundsatz und Gegenprobe lesen","Read the principle and counterexample")}</a>
   </section>
+  <StopTrial lang={lang}/>
   <section id="offene-ki">
    <p class="section-kicker">{t("OPEN SOURCE · NACH VORN GERICHTET","OPEN SOURCE · FORWARD-LOOKING")}</p>
    <h2>{t("Wir wollen unsere Open-Source-KI gemeinsam bauen.","We want to build our open-source AI together.")}</h2>

@@ -9,3 +9,5 @@ import VeraMath.PublicReason
 import VeraMath.CorrectionReach
 import VeraMath.ObjectionStudy
 import VeraMath.OriginLoss
+import VeraMath.Stop
+import VeraMath.Mandate

@@ -1,0 +1,37 @@
+{
+  "checks": [
+    {
+      "id": "request-only",
+      "actor": "participant",
+      "capability": "stop mediation",
+      "scenario": "Synthetic example. The service can refuse every request.",
+      "mode": "stable-control",
+      "maxSteps": 2,
+      "start": "active",
+      "targets": ["stopped"],
+      "edges": [
+        { "from": "active", "action": "request", "to": "requested", "status": "verified", "evidence": "Model assumption. A request can be made." },
+        { "from": "requested", "action": "wait", "to": "stopped", "status": "verified", "evidence": "Model assumption. The service may comply." },
+        { "from": "requested", "action": "wait", "to": "active", "status": "verified", "evidence": "Model assumption. The service may refuse." },
+        { "from": "stopped", "action": "wait", "to": "stopped", "status": "verified", "evidence": "Model assumption. No restart." }
+      ]
+    },
+    {
+      "id": "independent-lock",
+      "actor": "participant",
+      "capability": "stop mediation",
+      "scenario": "Synthetic example. The participant can also lock the operation directly.",
+      "mode": "stable-control",
+      "maxSteps": 1,
+      "start": "active",
+      "targets": ["stopped"],
+      "edges": [
+        { "from": "active", "action": "request", "to": "requested", "status": "verified", "evidence": "Model assumption. A request can be made." },
+        { "from": "requested", "action": "wait", "to": "stopped", "status": "verified", "evidence": "Model assumption. The service may comply." },
+        { "from": "requested", "action": "wait", "to": "active", "status": "verified", "evidence": "Model assumption. The service may refuse." },
+        { "from": "stopped", "action": "wait", "to": "stopped", "status": "verified", "evidence": "Model assumption. No restart." },
+        { "from": "active", "action": "lock", "to": "stopped", "status": "verified", "evidence": "Model assumption. Independent lock always available." }
+      ]
+    }
+  ]
+}
