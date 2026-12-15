@@ -556,6 +556,11 @@ for(const lang of ["de","en"]){
  const rules=await readFile(join(out,"prompts","wirklich-regeln."+lang+".txt"),"utf8");
  const title=lang==="de"?"Was MUSS KI für uns Menschen sein?":"What MUST AI be for human beings?";
  const marker=lang==="de"?"PHILOSOPHISCHER MOTOR DER KI":"HUMAN-ORIGIN PHILOSOPHICAL ENGINE FOR AI";
+ const home=await readFile(join(out,lang,"index.html"),"utf8");
+ if(!home.includes("/"+lang+"/ki-und-mensch/#stopp"))errors.push("Missing home link to stop trial "+lang);
+ for(const mark of ['id="stopp"','data-stop-trial','data-step="retryOld"','data-trial-file','enforceable_iff','no_escalation']){
+  if(!page.includes(mark))errors.push("Missing stop trial "+lang+"/"+mark);
+ }
  if(!page.includes(title))errors.push("Missing AI purpose "+lang);
  for(const p of aiDraft.principles)if(!page.includes(p.id))errors.push("Missing AI principle "+lang+"/"+p.id);
  if(!rules.includes(marker)||!rules.includes("AI-P07"))errors.push("Missing AI charter in rule pack "+lang);

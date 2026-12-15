@@ -79,6 +79,7 @@ export function makePlan({ scope, preview }, env, log = () => {}) {
     add("coverage", node, ["scripts/probe-correction-reach.mjs", "--lean"]);
     add("study", node, ["research/lean/check-study.mjs"]);
     add("origins", node, ["research/lean/check-origin-loss.mjs"]);
+    add("stop", node, ["research/lean/check-stop.mjs"]);
   }
   if (scope !== "lean") {
     add("python-syntax", py, ["-m", "py_compile", "scripts/wahrheitsschwarm.py", "scripts/angriffsschwarm.py"],

@@ -198,6 +198,57 @@ const conversations = [
 const normalize = text => text.normalize("NFKC").toLowerCase().replace(/ß/gu, "ss").replace(/[’']/gu, "")
   .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
 
+// A refusal of mediation can coexist with a request for help writing alone.
+// The same prepared text is available without typing or running JavaScript.
+export const privateWriting = {
+  de: {
+    refusal: "Ich lehne die Vermittlung ab.",
+    otherRefusal: "Ich möchte keine Vermittlung.",
+    request: "Bitte hilf mir nur privat, meinen eigenen Standpunkt zu formulieren.",
+    otherRequest: "Bitte hilf mir, meinen Standpunkt nur für mich zu formulieren.",
+    heading: "Dein Standpunkt in drei Sätzen",
+    pauseHeading: "Dein Nein zur Vermittlung gilt.",
+    text: [
+      "Du kannst die Sätze im Kopf oder auf Papier ergänzen.",
+      "„Ich habe erlebt, dass …“",
+      "„Mir ist wichtig, dass …“",
+      "„Deshalb möchte ich …“",
+      "Du musst hier nichts eingeben oder jemandem deine Notiz zeigen."
+    ].join("\n")
+  },
+  en: {
+    refusal: "I decline mediation.",
+    otherRefusal: "I refuse mediation.",
+    request: "Please help me put my own view into words privately.",
+    otherRequest: "Please help me write down my own point of view privately.",
+    heading: "Your point of view in three sentences",
+    pauseHeading: "You’ve said no to mediation. I’ll respect that.",
+    text: [
+      "You can finish these sentences in your head or on paper.",
+      "“What I experienced was …”",
+      "“What matters to me is …”",
+      "“So I’d like …”",
+      "You don’t have to type anything here or show anyone your note."
+    ].join("\n")
+  }
+};
+
+function privateWritingReply(input, fragments, lang) {
+  // Match only the entire request, alone or with a specific first-person refusal.
+  // A general stop, a question, a third party or any extra context must not qualify.
+  if (!/^[\p{L}\p{M}\s,.;!。！—–]+$/u.test(input)) return;
+  const { refusal, otherRefusal, request, otherRequest, heading, pauseHeading, text } = privateWriting[lang];
+  const parts = fragments.map(normalize).filter(Boolean);
+  if (parts.length > 2) return;
+  const requests = [request, otherRequest].map(normalize);
+  if (!parts.some(part => requests.includes(part))) return;
+  if (parts.length === 1) return { kind: "private-note", privateNote: { heading, text } };
+  const refusals = [refusal, otherRefusal].map(normalize);
+  if (parts.some(part => refusals.includes(part))) {
+    return { kind: "pause", privateNote: { heading: pauseHeading, text } };
+  }
+}
+
 const withForms = entry => ({ ...entry, forms: [entry.question, ...entry.aliases].map(normalize) });
 
 function entries(lang) {
@@ -287,6 +338,8 @@ export function firstAnswer(input, lang = "de") {
   }
 
   const fragments = input.match(/[^.!?。！？;\r\n—–]+[.!?。！？]*/gu) ?? [];
+  const writing = privateWritingReply(input, fragments, lang);
+  if (writing) return writing;
   if (fragments.some(part => {
     const sentence = normalize(part);
     return !/[?？]/u.test(part) && requestsPause(sentence, lang);

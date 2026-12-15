@@ -69,3 +69,16 @@ assumptions supplied as theorem parameters; no world model is asserted here.
 #print axioms VeraMath.OriginLoss.triangle_example
 #print axioms VeraMath.OriginLoss.same_pair_counts
 #print axioms VeraMath.OriginLoss.no_profile_decoder
+#print axioms VeraMath.Stop.wins_succ_iff
+#print axioms VeraMath.Stop.choose_guarantees
+#print axioms VeraMath.Stop.wins_iff_policy
+#print axioms VeraMath.Stop.wins_reaches
+#print axioms VeraMath.Stop.request_path
+#print axioms VeraMath.Stop.retained_iff
+#print axioms VeraMath.Stop.enforceable_iff
+#print axioms VeraMath.Stop.path_without_strategy
+#print axioms VeraMath.Mandate.no_escalation
+#print axioms VeraMath.Mandate.revoked_stays_closed
+#print axioms VeraMath.Mandate.stale_ticket_blocked
+#print axioms VeraMath.Mandate.withdrawn_ticket_blocked
+#print axioms VeraMath.Mandate.fresh_use

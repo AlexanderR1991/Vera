@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-15",
   "source_language": "de",
   "target_language": "en",
   "scope": "Language coverage and editorial review. Draft and unassessed are not independently approved.",
@@ -862,6 +862,15 @@
     },
     "vera-liebe-als-richtung.md": {
       "status": "unassessed",
+      "priority": "support",
+      "target": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "source_commit": null,
+      "review_url": null
+    },
+    "vera-stopp.md": {
+      "status": "shared_bilingual",
       "priority": "support",
       "target": null,
       "reviewer": null,

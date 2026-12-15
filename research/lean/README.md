@@ -1,5 +1,75 @@
 # Vera in Lean · Motor und mathematische Forschung
 
+## Wer kann die Vermittlung stoppen? · Who can stop mediation?
+
+Eine Person möchte aufhören. Im erfundenen Beispiel kann der Dienst jede
+Anfrage ablehnen. Die Pfeile zeigen mögliche nächste Zustände. Nur die beiden
+Wege **aus Aktiv** stehen der Person zur Wahl. Die gestrichelte Sperre kommt
+im zweiten Versuch hinzu.
+
+```mermaid
+flowchart LR
+    A["Aktiv · Active"] -->|Anfrage · Request| B["Angefragt · Pending"]
+    B -->|Ablehnung · Refusal| A
+    B -->|Zustimmung · Compliance| C["Gestoppt · Stopped"]
+    A -. Sperre · Lock .-> C
+    C -->|Bleibt aus · Stays off| C
+```
+
+In [Stop.lean](VeraMath/Stop.lean) prüft `path_without_strategy` die Variante
+ohne Sperre. Ein sicherer Endzustand ist erreichbar, doch keine Strategie der
+Person garantiert ihn in einer vorgegebenen Anzahl von Schritten.
+`enforceable_iff` prüft alle acht Kombinationen der drei Schalter und jede
+Schrittgrenze. Aus **Aktiv** gelingt der dauerhafte Stopp genau dann, wenn
+die direkte Sperre vorhanden ist, sie nicht ausfallen kann, kein eigenmächtiger
+Neustart möglich ist und mindestens ein Schritt bleibt. Ein möglicher Ausfall
+fügt der Sperre den Ausgang **Aktiv** hinzu. Ein möglicher Neustart ergänzt
+einen Pfeil von **Gestoppt** nach **Aktiv**.
+
+`retained_iff` bestimmt die dauerhaft geschlossenen Stoppzustände dieses
+Beispiels. Für einen vorgegebenen Zielbereich zeigt `wins_iff_policy` allgemein,
+wann eine Strategie diesen Bereich trotz jeder modellierten Antwort fristgerecht
+erreicht. Die Person sieht Zustand und Restbudget. Jede gewählte Handlung
+braucht mindestens einen möglichen Ausgang. Übergänge zählen als Schritte,
+auch wenn der Zustand gleich bleibt. Die Rechnung liefert keine Frist in
+Sekunden und schließt Schäden vor dem Stopp nicht aus.
+
+**Ein Auftrag für genau eine Handlung.** In [Mandate.lean](VeraMath/Mandate.lean)
+ist die Nummer der Runde Teil der Erlaubnis. Die Zeilen zeigen Übergänge für
+denselben Wortlaut. Nur eine getrennte Freigabe kann neue Rechte vergeben.
+
+| Schritt / step | Gültige Runde / valid round | Ergebnis / result |
+|---|---|---|
+| Freigabe und Vormerkung / approve and queue | 1 | Auftrag 1 wartet / job 1 waits |
+| Widerruf / revoke | — | Auftrag 1 verfällt / job 1 cancelled |
+| Neue Freigabe und Vormerkung / approve and queue again | 2 | Auftrag 2 wartet / job 2 waits |
+| Versuch mit Auftrag 1 / attempt with job 1 | 2 | Gesperrt / blocked |
+| Versuch mit Auftrag 2 / attempt with job 2 | — | Einmal zulässig / eligible once |
+
+`no_escalation` begrenzt bereits ausgegebene und verbleibende Rechte zusammen
+auf die ursprüngliche Erlaubnis über jede endliche Folge von Agentenschritten.
+`withdrawn_ticket_blocked` gilt auch für spätere Freigaben. Der Nachweis setzt
+eine geordnete Historie ohne Rücksprünge voraus. Er belegt weder die Echtheit
+einer Freigabe noch die technische Durchsetzung in einem externen Dienst.
+
+**English.** In the fictional graph the person chooses only the arrows out of
+**Active**. Without the dashed lock the service can refuse every request. With
+the lock, one step suffices unless the lock may fail (return to **Active**) or
+the service may restart from **Stopped**. The proof assumes full observation
+and complete outcome lists. Steps are transitions with no wall-clock bound.
+Harm before stopping is outside the guarantee. The separate one-use mandate
+model rules out agent self-authorization and replay after withdrawal, even
+after a new independent grant. It assumes a trusted host maintaining the latest
+state in order. It cannot authenticate approvals or undo past effects.
+
+[Abgleich / comparison](check-stop.mjs) · [Spiel / game](../../src/lib/stop-game.mjs) ·
+[Mandat / mandate](../../src/lib/mandate.mjs)
+
+`node research/lean/check-stop.mjs` vergleicht aus dem Projektstamm alle acht
+Varianten des Spiels mit der Website, je drei Startzustände und Grenzen von
+null bis drei Schritten. The 96 checks compare the synthetic games. They do
+not verify arbitrary JavaScript programs or deployed controls.
+
 [Was bleibt, wenn eine Quelle ausfällt? · What survives losing one origin?](ORIGIN_LOSS.md)
 Vier Meldungen benötigen ABCD, AB, AC und im letzten Fall entweder BC oder AD.
 Nur mit BC bleibt nach dem Ausfall von A eine Meldung übrig. Alle paarweisen

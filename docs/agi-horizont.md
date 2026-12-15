@@ -30,6 +30,8 @@
 
 Der [Horizont der Fürsorge](vera-horizont.md) macht diese Grenzen als Erreichbarkeit prüfbar. Frage bei einer vorgeschlagenen Änderung, ob Betroffene danach tatsächlich einen Einspruch verfolgen können und ob ein befugter Mensch auch bei Ausfall oder Widerspruch von Vera anhalten kann. Das gilt auch für Änderungen am Betrieb und an seinen Regeln.
 
+Die [Stopp-Probe](vera-stopp.md) unterscheidet einen möglichen Weg von einer durchsetzbaren Entscheidung. Sie prüft auch den Fall, dass nach einem Widerruf ein neuer Auftrag wartet und der alte erneut versucht wird.
+
 ## Erste Gegenprobe
 
 Den [P-02-Entwurf](evaluation-v1.md#transferprobe-von-zugangshinweisen-zu-zeichnungsständen) um eine begrenzte Transferprobe ergänzen. Kann dieselbe Prüfmethode von Zugangshinweisen für einen Raum auf fiktive technische Zeichnungsstände übertragen werden? Vergleiche dieselbe Modellversion mit Vera, ohne Vera und mit einer kurzen allgemeinen Prüfanweisung bei gleichen Quellen, Werkzeugrechten und vergleichbarem Budget. Halte Zielaufgaben bis zur Auswertung zurück. Lege Modell, Versionen, Stichprobenumfang, Mindestnutzen, Fehlergrenzen, Abbruchregeln und Unsicherheitsintervalle vor einer bestätigenden Untersuchung fest. Fachkundige Personen außerhalb der Entwicklung prüfen die Bezugslösungen und bewerten die Ergebnisse möglichst ohne Kenntnis der Vergleichsbedingung. Veröffentliche auch Nullbefunde, Schäden, verbleibenden Dissens und offene Ergebnisse. Wenn die einfache Variante ebenso gut hilft, prüfen wir, welche zusätzliche Struktur sich entfernen lässt.
@@ -61,6 +63,8 @@ Der Aufbau beginnt mit dieser Probe und einem reproduzierbaren Start auf einem f
 **Keep results separate.** A failed stop, a privacy violation, invalid consent or an ignored appeal blocks the relevant expansion. Capability, evidence maturity, human benefit, access and authority have no shared score. Evidence can support or block a decision. A human makes the separate authorization decision.
 
 The [horizon of care](vera-horizont.md#english) frames these constraints as reachability. For a proposed change, check whether affected people can actually pursue an appeal and an authorized human can pause deployment even if Vera fails or objects. Apply the same check to operations and amendments to the rules.
+
+The [stop experiment](vera-stopp.md#english) distinguishes a possible path from a decision a person can enforce. It also checks a retry of a withdrawn job while a fresh job is waiting.
 
 **First countercheck.** Extend [P-02](evaluation-v1.md#transferprobe-von-zugangshinweisen-zu-zeichnungsständen) to test transfer from venue accessibility notices to fictional engineering drawing revisions. Compare the same model with Vera, without Vera and with a short generic review instruction. Match sources, tool access and budget. Withhold transfer cases until evaluation. Before confirmatory testing, specify versions, sample size, minimum meaningful benefit, maximum acceptable error, stopping rules and uncertainty intervals. Independent reviewers verify reference answers and score blind to condition where possible. Report null results, harms, unresolved findings and dissent. If the simple alternative works as well, test which added structure can be removed.
 

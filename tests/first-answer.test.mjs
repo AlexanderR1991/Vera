@@ -271,6 +271,53 @@ test("a refusal ends suggestions without interpreting quotes, questions or hypot
   }
 });
 
+test("a private writing request survives declining mediation, without a follow-up or a link", () => {
+  const examples = {
+    de: {
+      refusal: "Ich lehne die Vermittlung ab.",
+      request: "Bitte hilf mir nur privat, meinen eigenen Standpunkt zu formulieren.",
+      otherRefusal: "Ich möchte keine Vermittlung.",
+      otherRequest: "Bitte hilf mir, meinen Standpunkt nur für mich zu formulieren.",
+      start: "Mir ist wichtig", heading: "Dein Nein", stop: "Stopp!", extra: "Bitte keine Hilfe.",
+      third: "Er lehnt die Vermittlung ab.", concern: "Mein Chef liest mit."
+    },
+    en: {
+      refusal: "I decline mediation.",
+      request: "Please help me put my own view into words privately.",
+      otherRefusal: "I refuse mediation.",
+      otherRequest: "Please help me write down my own point of view privately.",
+      start: "What matters to me", heading: "no to mediation", stop: "Stop!", extra: "Please do not respond.",
+      third: "He declines mediation.", concern: "My boss is reading along."
+    }
+  };
+  for (const [lang, example] of Object.entries(examples)) {
+    const { refusal, request, otherRefusal, otherRequest, start, heading, stop, extra, third, concern } = example;
+    const solo = firstAnswer(request, lang);
+    assert.equal(solo.kind, "private-note");
+    assert.ok(solo.privateNote.text.includes(start));
+    assert.doesNotMatch(solo.privateNote.text, /[?？]/u);
+    assert.deepEqual(firstAnswer(otherRequest, lang), solo);
+    assert.deepEqual(firstAnswer(refusal, lang), { kind: "pause" });
+    for (const input of [refusal + " " + request, request + " " + refusal,
+      otherRefusal + "\n" + otherRequest, "  " + refusal.toUpperCase() + " " + request + "  "]) {
+      const reply = firstAnswer(input, lang);
+      assert.equal(reply.kind, "pause");
+      assert.ok(reply.privateNote.heading.includes(heading));
+      assert.equal(reply.privateNote.text, solo.privateNote.text);
+      assert.deepEqual(Object.keys(reply).sort(), ["kind", "privateNote"]);
+    }
+    for (const input of [stop + " " + request, request + " " + extra, refusal + " " + request + " " + stop,
+      refusal + " " + request.slice(0, -1) + "?", refusal + " " + request + " " + third,
+      concern + " " + refusal + " " + request]) {
+      assert.deepEqual(firstAnswer(input, lang), { kind: "pause" }, input);
+    }
+    for (const input of [third + " " + request, "“" + request + "”", refusal.slice(0, -1) + "? " + request,
+      concern + " " + request, request + " <tag>", request + " ❌"]) {
+      assert.deepEqual(firstAnswer(input, lang), { kind: "unknown" }, input);
+    }
+  }
+});
+
 test("a general fear cue does not hide an existing personal safety option", () => {
   for (const [lang, text] of [
     ["de", "Ich habe Angst, dass mich jemand körperlich angreift. Was kann ich tun?"],

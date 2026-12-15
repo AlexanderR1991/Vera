@@ -23,6 +23,8 @@ Das Komplement der erreichbaren Menge ist im jeweiligen Graphen abgeschlossen. K
 
 Ein Weg zählt nur für die Personen, die ihn mit ihren tatsächlichen Zugängen und Befugnissen nutzen können. Wird Vera oder eine verantwortliche Person überprüft, muss die Prüfung auch ohne deren Zustimmung erreichbar sein. Prüfe deshalb je nach Änderung auch Ausfälle, Befangenheit, sprachliche Hürden oder fehlende Konten. Wo die Zeit entscheidend ist, gehört sie zum Szenario. Anerkannte Unterstützung kann Teil eines nutzbaren Wegs sein. Bei persönlichen Daten schützt bereits der Entwurf Vertraulichkeit und Zustimmung. Eine öffentliche Offenlegung kann sich auch nach einem Git-Revert weiter auswirken und braucht ihre eigene vorherige Prüfung.
 
+Ein möglicher Weg lässt offen, wer über ihn entscheidet. Für einen Widerruf prüft der zusätzliche Modus [`stable-control`](vera-stopp.md), ob eine Person den Ausstieg trotz jeder modellierten Antwort selbst durchsetzen kann und dieser bis zur neuen Freigabe bestehen bleibt.
+
 ## Was die Gegenprobe zeigt
 
 ```sh
@@ -36,6 +38,8 @@ Der erste Fall zeigt an synthetischen Daten, wie gewünschte Hilfe und ein unabh
 **Auch über dem Projekt.** Eine Änderung an dieser Regel, an Zuständigkeiten oder am Betrieb muss an denselben Fragen gemessen werden. Eine fehlende Möglichkeit lässt sich weder mit größerer Reichweite noch mit Vorteilen für die Mehrheit ausgleichen. Ein Fork des offenen Kerns und ein wirksamer Stopp der laufenden Instanz sind unterschiedliche Wege. Wenn der Betrieb nur fortgesetzt werden kann, indem wesentlicher Schutz, ein wirksamer Einspruch oder ein befugter Stopp aufgegeben wird, hat der Schutz Vorrang. Die Entscheidung kann ein kleinerer Versuch, eine Pause oder das Ende des Betriebs sein. [Projektordnung](community-governance.md#horizont-der-fürsorge--horizon-of-care) · [ERHALT-01](erhalt-01.md)
 
 ## English
+
+An available path leaves open who controls it. For withdrawal, [`stable-control`](vera-stopp.md#english) checks whether someone can ensure a lasting exit against every modelled response until fresh consent.
 
 **Proposal for WIRKLICH and Vera’s governance.** Vera should help people understand their options and choose what happens next. A person must retain meaningful agency when disagreeing, receiving ongoing support or leaving. That commitment comes from [G-005 and love as direction](vera-liebe-als-richtung.md), and applies to the people and institutions that operate Vera.
 
