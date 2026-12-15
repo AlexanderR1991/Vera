@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "provenance": "ai_draft",
+  "id": "grundgesetz",
+  "version": 1,
+  "previous_sha256": null,
+  "recorded_at": "2026-12-15",
+  "reason": "Erste Aufnahme der Urschrift und der späteren Ergänzung. Beide Textstellen sollen getrennt nachlesbar bleiben.",
+  "question": "Stand der staatliche Auftrag zur Förderung der Gleichberechtigung schon 1949 in Artikel 3 Absatz 2 des Grundgesetzes?",
+  "sources": [
+    {
+      "id": "urschrift-1949",
+      "publisher": "Deutscher Bundestag",
+      "url": "https://www.bundestag.de/resource/blob/999144/grundgesetz_faksimile.pdf#page=16",
+      "revision": "Urschrift des Grundgesetzes vom 23.05.1949, wiedergegeben im Faksimile",
+      "retrieved_at": "2026-12-15",
+      "locator": "Grundgesetz, Abdruck der Originalschrift vom 23. Mai 1949, gedruckte Seite 7, Artikel 3 Absatz 2 vollständig, ohne Absatznummer",
+      "kind": "quote",
+      "excerpt": "Männer und Frauen sind gleichberechtigt.",
+      "rights": "Gesetzeswortlaut gemäß § 5 Abs. 1 UrhG (https://www.gesetze-im-internet.de/urhg/__5.html). Abbildungen und Begleittexte sind ausgenommen.",
+      "original_sha256": "577e4de9d1f2ff3809bd153e810b52642136a80067897bf254f32adc271bbb00"
+    },
+    {
+      "id": "ergaenzung-1994",
+      "publisher": "Bundesgesetzblatt, Teil I",
+      "url": "https://www.bgbl.de/xaver/bgbl/start.xav?start=%2F%2F%2A%5B%40attr_id%3D%27bgbl194s3146.pdf%27%5D&startbk=Bundesanzeiger_BGBl",
+      "revision": "Gesetz zur Änderung des Grundgesetzes vom 27.10.1994, veröffentlicht am 03.11.1994, in Kraft ab 15.11.1994",
+      "retrieved_at": "2026-12-15",
+      "locator": "BGBl. 1994 I Nr. 75, S. 3146, Artikel 1 Nr. 1 Buchstabe a, an Artikel 3 Absatz 2 GG angefügter Satz 2. Inkrafttreten gemäß Artikel 2 auf S. 3148.",
+      "kind": "quote",
+      "excerpt": "Der Staat fördert die tatsächliche Durchsetzung der Gleichberechtigung von Frauen und Männern und wirkt auf die Beseitigung bestehender Nachteile hin.",
+      "rights": "Gesetzeswortlaut gemäß § 5 Abs. 1 UrhG (https://www.gesetze-im-internet.de/urhg/__5.html). Die Gestaltung des Bundesgesetzblatts ist ausgenommen.",
+      "original_sha256": null
+    }
+  ],
+  "claim": "Artikel 3 Absatz 2 GG enthielt 1949 einen Satz. Zum 15. November 1994 kam der staatliche Förderauftrag als zweiter Satz hinzu. Der erste Satz blieb erhalten.",
+  "requires": [
+    "urschrift-1949",
+    "ergaenzung-1994"
+  ],
+  "objection": "Ein kurzer Auszug könnte den zweiten Satz weglassen. In der Urschrift muss direkt auf den ersten Satz Absatz 3 folgen. Im Änderungsgesetz ist zu prüfen, ob der Gesetzgeber Satz 2 anfügte oder den ganzen Absatz ersetzte.",
+  "limit": "Der Vergleich belegt den Wortlaut. Welche Pflichten sich schon vor 1994 aus der Verfassung ergaben und was die Änderung im Alltag bewirkte, bleibt offen.",
+  "revise_if": "Neu prüfen, wenn die Urschrift weiteren Text in Absatz 2 zeigt, die Änderungsanweisung abweicht oder ein amtlicher Nachweis ein anderes Datum des Inkrafttretens belegt."
+}

@@ -25,6 +25,8 @@ The same puzzle arises in conversation. Two people say “Yes”. One means “I
 
 ## What survives the loss of a source?
 
+**How can Germany have two population counts for the same day?** The [knowledge archive](../../data/archive/README.md#english) keeps both sets of figures. Compare them offline, remove a source from the comparison and see what would change Vera’s answer.
+
 Take away the sketchbook. Which reports about the drawing still stand? Try the [source experiment](../quellenprobe.md#english), then compare the [M87* observations](../quellenfall.md#english) with the [Lean proof](../../research/lean/ORIGIN_LOSS.md#english).
 
 From a complete checkout run `npm run probe:sources -- revision` for the withdrawal example, `npm run probe:transfer -- --base` for the [48 fictional inputs](../../evals/transfer/README.md#english), or `npm run review:demo -- en` for a [model draft with an objection](../../runtime/README.md). See the [full verification guide](../prueflauf.md#english) before running `npm run verify`.

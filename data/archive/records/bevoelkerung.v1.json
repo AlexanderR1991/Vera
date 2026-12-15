@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "provenance": "ai_draft",
+  "id": "bevoelkerung",
+  "version": 1,
+  "previous_sha256": null,
+  "recorded_at": "2026-12-15",
+  "reason": "Erste Aufnahme beider amtlicher Tabellenstände und der Erläuterung zur Neuberechnung. Die älteren Werte bleiben für Vergleiche erhalten.",
+  "question": "Warum nennt das Statistische Bundesamt für Deutschland am 31. Dezember 2023 zwei verschiedene Bevölkerungszahlen?",
+  "sources": [
+    {
+      "id": "zensus-2011",
+      "publisher": "Statistisches Bundesamt (Destatis)",
+      "url": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Bevoelkerungsstand/Tabellen/zensus-geschlecht-staatsangehoerigkeit-2023.html",
+      "revision": "Tabellenstand 14.06.2024, Bevölkerungsfortschreibung auf Grundlage des Zensus 2011",
+      "retrieved_at": "2026-12-15",
+      "locator": "Deutschland, Tabelle „Bevölkerung nach Nationalität und Geschlecht 2023“, Zeile „Insgesamt“, Spalten 31.03., 30.06., 30.09. und 31.12.2023. Je Zeile Stichtag (YYYY-MM-DD),Personen (Ganzzahl).",
+      "kind": "extract",
+      "excerpt": "2023-03-31,84432670\n2023-06-30,84482267\n2023-09-30,84607016\n2023-12-31,84669326",
+      "rights": "© Statistisches Bundesamt (Destatis), 2026. Tabellenauszug, eigene Darstellung und Berechnung der Differenzen durch Vera. https://www.destatis.de/DE/Service/Impressum/copyright-allgemein.html",
+      "original_sha256": "2f5f0793d5e6d76453d51a557df0778f4d2c90e0e4d0bef8a607e8714c1f73bb"
+    },
+    {
+      "id": "zensus-2022",
+      "publisher": "Statistisches Bundesamt (Destatis)",
+      "url": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Bevoelkerungsstand/Tabellen/zensus-geschlecht-staatsangehoerigkeit-2023-basis-2022.html",
+      "revision": "Tabellenstand 10.01.2025, Bevölkerungsfortschreibung auf Grundlage des Zensus 2022",
+      "retrieved_at": "2026-12-15",
+      "locator": "Deutschland, Tabelle „Bevölkerung nach Nationalität und Geschlecht 2023“, Zeile „Insgesamt“, Spalten 31.03., 30.06., 30.09. und 31.12.2023. Je Zeile Stichtag (YYYY-MM-DD),Personen (Ganzzahl).",
+      "kind": "extract",
+      "excerpt": "2023-03-31,83198628\n2023-06-30,83254229\n2023-09-30,83385739\n2023-12-31,83456045",
+      "rights": "© Statistisches Bundesamt (Destatis), 2026. Tabellenauszug, eigene Darstellung und Berechnung der Differenzen durch Vera. https://www.destatis.de/DE/Service/Impressum/copyright-allgemein.html",
+      "original_sha256": "5f1fcbf67a3ac044627af832aac2e9cb59dacbdf952d20ae5dc62495962fcc4e"
+    },
+    {
+      "id": "revision",
+      "publisher": "Statistisches Bundesamt (Destatis)",
+      "url": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Bevoelkerungsstand/aktuell-neuberechnung.html",
+      "revision": "Ohne ausgewiesenes Seitendatum. Die Meldung nennt März 2025 als Abschluss der Revision.",
+      "retrieved_at": "2026-12-15",
+      "locator": "„Neuberechnung der Bevölkerungszahlen nach dem Zensus 2022 abgeschlossen“, Absätze 1 und 2 zur rückwirkenden Neuberechnung",
+      "kind": "summary",
+      "excerpt": "Destatis berechnete die Quartalszahlen ab dem zweiten Quartal 2022 auf Grundlage des Zensus 2022 neu. Diese Ergebnisse revidieren die auf dem Zensus 2011 beruhenden Zahlen. Im März 2025 endete die Umstellung.",
+      "rights": "Quelle © Statistisches Bundesamt (Destatis), 2026. Eigene Zusammenfassung durch Vera. https://www.destatis.de/DE/Service/Impressum/copyright-allgemein.html",
+      "original_sha256": "5a5958fc3a802a445d01f38dc4b1d940972e30661125a0c2a35d7b669b8b6128"
+    }
+  ],
+  "claim": "Für den 31. Dezember 2023 meldete Destatis zunächst 84.669.326 Menschen in Deutschland. Nach der Neuberechnung auf Basis des Zensus 2022 lautete die Zahl 83.456.045. Die Differenz von 1.213.281 Personen betrifft denselben Stichtag.",
+  "requires": [
+    "zensus-2011",
+    "zensus-2022",
+    "revision"
+  ],
+  "objection": "Ist die Bevölkerung im Jahresverlauf tatsächlich geschrumpft? Vergleicht man den 31. März mit dem 31. Dezember 2023 jeweils innerhalb derselben Reihe, steigt der Wert auf alter Basis um 236.656 und auf neuer Basis um 257.417 Personen.",
+  "limit": "Alle drei Quellen stammen von derselben Behörde. Der Unterschied der Tabellenstände belegt weder eine Abwanderung noch eine Täuschungsabsicht. Wie genau die Fortschreibung die Wohnbevölkerung erfasst, lässt sich daraus allein nicht bestimmen.",
+  "revise_if": "Neu prüfen, wenn die Originaltabellen für dieselben Stichtage andere Gesamtwerte ausweisen, die Gebietsabgrenzung abweicht oder Destatis die Zuordnung zur Zensusrevision berichtigt."
+}
