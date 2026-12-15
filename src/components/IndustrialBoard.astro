@@ -71,6 +71,13 @@ const cards=[
     keywords:"erziehung kinder eltern familie spielplatz grenzen mitbestimmung children parents family playground boundaries choices"
   },
   {
+    id:"peace", topic:"society", drafting:"peace", route:"weltnews-ki-frieden",
+    category:{de:"Weltnews · 01",en:"World news · 01"},
+    title:{de:"Zwingt uns KI zum Frieden?",en:"Will AI force us to make peace?"},
+    description:{de:"Zwei Teams würden gern länger testen. Warum starten trotzdem beide zu früh?",en:"Two teams want more time to test. Why might both still launch early?"},
+    keywords:"weltnews nachrichten G20 KI spieltheorie wettlauf usa china frieden world news AI game theory race peace"
+  },
+  {
     id:"neurology", topic:"vera", drafting:"neurology", route:"synthetische-neurologie",
     category:{de:"Synthetische Neurologie",en:"Synthetic neurology"},
     title:{de:"Wann bleibt ein Signal hängen?",en:"When does a signal linger?"},
@@ -151,7 +158,7 @@ const cards=[
 ] as const;
 const word=(v)=>v[lang];
 type CardId = typeof cards[number]["id"];
-const opening: CardId[] = ["conversation", "art", ...reasonCards.map(card=>card.id), "rules", "parenting", "disagreement", "nutrition", "bottleneck", "world-model", "obsidian", "politics", "neurology", "conversation-mirror", "first-step", "dialogue", "religions"];
+const opening: CardId[] = ["conversation", "art", ...reasonCards.map(card=>card.id), "rules", "peace", "parenting", "disagreement", "nutrition", "bottleneck", "world-model", "obsidian", "politics", "neurology", "conversation-mirror", "first-step", "dialogue", "religions"];
 const orderedCards = [...opening.map(id => cards.find(card => card.id === id)!), ...cards.filter(card => !opening.includes(card.id))];
 const trendCards = orderedCards.map(card => ({
   id: card.id,

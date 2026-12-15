@@ -42,6 +42,9 @@ export function buildSiteSearchIndex(lang) {
   add("page", lang === "de" ? "Kann ich die KI stoppen?" : "Can I stop the AI?",
     lang === "de" ? "Widerruf, Kontrolle und Freiwilligkeit am Beispiel einer Vermittlung" : "Withdrawal, control and voluntary participation in mediation",
     route(lang,"ki-und-mensch","stopp"), lang === "de" ? "Sperre Zustimmung Lean" : "lock consent Lean");
+  add("page", lang === "de" ? "Was ist eine Woche Vorsprung wert?" : "What is a week’s head start worth?",
+    lang === "de" ? "Zwei KI-Teams im Wettlauf. Ändere den Anreiz und vergleiche die vier Ergebnisse." : "Two AI teams in a race. Change the incentive and compare all four outcomes.",
+    route(lang,"weltnews-ki-frieden","modell"), lang === "de" ? "G20 Frieden Weltnews China USA Spieltheorie Gefangenendilemma" : "G20 peace world news China US game theory prisoner’s dilemma");
   add("page", lang === "de" ? "Singularität" : "Singularity",
     lang === "de" ? "Drei Wachstumskurven und die Frage nach der technologischen Singularität" : "Three growth curves and the question of a technological singularity",
     route(lang,"synthetische-neurologie","singularitaet"), lang === "de" ? "Sättigung exponentiell Rückkopplung KI" : "saturation exponential feedback AI");

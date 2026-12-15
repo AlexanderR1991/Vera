@@ -65,6 +65,23 @@ const conversations = [
     }
   },
   {
+    path: "weltnews-ki-frieden/",
+    de: {
+      question: "Zwingt uns KI zum Frieden?",
+      aliases: ["Zwingt uns KI, Frieden zu schließen?", "Zwingt uns künstliche Intelligenz zum Frieden?", "Zwingt uns KI zum Weltfrieden?", "KI zwingt uns als Menschheit plötzlich Frieden zu schließen."],
+      action: "Weltnews 01 lesen und nachrechnen",
+      answer: "Frieden folgt daraus nicht. Zwei Konkurrenten können beide mehr Zeit zum Testen wollen und trotzdem um die Wette starten.",
+      followUp: "Was passiert, wenn der erste Start keinen Vorsprung mehr bringt?"
+    },
+    en: {
+      question: "Will AI force us to make peace?",
+      aliases: ["Does AI force us to make peace?", "Will AI force humanity to make peace?", "Will AI bring world peace?"],
+      action: "Read World news 01 and try the maths",
+      answer: "Peace is far from guaranteed. Two rivals can both want more time to test and still race to launch.",
+      followUp: "What happens if launching first no longer gives either side an advantage?"
+    }
+  },
+  {
     path: "gespraechsspiegel/#eigener-spiegel",
     de: {
       question: "Ich wurde falsch verstanden. Was kann ich tun?",
