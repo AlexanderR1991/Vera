@@ -1,22 +1,132 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-14T14:07:12+00:00",
+  "updated_at": "2026-12-15T13:57:07+00:00",
   "status": "automatic_discovery_not_fact_checked",
   "analysis": "metadata_only",
   "source": "Crossref + arXiv",
   "source_queries": {
     "Crossref": 7,
-    "arXiv": 0
+    "arXiv": 3
   },
-  "source_queries_succeeded": 7,
-  "new_items": 6,
+  "source_queries_succeeded": 10,
+  "new_items": 11,
   "agents_enabled": false,
-  "errors": [
-    "arXiv/kunst: HTTPError: HTTP Error 429: Unknown Error",
-    "arXiv/bewusstsein: TimeoutError: The read operation timed out",
-    "arXiv/ki: HTTPError: HTTP Error 429: Unknown Error"
-  ],
+  "errors": [],
   "items": [
+    {
+      "id": "arxiv:2612.21499v1",
+      "topic": "ki",
+      "title": "Allocate, Don't Just Rank: Reducing Redundancy in Test-Time Search for Scientific Discovery",
+      "date": "2026-12-14",
+      "date_precision": "day",
+      "authors": [
+        "Chunli Peng",
+        "Chenghao Qiu",
+        "Yufeng Yang",
+        "Yining Yang",
+        "Yi Zhou"
+      ],
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2612.21499v1",
+      "source": "arXiv bibliographic metadata",
+      "source_type": "repository_manuscript",
+      "peer_review": "not_verified",
+      "version": "1",
+      "related_doi": "",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "arxiv:2612.19752v1",
+      "topic": "ki",
+      "title": "ChemVerse: Benchmarking Scientific Discovery within Random Worlds",
+      "date": "2026-12-12",
+      "date_precision": "day",
+      "authors": [
+        "Zhiyuan Chen",
+        "Fan Wang",
+        "Chuan Lin",
+        "Jing Hu"
+      ],
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2612.19752v1",
+      "source": "arXiv bibliographic metadata",
+      "source_type": "repository_manuscript",
+      "peer_review": "not_verified",
+      "version": "1",
+      "related_doi": "",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "arxiv:2612.18807v1",
+      "topic": "kunst",
+      "title": "Axiomatic Bridge Worlds: A Resource for Evaluating Conceptual Bridge Formation in Large Language Models",
+      "date": "2026-12-11",
+      "date_precision": "day",
+      "authors": [
+        "Margarita Sharkova",
+        "André Freitas"
+      ],
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2612.18807v1",
+      "source": "arXiv bibliographic metadata",
+      "source_type": "repository_manuscript",
+      "peer_review": "not_verified",
+      "version": "1",
+      "related_doi": "",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "arxiv:2612.18769v1",
+      "topic": "ki",
+      "title": "RSI-Compass: An Extensible Framework for Evaluating Autonomous Research, Self-Improvement, and Recursive Self-Improvement",
+      "date": "2026-12-11",
+      "date_precision": "day",
+      "authors": [
+        "Lucian Gu",
+        "Hugo Liu",
+        "Phoenix Yang",
+        "Qianjun Pan",
+        "Harold Liu"
+      ],
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2612.18769v1",
+      "source": "arXiv bibliographic metadata",
+      "source_type": "repository_manuscript",
+      "peer_review": "not_verified",
+      "version": "1",
+      "related_doi": "",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "arxiv:2612.18066v1",
+      "topic": "ki",
+      "title": "Gleaner: A Searchable Catalogue of What a Large AI-Written Proof Leaves Behind",
+      "date": "2026-12-11",
+      "date_precision": "day",
+      "authors": [
+        "Keyao Shen",
+        "Junzhe Shi",
+        "Yuan Gan"
+      ],
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2612.18066v1",
+      "source": "arXiv bibliographic metadata",
+      "source_type": "repository_manuscript",
+      "peer_review": "not_verified",
+      "version": "1",
+      "related_doi": "",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
     {
       "id": "10.69598/decjournalartanddesign.5.42-61",
       "topic": "kunst",
@@ -1478,111 +1588,6 @@
       ],
       "venue": "arXiv",
       "url": "https://arxiv.org/abs/2611.12871v1",
-      "source": "arXiv bibliographic metadata",
-      "source_type": "repository_manuscript",
-      "peer_review": "not_verified",
-      "version": "1",
-      "related_doi": "",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "arxiv:2611.12762v1",
-      "topic": "ki",
-      "title": "Sage-Taiyi: A Metacognitive Architecture for Scientific Discovery",
-      "date": "2026-11-09",
-      "authors": [
-        "Weida Wang",
-        "Benteng Chen",
-        "Yigeng Jiang",
-        "Shuchen Pu",
-        "Weiping Shen"
-      ],
-      "venue": "arXiv",
-      "url": "https://arxiv.org/abs/2611.12762v1",
-      "source": "arXiv bibliographic metadata",
-      "source_type": "repository_manuscript",
-      "peer_review": "not_verified",
-      "version": "1",
-      "related_doi": "",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "arxiv:2611.12552v1",
-      "topic": "ki",
-      "title": "SciMARS: Multi-Agent Recursive Self-Improvement for Closed-Loop Scientific Discovery",
-      "date": "2026-11-09",
-      "authors": [
-        "Weimin Wu",
-        "Han Liu"
-      ],
-      "venue": "arXiv",
-      "url": "https://arxiv.org/abs/2611.12552v1",
-      "source": "arXiv bibliographic metadata",
-      "source_type": "repository_manuscript",
-      "peer_review": "not_verified",
-      "version": "1",
-      "related_doi": "",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.31091/bbwp.v6i1.695",
-      "topic": "kunst",
-      "title": "The Sacredness of Barong from the Perspective of the Philosophy of Art: Understanding the Relationship between Aesthetics, Ritual, and Spirituality",
-      "date": "2026-11-09",
-      "authors": [
-        "I Putu Ariyasa Darmawan",
-        "I Komang Priantara Putra"
-      ],
-      "venue": "Proceeding Bali-Bhuwana Waskita: Global Art Creativity Conference",
-      "url": "https://doi.org/10.31091/bbwp.v6i1.695",
-      "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "arxiv:2611.12958v1",
-      "topic": "ki",
-      "title": "Embodied Science Agents: Making Embodied Experimental Design Learnable",
-      "date": "2026-11-07",
-      "authors": [
-        "Yihang Che",
-        "Zhongwei Yu",
-        "Yang Li",
-        "Xingyu Lu",
-        "Hongxia Yu"
-      ],
-      "venue": "arXiv",
-      "url": "https://arxiv.org/abs/2611.12958v1",
-      "source": "arXiv bibliographic metadata",
-      "source_type": "repository_manuscript",
-      "peer_review": "not_verified",
-      "version": "1",
-      "related_doi": "",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "arxiv:2611.09013v1",
-      "topic": "ki",
-      "title": "KnowEvo: Knowledge Evolution for Protein Optimization",
-      "date": "2026-11-06",
-      "authors": [
-        "Zijie Xing",
-        "Xingyue Liu",
-        "Runze Wang",
-        "Luoming Hu",
-        "Yanming Shen"
-      ],
-      "venue": "arXiv",
-      "url": "https://arxiv.org/abs/2611.09013v1",
       "source": "arXiv bibliographic metadata",
       "source_type": "repository_manuscript",
       "peer_review": "not_verified",
