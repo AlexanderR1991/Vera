@@ -12,6 +12,7 @@ from scripts import vera_wiki as wiki
 
 
 TITLE = "Obst: Äpfel & Öl"
+INDEX_TITLE = "Obst: Äpfel &amp; Öl"
 STAMP = "2026-11-28T15:40:00Z"
 # 17 UTF-8 bytes after XML decoding. SHA-1 is in MediaWiki's base-36 format.
 PAGE = f"""<page>
@@ -36,9 +37,17 @@ class WikiTest(unittest.TestCase):
             return wiki.locate(path, titles, 1000)
 
     def test_offsets_are_shared_by_pages_until_the_next_distinct_stream(self):
-        index = f"0:2:Start\n80:17:{TITLE}\n80:18:B\n420:22:C\n900:45:D\n900:46:E\n"
+        index = f"0:2:Start\n80:17:{INDEX_TITLE}\n80:18:B\n420:22:C\n900:45:D\n900:46:E\n"
         self.assertEqual(self.locate(index, {TITLE, "B", "D"}), {
             TITLE: (17, 80, 420), "B": (18, 80, 420), "D": (45, 900, 1000)
+        })
+
+    def test_index_escapes_once_but_preserves_colons_and_apostrophes(self):
+        index = ("0:1087:Dungeons &amp; Dragons\n"
+                 "90:10:A:B &amp;amp; C\n100:20:It's &quot;D&quot;\n")
+        self.assertEqual(self.locate(index, {"Dungeons & Dragons", "A:B &amp; C", 'It\'s "D"'}), {
+            "Dungeons & Dragons": (1087, 0, 90), "A:B &amp; C": (10, 90, 100),
+            'It\'s "D"': (20, 100, 1000)
         })
 
     def test_missing_duplicate_and_invalid_offsets(self):
@@ -81,7 +90,7 @@ class ArchiveTest(unittest.TestCase):
         self.content = "Äpfel & Öl < 3\n".encode()
         self.article = wiki.metadata(TITLE, 17, 920, STAMP, self.content)
         self.data = block(PAGE)
-        self.index = block(f"0:17:{TITLE}\n")
+        self.index = block(f"0:17:{INDEX_TITLE}\n")
         spec = lambda data: {"bytes": len(data), "sha1": hashlib.sha1(data).hexdigest()}
         self.catalog = dict(snapshot="dewiki-20261201", index=spec(self.index), dump=spec(self.data),
                             articles=[dict(**self.article, start=0, end=len(self.data))])
@@ -178,6 +187,62 @@ class ArchiveTest(unittest.TestCase):
             self.assertEqual(source["url"], wiki.permalink("Sekunde", second["revision"]))
             self.assertEqual(source["original_sha256"], second["sha256"])
             self.assertEqual(source["id"] in case["requires"], key == "schaltsekunde")
+
+
+class VolumesTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.folder = Path(tmp.name)
+        self.data = b"0123456789abcdefghijk"
+        self.layout = {
+            "snapshot": "demo", "dump_bytes": len(self.data), "dump_sha1": hashlib.sha1(self.data).hexdigest(),
+            "index_sha256": "test", "chunk_bytes": 4, "chunks_per_part": 2,
+            "chunk_sha256": [wiki.digest(self.data[i:i+4]) for i in range(0, len(self.data), 4)],
+            "part_sha256": [wiki.digest(self.data[i:i+8]) for i in range(0, len(self.data), 8)],
+            "dump_sha256": wiki.digest(self.data),
+        }
+        catalog = dict(snapshot="demo", index=dict(sha256="test"),
+                       dump=dict(bytes=len(self.data), sha1=self.layout["dump_sha1"]))
+        self.volumes = wiki.Volumes(self.folder, "sample", catalog, self.layout)
+        for i in range(3):
+            self.volumes.path(i).write_bytes(self.data[i*8:(i+1)*8])
+
+    def test_reads_span_two_files_and_authenticate_entire_touched_chunks(self):
+        self.volumes.check()
+        self.assertEqual(self.volumes.read(7, 17), self.data[7:17])
+        self.assertEqual(self.volumes.read(20, 21), b"k")
+        self.volumes.path(0).write_bytes(b"x1234567")
+        self.assertEqual(self.volumes.read(4, 8), b"4567")
+        with self.assertRaisesRegex(ValueError, "Bad chunk"):
+            self.volumes.read(2, 4)
+        with self.assertRaises(ValueError):
+            self.volumes.check()
+
+    def test_damage_in_last_part_and_mismatched_hashes(self):
+        for bad in (self.data[16:-1], self.data[16:] + b"x"):
+            self.volumes.path(2).write_bytes(bad)
+            with self.assertRaises(ValueError):
+                self.volumes.check()
+        self.volumes.path(2).write_bytes(self.data[16:])
+        for key in ("dump_sha1", "dump_sha256"):
+            with patch.dict(self.layout, {key: "x"}), self.assertRaises(ValueError):
+                self.volumes.check()
+
+    def test_only_missing_verified_parts_are_written(self):
+        path = self.volumes.path(1)
+        path.unlink()
+        with patch.object(wiki, "request", side_effect=AssertionError("network")), self.assertRaises(FileNotFoundError):
+            self.volumes.check()
+        with patch.object(wiki, "range_bytes", return_value=b"oops"), self.assertRaises(ValueError):
+            self.volumes.check("https://example.org/file")
+        self.assertFalse(path.exists())
+        with patch.object(wiki, "range_bytes", side_effect=lambda url, a, b, size: self.data[a:b]) as get:
+            self.volumes.check("https://example.org/file")
+            self.assertEqual(get.call_count, 2)
+            self.volumes.check("https://example.org/file")
+            self.assertEqual(get.call_count, 2)
+        self.assertEqual(path.read_bytes(), self.data[8:16])
 
 
 if __name__ == "__main__":
