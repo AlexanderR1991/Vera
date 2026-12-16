@@ -57,7 +57,25 @@ python3 scripts/vera_wiki.py check
 
 Bei Titeln außerhalb der Auswahl lädt Vera einmalig den Index, prüft ihn und durchsucht ihn für alle angegebenen Titel in einem Durchgang. Die Titel müssen exakt übereinstimmen. Das Werkzeug lehnt Weiterleitungen und Seiten außerhalb des Hauptnamensraums ab. Es ruft nur die benötigten [Multistream-Blöcke](https://meta.wikimedia.org/wiki/Data_dumps/Dump_format#Multistream_dumps) ab und verwirft die übrigen Seiten. Pro Block gelten Grenzen von 16 MiB komprimiert und 64 MiB entpackt, pro Text 8 MiB. Bei einer falschen Serverantwort bricht der Abruf ab.
 
-Nur wenn du die gesamte Ausgabe dauerhaft am Stück brauchst, nutze `python3 scripts/vera_wiki.py full`. Das lädt mit Index rund **8,39 GB**. Plane freien Platz für die Ausgabe und weitere lokale Texte ein. `read` kann anschließend auch zusätzliche Titel offline aus diesem Stand holen. Für neue Titel prüft Vera die lokale Vollausgabe einmal pro Aufruf vollständig. Bündle mehrere Titel in einem Abruf. `check` prüft die vorhandenen Dateien, `check --starter` verlangt zusätzlich alle 24 ausgewählten Texte. Die Vollausgabe wurde für diesen Pilot mit kleinen Testdateien erprobt. Am Original wurden der vollständige Index und gezielt abgerufene Blöcke geprüft.
+Für die gesamte Ausgabe am Stück gibt es `python3 scripts/vera_wiki.py full`. Mit Index sind es **8.391.787.489 Bytes**. Für neue Titel prüft Vera in diesem Modus pro Aufruf die komplette lokale Datei. Bündle mehrere Titel in einem Abruf.
+
+### Offline aus den 18 Teilen lesen
+
+Die [Prüfsummen der Vollausgabe](dewiki-20261201.full.json) und [zwei externe Zeitbelege](zeit/README.md) liegen in Git. Der Index und die 18 Datenteile liegen auf dem eigenen Laufwerk. Das Beispiel nimmt den Ordner `work/Wikipedia-20261201` an. Ersetze den Pfad bei Bedarf durch den tatsächlichen Speicherort in Anführungszeichen. Die folgenden Befehle funktionieren offline.
+
+```sh
+python3 scripts/vera_wiki.py --parts work/Wikipedia-20261201 check
+python3 scripts/vera_wiki.py --parts work/Wikipedia-20261201 read "Dungeons & Dragons"
+python3 scripts/vera_wiki.py --parts work/Wikipedia-20261201 read "Satz des Pythagoras"
+```
+
+Lege die Dateien mit ihren Originalnamen gemeinsam im Ordner ab. Zum Lesen ist kein Zusammenfügen nötig.
+
+- `dewiki-20261201-pages-articles-multistream-index.txt.bz2` ist das unveränderte Titelverzeichnis.
+- `dewiki-20261201-pages-articles-multistream.xml.bz2.001` bis `.018` sind aufeinanderfolgende Abschnitte einer einzigen Datei. Die ersten 17 enthalten je 448 MiB. Die letzte Datei ist kürzer. Ein einzelnes Teilstück kann mitten in einem komprimierten Datenstrom beginnen.
+- Fehlen Dateien, lädt **nur der ausdrücklich gestartete** Befehl `python3 scripts/vera_wiki.py --parts work/Wikipedia-20261201 full` die fehlenden Teile und ggf. den Index von Wikimedia. Nach einem Abbruch bleiben bereits vollständige Teile erhalten. Vorhandene Dateien werden geprüft und bei Fehlern gemeldet. Verschiebe beschädigte Teile zuerst zur Seite, um sie anschließend neu zu laden.
+
+`check` vergleicht alle 249 Abschnitte und 18 Teile mit den SHA-256-Werten, die Gesamtausgabe zusätzlich mit Wikimedia-SHA-1 und Vera-SHA-256. `read` nutzt zuerst eine bereits extrahierte, geprüfte lokale Fassung. Bei einem neuen Titel prüft es nur die benötigten 32-MiB-Abschnitte und bei Titeln außerhalb der Auswahl den Index. Der übliche Artikelspeicher bleibt getrennt und über `--store` wählbar. So kann das Archiv auf einem schreibgeschützten Laufwerk liegen.
 
 ### Was passiert, wenn der Dump verschwindet?
 
@@ -75,4 +93,4 @@ The [December 2026 catalogue](dewiki-20261201.json) pins 24 German Wikipedia rev
 
 With Python 3.11 or later run `python3 scripts/vera_wiki.py fetch Sekunde`, then `python3 scripts/vera_wiki.py read Sekunde` offline. Use `fetch --starter` to cache the selection or `fetch --starter --permalink` to use permanent revisions if the dump expires. Use `pack work/wiki.zip` and `restore work/wiki.zip` for portable copies. `check --starter` checks the saved texts. The local store defaults to the ignored `work/wikipedia/` directory. The full dump needs a file system supporting files larger than 8 GB.
 
-Other exact article titles require a 63.7 MB index. The optional `full` command downloads the entire 8.39 GB snapshot including the index. Only the index and selected blocks were tested against the real dump. The full download path was exercised with small fixtures. A range request cannot validate the entire dump. The files preserve one revision per page. Retain the linked contributors, [licence](https://creativecommons.org/licenses/by-sa/4.0/) and applicable page-specific notices when redistributing.
+Other exact article titles require a 63.7 MB index. The optional `full` command downloads the entire 8.39 GB snapshot including the index. For a split copy, use `python3 scripts/vera_wiki.py --parts work/Wikipedia-20261201 full`. Completed parts survive a restart. With the index and files .001 through .018 together, replace `full` with `check` for complete offline verification or `read "Satz des Pythagoras"` to read one article from verified chunks without concatenation. See the [independent timestamp receipts](zeit/README.md#english). The files preserve one revision per page. Retain the linked contributors, [licence](https://creativecommons.org/licenses/by-sa/4.0/) and applicable page-specific notices when redistributing.

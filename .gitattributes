@@ -2,3 +2,5 @@ public/papers/warum-ich-glaube-dass-ich-funktioniere/*.pdf binary
 
 data/archive/records/*.json text eol=lf
 data/archive/SHA256SUMS text eol=lf
+data/wikipedia/*.json text eol=lf
+data/wikipedia/zeit/* text eol=lf

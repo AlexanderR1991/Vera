@@ -22,6 +22,7 @@ from zipfile import BadZipFile, ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "data/wikipedia/dewiki-20261201.json"
+FULL = CATALOG.with_suffix(".full.json")
 DEFAULT_STORE = ROOT / "work/wikipedia"
 MIB = 1024 * 1024
 AGENT = "Vera-Archiv/1.0 (https://github.com/AlexanderR1991/Vera)"
@@ -40,7 +41,9 @@ def locate(index_path, titles, dump_size):
     """Stream the official index once per batch. A block ends at the next distinct offset."""
     hits, pending = {}, {}
     previous = -1
-    wanted = {name.encode("utf-8") for name in titles}
+    # The multistream index uses XML escaping even though it is a text file.
+    # Escape only the few requested titles. Do not decode all six million rows.
+    wanted = {escape(name, quote=False).replace('"', "&quot;").encode(): name for name in titles}
     with bz2.open(index_path, "rb") as index:
         for line in index:
             offset, page, title = line.rstrip(b"\n").split(b":", 2)
@@ -52,7 +55,7 @@ def locate(index_path, titles, dump_size):
                 pending.clear()
                 previous = offset
             if title in wanted:
-                key = title.decode()
+                key = wanted[title]
                 require(key not in hits and key not in pending and int(page) > 0, "Invalid or duplicate page")
                 pending[key] = int(page)
     for key, page_id in pending.items():
@@ -111,7 +114,7 @@ def request(url, **headers):
 
 
 def range_bytes(url, start, end, size):
-    require(0 <= start < end <= size and end - start <= 16 * MIB, "Invalid block bounds")
+    require(0 <= start < end <= size and end - start <= 32 * MIB, "Invalid block bounds")
     interval = f"{start}-{end - 1}"
     with request(url, Range="bytes=" + interval) as response:
         require(response.status == 206 and response.headers.get("Content-Range") == f"bytes {interval}/{size}",
@@ -193,17 +196,100 @@ def write_once(path, content):
         publish(part, path)
 
 
+class Volumes:
+    """One exact multistream dump, divided at byte boundaries, with no recompression."""
+    def __init__(self, folder, name, catalog, layout):
+        self.folder, self.name, self.layout = folder, name, layout
+        self.size = catalog["dump"]["bytes"]
+        self.width = layout["chunk_bytes"]
+        self.per_part = layout["chunks_per_part"]
+        require(layout["snapshot"] == catalog["snapshot"] and
+                layout["dump_bytes"] == self.size and layout["dump_sha1"] == catalog["dump"]["sha1"] and
+                layout["index_sha256"] == catalog["index"]["sha256"], "Snapshot mismatch")
+        require(0 < self.width <= 32 * MIB and self.per_part > 0, "Invalid chunk size")
+        self.count = (self.size + self.width - 1) // self.width
+        self.parts = (self.count + self.per_part - 1) // self.per_part
+        require(len(layout["chunk_sha256"]) == self.count and len(layout["part_sha256"]) == self.parts,
+                "Incomplete chunk table")
+
+    def path(self, part):
+        return self.folder / f"{self.name}.{part+1:03d}"
+
+    def chunks(self, part):
+        return range(part * self.per_part, min(self.count, (part + 1) * self.per_part))
+
+    def length(self, i):
+        return min(self.width, self.size - i * self.width)
+
+    def validate(self, i, data):
+        require(len(data) == self.length(i) and digest(data) == self.layout["chunk_sha256"][i],
+                f"Bad chunk {i} in {self.path(i // self.per_part).name}")
+
+    def read(self, start, end):
+        require(0 <= start < end <= self.size and end - start <= 16 * MIB, "Invalid article range")
+        result = bytearray()
+        for i in range(start // self.width, (end - 1) // self.width + 1):
+            part, offset = divmod(i, self.per_part)
+            with self.path(part).open("rb") as stream:
+                stream.seek(offset * self.width)
+                data = stream.read(self.length(i))
+            self.validate(i, data)
+            base = i * self.width
+            result.extend(data[max(0, start - base):end - base])
+        return bytes(result)
+
+    def check(self, url=None):
+        """Verify all bytes once. Only an explicit full command may fill gaps."""
+        official, complete = hashlib.sha1(), hashlib.sha256()
+        for part in range(self.parts):
+            path = self.path(part)
+            if url and not path.exists():
+                self.download(part, url)
+            volume = hashlib.sha256()
+            with path.open("rb") as stream:
+                for i in self.chunks(part):
+                    data = stream.read(self.length(i))
+                    self.validate(i, data)
+                    for hasher in (volume, official, complete):
+                        hasher.update(data)
+                require(not stream.read(1), f"Unexpected trailing bytes in {path.name}")
+            require(volume.hexdigest() == self.layout["part_sha256"][part], f"Bad part {path.name}")
+        require(official.hexdigest() == self.layout["dump_sha1"] and
+                complete.hexdigest() == self.layout["dump_sha256"], "Full dump mismatch")
+
+    def download(self, part, url):
+        path = self.path(part)
+        with tempfile.TemporaryDirectory(dir=self.folder) as temp:
+            target = Path(temp) / path.name
+            volume = hashlib.sha256()
+            with target.open("xb") as stream:
+                for i in self.chunks(part):
+                    start = i * self.width
+                    data = range_bytes(url, start, start + self.length(i), self.size)
+                    self.validate(i, data)
+                    volume.update(data)
+                    stream.write(data)
+            require(volume.hexdigest() == self.layout["part_sha256"][part], f"Bad part {path.name}")
+            publish(target, path)
+
+
 class Snapshot:
-    def __init__(self, store, catalog):
+    def __init__(self, store, catalog, parts=None):
         self.catalog = catalog
         self.pins = {p["title"]: p for p in catalog["articles"]}
         self.home = store / catalog["snapshot"]
         self.pages = self.home / "pages"
         self.objects = store / "objects"
         self.base = "https://dumps.wikimedia.org/dewiki/" + catalog["snapshot"].split("-")[1] + "/"
+        self.volumes = None
+        if parts is not None:
+            layout = json.loads(FULL.read_bytes())
+            require(layout["catalog_sha256"] == digest(CATALOG.read_bytes()), "Catalog changed")
+            self.volumes = Volumes(parts, self.path("dump").name, catalog, layout)
 
     def path(self, key):
-        return self.home / (self.catalog["snapshot"] + "-pages-articles-multistream" +
+        folder = self.volumes.folder if self.volumes else self.home
+        return folder / (self.catalog["snapshot"] + "-pages-articles-multistream" +
                             ("-index.txt.bz2" if key == "index" else ".xml.bz2"))
 
     def obtain(self, key, online):
@@ -263,20 +349,22 @@ class Snapshot:
             return
         size = self.catalog["dump"]["bytes"]
         other = wanted - self.pins.keys()
-        positions = locate(self.obtain("index", online), other, size) if other else {}
+        positions = locate(self.obtain("index", online and not self.volumes), other, size) if other else {}
         blocks = defaultdict(list)
         for title in sorted(wanted):
             p = self.pins.get(title)
             page, start, end = (p["page_id"], p["start"], p["end"]) if p else positions[title]
             blocks[start, end].append((title, page))
         dump = self.path("dump")
-        local = dump.exists()
+        local = not self.volumes and dump.exists()
         if local:
             verify_file(dump, self.catalog["dump"])
-        require(local or online, "Missing local snapshot")
+        require(self.volumes or local or online, "Missing local snapshot")
         for (start, end), entries in blocks.items():
             require(0 <= start < end <= size and end - start <= 16 * MIB, "Invalid block bounds")
-            if local:
+            if self.volumes:
+                block = self.volumes.read(start, end)
+            elif local:
                 with dump.open("rb") as file:
                     file.seek(start)
                     block = file.read(end - start)
@@ -287,9 +375,13 @@ class Snapshot:
                 self.save(metadata(title, page, revision, stamp, text), text)
 
     def check(self, starter=False):
-        for key in ["index", "dump"]:
-            if self.path(key).exists():
-                self.obtain(key, False)
+        if self.volumes:
+            self.obtain("index", False)
+            self.volumes.check()
+        else:
+            for key in ["index", "dump"]:
+                if self.path(key).exists():
+                    self.obtain(key, False)
         if starter:
             for title in self.pins:
                 self.read(title)
@@ -299,9 +391,10 @@ class Snapshot:
             require(self.reference(title) == path, "Unexpected reference name")
             self.read(title)
             count += 1
-        require(count or self.path("dump").exists(), "No local articles or dump")
+        complete = bool(self.volumes) or self.path("dump").exists()
+        require(count or complete, "No local articles or dump")
         return {"local_articles": count, "starter_complete": all(self.reference(t).exists() for t in self.pins),
-                "dump": self.path("dump").exists(), "index": self.path("index").exists()}
+                "dump": complete, "index": self.path("index").exists()}
 
     def pack(self, target):
         """Portable UTF-8 files. Only the pinned selection goes into a shareable ZIP."""
@@ -366,6 +459,7 @@ Die <a href="SHA256SUMS">Prüfsummen</a> beziehen sich auf die UTF-8-Dateien im 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--store", type=Path, default=DEFAULT_STORE)
+    parser.add_argument("--parts", type=Path, help="Directory holding the index and numbered dump files")
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("list", help="List pinned revisions without using the network")
     commands.add_parser("pack", help="Export the pinned selection to a new ZIP").add_argument("zip", type=Path)
@@ -378,7 +472,7 @@ def main():
     fetch.add_argument("--permalink", action="store_true", help="Use pinned raw article revisions")
     commands.add_parser("read", help="Read cached Wikitext or extract from local dump offline").add_argument("title")
     args = parser.parse_args()
-    snap = Snapshot(args.store, json.loads(CATALOG.read_text(encoding="utf-8")))
+    snap = Snapshot(args.store, json.loads(CATALOG.read_text(encoding="utf-8")), args.parts)
     if args.action == "list":
         for title, p in snap.pins.items():
             print(p["revision"], title)
@@ -389,7 +483,10 @@ def main():
         print(json.dumps(snap.check(starter=True)))
     elif args.action == "full":
         snap.obtain("index", True)
-        snap.obtain("dump", True)
+        if snap.volumes:
+            snap.volumes.check(snap.base + snap.path("dump").name)
+        else:
+            snap.obtain("dump", True)
         print("Verified", snap.catalog["snapshot"])
     elif args.action == "check":
         print(json.dumps(snap.check(args.starter)))
