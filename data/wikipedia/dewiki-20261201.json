@@ -1,0 +1,255 @@
+{
+  "snapshot": "dewiki-20261201",
+  "checksums": "https://dumps.wikimedia.org/dewiki/20261201/dewiki-20261201-sha1sums.txt",
+  "dump": {
+    "bytes": 8328082680,
+    "sha1": "2ef0179bd44dd27bf23b58a3a69924d2c7f6cb93"
+  },
+  "index": {
+    "bytes": 63704809,
+    "sha1": "b3cfd69564b7ddc559ce68b1783c71be3d033933",
+    "sha256": "cb27ce3e893b5d64aca9ed7c7179292e92693020ed4fff68a53bd85d62910acf"
+  },
+  "articles": [
+    {
+      "title": "Empirie",
+      "page_id": 18122,
+      "revision": 270684888,
+      "timestamp": "2026-09-21T20:59:20Z",
+      "bytes": 12300,
+      "sha256": "2f43ce3bac9dbb661756b3e2607486bc7b835b9b62e3c967c778d4337ffab1f5",
+      "start": 104650008,
+      "end": 105398801
+    },
+    {
+      "title": "Erde",
+      "page_id": 1320,
+      "revision": 272318180,
+      "timestamp": "2026-11-20T09:51:38Z",
+      "bytes": 63513,
+      "sha256": "aed9135d027683cf3894364c2f5e23893c33e3dadbe6ab26571366eaa6b6686e",
+      "start": 8738016,
+      "end": 9930494
+    },
+    {
+      "title": "Erkenntnis",
+      "page_id": 34693,
+      "revision": 260346239,
+      "timestamp": "2025-10-05T22:40:47Z",
+      "bytes": 24503,
+      "sha256": "5801d9d9f3d4df1c9a29510d4f8a13b9db5f08253f26c58f8c4315ecc84e859f",
+      "start": 158607287,
+      "end": 159207972
+    },
+    {
+      "title": "Falsifikation",
+      "page_id": 15887,
+      "revision": 255687468,
+      "timestamp": "2025-05-03T13:10:44Z",
+      "bytes": 4268,
+      "sha256": "4287b9dfb90bdef91fd42d1a5f2fcb400160cf60a8038b3571d380f70d6972aa",
+      "start": 93569971,
+      "end": 94295300
+    },
+    {
+      "title": "Grundgesetz für die Bundesrepublik Deutschland",
+      "page_id": 4846320,
+      "revision": 272488665,
+      "timestamp": "2026-11-26T06:28:29Z",
+      "bytes": 124396,
+      "sha256": "3fa22379af46b4e657782a17be61cdd577d752ba9590619a0e874f8643e82825",
+      "start": 3071744567,
+      "end": 3071954640
+    },
+    {
+      "title": "Hypothese",
+      "page_id": 16389,
+      "revision": 271434072,
+      "timestamp": "2026-10-18T13:25:13Z",
+      "bytes": 11206,
+      "sha256": "501e4dcbde36d10dcf2415bb54c75d3a1fd9a318655c088095b01fd6c67a22ad",
+      "start": 95553804,
+      "end": 96418249
+    },
+    {
+      "title": "Künstliche Intelligenz",
+      "page_id": 2653,
+      "revision": 272650046,
+      "timestamp": "2026-12-01T07:59:59Z",
+      "bytes": 146772,
+      "sha256": "3e113cf7fce5d6c090c34bd6739cc8d473be1dd74de27d15f24349e875cc6b7c",
+      "start": 18325122,
+      "end": 19527506
+    },
+    {
+      "title": "Lichtgeschwindigkeit",
+      "page_id": 3016,
+      "revision": 270279093,
+      "timestamp": "2026-09-06T18:42:20Z",
+      "bytes": 52397,
+      "sha256": "f75de9f835990d1397843c0afbac078e7b5f4da5a2755aacf3747d9011c8b57a",
+      "start": 20452908,
+      "end": 21508487
+    },
+    {
+      "title": "Liebe",
+      "page_id": 38668,
+      "revision": 271677943,
+      "timestamp": "2026-10-27T18:54:34Z",
+      "bytes": 84451,
+      "sha256": "f1b803c19427cf42655e4de70ed69124f4717ea0fa31a2b87d6219c9ec48de93",
+      "start": 170055999,
+      "end": 170628311
+    },
+    {
+      "title": "Logik",
+      "page_id": 1071410,
+      "revision": 271373681,
+      "timestamp": "2026-10-16T06:02:09Z",
+      "bytes": 31461,
+      "sha256": "46a4e8dd56d5ce01c4d909c59938c61419751b2c25e21df96279dc6e217b75e2",
+      "start": 1287044315,
+      "end": 1287252611
+    },
+    {
+      "title": "Mathematik",
+      "page_id": 3144,
+      "revision": 269988033,
+      "timestamp": "2026-08-26T10:09:21Z",
+      "bytes": 38739,
+      "sha256": "4da3244fa54770dc55dbc40350abf4eade4e471f2468070951e1829fc2315e7e",
+      "start": 21508487,
+      "end": 22250258
+    },
+    {
+      "title": "Messier 87",
+      "page_id": 352456,
+      "revision": 270904383,
+      "timestamp": "2026-09-30T13:22:36Z",
+      "bytes": 56758,
+      "sha256": "fed201e026467d271b67fbfe8156deddc4dac474bbf25aa4e5213fc06d20817d",
+      "start": 687136879,
+      "end": 687252745
+    },
+    {
+      "title": "Meter",
+      "page_id": 3170,
+      "revision": 270814506,
+      "timestamp": "2026-09-26T20:04:03Z",
+      "bytes": 25490,
+      "sha256": "8981f8ffbb9a702dde6b9ff8a14c15e02ca13adae6e77cac087c4b6b10d2daa6",
+      "start": 21508487,
+      "end": 22250258
+    },
+    {
+      "title": "Mond",
+      "page_id": 1321,
+      "revision": 269637884,
+      "timestamp": "2026-08-14T06:30:03Z",
+      "bytes": 139221,
+      "sha256": "bff8ee63aa7bc2b2b3ed0b5151e15c94079a327f3de598d6d091d86c8b203485",
+      "start": 8738016,
+      "end": 9930494
+    },
+    {
+      "title": "Philosophie",
+      "page_id": 490244,
+      "revision": 272050963,
+      "timestamp": "2026-11-10T16:59:21Z",
+      "bytes": 119162,
+      "sha256": "e1d5d084a1b8bc6f3bcfeffb492275b2cbe8484a970a2f03df5fbfbb2bde1767",
+      "start": 829155008,
+      "end": 829562529
+    },
+    {
+      "title": "Quellenkritik",
+      "page_id": 566023,
+      "revision": 271987695,
+      "timestamp": "2026-11-08T13:18:31Z",
+      "bytes": 12986,
+      "sha256": "0b7a3a4d0098bc139c7123d59d5fb208b9cf7974cc05916b47adcf0cb5d5f673",
+      "start": 896758811,
+      "end": 896992535
+    },
+    {
+      "title": "Satz des Pythagoras",
+      "page_id": 4851,
+      "revision": 270455092,
+      "timestamp": "2026-09-13T14:45:00Z",
+      "bytes": 64168,
+      "sha256": "847ba564e2ced5c50d61359914c4c39daa37d8eabbe1a7fca6efe0c02098852c",
+      "start": 33451774,
+      "end": 34178774
+    },
+    {
+      "title": "Sekunde",
+      "page_id": 306138,
+      "revision": 272307169,
+      "timestamp": "2026-11-19T21:33:26Z",
+      "bytes": 15305,
+      "sha256": "66c488995302a7c08957feef49abbed6f98951ab3cea22566c37b1155591fbdd",
+      "start": 631207940,
+      "end": 631450633
+    },
+    {
+      "title": "Wahrheit",
+      "page_id": 21000,
+      "revision": 263307612,
+      "timestamp": "2026-01-13T17:34:42Z",
+      "bytes": 124293,
+      "sha256": "3526f822674315fc45101d476ea41bc0f3c08bef096f2e1df6790b2093d13a6d",
+      "start": 117211340,
+      "end": 117912370
+    },
+    {
+      "title": "Wissen",
+      "page_id": 5664,
+      "revision": 271951247,
+      "timestamp": "2026-11-07T07:53:09Z",
+      "bytes": 113003,
+      "sha256": "a361be450fbaa38c5274eed74b48d88995d07aa68175a6cedb3181fae2fc6eba",
+      "start": 37868686,
+      "end": 39035140
+    },
+    {
+      "title": "Wissenschaft",
+      "page_id": 5607,
+      "revision": 272598735,
+      "timestamp": "2026-11-29T14:11:13Z",
+      "bytes": 56610,
+      "sha256": "b271f0deae4b9bed4bbd1495b2be574325a11ec541184d23a568b43dce78ca23",
+      "start": 37868686,
+      "end": 39035140
+    },
+    {
+      "title": "Wissenschaftstheorie",
+      "page_id": 5663,
+      "revision": 267253561,
+      "timestamp": "2026-05-21T12:55:09Z",
+      "bytes": 66350,
+      "sha256": "52655dfb263af6bad2e14c9eb462efd4e85d86ec33f9d81e14f90065807f2b43",
+      "start": 37868686,
+      "end": 39035140
+    },
+    {
+      "title": "Zeit",
+      "page_id": 5761,
+      "revision": 272505691,
+      "timestamp": "2026-11-26T16:37:57Z",
+      "bytes": 67057,
+      "sha256": "de270919f1db5aad50ce4d5d31331c9b6e4f3374c0f111a09e2961935d4b6b31",
+      "start": 39035140,
+      "end": 40508884
+    },
+    {
+      "title": "Zen",
+      "page_id": 18469,
+      "revision": 272472650,
+      "timestamp": "2026-11-25T18:27:47Z",
+      "bytes": 130947,
+      "sha256": "62f2cd50f72aba0c0ae85a1b11f9a4b9b4d306d286a83e0845c75ccc67498d6a",
+      "start": 106091543,
+      "end": 107151899
+    }
+  ]
+}

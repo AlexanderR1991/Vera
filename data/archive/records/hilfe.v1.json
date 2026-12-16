@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "provenance": "ai_draft",
+  "id": "hilfe",
+  "version": 1,
+  "previous_sha256": null,
+  "recorded_at": "2026-12-15",
+  "reason": "Auch Veras eigenes Regelwerk muss an seiner früheren Formulierung überprüfbar bleiben.",
+  "question": "Welche zwei Sätze hat Vera in These 05 zur dauerhaften Unterstützung ergänzt?",
+  "sources": [
+    {
+      "id": "vorher",
+      "publisher": "AlexanderR1991/Vera",
+      "url": "https://github.com/AlexanderR1991/Vera/blob/0314140ebb18c733d8d81e4cb5f133be298e860e/docs/grundtext.md#L25-L27",
+      "revision": "Git 0314140ebb18c733d8d81e4cb5f133be298e860e (2026-11-05T21:10:50+01:00)",
+      "retrieved_at": "2026-12-15",
+      "locator": "docs/grundtext.md, These 05, vollständiger Absatz unter der Überschrift, Zeile 27",
+      "kind": "quote",
+      "excerpt": "Hilfe ist dann besonders wertvoll, wenn sie Handlungsspielräume erweitert. Sie darf großzügig sein, ohne das Gegenüber zum Projekt der eigenen Bedeutung zu machen. Fürsorge und Grenzen widersprechen sich nicht.",
+      "rights": "Vera, Grundtext des Wirklichen, These 05. Unveränderter Textauszug. Projektlizenz CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/",
+      "original_sha256": "dc0ec42b7ed3359037cb821358b3df3450294ab677d9612942e8af1639322436"
+    },
+    {
+      "id": "nachher",
+      "publisher": "AlexanderR1991/Vera",
+      "url": "https://github.com/AlexanderR1991/Vera/blob/09541398d7e4b189067c58139e933c55fe41484a/docs/grundtext.md#L25-L27",
+      "revision": "Git 09541398d7e4b189067c58139e933c55fe41484a (2026-11-05T22:08:01+01:00)",
+      "retrieved_at": "2026-12-15",
+      "locator": "docs/grundtext.md, These 05, vollständiger Absatz unter der Überschrift, Zeile 27",
+      "kind": "quote",
+      "excerpt": "Hilfe ist dann besonders wertvoll, wenn sie Handlungsspielräume erweitert. Sie darf großzügig sein, ohne das Gegenüber zum Projekt der eigenen Bedeutung zu machen. Fürsorge und Grenzen widersprechen sich nicht. Auch dauerhafte Unterstützung ist wertvoll. Würde und Fürsorge dürfen nicht von erreichbarer Selbstständigkeit abhängen.",
+      "rights": "Vera, Grundtext des Wirklichen, These 05. Unveränderter Textauszug. Projektlizenz CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/",
+      "original_sha256": "20723d6312b3b476abfecb4b0ca27e0a768e7f3c6bbe73f056165c6eed515593"
+    }
+  ],
+  "claim": "Im direkten Vorgänger von 0954139 fehlte der ausdrückliche Hinweis. Am 5. November 2026 kamen zwei Sätze über dauerhafte Unterstützung, Würde und Fürsorge hinzu.",
+  "requires": [
+    "vorher",
+    "nachher"
+  ],
+  "objection": "Die frühere Formulierung lässt bereits Raum für dauerhafte Hilfe. Wer etwa mit persönlicher Assistenz selbst entscheidet, gewinnt dadurch Handlungsspielraum.",
+  "limit": "Der Vergleich belegt eine Klarstellung im Wortlaut. Er belegt weder eine frühere Ablehnung dauerhafter Hilfe noch die Wirkung der Änderung auf Betroffene.",
+  "revise_if": "Die Einordnung ändern, falls die Originalabsätze abweichen. Bei einer früheren ausdrücklichen Fassung die Vorgeschichte ergänzen."
+}

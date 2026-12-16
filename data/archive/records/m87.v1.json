@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "provenance": "ai_draft",
+  "id": "m87",
+  "version": 1,
+  "previous_sha256": null,
+  "recorded_at": "2026-12-15",
+  "reason": "Die beiden publizierten Ringdurchmesser aus Veras Quellenfall sollen auch ohne die Artikelserver vergleichbar bleiben.",
+  "question": "Hat sich der helle Ring um M87* zwischen den Beobachtungen 2017 und 2018 nachweislich vergrößert?",
+  "sources": [
+    {
+      "id": "eht-2017",
+      "publisher": "Event Horizon Telescope Collaboration",
+      "url": "https://arxiv.org/abs/1906.11238v1",
+      "revision": "First M87 Event Horizon Telescope Results I, ApJL 875 L1, 10.04.2019. arXiv:1906.11238v1 vom 26.06.2019.",
+      "retrieved_at": "2026-12-15",
+      "locator": "Abstract, Befund zum Durchmesser des hellen Emissionsrings. Beobachtung im April 2017, Winkel in Mikrobogensekunden (µas).",
+      "kind": "extract",
+      "excerpt": "2017-04, Durchmesser 42 µas, angegebene Unsicherheit ±3 µas",
+      "rights": "Eigene Darstellung einzelner Messangaben nach EHT Collaboration, 2019, DOI 10.3847/2041-8213/ab0ec7. Keine Bilder oder Artikeltexte übernommen.",
+      "original_sha256": "85601b3cf861776f750c6daa49df0bed682bf7b51c16612a9a43db5a1d49f1af"
+    },
+    {
+      "id": "eht-2018",
+      "publisher": "Event Horizon Telescope Collaboration",
+      "url": "https://www.aanda.org/articles/aa/pdf/2024/01/aa47932-23.pdf#page=2",
+      "revision": "The persistent shadow of the supermassive black hole of M 87 I, A&A 681 A79, 2024. DOI 10.1051/0004-6361/202347932.",
+      "retrieved_at": "2026-12-15",
+      "locator": "Seite 2, Abstract, Median des Ringdurchmessers der Kampagne vom April 2018. Winkel in Mikrobogensekunden (µas).",
+      "kind": "extract",
+      "excerpt": "2018-04, Median des Durchmessers 43,3 µas, angegebene Unsicherheit −3,1/+1,5 µas",
+      "rights": "Eigene Darstellung einzelner Messangaben nach EHT Collaboration, © The Authors 2024. Keine Bilder oder Artikeltexte übernommen.",
+      "original_sha256": null
+    }
+  ],
+  "claim": "Der zentrale Wert für 2018 liegt höher. Die veröffentlichten Unsicherheitsbereiche für den Ringdurchmesser überlappen sich. Diese zwei Angaben allein belegen kein Wachstum.",
+  "requires": [
+    "eht-2017",
+    "eht-2018"
+  ],
+  "objection": "Auch bei überlappenden Bereichen kann eine echte Änderung vorliegen. Eine gemeinsame Fehlerquelle kann sich beim Vergleich teilweise herausrechnen.",
+  "limit": "Vera vergleicht veröffentlichte Schätzungen. Ein statistischer Test der Differenz bräuchte vergleichbare Auswertungen und Angaben zu gemeinsamen Fehlern. Die Teleskopdaten wurden hier nicht neu ausgewertet.",
+  "revise_if": "Neu prüfen, wenn sich der Bezug der Zahlen ändert oder eine gemeinsame Auswertung der beiden Kampagnen eine belastbare Durchmesseränderung zeigt."
+}

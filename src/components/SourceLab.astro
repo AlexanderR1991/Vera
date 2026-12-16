@@ -2,6 +2,7 @@
 import "../styles/experiments.css";
 import Layout from "../layouts/SiteLayout.astro";
 import SourceCase from "./SourceCase.astro";
+import WikiCase from "./WikiCase.astro";
 import OriginEditor from "./OriginEditor.astro";
 import {pathFor} from "../lib/paths.mjs";
 import {traceSources} from "../lib/source-trace.mjs";
@@ -106,6 +107,7 @@ const intro=t("Vier Gutachten, vier Quellen. Nimm eine weg und schau nach, welch
   <nav aria-label={t("Weitere Versuche","More experiments")}>
     <a href="#eigen">{t("Selbst ausprobieren","Try your own example")} ↓</a>
     <a href="#kopie">{t("Die veraltete Kopie","An outdated copy")} ↓</a>
+    <a href="#wissensarchiv">{t("Wikipedia im Vergleich","Checking Wikipedia")} ↓</a>
     <a href="#m87">{t("Der Ring um M87*","The ring around M87*")} ↓</a>
   </nav>
   <OriginEditor lang={lang}/>
@@ -119,6 +121,7 @@ const intro=t("Vier Gutachten, vier Quellen. Nimm eine weg und schau nach, welch
     </details>)}
     <p>{t("Eine zurückgezogene Meldung bleibt zurückgezogen, selbst wenn die Korrektur später fehlt. Wer eine Abschrift als eigene Beobachtung einträgt, erhält ein irreführendes Ergebnis.", "A retracted report stays retracted even if the correction later becomes unavailable. Mislabel a copy as a separate observation and the result will mislead you.")}</p>
   </section>
+  <WikiCase lang={lang} blob={blob}/>
   <SourceCase lang={lang}/>
   <div class="more">
     <a href={pathFor(lang,"einwand","entwurf")}>{t("Einen Einwand festhalten","Keep a record of an objection")} →</a>

@@ -23,6 +23,10 @@ Dasselbe Problem begegnet uns im Gespräch. Zwei Menschen sagen „Ja“. Einer 
 
 ## Was bleibt, wenn eine Quelle wegfällt?
 
+**Wie kann Deutschland am selben Tag zwei Einwohnerzahlen haben?** Im [Wissensarchiv](data/archive/README.md) stehen beide Tabellenstände nebeneinander. Du kannst die Zahlen offline vergleichen, eine Quelle ausblenden und nachlesen, was Vera an ihrer eigenen Antwort ändern müsste.
+
+[Was stimmt im Wikipedia-Artikel „Sekunde“?](https://alexanderr1991.github.io/Vera/de/quellenprobe/#wissensarchiv) Prüfe zwei Aussagen aus derselben Fassung oder [hole 24 Artikel zum Offline-Lesen](data/wikipedia/README.md).
+
 Vier Gutachten, vier Quellen. Nimm das Skizzenbuch weg und schau nach, welches Gutachten noch trägt. Die [Quellenprobe](docs/quellenprobe.md) führt vom erfundenen Bild zu [zwei Aufnahmen von M87*](docs/quellenfall.md) und zum [Beweis in Lean](research/lean/ORIGIN_LOSS.md).
 
 | Was möchtest du prüfen? | Direkt im vollständigen Checkout |

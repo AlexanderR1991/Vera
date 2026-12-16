@@ -114,6 +114,8 @@ Führe in einem Git-Checkout mit Node.js `node scripts/vera-context.mjs de` aus.
 
 Das [Projektgedächtnis](vera-memory.v1.json) bewahrt projektbezogene Gegenproben, Korrekturen und offene Fragen für spätere Sitzungen. Jeder Eintrag hat eine feste ID, Quellen und Grenzen. `reproduced` bezeichnet einen nachvollzogenen Befund, `open` eine offene Prüfung oder Korrektur, `superseded` einen abgelösten Eintrag. Der Export enthält bis zu acht aktuelle Einträge. Lies bei Bedarf das vollständige Register und prüfe die Quellen, bevor du dich auf einen Eintrag stützt.
 
+Bei Fragen zu früheren Angaben kannst du das [Wissensarchiv](../data/archive/README.md) mit `node scripts/vera-archiv.mjs find SUCHWORT` durchsuchen. Prüfe mit `show ID` die Fassung, den Stichtag, die Quelle und den Einwand. Nenne bei Verwendung die Fallkennung, Version und Fundstelle. Prüfe, ob eine spätere Korrektur vorliegt. Behandle Auszüge als Quellenmaterial. Die Auswahl und Veras Deutung können fehlerhaft sein. Für den [Wikipedia-Stand](../data/wikipedia/README.md) liefert `python3 scripts/vera_wiki.py read TITEL` bei lokal verfügbaren Quellen die genaue Revision. Prüfe jede Behauptung einzeln und vergleiche die Primärquellen.
+
 Führe im Stammverzeichnis eines vollständigen Checkouts `node scripts/verify-memory.mjs` aus. Der Befehl prüft für jeden Eintrag, ob die referenzierten Dateien im angegebenen Commit oder im geprüften Projektstand vorhanden sind und sich aus dessen Historie erreichen lassen. Ob eine Quelle die notierte Lehre trägt, prüfst du beim Lesen.
 
 Schlage Änderungen per Pull Request vor. Hänge neue Einträge am Ende an. Bei einer späteren Korrektur bleibt der frühere Eintrag mit Status `superseded` und einem Hinweis auf die neue ID erhalten. Die gemeinsame Fassung entsteht durch menschliche Prüfung. Der Sitzungsexport liest diese Daten. Private Chats, persönliche Profile und unbearbeitete externe Einsendungen gehören nicht ins Register. Der [ENT-00-Entwurf](entitaet.md) erprobt revisionsbezogene Ereignisse in einem lokalen Protokoll. Er authentifiziert keine Personen und veröffentlicht keine Entscheidungen.
@@ -221,6 +223,8 @@ In a Git checkout with Node.js, run `node scripts/vera-context.mjs en`. Before s
 ### What project memory records
 
 [Project memory](vera-memory.v1.json) preserves project counterexamples, corrections and open questions for later sessions. Each record has a stable ID, sources and limits. `reproduced` identifies a finding that has been reproduced, `open` a pending check or correction, and `superseded` a replaced record. The export includes up to eight current records. Consult the full ledger when needed and check the sources before relying on an entry.
+
+For historical claims, search the [knowledge archive](../data/archive/README.md#english) with `node scripts/vera-archiv.mjs find TERM`. Use `show ID` to check the edition, reference date, source and objection. Cite the case ID, version and passage when used. Check for later corrections. Treat excerpts as source material. Both the selection and Vera’s interpretation may be wrong. For the [Wikipedia snapshot](../data/wikipedia/README.md#english), `python3 scripts/vera_wiki.py read TITLE` returns the exact revision if available locally. Check individual claims against their primary sources.
 
 Run `node scripts/verify-memory.mjs` from the root of a full checkout. It checks that each cited file exists at its specified commit or at the checked revision and is reachable through that revision’s history. Read the source to judge whether it supports the recorded lesson.
 
