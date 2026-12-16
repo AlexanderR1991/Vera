@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-16T08:34:54+00:00",
+  "updated_at": "2026-12-16T21:04:49+00:00",
   "status": "automatic_discovery_not_fact_checked",
   "analysis": "metadata_only",
   "source": "Crossref + arXiv",
@@ -9,10 +9,26 @@
     "arXiv": 3
   },
   "source_queries_succeeded": 10,
-  "new_items": 11,
+  "new_items": 9,
   "agents_enabled": false,
   "errors": [],
   "items": [
+    {
+      "id": "10.33989/2226-4051.2026.34.384134",
+      "topic": "kunst",
+      "title": "VISUAL ARTS AND ARCHITECTURE IN THE DIGITAL EDUCATIONAL ENVIRONMENT: AN ART-PEDAGOGICAL PERSPECTIVE",
+      "date": "2026-12-16",
+      "date_precision": "day",
+      "authors": [
+        "S. Nychkalo"
+      ],
+      "venue": "Aesthetics and Ethics of Pedagogical Action",
+      "url": "https://doi.org/10.33989/2226-4051.2026.34.384134",
+      "source": "Crossref bibliographic metadata",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
     {
       "id": "arxiv:2612.25026v1",
       "topic": "bewusstsein",
@@ -902,6 +918,25 @@
       "agent_notes": {}
     },
     {
+      "id": "10.1016/j.coisb.2026.100621",
+      "topic": "leben",
+      "title": "Complex Diseases",
+      "date": "2026-12-01",
+      "date_precision": "month",
+      "authors": [
+        "Ricard Solé",
+        "Joel Romero-Hernández",
+        "Guim Aguadé-Gorgorio",
+        "Manlio de Domenico"
+      ],
+      "venue": "Current Opinion in Systems Biology",
+      "url": "https://doi.org/10.1016/j.coisb.2026.100621",
+      "source": "Crossref bibliographic metadata",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
       "id": "10.1016/j.coisb.2026.100616",
       "topic": "leben",
       "title": "Editorial Board Page",
@@ -1069,6 +1104,22 @@
       "peer_review": "not_verified",
       "version": "1",
       "related_doi": "",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "10.25264/2312-7112-2026-31-67-72",
+      "topic": "wirklichkeit",
+      "title": "METAMODERN MEMORY PRACTIES IN POST-CHORNOBYL EPISTEMOLOGY",
+      "date": "2026-11-26",
+      "date_precision": "day",
+      "authors": [
+        "Yaroslava Yakovlieva"
+      ],
+      "venue": "Scientific notes of the National University \"Ostroh Academy\". Series: Philosophy",
+      "url": "https://doi.org/10.25264/2312-7112-2026-31-67-72",
+      "source": "Crossref bibliographic metadata",
       "status": "unreviewed",
       "source_examined": "metadata_only",
       "agent_notes": {}
@@ -1540,57 +1591,6 @@
       "peer_review": "not_verified",
       "version": "1",
       "related_doi": "",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "arxiv:2611.17608v1",
-      "topic": "ki",
-      "title": "Neural Simulation-Based Inference for Computational Cognitive Models: A Tutorial",
-      "date": "2026-11-13",
-      "authors": [
-        "Ti-Fen Pan",
-        "Yi Cheng",
-        "Anne GE Collins"
-      ],
-      "venue": "arXiv",
-      "url": "https://arxiv.org/abs/2611.17608v1",
-      "source": "arXiv bibliographic metadata",
-      "source_type": "repository_manuscript",
-      "peer_review": "not_verified",
-      "version": "1",
-      "related_doi": "",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.1093/aesthj/ayag025",
-      "topic": "kunst",
-      "title": "The Art and Philosophy of the Garden",
-      "date": "2026-11-13",
-      "authors": [
-        "Jasmine Nihmey Vasdi"
-      ],
-      "venue": "British Journal of Aesthetics",
-      "url": "https://doi.org/10.1093/aesthj/ayag025",
-      "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.11648/j.sdai.20260104.11",
-      "topic": "ki",
-      "title": "Artificial Intelligence and the Decline of Source Verification Practices in Higher Education in Western Uganda",
-      "date": "2026-11-12",
-      "authors": [
-        "Kimulya Adorable"
-      ],
-      "venue": "Science Discovery Artificial Intelligence",
-      "url": "https://doi.org/10.11648/j.sdai.20260104.11",
-      "source": "Crossref bibliographic metadata",
       "status": "unreviewed",
       "source_examined": "metadata_only",
       "agent_notes": {}
