@@ -16,7 +16,7 @@ Für den **31. Dezember 2023** stehen beim Statistischen Bundesamt zwei Einwohne
 
 Quelle © Statistisches Bundesamt (Destatis), 2026. „Bevölkerung nach Nationalität und Geschlecht 2023“, Zeile „Insgesamt“, abgerufen am 15.12.2026. Auszüge, Anordnung und Differenzen von Vera. [Nutzungsbedingungen](https://www.destatis.de/DE/Service/Impressum/copyright-allgemein.html)
 
-## Vier Fälle zum Nachprüfen
+## Sechs Fälle zum Nachprüfen
 
 Jeder Link öffnet die erste Fassung mit den gesicherten Ausschnitten. Die neueste Fassung und mögliche Rücknahmen findest du mit `list`. Die Einträge enthalten jeweils eine Behauptung, den stärksten Einwand, eine Grenze und den Anlass für eine erneute Prüfung.
 
@@ -26,6 +26,10 @@ Jeder Link öffnet die erste Fassung mit den gesicherten Ausschnitten. Die neues
 | [Grundgesetz](records/grundgesetz.v1.json) | Art. 3 Abs. 2 von 1949 und die 1994 angefügte Passage | Was änderte sich für die Menschen im Alltag? |
 | [M87*](records/m87.v1.json) | Messungen des Ringdurchmessers aus zwei Beobachtungsjahren | Wie stark wirken gemeinsame Messfehler? [Zur Quellenprobe](../../docs/quellenfall.md) |
 | [Hilfe](records/hilfe.v1.json) | Veras eigene These 05 vor und nach [dieser Änderung](https://github.com/AlexanderR1991/Vera/commit/09541398d7e4b189067c58139e933c55fe41484a) | Konnte man die frühere Fassung bereits so verstehen? |
+| [Sekunde](records/sekunde.v1.json) | Die Beschlüsse über die Zeiteinheit von 1967 und 2018 | Wie präzise realisiert eine konkrete Uhr diese Einheit? |
+| [Schaltsekunden](records/schaltsekunde.v1.json) | Die Abstände in einer Wikipedia-Fassung und in amtlichen Zeitreihen | Für welchen Zeitraum taugt die Faustregel? |
+
+Zwei Aussagen aus [derselben Wikipedia-Fassung](../wikipedia/README.md) lassen sich getrennt prüfen. Der [Vergleich zum Ausprobieren](https://alexanderr1991.github.io/Vera/de/quellenprobe/#wissensarchiv) führt zu beiden Fällen. Bei diesen Quellen bezieht sich die Prüfsumme des Originals auf den unveränderten UTF-8-Wikitext.
 
 ## Was bleibt, wenn die Seite verschwindet?
 
@@ -66,6 +70,6 @@ Zur Wiederherstellungsprobe einen bekannten Stand in einem **separaten** vollst�
 
 **What did we know at the time?** The two German population tables above describe the same four dates. Read down the December column and the newer estimate is 1,213,281 lower. Read across either row and the estimate rises from March to December. The census baseline changed. Comparing the December estimates alone cannot establish migration or intent to deceive.
 
-The [records](records/) preserve selected quotations, data extracts and summaries alongside their provenance, objections and revision conditions. These are unreviewed drafts. From the repository root, run `node scripts/vera-archiv.mjs list`, `show ID [VERSION]`, `find TERM` or `probe ID [SOURCE]` using the same script. A failed dependency check means a required passage is missing from the simulated comparison. It cannot determine truth.
+[Two checks of a single Wikipedia revision](../wikipedia/README.md#english) examine the length of a second and the timing of leap seconds. The [records](records/) preserve selected quotations, data extracts and summaries alongside their provenance, objections and revision conditions. These are unreviewed drafts. From the repository root, run `node scripts/vera-archiv.mjs list`, `show ID [VERSION]`, `find TERM` or `probe ID [SOURCE]` using the same script. A failed dependency check means a required passage is missing from the simulated comparison. It cannot determine truth.
 
 Use `check` to verify local bytes, and `check COMMIT` with a known full Git hash to detect changes to earlier entries. Each revision adds a new file via `add FILE` and links to the previous record hash. The archive date is distinct from the original publication and retrieval dates. Original-file hashes are optional and cannot reconstruct lost documents. Independent timestamping and backup remain separate tasks. Publication requires human review. The collection grants no training permission.

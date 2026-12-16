@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "provenance": "ai_draft",
+  "id": "sekunde",
+  "version": 1,
+  "previous_sha256": null,
+  "recorded_at": "2026-12-16",
+  "reason": "Eine datierte Wikipedia-Fassung führt zu zwei Beschlüssen über die SI-Sekunde. An ihnen lässt sich prüfen, was sich 2019 geändert hat.",
+  "question": "Wurde die Sekunde am 20. Mai 2019 länger oder kürzer?",
+  "sources": [
+    {
+      "id": "wikipedia-sekunde",
+      "publisher": "Autorinnen und Autoren der deutschsprachigen Wikipedia, Artikel „Sekunde“",
+      "url": "https://de.wikipedia.org/w/index.php?title=Sekunde&oldid=272307169",
+      "revision": "Seiten-ID 306138, Revision 272307169 vom 2026-11-19T21:33:26Z",
+      "retrieved_at": "2026-12-16",
+      "locator": "Abschnitt „Definition“, Unterabschnitt „Heutige Definition“, erster Absatz und erste Formel, Wikitextzeilen 19–22. Die Prüfsumme gilt dem UTF-8-Wikitext dieser Fassung (15.305 Bytes, Abruf mit &action=raw).",
+      "kind": "summary",
+      "excerpt": "Der Artikel beschreibt die SI-Reform von 2019 als Änderung der Formulierung. Er nennt weiterhin genau 9.192.631.770 Hertz für den Übergang in Cäsium-133.",
+      "rights": "Eigene gekürzte Zusammenfassung von Vera nach „Sekunde“, Wikipedia. CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ · Beitragsgeschichte https://de.wikipedia.org/w/index.php?title=Sekunde&action=history",
+      "original_sha256": "66c488995302a7c08957feef49abbed6f98951ab3cea22566c37b1155591fbdd"
+    },
+    {
+      "id": "cgpm-1967",
+      "publisher": "13. Generalkonferenz für Maß und Gewicht (CGPM), veröffentlicht vom BIPM",
+      "url": "https://www.bipm.org/en/committees/cg/cgpm/13-1967/resolution-1",
+      "revision": "Resolution 1 von 1967, englische Fassung, DOI 10.59161/CGPM1967RES1E",
+      "retrieved_at": "2026-12-16",
+      "locator": "Beschlusssatz zur Dauer der Sekunde und Hinweis zur Ablösung dieser Definition am Seitenende.",
+      "kind": "summary",
+      "excerpt": "Eine Sekunde umfasst 9.192.631.770 Perioden der Strahlung, die dem Übergang zwischen den beiden Hyperfeinniveaus des Grundzustands von Cäsium-133 entspricht.",
+      "rights": "Eigene deutsche Zusammenfassung der Resolution nach dem BIPM. Die Rechte am Original bleiben unberührt.",
+      "original_sha256": "c77ca9157b4d9fbcc3cbd27ba316ad3d8e9dd5a6626bddf0c7f252045061a323"
+    },
+    {
+      "id": "cgpm-2018",
+      "publisher": "26. Generalkonferenz für Maß und Gewicht (CGPM), veröffentlicht vom BIPM",
+      "url": "https://www.bipm.org/en/committees/cg/cgpm/26-2018/resolution-1",
+      "revision": "Resolution 1 von 2018, wirksam ab 20.05.2019, englische Fassung, DOI 10.59161/CGPM2018RES1E",
+      "retrieved_at": "2026-12-16",
+      "locator": "Erste festgelegte Konstante im Beschluss, Aufhebung der alten Definition und Anhang 3, erster Eintrag zu den Basiseinheiten.",
+      "kind": "summary",
+      "excerpt": "Die Konferenz hob die bisherige Definition auf. Seit dem 20. Mai 2019 legt sie für den ungestörten Hyperfeinübergang im Grundzustand von Cäsium-133 eine Frequenz von exakt 9.192.631.770 Hertz fest. Ein Hertz entspricht einer Periode pro Sekunde.",
+      "rights": "Eigene deutsche Zusammenfassung der Resolution nach dem BIPM. Die Rechte am Original bleiben unberührt.",
+      "original_sha256": "abd28b09d70c6b2180608ec988604cee2db942bbeaa8c51d160d1673f425160d"
+    }
+  ],
+  "claim": "Die SI-Sekunde behielt bei der Reform 2019 ihre Dauer. Der Beschluss von 1967 gab die Anzahl der Perioden für eine Sekunde vor. Der neue Beschluss legt für denselben Übergang dieselbe Zahl von Perioden pro Sekunde fest.",
+  "requires": [
+    "cgpm-1967",
+    "cgpm-2018"
+  ],
+  "objection": "Der frühere Beschluss wurde ausdrücklich aufgehoben. Könnte das die Dauer geändert haben? Wer beide Formulierungen in Perioden pro Sekunde ausdrückt, erhält in beiden Fällen 9.192.631.770.",
+  "limit": "Der Vergleich betrifft die Festlegung der Einheit. Wie genau eine konkrete Atomuhr sie realisiert, bleibt offen. Der Wikipedia-Artikel fasst den Sachverhalt zusammen und liefert keine zusätzliche Messung.",
+  "revise_if": "Die Einordnung neu prüfen, falls eine amtliche Berichtigung der Beschlüsse einen anderen Übergang, Zahlenwert oder Geltungsbeginn ausweist."
+}

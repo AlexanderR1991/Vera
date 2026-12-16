@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "provenance": "ai_draft",
+  "id": "schaltsekunde",
+  "version": 1,
+  "previous_sha256": null,
+  "recorded_at": "2026-12-16",
+  "reason": "Eine Zeitangabe aus demselben Wikipedia-Artikel lässt sich an dokumentierten Schaltsekunden prüfen. Ein einzelner Satz kann eine eigene Korrektur brauchen.",
+  "question": "Muss zwischen zwei Schaltsekunden immer ein Abstand von zwei bis fünf Jahren liegen?",
+  "sources": [
+    {
+      "id": "wikipedia-sekunde",
+      "publisher": "Autorinnen und Autoren der deutschsprachigen Wikipedia, Artikel „Sekunde“",
+      "url": "https://de.wikipedia.org/w/index.php?title=Sekunde&oldid=272307169",
+      "revision": "Seiten-ID 306138, Revision 272307169 vom 2026-11-19T21:33:26Z",
+      "retrieved_at": "2026-12-16",
+      "locator": "Abschnitt „Definition“, Unterabschnitt „Frühere Definitionen“, Aussage zur Kompensation der Erdrotation am Ende der Wikitextzeile 33. Die Prüfsumme gilt dem UTF-8-Wikitext dieser Fassung (15.305 Bytes, Abruf mit &action=raw).",
+      "kind": "summary",
+      "excerpt": "Die Fassung beschreibt einen Abstand von zwei bis fünf Jahren als nötig, um mit Schaltsekunden Abweichungen zwischen Uhrzeit und Erdrotation auszugleichen.",
+      "rights": "Eigene gekürzte Zusammenfassung von Vera nach „Sekunde“, Wikipedia. CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ · Beitragsgeschichte https://de.wikipedia.org/w/index.php?title=Sekunde&action=history",
+      "original_sha256": "66c488995302a7c08957feef49abbed6f98951ab3cea22566c37b1155591fbdd"
+    },
+    {
+      "id": "nist-utc",
+      "publisher": "National Institute of Standards and Technology (NIST)",
+      "url": "https://www.nist.gov/pml/time-and-frequency-division/time-services/leap-second-and-ut1-utc-information",
+      "revision": "Leap second and UT1-UTC information, aktualisiert am 28.10.2026",
+      "retrieved_at": "2026-12-16",
+      "locator": "Tabelle „Leap Seconds Inserted into the UTC Time Scale“, erste Datumsspalte, die beiden jüngsten Einträge.",
+      "kind": "summary",
+      "excerpt": "Das NIST verzeichnet unmittelbar aufeinanderfolgende positive Schaltsekunden am 30. Juni 2015 und am 31. Dezember 2016.",
+      "rights": "Eigene deutsche Zusammenfassung ausgewählter Datumsangaben des NIST.",
+      "original_sha256": "ad4762dac461c5d03a5392250fbc4eadc5ac625ef99ad82edc27b0bb49c126fa"
+    },
+    {
+      "id": "iers-c72",
+      "publisher": "International Earth Rotation and Reference Systems Service (IERS)",
+      "url": "https://datacenter.iers.org/data/html/bulletinc-072.html",
+      "revision": "Bulletin C 72 vom 06.07.2026",
+      "retrieved_at": "2026-12-16",
+      "locator": "Mitteilung für Ende Dezember 2026 und Angabe der seit 1. Januar 2017 geltenden Differenz zwischen UTC und TAI.",
+      "kind": "summary",
+      "excerpt": "Am 6. Juli 2026 meldete das IERS, dass UTC seit dem 1. Januar 2017 unverändert 37 Sekunden hinter der Internationalen Atomzeit TAI lag. Für Ende Dezember 2026 kündigte es an, keine Schaltsekunde einzufügen.",
+      "rights": "Eigene deutsche Zusammenfassung der Zeitangaben des IERS.",
+      "original_sha256": "562e1529ce1de8d491f1b309b953e80ebc4836d090e7ae22eefcef38d9b3426d"
+    }
+  ],
+  "claim": "Als feste Regel scheitert die Angabe aus der Wikipedia-Fassung an beiden Grenzen. Zwischen Juni 2015 und Dezember 2016 lagen rund 18 Monate. Danach vergingen bis zum IERS-Bulletin im Juli 2026 bereits über neun Jahre ohne weitere Schaltsekunde.",
+  "requires": [
+    "wikipedia-sekunde",
+    "nist-utc",
+    "iers-c72"
+  ],
+  "objection": "Vielleicht war die Angabe als grobe Orientierung für bestimmte frühere Zeiträume gemeint. Das ließe sich für einen benannten Zeitraum gesondert untersuchen. Für eine allgemeine Pflicht reichen die Gegenbeispiele zur Widerlegung.",
+  "limit": "Geprüft ist nur die Lesart als feste Frist in dieser Artikelrevision. Aus den Abständen ergeben sich weder der nächste Termin noch eine Aussage über die Absicht der Autorinnen und Autoren.",
+  "revise_if": "Die Zuordnung ändern, falls der vollständige Absatz die Angabe zeitlich einschränkt. Bei berichtigten Zeitreihen die Abstände neu berechnen. Eine spätere Artikelfassung gesondert prüfen."
+}
