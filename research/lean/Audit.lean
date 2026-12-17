@@ -97,3 +97,8 @@ assumptions supplied as theorem parameters; no world model is asserted here.
 #print axioms VeraMath.LeanLove.seat_open
 #print axioms VeraMath.LeanLove.extra_assumption
 #print axioms VeraMath.LeanLove.revealing_mark
+
+#print axioms VeraMath.ScaleQueue.step_balanced
+#print axioms VeraMath.ScaleQueue.history_balanced
+#print axioms VeraMath.ScaleQueue.stale_round_rejected
+#print axioms VeraMath.ScaleQueue.fresh_round_allowed
