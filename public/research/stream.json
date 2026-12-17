@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-16T21:04:49+00:00",
+  "updated_at": "2026-12-17T05:53:27+00:00",
   "status": "automatic_discovery_not_fact_checked",
   "analysis": "metadata_only",
   "source": "Crossref + arXiv",
@@ -9,10 +9,30 @@
     "arXiv": 3
   },
   "source_queries_succeeded": 10,
-  "new_items": 9,
+  "new_items": 8,
   "agents_enabled": false,
   "errors": [],
   "items": [
+    {
+      "id": "arxiv:2612.27063v1",
+      "topic": "ki",
+      "title": "Developing AI Research Systems Through Scientific Discovery: The Cosmological Wavefunction as a Laboratory",
+      "date": "2026-12-16",
+      "date_precision": "day",
+      "authors": [
+        "Jiajie Mei"
+      ],
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2612.27063v1",
+      "source": "arXiv bibliographic metadata",
+      "source_type": "repository_manuscript",
+      "peer_review": "not_verified",
+      "version": "1",
+      "related_doi": "",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
     {
       "id": "10.33989/2226-4051.2026.34.384134",
       "topic": "kunst",
@@ -25,6 +45,50 @@
       "venue": "Aesthetics and Ethics of Pedagogical Action",
       "url": "https://doi.org/10.33989/2226-4051.2026.34.384134",
       "source": "Crossref bibliographic metadata",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "arxiv:2612.25641v1",
+      "topic": "ki",
+      "title": "FormalTraffic: Formalizing the Fundamentals of Traffic Flow Theory",
+      "date": "2026-12-15",
+      "date_precision": "day",
+      "authors": [
+        "Wissam Kontar"
+      ],
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2612.25641v1",
+      "source": "arXiv bibliographic metadata",
+      "source_type": "repository_manuscript",
+      "peer_review": "not_verified",
+      "version": "1",
+      "related_doi": "",
+      "status": "unreviewed",
+      "source_examined": "metadata_only",
+      "agent_notes": {}
+    },
+    {
+      "id": "arxiv:2612.25628v1",
+      "topic": "ki",
+      "title": "FEAL: The First Exam for Agentic Laboratories",
+      "date": "2026-12-15",
+      "date_precision": "day",
+      "authors": [
+        "Renxiong Wang",
+        "Jingxuan Fan",
+        "Xueying Ding",
+        "Harish Adsule",
+        "Summer Eunhyung Ann"
+      ],
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2612.25628v1",
+      "source": "arXiv bibliographic metadata",
+      "source_type": "repository_manuscript",
+      "peer_review": "not_verified",
+      "version": "1",
+      "related_doi": "",
       "status": "unreviewed",
       "source_examined": "metadata_only",
       "agent_notes": {}
@@ -1528,64 +1592,6 @@
       ],
       "venue": "arXiv",
       "url": "https://arxiv.org/abs/2611.20031v1",
-      "source": "arXiv bibliographic metadata",
-      "source_type": "repository_manuscript",
-      "peer_review": "not_verified",
-      "version": "1",
-      "related_doi": "",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "arxiv:2611.19794v1",
-      "topic": "ki",
-      "title": "Eliciting Research Taste in LLMs through Future Research Direction Choice",
-      "date": "2026-11-15",
-      "authors": [
-        "Dhruv Trehan",
-        "Paras Chopra"
-      ],
-      "venue": "arXiv",
-      "url": "https://arxiv.org/abs/2611.19794v1",
-      "source": "arXiv bibliographic metadata",
-      "source_type": "repository_manuscript",
-      "peer_review": "not_verified",
-      "version": "1",
-      "related_doi": "",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "10.1177/00483931261505199",
-      "topic": "wirklichkeit",
-      "title": "Social Normativity Without Realism: A Fictionalist Challenge",
-      "date": "2026-11-14",
-      "authors": [
-        "Erim Bakkal"
-      ],
-      "venue": "Philosophy of the Social Sciences",
-      "url": "https://doi.org/10.1177/00483931261505199",
-      "source": "Crossref bibliographic metadata",
-      "status": "unreviewed",
-      "source_examined": "metadata_only",
-      "agent_notes": {}
-    },
-    {
-      "id": "arxiv:2611.18114v1",
-      "topic": "ki",
-      "title": "Interpretable weight-space programming builds transparent transformers and brain encoding models",
-      "date": "2026-11-13",
-      "authors": [
-        "Yash Mehta",
-        "Chandan Singh",
-        "Weijia Xu",
-        "Richard J. Antonello",
-        "Adeen Flinker"
-      ],
-      "venue": "arXiv",
-      "url": "https://arxiv.org/abs/2611.18114v1",
       "source": "arXiv bibliographic metadata",
       "source_type": "repository_manuscript",
       "peer_review": "not_verified",
