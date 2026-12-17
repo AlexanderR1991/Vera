@@ -57,6 +57,7 @@ function demo() {
     if (receipt.id === objectionId) {
       objectionPosition = checked;
       queue.complete(receipt.id, {
+        round: receipt.round,
         outcome: 'objection',
         reason: 'The fixture supplies a confirmed case of an eligible person excluded from registration.',
       });
@@ -72,9 +73,11 @@ function demo() {
         }),
       });
     } else if (receipt.id === 'approval-1') {
-      queue.complete(receipt.id, { outcome: 'recorded', reason: 'Representative endorsement of the access claim.' });
+      queue.complete(receipt.id, {
+        round: receipt.round, outcome: 'recorded', reason: 'Representative endorsement of the access claim.' });
     } else {
-      queue.complete(receipt.id, { outcome: 'grouped', reason: 'Same claim as approval-1.' });
+      queue.complete(receipt.id, {
+        round: receipt.round, outcome: 'grouped', reason: 'Same claim as approval-1.' });
     }
   }
 
