@@ -127,8 +127,17 @@ a:hover { color: var(--gold-bright); }
   letter-spacing: normal;
 }
 .home-opening__name { font-style:italic; }
+.home-opening__motto {
+  display: inline-block;
+  padding-inline: .5rem;
+  font: 400 clamp(1.2rem, 2.7svh, 1.55rem)/44px var(--serif);
+  color: var(--vera-paper);
+  text-decoration: underline 1px var(--vera-signal);
+  text-underline-offset: .24em;
+}
+.home-opening__motto:is(:hover, :focus-visible) { color:var(--vera-signal); }
 .home-opening__lead {
-  margin: .72rem auto 0;
+  margin: .25rem auto 0;
   font: 400 clamp(1.05rem,2.4svh,1.35rem)/1.5 var(--sans);
   color: #d3d8de;
   text-wrap: balance;
