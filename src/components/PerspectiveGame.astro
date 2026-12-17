@@ -1,0 +1,172 @@
+---
+import {pathFor} from "../lib/paths.mjs";
+import {swap, total} from "../lib/perspective-game.mjs";
+const {lang} = Astro.props;
+const t = (de:string,en:string) => lang==="de"?de:en;
+const count = total.toLocaleString(lang==="de"?"de-DE":"en-GB");
+// Fixed printable example. The live game starts with a fresh pair.
+const sample = [3,0,6,2,7,5,8,1,4];
+const samplePair = [sample,swap(sample,1,6)];
+---
+<section id="ich-wir" class="perspective" data-cube-game aria-labelledby="perspective-title">
+  <div class="container game-inner">
+    <div class="opening">
+      <div>
+        <p class="edition">{t("Ein Spiel mit Vera","Play with Vera")}　/　ICH + WIR</p>
+        <h2 id="perspective-title">{t("Wir haben beide recht.","We’re both right.")}<br /> <em>{t("Was übersehen wir?","What are we missing?")}</em></h2>
+      </div>
+      <p class="goal">{t("Du liest von vorn ICH. Ich lese von der Seite WIR. Das stimmt für beide Figuren. In B habe ich zwei der neun oberen Würfel in der Tiefe vertauscht. Findest du sie?",
+        "You see ICH (“I”) from the front. I see WIR (“we”) from the side. Both shapes spell both words. In B I’ve swapped the depths of two of the nine top cubes. Can you find them?")}</p>
+    </div>
+
+    <div class="puzzle" data-puzzle>
+      <div class="view-controls" hidden data-controls>
+        <button type="button" data-view="0">{t("Vorne","Front")} · ICH</button>
+        <label>
+          <span>{t("Figuren drehen","Rotate shapes")} <b aria-hidden="true" data-angle>0°</b></span>
+          <input type="range" min="0" max="90" value="0" />
+        </label>
+        <button type="button" data-view="90">{t("Seite","Side")} · WIR</button>
+        <button type="button" data-view="top">{t("Von oben","From above")} <span aria-hidden="true">↓</span></button>
+      </div>
+      <div class="pair">
+        {samplePair.map((order,j)=>
+          <figure>
+            <figcaption>{j===0?t("A · Vorlage","A · Target"):t("B · Deine Figur","B · Your shape")}</figcaption>
+            <canvas width="980" height="486" aria-hidden="true" hidden></canvas>
+            <div class="plan" data-plan>
+              <svg viewBox="0 0 216 242" aria-hidden="true" focusable="false">
+                {order.map((_,i)=>
+                  <path d={`M${12+24*i} 26V230M4 ${36+24*i}H212`} stroke="#353d44" stroke-width="1" />)}
+                {order.map((d,i)=>
+                  <g data-column={i}>
+                    <text x={12+24*i} y="16" text-anchor="middle">{i+1}</text>
+                    <rect data-block x={5+24*i} y={29+24*d} width="14" height="14" rx="1.5" />
+                    <rect x={24*i} y="0" width="24" height="238" fill="transparent" />
+                  </g>)}
+              </svg>
+              <span class="sequence">{order.map(n=>n+1).join(" · ")}</span>
+            </div>
+          </figure>)}
+      </div>
+      <p class="map-key" data-key>{t("Oberste Schicht ohne leere Zwischenräume. Die Zahlen markieren die Spalten.", "Top layer with empty gaps removed. Numbers mark the columns.")} <span data-score></span></p>
+      <div class="play" data-play hidden>
+        <p class="progress" role="status" aria-atomic="true"></p>
+        <div data-moves hidden>
+          <div class="choices" role="group" aria-label={t("Zwei Spalten in B auswählen","Choose two columns in B")}>
+            {sample.map((_,i)=><button type="button" aria-pressed="false" data-pick={i}>{i+1}</button>)}
+          </div>
+          <div class="actions">
+            <button type="button" data-undo>{t("Zug zurück","Undo move")}</button>
+            <button type="button" data-hint>{t("Tipp","Hint")}</button>
+            <button type="button" data-shuffle>{t("Alle neun mischen","Shuffle all nine")}</button>
+            <button type="button" data-next>{t("Neue Runde","New round")}</button>
+          </div>
+        </div>
+      </div>
+      <details class="paper" data-fallback>
+        <summary>{t("Die Lösung ansehen","See the solution")}</summary>
+        <p>{t("Vergleiche die obersten Schichten von A und B. Die Tiefen in Spalte 2 und 7 sind vertauscht. Wenn du sie zurücktauschst, stimmen alle neun Positionen überein.", "Compare the top layers of A and B. Columns 2 and 7 have traded depths. Swapping them back makes all nine positions match.")}</p>
+      </details>
+    </div>
+
+    <div class="after">
+      <details>
+        <summary>{t(`Warum gibt es ${count} Möglichkeiten?`,`Why are there ${count} possibilities?`)}</summary>
+        <p>{t("Die oberen Buchstabenzeilen von ICH und WIR haben je neun gefüllte Felder. Für die erste Spalte kannst du eine von neun Tiefen wählen. Für die zweite bleiben acht, für die dritte sieben. Jede Tiefe muss genau einmal vorkommen, damit beide Wörter erhalten bleiben.",
+          "The top rows of ICH and WIR each have nine filled cells. The first column can use any of nine depths. That leaves eight choices for the second and seven for the third. Each depth must be used once to preserve both words.")}</p>
+        <p class="factorial">9 × 8 × 7 × 6 × 5 × 4 × 3 × 2 × 1 = {count}</p>
+        <p>{t("Das sind alle Möglichkeiten für die neun oberen Würfel, wenn die anderen 40 feststehen. Die Würfel dürfen im Modell schweben. Die beiden Wörter reichen also nicht aus, um die Figur zu bestimmen.",
+          "That counts all arrangements of the nine top cubes with the other 40 fixed. The model allows floating cubes. The two words alone cannot determine the shape.")}</p>
+      </details>
+      <a href={pathFor(lang,"mathematik-des-ungedachten","ich-wir")}>{t("Die Mathematik des noch Ungedachten","The Mathematics of the Yet Unimagined")} <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+<script>
+  import {mountPerspectiveGame} from "../client/perspective-game.mjs";
+  const game=document.querySelector<HTMLElement>("[data-cube-game]");
+  if (game) mountPerspectiveGame(game);
+</script>
+
+<style>
+  .perspective {--amber:#ffca81; border-bottom:1px solid var(--vera-line); scroll-margin-top:0;}
+  .game-inner {max-width:70rem; padding-block:clamp(2rem,4vw,4rem) 1.65rem; overflow-wrap:anywhere;}
+  .opening {display:grid; grid-template-columns:1.15fr 1fr; gap:1.75rem; align-items:end;}
+  .edition,figcaption {font:500 .74rem/1.45 var(--vera-mono); color:var(--vera-signal); text-transform:uppercase; letter-spacing:.09em; margin:0;}
+  .opening h2 {font:400 clamp(2.1rem,4.2vw,3.8rem)/1.04 var(--serif); letter-spacing:-.037em; margin:.27em 0 0;}
+  .opening h2 em {color:var(--vera-ice);}
+  .opening .goal {font-size:clamp(1rem,1.35vw,1.13rem); line-height:1.55; margin:0 0 .1em; max-width:48ch;}
+  .puzzle {margin-top:clamp(1.3rem,2.4vw,2.2rem);}
+  .view-controls,.choices,.actions {display:flex; align-items:center; gap:.45rem; justify-content:center;}
+  .view-controls {margin:0 auto 1rem; gap:.85rem;}
+  .view-controls label {flex:1; max-width:22rem; min-width:0; display:flex; flex-direction:column; text-align:center; font:400 .78rem/1.3 var(--vera-mono); color:var(--vera-dim);}
+  .view-controls b {color:var(--vera-ice); font-weight:400;}
+  .view-controls input {width:100%; min-height:2rem; margin:0; accent-color:var(--vera-ice); cursor:pointer;}
+  .puzzle button {font:500 .95rem/1.2 var(--sans); background:none; color:var(--vera-paper); border:1px solid #656c71; min-height:44px; padding:.55rem .95rem; border-radius:2px;}
+  .puzzle button:hover:not(:disabled) {border-color:var(--vera-paper);}
+  .puzzle button:disabled {color:#929ba4; border-color:#393c40; cursor:default;}
+  .view-controls [aria-pressed=true] {border-color:var(--vera-ice); background:var(--vera-ice); color:var(--vera-ink);}
+  .view-controls [data-view=top], .actions [data-next] {color:var(--amber);border-color:#ad8d68;}
+  .view-controls [data-view=top][aria-pressed=true], .actions [data-next].won {background:var(--amber); color:var(--vera-ink);}
+  .pair {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; border-block:1px solid var(--vera-line); background:var(--vera-line);}
+  figure {margin:0; min-width:0; padding:1rem clamp(.35rem,1.3vw,1.2rem) .75rem; background:radial-gradient(ellipse at 50% 70%,#151c22,#0d1013 80%); text-align:center;}
+  figcaption {color:var(--vera-dim); letter-spacing:.07em;}
+  figure+figure figcaption {color:var(--amber);}
+  canvas {display:block; width:100%; max-height:16rem; object-fit:contain; touch-action:pan-y pinch-zoom; cursor:ew-resize;}
+  .plan {position:relative; padding-top:.35rem;}
+  .plan svg {display:block; width:min(100%,14rem); margin:auto; overflow:visible;}
+  .plan text {font:500 15px var(--vera-mono); fill:var(--vera-dim);}
+  .plan [data-block] {fill:var(--vera-ice); stroke:var(--vera-ice); stroke-width:1;}
+  figure+figure .plan [data-block] {fill:var(--amber); stroke:var(--amber);}
+  [data-ready] figure+figure [data-column] {cursor:pointer;}
+  [data-ready] .plan :global([data-column].picked [data-block]) {fill:transparent; stroke-width:3;}
+  [data-ready] .plan :global([data-column].picked text) {fill:white; text-decoration:underline;}
+  .sequence {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .map-key,.progress {margin:.75rem auto 0; max-width:82ch; text-align:center; line-height:1.45;}
+  .map-key {font-size:.87rem;}
+  [data-score] {display:inline-block; font:500 .88rem/1.5 var(--vera-mono); color:var(--amber);}
+  .progress {color:var(--vera-paper); font-size:1.05rem; text-wrap:balance;}
+  .choices,.actions {margin:.9rem auto;}
+  .choices button {font:500 1rem var(--vera-mono); padding:0; width:2.9rem; min-width:0;}
+  .choices [aria-pressed=true] {background:var(--amber); color:var(--vera-ink); border-color:var(--amber); text-decoration:underline;}
+  .actions {flex-wrap:wrap;}
+  .actions button {font-size:.89rem; border-color:transparent; color:var(--vera-dim);}
+  .after {display:flex; align-items:baseline; gap:.75rem 2rem; justify-content:space-between; border-top:1px solid var(--vera-line); margin-top:1.35rem; padding-top:.5rem;}
+  details {flex:1; max-width:42rem;}
+  .after a,summary {font-size:.94rem; display:flex; gap:.65rem; align-items:center; min-height:44px; cursor:pointer; padding-block:.45rem; list-style:none;}
+  summary::-webkit-details-marker {display:none;}
+  summary::before {content:"+"; color:var(--vera-signal); font:1.2rem var(--vera-mono);}
+  details[open] summary::before {content:"−";}
+  .after a {justify-content:space-between; color:var(--vera-ice);}
+  .after a:hover,summary:hover {text-decoration:underline; text-underline-offset:.32em;}
+  .factorial {color:var(--amber); font:400 1rem/1.55 var(--vera-mono);}
+  @media(max-width:50rem){
+    .opening {grid-template-columns:1fr;gap:.8rem;}
+    .opening .goal {max-width:58ch;}
+    .after {display:block;}
+    .view-controls {gap:.4rem;}
+    .view-controls button {font-size:.88rem; padding:.55rem .65rem;}
+    .choices {gap:.28rem;}
+    .actions {gap:.15rem;}
+  }
+  @media(max-width:39rem) {
+    .game-inner {padding-top:1.5rem;}
+    .opening h2 {font-size:clamp(1.76rem,7.4vw,2.5rem);}
+    .opening .goal {font-size:.96rem;}
+    .view-controls {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin-bottom:.55rem;}
+    .view-controls label {grid-row:2; grid-column:1/-1; max-width:none; flex-direction:row;align-items:center; gap:.75rem;}
+    .view-controls label span {white-space:nowrap; font-size:.72rem;}
+    .view-controls button {padding:.4rem .1rem; font-size:clamp(.76rem,3.4vw,.9rem);}
+    .view-controls input {min-width:0; min-height:40px;}
+    .puzzle {margin-top:1rem;}
+    .map-key {font-size:.82rem;}
+    .progress {font-size:.95rem;}
+    figcaption {font-size:.7rem; letter-spacing:.01em;}
+    .actions button {font-size:.83rem; padding:.5rem .55rem;}
+    .choices button {min-height:40px;}
+    .choices, .actions {margin-block:.65rem;}
+    .plan svg {width:min(100%,12.5rem);}
+    .after {margin-top:1rem;}
+  }
+</style>

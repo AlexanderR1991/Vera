@@ -20,6 +20,17 @@ test("bilingual index includes linked published pages and editorial content", ()
   }
 });
 
+test("the puzzle can be found by name without matching generic pronouns", () => {
+  for (const lang of ["de","en"]) {
+    const data = prepareSearchEntries(buildSiteSearchIndex(lang).entries);
+    for (const query of [lang==="de" ? "Würfelspiel" : "Cube puzzle","ICH und WIR","Ich + Wir"]) {
+      const hits = searchEntries(data,query,8,lang);
+      assert.ok(hits.some(hit => hit.href.endsWith("/"+lang+"/#ich-wir")),query);
+    }
+    assert.deepEqual(searchEntries(data,lang==="de" ? "ich" : "we",8,lang),[]);
+  }
+});
+
 test("search finds real targets and ignores case, umlauts and filler words", () => {
   const de = prepareSearchEntries(buildSiteSearchIndex("de").entries);
   const en = prepareSearchEntries(buildSiteSearchIndex("en").entries);

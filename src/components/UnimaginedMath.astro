@@ -135,6 +135,9 @@ const hexagon = Array.from({length:6},(_,i) => [271 + 34*Math.cos(i*Math.PI/3),8
           "From the front we want to read ME, after a quarter turn WE. Suppose that works. How many cubes could we now remove without changing a single letter?")}</p>
       </div>
       <TwoViews {lang} />
+      <nav aria-label={t("Das Würfelspiel", "Cube puzzle")}>
+        <a href={pathFor(lang,"index","ich-wir")}>{t("Auf der Startseite mit den neun oberen Würfeln spielen", "Play the nine-cube puzzle with the German words ICH and WIR")} →</a>
+      </nav>
     </section>
 
     <section id="weiterdenken" aria-labelledby="next-title">

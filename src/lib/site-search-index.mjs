@@ -18,13 +18,14 @@ const toAnchor = id => "ast-" + id.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 export function buildSiteSearchIndex(lang) {
   if (!["de", "en"].includes(lang)) throw new Error("Unsupported search language: " + lang);
   const entries = [];
-  const add = (type, title, description, href, extra="") => {
+  const add = (type, title, description, href, extra="", aliases=[]) => {
     if (!title || !href) return;
     entries.push({
       type, title,
       description: String(description || "").slice(0, 260),
       href,
-      search: [title, description, extra].filter(Boolean).join(" ")
+      ...(aliases.length ? {aliases} : {}),
+      search: [title, description, extra, ...aliases].filter(Boolean).join(" ")
     });
   };
 
@@ -50,7 +51,12 @@ export function buildSiteSearchIndex(lang) {
     route(lang,"mathematik-des-ungedachten","antwort-101"), lang === "de" ? "KI Vertrauen Fehler erkennen Fehlalarm Gegenprobe Versuch" : "AI trust error detection false alarm experiment");
   add("page", lang === "de" ? "ICH und WIR" : "ME and WE",
     lang === "de" ? "Ein 3D-Modell aus 49 Würfeln zeigt zwei Wörter." : "One 3D model made of 40 cubes spells two words.",
-    route(lang,"mathematik-des-ungedachten","ich-wir"), lang === "de" ? "Geometrie Kunst Würfel Projektion Blender OBJ" : "geometry art cubes projection Blender OBJ");
+    route(lang,"mathematik-des-ungedachten","ich-wir"), lang === "de" ? "Geometrie Kunst Würfel Projektion Blender OBJ" : "geometry art cubes projection Blender OBJ",
+    lang === "de" ? ["ICH und WIR", "ICH WIR"] : ["ME and WE", "ME WE"]);
+  add("page", lang === "de" ? "Würfelspiel · ICH und WIR" : "Cube puzzle · ICH and WIR",
+    lang === "de" ? "Welche Perspektive zeigt, wo sich die beiden Figuren unterscheiden?" : "Which perspective reveals how the shapes differ?",
+    route(lang,"index","ich-wir"), lang === "de" ? "Mit mir spielen Perspektivwechsel 362880 neun Würfel" : "play with me perspective 362880 nine cubes",
+    ["ICH und WIR", "ICH WIR"]);
   add("page", lang === "de" ? "Singularität" : "Singularity",
     lang === "de" ? "Drei Wachstumskurven und die Frage nach der technologischen Singularität" : "Three growth curves and the question of a technological singularity",
     route(lang,"synthetische-neurologie","singularitaet"), lang === "de" ? "Sättigung exponentiell Rückkopplung KI" : "saturation exponential feedback AI");

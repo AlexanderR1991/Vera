@@ -37,7 +37,10 @@ export function searchEntries(entries, query, limit=8, language) {
     : null;
   if (phrase.length < 2) return [];
   const tokens = [...new Set(phrase.split(" ").filter(token => token.length >= 2 && !stop.has(token)))];
-  if (!tokens.length) return [];
+  // An authored name can consist entirely of stop words, e.g. ICH und WIR.
+  if (!tokens.length) return entries.filter(entry =>
+    entry.aliases?.some(alias => normalizeSearch(alias) === phrase)
+  ).slice(0, Math.max(0,limit));
   const targetId = identifier ? input.toLowerCase() : "";
   return entries.map((entry, index) => {
     if (identifier && ![entry.title, entry.description, entry.search].some(field => identifier.test(field ?? ""))) {
