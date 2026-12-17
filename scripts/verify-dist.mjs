@@ -245,6 +245,12 @@ for (const [file, lang, id] of [
  // The local objection tool and the visitor's own question must be reachable
  // before the pinboard, even without client scripts or opening a disclosure.
  const lead = (html.match(/<section class="home-opening"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "").split("<details")[0];
+ const puzzle = html.match(/<section[^>]*data-cube-game[^>]*>[\s\S]*?<\/section>/)?.[0] ?? "";
+ if (!lead.includes('href="#ich-wir"') || !puzzle.includes('id="ich-wir"') ||
+     !puzzle.includes('data-fallback') || (puzzle.match(/data-pick="\d"/g) ?? []).length !== 9 ||
+     !puzzle.includes(`href="/Vera/${lang}/mathematik-des-ungedachten/#ich-wir"`)) {
+  errors.push("Missing cube puzzle, static example or chapter link on "+file);
+ }
  const objection = `href="/Vera/${lang}/einwand/"`;
  const question = lang === "de" ? 'href="#frag-mich"' : 'href="#ask-me"';
  const menus = [...header.matchAll(/<nav class="vera-primary"[^>]*>([\s\S]*?)<\/nav>/g)];

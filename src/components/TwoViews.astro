@@ -59,45 +59,19 @@ const {words,front,side,full,sparse} = twoViews(lang);
 
 <script>
   import {twoViews,cubeObject} from "../lib/two-views.mjs";
+  import {drawCubes} from "../lib/cube-view.mjs";
   const viewer = document.querySelector<HTMLElement>("[data-two-views] .viewer")!;
   const lang = document.documentElement.lang;
-  const {words,front,side,full,sparse} = twoViews(lang);
+  const model = twoViews(lang);
+  const {words,full,sparse} = model;
   const canvas = viewer.querySelector("canvas")!;
   const slider = viewer.querySelector("input")!;
   const status = viewer.querySelector('[role="status"]')!;
   const modes = viewer.querySelectorAll<HTMLButtonElement>("[data-mode]");
   let cubes = full;
   function paint() {
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
     const angle = slider.valueAsNumber;
-    const theta = angle * Math.PI / 180;
-    // Orthographic camera. Lift slightly between the exact two elevations.
-    const pitch = .29 * Math.sin(2*theta);
-    const c = Math.cos(theta), s = Math.sin(theta), h = Math.sin(pitch), v = Math.cos(pitch);
-    const width = front[0].length, depth = side[0].length;
-    const scale = Math.min(1010/(width*c+depth*s), 506/(7*v+(width*s+depth*c)*h));
-    const order = ([x,y,z]:number[]) => (z*c-x*s)*v-y*h;
-    const points = [[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,0,1],[1,0,1],[1,1,1],[0,1,1]];
-    const faces:[number[],string][] = [[[0,1,5,4],"#e6d9c4"],[[0,4,7,3],"#ef9469"],[[4,5,6,7],"#acd4e6"]];
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    ctx.strokeStyle = "#101316";
-    ctx.lineWidth = 1.65;
-    ctx.lineJoin = "round";
-    for (const [x,y,z] of [...cubes].sort((a,b)=>order(a)-order(b))) {
-      const corners = points.map(([dx,dy,dz])=>{
-        const X=x+dx-width/2, Y=y+dy-3.5, Z=z+dz-depth/2;
-        return [560+scale*(X*c+Z*s),290+scale*(Y*v+(Z*c-X*s)*h)];
-      });
-      for (const [indices,fill] of faces) {
-        ctx.beginPath();
-        for (const i of indices) ctx.lineTo(corners[i][0],corners[i][1]);
-        ctx.closePath();
-        ctx.fillStyle = fill;
-        ctx.fill();
-        ctx.stroke();
-      }
-    }
+    drawCubes(canvas, model, cubes, angle);
     const label = angle===0 ? words[0] : angle===90 ? words[1] : (lang==="de"?"Zwischenansicht":"Intermediate view");
     slider.setAttribute("aria-valuetext",angle+"° · "+label);
     viewer.querySelector("[data-degrees]")!.textContent = angle+"°";
