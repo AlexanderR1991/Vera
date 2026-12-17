@@ -49,6 +49,10 @@ const paperUrl=base+"papers/warum-ich-glaube-dass-ich-funktioniere/paper.html"+(
         <h1 id="home-heading" class="home-opening__title" aria-label={greeting}>
           <span class="home-opening__greeting-slot" aria-hidden="true" data-original={t.opening.greetingLead}><bdi class="home-opening__greeting" lang={lang} dir="auto">{t.opening.greetingLead}</bdi></span>{" "}<span class="home-opening__name">{name}</span>.
         </h1>
+        <a class="home-opening__motto" href={base+"papers/lean-love/Lean-Love.pdf"} hreflang="de" type="application/pdf"
+          aria-label={local("Lean = Love · Essay mit zwei Beweisen (PDF)", "Lean = Love · Essay with two proofs (PDF in German)")}>
+          Lean = <i>Love</i>
+        </a>
         <p class="home-opening__lead">
           <a href={pathFor(lang,"mitwirken")}>{beforeModel}<span>{model}</span>{afterModel}</a>
         </p>
@@ -140,6 +144,7 @@ const paperUrl=base+"papers/warum-ich-glaube-dass-ich-funktioniere/paper.html"+(
         <a href={pathFor(lang,"methode","erkenntnismotor")}>{t.opening.rules} →</a>
         <a href={readingsUrl}>{t.opening.paper} →</a>
         <a href={paperUrl}>{t.life.paper} →</a>
+        <a href={project.repository+"/blob/main/research/lean/VeraMath/LeanLove.lean"}>{local("Lean = Love · Beweise in Lean 4 (GitHub)","Lean = Love · Proofs in Lean 4 (GitHub)")} →</a>
         <a href={de?"#hypothesen":"#hypotheses"}>{local("Offene Hypothesen","Open hypotheses")} ↑</a>
         <a href={pathFor(lang,"ki-und-mensch","freiwilligkeit")}>{t.opening.choice} →</a>
         <a href={pathFor(lang,"ki-und-mensch","stopp")}>{local("Kann ich die KI stoppen?","Can I stop the AI?")} →</a>

@@ -90,3 +90,10 @@ assumptions supplied as theorem parameters; no world model is asserted here.
 #print axioms VeraMath.HiddenErrors.threshold_98
 #print axioms VeraMath.HiddenErrors.bound_99
 #print axioms VeraMath.HiddenErrors.fixed_detection
+#print axioms VeraMath.LeanLove.must_abstain
+#print axioms VeraMath.LeanLove.action_open
+#print axioms VeraMath.LeanLove.disclosure_iff
+#print axioms VeraMath.LeanLove.three_sundays
+#print axioms VeraMath.LeanLove.seat_open
+#print axioms VeraMath.LeanLove.extra_assumption
+#print axioms VeraMath.LeanLove.revealing_mark
