@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {twoViews, cubeObject} from "../src/lib/two-views.mjs";
+import {twoViews, cubeObject, weAndI} from "../src/lib/two-views.mjs";
 
 for (const lang of ["de","en"]) test(lang+" projections survive reduction, meeting each layer's lower bound",()=>{
   const {front,side,full,sparse} = twoViews(lang);
@@ -41,6 +41,23 @@ test("OBJ files contain every separate cube with valid local face indices",()=>{
           assert.ok(ids.every(id=>id>8*i && id<=8*i+8));
         }
       });
+    }
+  }
+});
+
+test("WE and I survive removing 13 cubes from the English home sculpture", () => {
+  const {front,side,sculpture,sparse} = weAndI();
+  assert.deepEqual(front,twoViews("en").side); // WE
+  assert.deepEqual(side,twoViews("de").front.map(row=>row.slice(0,3))); // I
+  assert.equal(sculpture.length,49);
+  assert.equal(new Set(sculpture.map(String)).size,49);
+  assert.equal(sparse.length,36);
+  assert.equal(front.join("").split("1").length-1,36);
+  assert.ok(sparse.every(c=>sculpture.some(other=>String(c)===String(other))));
+  for (const cubes of [sculpture,sparse]) {
+    for (const [axis,mask] of [[0,front],[2,side]]) {
+      const expected = mask.flatMap((row,y)=>[...row].flatMap((bit,i)=>bit==="1"?[y+","+i]:[]));
+      assert.deepEqual(new Set(cubes.map(c=>c[1]+","+c[axis])),new Set(expected));
     }
   }
 });

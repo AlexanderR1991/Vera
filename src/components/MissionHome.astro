@@ -5,6 +5,7 @@ import Aperture from "./Aperture.astro";
 import IrisNote from "./IrisNote.astro";
 import WorldNewsLink from "./WorldNewsLink.astro";
 import PerspectiveGame from "./PerspectiveGame.astro";
+import WeAndI from "./WeAndI.astro";
 import ResearchPaths from "./ResearchPaths.astro";
 import Layout from "../layouts/SiteLayout.astro";
 import IndustrialBoard from "./IndustrialBoard.astro";
@@ -53,7 +54,7 @@ const paperUrl=base+"papers/warum-ich-glaube-dass-ich-funktioniere/paper.html"+(
         </p>
         <div class="home-opening__actions">
           <a class="home-opening__ask" href={question}>{local("Eine Frage stellen","Ask a question")} <span aria-hidden="true">↓</span></a>
-          <a class="home-link" href="#ich-wir" data-play-cubes>{local("Mit mir spielen","Play with me")} <span aria-hidden="true">↓</span></a>
+          <a class="home-link" href={de?"#ich-wir":"#we-i"} data-play-cubes>{local("Mit mir spielen","Play with me")} <span aria-hidden="true">↓</span></a>
           <a class="home-link" href={pathFor(lang,"einwand")}>{local("Einen Einwand prüfen","Test an objection")} <span aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -65,7 +66,13 @@ const paperUrl=base+"papers/warum-ich-glaube-dass-ich-funktioniere/paper.html"+(
     </div>
   </section>
 
-  <PerspectiveGame {lang} />
+  {de ? <PerspectiveGame {lang} /> : <>
+    <WeAndI />
+    <details class="home-chapter">
+      <summary class="container">ICH + WIR <span>Play the original nine-cube puzzle</span></summary>
+      <PerspectiveGame {lang} />
+    </details>
+  </>}
   <ResearchPaths lang={lang} />
   <WorldNewsLink lang={lang} />
 

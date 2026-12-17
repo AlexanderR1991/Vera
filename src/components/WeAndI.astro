@@ -1,0 +1,147 @@
+---
+import {weAndI} from "../lib/two-views.mjs";
+import {pathFor} from "../lib/paths.mjs";
+const {front,side,words,sculpture,sparse} = weAndI();
+---
+<section id="we-i" class="container" aria-labelledby="we-i-title">
+  <div class="intro">
+    <p class="edition">Play with Vera　/　WE + I</p>
+    <h2 id="we-i-title">Where am <em>I</em> in <span>WE</span>?</h2>
+    <p>From the front you see <strong>WE</strong>. Turn the shape a quarter turn and you’ll see <strong>I</strong>.</p>
+    <p>What if you take away 13 cubes? Try it at <strong>45°</strong>, then check both words again.</p>
+  </div>
+
+  <div class="stage">
+    <div data-static>
+      {[front,side].map((mask,i)=>
+        <figure>
+          <svg viewBox="0 0 15 9" aria-hidden="true">
+            {mask.map((row,y)=>[...row].map((bit,x)=>bit==="1" &&
+              <rect x={x+(15-row.length)/2} y={y+1} width=".96" height=".96" />))}
+          </svg>
+          <figcaption>{i===0?"Front":"Side"} · {words[i]}</figcaption>
+        </figure>)}
+      <p>With 49 or 36 cubes you see the same two words. At 45° you can see the difference along the top and bottom.</p>
+    </div>
+    <div data-viewer hidden>
+      <canvas width="1120" height="620" aria-hidden="true"></canvas>
+      <div class="angles" role="group" aria-label="Viewing angle">
+        <button type="button" data-angle="0">WE</button>
+        <button type="button" data-angle="45">45°</button>
+        <button type="button" data-angle="90">I</button>
+      </div>
+      <input type="range" min="0" max="90" value="0" aria-label="Rotate the shape" />
+      <div class="counts" role="group" aria-label="Number of cubes">
+        {[sculpture,sparse].map(cubes=>
+          <button type="button" data-count={cubes.length}>{cubes.length} cubes</button>)}
+      </div>
+      <p role="status" aria-atomic="true"></p>
+    </div>
+  </div>
+
+  <details>
+    <summary>What did we both miss?</summary>
+    <p>We can both read the words and still be 13 cubes off. For each cube you removed, another one lines up with it from the front and a different one lines up with it from the side.</p>
+    <p>Could we take away one more? Count the squares in WE. There are 36, and each cube can fill just one square from the front. That makes 36 the minimum for these two views on this grid. The cubes can float.</p>
+    <a href={pathFor("en","mathematik-des-ungedachten","ich-wir")}>Try the same idea with ME and WE →</a>
+  </details>
+</section>
+<script>
+  import {weAndI} from "../lib/two-views.mjs";
+  import {drawCubes} from "../lib/cube-view.mjs";
+
+  function mount(root: HTMLElement) {
+    const model = weAndI();
+    const canvas = root.querySelector("canvas")!;
+    if (!canvas.getContext("2d")) return;
+    const slider = root.querySelector("input")!;
+    const status = root.querySelector('[role="status"]')!;
+    const angles = root.querySelectorAll<HTMLButtonElement>("[data-angle]");
+    const counts = root.querySelectorAll<HTMLButtonElement>("[data-count]");
+    let cubes = model.sculpture;
+    let frame = 0;
+    function paint(angle: number) {
+      drawCubes(canvas,model,cubes,angle);
+      slider.value = String(Math.round(angle));
+      const label = angle===0 ? "Front · WE" : angle===90 ? "Side · I" : "Oblique view";
+      slider.setAttribute("aria-valuetext",slider.value+"° · "+label);
+      for (const button of angles) button.setAttribute("aria-pressed",String(Number(button.dataset.angle)===angle));
+      for (const button of counts) button.setAttribute("aria-pressed",String(Number(button.dataset.count)===cubes.length));
+      status.textContent = slider.getAttribute("aria-valuetext")+" · "+cubes.length+" cubes";
+    }
+    function turn(to: number) {
+      cancelAnimationFrame(frame);
+      const from = slider.valueAsNumber;
+      const start = performance.now();
+      const duration = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : Math.abs(from-to)*10;
+      function step(now: number) {
+        const t = duration ? Math.min(1,Math.max(0,(now-start)/duration)) : 1;
+        status.setAttribute("aria-busy",String(t<1));
+        paint(t===1 ? to : from+(to-from)*(1-Math.cos(t*Math.PI))/2);
+        if (t<1) frame = requestAnimationFrame(step);
+      }
+      step(start);
+    }
+    for (const button of angles) button.onclick = ()=>turn(Number(button.dataset.angle));
+    for (const button of counts) button.onclick = ()=>{
+      cubes = Number(button.dataset.count)===model.sparse.length ? model.sparse : model.sculpture;
+      turn(slider.valueAsNumber);
+    };
+    slider.oninput = ()=>turn(slider.valueAsNumber);
+    let drag: {x:number,angle:number,id:number} | undefined;
+    canvas.onpointerdown = event=>{
+      if (!event.isPrimary || event.button!==0) return;
+      cancelAnimationFrame(frame);
+      canvas.setPointerCapture(event.pointerId);
+      status.setAttribute("aria-busy","true");
+      drag = {x:event.clientX,angle:slider.valueAsNumber,id:event.pointerId};
+    };
+    canvas.onpointermove = event=>{
+      if (drag?.id!==event.pointerId) return;
+      const angle = drag.angle+150*(event.clientX-drag.x)/canvas.clientWidth;
+      paint(Math.max(0,Math.min(90,Math.round(angle))));
+    };
+    canvas.onlostpointercapture = ()=>{drag=undefined; status.setAttribute("aria-busy","false");};
+    turn(0);
+    root.querySelector<HTMLElement>("[data-static]")!.hidden = true;
+    root.querySelector<HTMLElement>("[data-viewer]")!.hidden = false;
+  }
+  const root = document.getElementById("we-i");
+  if (root) mount(root);
+</script>
+<style>
+  #we-i {max-width:70rem; padding-block:clamp(1.6rem,4vw,4rem); display:grid; grid-template-columns:1fr 1.25fr; column-gap:clamp(2rem,5vw,5rem); align-content:center;}
+  .intro {align-self:end;}
+  .edition {color:var(--vera-signal); font:500 .74rem/1.45 var(--vera-mono); text-transform:uppercase; letter-spacing:.09em; margin:0;}
+  h2 {font:400 clamp(2.4rem,4.2vw,3.8rem)/1.1 var(--serif); letter-spacing:-.04em; margin:.3em 0 .45em;}
+  em, figure+figure {color:var(--vera-signal);}
+  span,figure,a {color:var(--vera-ice);}
+  p {font-size:clamp(1rem,1.35vw,1.13rem); line-height:1.55; margin:0 0 .85rem; max-width:48ch;}
+  strong {color:var(--vera-paper); font-weight:500;}
+  .stage {grid-column:2; grid-row:1/3; align-self:center; min-width:0; text-align:center; background:radial-gradient(ellipse at 50% 30%,#172027,#0d1013 80%); padding:1rem clamp(.8rem,2vw,1.6rem);}
+  [data-static] {display:grid; grid-template-columns:1fr 1fr; gap:1rem;}
+  [data-static] p {grid-column:1/-1; margin:auto;}
+  figure {margin:0;}
+  svg {fill:currentColor; width:100%;}
+  canvas {display:block; width:100%; touch-action:pan-y pinch-zoom; cursor:grab;}
+  canvas:active {cursor:grabbing;}
+  .angles,.counts {display:flex; justify-content:space-between; gap:.5rem;}
+  .angles {margin-top:.7rem;}
+  .counts {justify-content:center;}
+  input {display:block; width:100%; min-height:44px; margin:0; accent-color:var(--vera-ice); cursor:pointer;}
+  button {min-width:3.5rem; min-height:44px; background:none; color:var(--vera-paper); border:1px solid #656c71; border-radius:2px; padding:.45rem .8rem; font-size:.95rem;}
+  button:hover {border-color:var(--vera-paper);}
+  button[aria-pressed=true] {background:var(--vera-ice); color:var(--vera-ink); border-color:var(--vera-ice);}
+  [data-angle="90"][aria-pressed=true] {background:var(--vera-signal); border-color:var(--vera-signal);}
+  [role=status] {font:400 .8rem/1.4 var(--vera-mono); margin:.8rem auto 0;}
+  details {border-top:1px solid var(--vera-line); margin-top:.5rem;}
+  summary {cursor:pointer; padding-block:.8rem;}
+  summary::marker {color:var(--vera-signal);}
+  a:hover {text-decoration:underline;}
+  @media(max-width:50rem) {
+    #we-i {grid-template-columns:1fr; max-width:36rem;}
+    .stage {grid-area:auto;}
+    h2 {font-size:clamp(2rem,8vw,2.7rem);}
+    details {margin-top:1rem;}
+  }
+</style>

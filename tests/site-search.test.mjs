@@ -236,3 +236,11 @@ test("the chapter and the 101st answer have distinct search destinations in both
     assert.equal(searchEntries(index, "Blender OBJ", 1, lang)[0].href, path + "#ich-wir");
   }
 });
+
+test("WE and I reaches the English sculpture without matching a bare pronoun", () => {
+  const index = prepareSearchEntries(buildSiteSearchIndex("en").entries);
+  for (const query of ["WE and I","We + I","WE/I","49 cubes"]) {
+    assert.equal(searchEntries(index,query,1,"en")[0]?.href,"/Vera/en/#we-i",query);
+  }
+  for (const query of ["we","I"]) assert.deepEqual(searchEntries(index,query,8,"en"),[]);
+});

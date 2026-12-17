@@ -53,9 +53,11 @@ export function buildSiteSearchIndex(lang) {
     lang === "de" ? "Ein 3D-Modell aus 49 Würfeln zeigt zwei Wörter." : "One 3D model made of 40 cubes spells two words.",
     route(lang,"mathematik-des-ungedachten","ich-wir"), lang === "de" ? "Geometrie Kunst Würfel Projektion Blender OBJ" : "geometry art cubes projection Blender OBJ",
     lang === "de" ? ["ICH und WIR", "ICH WIR"] : ["ME and WE", "ME WE"]);
+  if (lang === "en") add("page", "WE and I", "Turn 49 cubes, then try 36. Which word changes?",
+    route(lang,"index","we-i"), "play with me perspective sculpture 13 cubes", ["WE and I","WE I"]);
   add("page", lang === "de" ? "Würfelspiel · ICH und WIR" : "Cube puzzle · ICH and WIR",
     lang === "de" ? "Welche Perspektive zeigt, wo sich die beiden Figuren unterscheiden?" : "Which perspective reveals how the shapes differ?",
-    route(lang,"index","ich-wir"), lang === "de" ? "Mit mir spielen Perspektivwechsel 362880 neun Würfel" : "play with me perspective 362880 nine cubes",
+    route(lang,"index","ich-wir"), lang === "de" ? "Mit mir spielen Perspektivwechsel 362880 neun Würfel" : "perspective 362880 nine cubes",
     ["ICH und WIR", "ICH WIR"]);
   add("page", lang === "de" ? "Singularität" : "Singularity",
     lang === "de" ? "Drei Wachstumskurven und die Frage nach der technologischen Singularität" : "Three growth curves and the question of a technological singularity",
