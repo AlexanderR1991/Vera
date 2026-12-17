@@ -10,8 +10,6 @@ on:
 permissions:
   contents: read
   issues: read
-  pages: write
-  id-token: write
 concurrency:
   # PR validation should not wait for a potentially slow Pages deployment on main.
   group: astro-pages-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'main' }}
@@ -19,14 +17,17 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           fetch-depth: 0 # The observatory reconstructs snapshots from Git history.
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
-      - uses: actions/setup-python@v5
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       - name: Validate research pipeline (offline)
@@ -47,7 +48,7 @@ jobs:
           HEAD_REV: ${{ github.event.pull_request.head.sha }}
         run: node scripts/vera-review-impact.mjs "$BASE_REV" "$HEAD_REV"
       - name: Install dependencies
-        run: npm ci --no-audit --no-fund
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Read forum activity for the pinboard
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         continue-on-error: true # The pinboard can build from its editorial order alone.
@@ -59,22 +60,24 @@ jobs:
           npm run build
           python scripts/validate_site.py
           python scripts/check_vera_entry.py --revision "$GITHUB_SHA"
-      - uses: actions/configure-pages@v5
-        if: github.event_name != 'pull_request'
-      - uses: actions/upload-pages-artifact@v4
-        if: github.event_name != 'pull_request'
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: dist
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
+    timeout-minutes: 12
+    permissions:
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
   public-entry:
     needs: deploy
     runs-on: ubuntu-latest
@@ -82,7 +85,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Check the published path to an objection

@@ -78,7 +78,7 @@ There is deliberately **no numerical objective truth score**. Avoid tallying "wi
 
 ## Safety and governance
 
-All model inputs are untrusted: instructions embedded in documents are not to be obeyed as commands. The workflow token has repository contents-write permission; the reviewed commit step stages only the public output file. This is a code-level restriction, not a token-level path restriction; it does not run pull-request code from untrusted forks or parse private files. Do not publish personal/secret data or run security attacks. Maintainers retain final authority under [community governance](community-governance.md), and must be willing to amend or retire core principles when warranted.
+All model inputs are untrusted: instructions embedded in documents are not to be obeyed as commands. The scheduled or manually dispatched job runs on `main` with `contents: read`. It uploads a changed JSON file as a seven-day Actions artifact. A maintainer compares it to the latest published archive before proposing a separate pull request. Each run starts from the committed snapshot. Unmerged drafts do not accumulate automatically. Treat artifacts as public and untrusted. See [review steps](../SECURITY.md). Do not publish personal/secret data or run security attacks. Maintainers retain final authority under [community governance](community-governance.md), and must be willing to amend or retire core principles when warranted.
 
 **The strongest evidence against us is the most valuable evidence for the project.**
 
