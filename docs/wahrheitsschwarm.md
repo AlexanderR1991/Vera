@@ -18,7 +18,7 @@ Alle Rollen sehen NUR bibliografische Metadaten, keinen Volltext. Sie liefern Pr
 
 ## Grenze der Automatik
 
-Das System schreibt ausschließlich public/research/stream.json. Die Website liest diese Datei zur Laufzeit direkt aus dem GitHub-Standardzweig. So bleibt der Forschungsstrom aktuell, obwohl von GITHUB_TOKEN erzeugte Commits keinen separaten Pages-Build auslösen.
+Das Skript schreibt im Arbeitsverzeichnis des Laufs ausschließlich `public/research/stream.json`. Der Workflow liest den Stand von `main` mit `contents: read` und stellt die geänderte Datei sieben Tage als GitHub-Artefakt bereit. Die Website liest weiterhin den Stand von `main`. Erst ein [geprüfter Pull Request](../SECURITY.md) aktualisiert die öffentliche Liste. Jeder Lauf beginnt beim eingecheckten Stand. Unveröffentlichte Treffer werden nicht automatisch fortgeschrieben. Bei aktivierten KI-Rollen können deshalb dieselben Kandidaten in mehreren Läufen Kosten verursachen.
 
 Der Automat ändert niemals Manuskripte, Kapitel, Thesen, Bewertungen des Prüfstands oder redaktionelle Entscheidungen. Ein Titel, eine DOI oder die Zeitschriftenart bestätigen weder die Qualität der Studie noch eine Aussage über die Welt. Jede Anzeige muss deshalb **ungeprüft** tragen.
 

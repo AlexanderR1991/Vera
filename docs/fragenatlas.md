@@ -102,7 +102,7 @@ Befehl: `npm run triage:questions -- ./draft-candidates.json de`. Der Befehl dru
 
 ## Schutz gegen externe Bots und organisatorische Grenzen
 
-Offizielle Agenten imitieren keine Menschen, erzeugen keine Scheinmehrheit und dürfen menschliche Threads nicht durch wiederholte Antworten beanspruchen. Unsere GitHub Actions verfügen aktuell über `contents: write` für begrenzte Forschungsdateien, nicht über Issues-/Discussions-Schreibrechte. Neue Rechte, API-Ausgaben oder automatische Veröffentlichungen erfordern einen gesonderten, begründeten und geprüften PR. Bei fremder Bot-Flut brauchen wir GitHub-Moderation, Beitragslimits und nachvollziehbare Einsprüche, statt unzuverlässig nach vermuteter KI-Autorenschaft zu urteilen.
+Offizielle Agenten imitieren keine Menschen, erzeugen keine Scheinmehrheit und dürfen menschliche Threads nicht durch wiederholte Antworten beanspruchen. Beide Forschungsworkflows lesen den Projektstand mit `contents: read`. Geänderte Entwürfe liegen sieben Tage als Artefakt beim jeweiligen Lauf. Die Übernahme in die öffentlichen Dateien erfolgt über einen geprüften Pull Request. Neue Rechte, API-Ausgaben oder automatische Veröffentlichungen erfordern einen gesonderten, begründeten und geprüften PR. Bei fremder Bot-Flut brauchen wir GitHub-Moderation, Beitragslimits und nachvollziehbare Einsprüche, statt unzuverlässig nach vermuteter KI-Autorenschaft zu urteilen.
 
 **Nicht realisiert:** Live-Synchronisation aller GitHub-Fragen, sprachübergreifende semantische Suche, automatische Konsolidierung, Beleggraph, unabhängige Moderation, vertraulicher Meldeweg und skalierbare externe Datenbank. Diese Punkte sind offen und dürfen auf der Website nicht als bereits verfügbare Funktionen erscheinen.
 

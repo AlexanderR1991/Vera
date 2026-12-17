@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: grundtext-adversarial-review
@@ -18,22 +18,36 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       - name: Run limited adversarial review on public thesis excerpts
         env:
           WIRKLICH_AI_ENABLED: ${{ vars.WIRKLICH_AI_ENABLED }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_API_KEY: ${{ vars.WIRKLICH_AI_ENABLED == 'true' && secrets.OPENAI_API_KEY || '' }}
           ATTACK_MODEL: gpt-4.1-mini
         run: python scripts/angriffsschwarm.py
-      - name: Commit generated drafts only (never editorial text)
+      - name: Check for a new draft
+        id: draft
+        shell: bash
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/research/angriffe.json
-          if ! git diff --cached --quiet; then
-            git commit -m "research: refresh unverified adversarial challenge [skip ci]"
-            git push
+          set -eu
+          test -f public/research/angriffe.json && test ! -L public/research/angriffe.json || exit 1
+          if git diff --quiet HEAD -- public/research/angriffe.json; then
+            exit 0
+          else
+            test "$?" -eq 1
           fi
+          python -m json.tool public/research/angriffe.json > /dev/null
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Save one unverified draft for human review
+        if: steps.draft.outputs.changed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: vera-angriffe-draft-${{ github.run_id }}-${{ github.run_attempt }}
+          path: public/research/angriffe.json
+          if-no-files-found: error
+          retention-days: 7

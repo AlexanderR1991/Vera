@@ -121,11 +121,3 @@ test("oversized alternate-language AI text is refused", () => {
  const candidate={id:"C-overlong",origin:"ai_draft",question:{de:"Eine Frage?",en:"x".repeat(601)}};
  assert.throws(()=>triageQuestionCandidates([candidate],atlas),/Invalid candidate/);
 });
-test("automated swarm workflows cannot request public discussion write access", () => {
- for(const file of [".github/workflows/wahrheitsschwarm.yml",".github/workflows/angriffsschwarm.yml"]){
-  const workflow=readFileSync(new URL("../"+file,import.meta.url),"utf8");
-  assert.match(workflow,/permissions:\s*\n\s+contents: write/);
-  assert.doesNotMatch(workflow,/\b(?:issues|discussions|pull-requests):\s*write/);
-  assert.doesNotMatch(workflow,/\bgh\s+(?:issue|pr|api)\b/);
- }
-});

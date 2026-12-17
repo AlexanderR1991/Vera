@@ -2,6 +2,12 @@
 
 **Deutsch:** Diese gemeinsame Laufzeit verbindet die vorhandene Ask-CLI und lokale Versuche mit einem bereits installierten Ollama-Modell. Sie hält Modellantworten, tatsächliche Quellenabrufe und Fehlerprotokolle getrennt. Der Aufruf bleibt `node scripts/vera-ask.mjs de <lokales-modell> "Frage"`; pro Lauf ist höchstens eine lesende Projektsuche möglich. Modelle werden weder installiert noch trainiert. Die [deutsche Übersicht](../docs/modellentwicklung.md) erklärt den Aufbau und die noch fehlenden Voraussetzungen.
 
+## Woher kommt der Auftrag? / Which message sets the task?
+
+Die Ask-CLI verwendet einen festen Systemtext je Sprache und Suchmodus. Die erste Nutzernachricht enthält als `untrusted-repository-data` gekennzeichnete JSON-Daten aus dem Git-Stand. Dazu gehören das Profil, Prompts, das Projektgedächtnis und bei `--explore` die offenen Fragen. Die letzte Nutzernachricht enthält die unveränderte Frage vom Terminal oder den festen Erkundungsauftrag. `--review` übernimmt die Originalfrage. Diese Trennung garantiert keine zuverlässige Antwort. Die Laufzeit begrenzt unabhängig vom Modell die Werkzeuge auf höchstens eine lesende Projektsuche. Starte die CLI nur aus einem geprüften Checkout, weil dabei der lokale Programmcode ausgeführt wird.
+
+The Ask CLI uses fixed system instructions for each language and search mode. The first user message carries JSON marked `untrusted-repository-data`, including the profile, prompts, project memory and, with `--explore`, open questions from Git. The last user message carries the original question or a fixed exploration task. `--review` preserves the original question. This separation cannot guarantee that a model will ignore embedded instructions. The runtime independently limits tool use to at most one read-only project search. Only run the CLI from a trusted checkout because it executes local code.
+
 ## Eine Antwort prüfen / Check an answer
 
 **Ohne Modell ausprobieren.** „Muss ich meine Ablehnung begründen?“ Die Demo gibt absichtlich eine falsche Antwort. Die Fundstelle kommt aus dem ausgecheckten Git-Stand. Einwand und Gegenvorschlag bleiben neben dem Original sichtbar. Wer nach dem Einwand geht, schuldet keinen Gegenvorschlag.

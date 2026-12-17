@@ -39,6 +39,7 @@
     "@astrojs/compiler": "4.0.0",
     "es-module-lexer": "2.3.2",
     "github-slugger": "2.0.0",
+    "js-yaml": "4.3.2",
     "remark-parse": "11.0.0",
     "unified": "11.0.5"
   }
