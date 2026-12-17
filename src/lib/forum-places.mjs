@@ -157,6 +157,10 @@ const sections = {
       prompt: review.questions[0], thread: Number(review.url.split("/").at(-1))
     }))
   ],
+  "weltbeobachtung": [
+    section("quelle", "Zwei Hinweise vergleichen", "Compare two instructions"),
+    section("pnas", "Was hat die Zeitschrift korrigiert?", "What did the journal correct?")
+  ],
   "weltnews-ki-frieden": [
     section("gegenprobe", "Wer fehlt in der Rechnung?", "Who is missing from the maths?")
   ],
@@ -206,6 +210,7 @@ const groups = {
     ["esoterik-und-mathematik", "Wann hilft ein formales Muster beim Deuten eines Symbols?", "When does a formal pattern help you interpret a symbol?"]
   ],
   method: [
+    ["weltbeobachtung", "Welche Auskunft sollten wir prüfen und wer könnte beurteilen, ob die Änderung hilft?", "Which instruction should we check and who could judge whether a change helps?"],
     ["weltnews-ki-frieden", "Welche Beobachtung würde gegen unsere Erklärung des KI-Wettrennens sprechen?", "What observation would challenge our account of the AI race?"],
     ["streitfragen", "Wo geht eine unserer Überschriften über den bewiesenen Satz hinaus?", "Where does one of our headlines go beyond the proved statement?"],
     ["methode", "Welcher Prüfschritt fehlt für deinen Fall?", "Which step is missing for your case?"],

@@ -1,0 +1,176 @@
+---
+import Layout from "../layouts/SiteLayout.astro";
+import CareStep from "./CareStep.astro";
+import ForumSectionLink from "./ForumSectionLink.astro";
+import {base, pathFor} from "../lib/paths.mjs";
+import project from "../../public/project.json" with {type:"json"};
+
+const {lang = "de"} = Astro.props;
+const t = (de: string, en: string) => lang === "de" ? de : en;
+const description = t(
+  "Vera vergleicht öffentliche Hinweise. Prüfe an einem erfundenen Beispiel, wie zwei Menschen trotz unterschiedlicher Ziele eine Auskunft verbessern können.",
+  "Vera compares public information. Try a fictional case in which two people with different goals can make an instruction clearer."
+);
+const feed = base + "weltbeobachtung/" + lang + ".atom";
+const answers = [
+  [t("Sie widersprechen sich.", "They contradict each other."),
+   t("Dafür müssten sie dieselbe Frage verschieden beantworten. Der erste Satz nennt den Ort, der zweite das Konto. Welche Auskunft fehlt dir noch?", "They would have to give different answers to the same question. The first names the place, the second the account. What information are you still missing?")],
+  [t("Beide können stimmen.", "Both could be true."),
+   t("Genau. Ein möglicher Satz wäre „Melde dich im Portal Lichtung mit deinem Brücke-Konto an.“ Ob der Zugang funktioniert, ist damit noch offen.", "Yes. You could write “Sign in to the Clearing portal with your Bridge account.” Whether signing in works is still an open question.")],
+  [t("Der Zugang funktioniert.", "Signing in works."),
+   t("Das geht zu weit. Du kennst jetzt den beschriebenen Weg. Ob jemand auf diesem Weg sein Ziel erreicht hat, steht in keinem der beiden Texte.", "That goes too far. You know the intended route. Neither text says whether anyone has actually reached their destination.")]
+];
+---
+<Layout {lang} slug="weltbeobachtung" {description}>
+  <article class="watch container">
+    <header>
+      <div>
+        <p class="label">{t("Vera / Weltbeobachtung", "Vera / World watch")}</p>
+        <h1>{t("Zwei Gründe,", "Two reasons,")} <em>{t("eine Tat.", "one action.")}</em></h1>
+        <p class="lead">{t("Du willst Zeit sparen. Ich will, dass niemand an einem Formular scheitert. Können wir zusammen einen Satz verbessern?", "You want to save time. I want everyone to be able to complete a form. Can we improve one sentence together?")}</p>
+        <nav aria-label={t("Auf dieser Seite", "On this page")}>
+          <a href="#quelle">{t("Hinweise prüfen", "Compare two hints")} ↓</a>
+          <a href="#meldungen">{t("Meldungen abonnieren", "Subscribe to updates")} ↓</a>
+        </nav>
+      </div>
+      <figure aria-hidden="true">
+        <svg viewBox="0 0 460 288" fill="none" focusable="false">
+          {[1,-1].map(side => <g transform={side === 1 ? "translate(230 144)" : "translate(230 144) scale(-1 1)"}
+            stroke={side === 1 ? "var(--vera-signal)" : "var(--vera-ice)"} stroke-width=".87">
+            {Array.from({length:36}, (_,i) => {
+              const angle = i * Math.PI / 35;
+              const x = 138 + 56 * Math.cos(angle);
+              const y = 55 * Math.sin(angle);
+              return <path opacity={i === 0 || i === 35 ? .96 : .41}
+                d={`M0 0 C${x} ${-109-y},${247-y} ${-93+i*4},${x} ${y}
+                  S${55+y} ${128-y},0 0`} />;
+            })}
+          </g>)}
+          <circle cx="230" cy="144" r="127" stroke="currentColor" opacity=".44"
+            stroke-dasharray="746 52" transform="rotate(-20 230 144)" />
+          <circle cx="230" cy="144" r="7" stroke="var(--vera-ink)" stroke-width="3" fill="currentColor"/>
+        </svg>
+      </figure>
+    </header>
+
+    <section class="pair" id="quelle" aria-labelledby="check-title">
+      <div>
+        <p class="label">{t("Erfundenes Beispiel", "Fictional example")}</p>
+        <h2 id="check-title">{t("Ein Widerspruch?", "A contradiction?")}</h2>
+        <p>{t("Für denselben Antrag findest du zwei Hinweise. Welche Schlussfolgerung tragen die Texte?", "You find two instructions for the same application. Which conclusion do they support?")}</p>
+        <a href="#versuch">{t("Zu zweit ausprobieren", "Try it together")} ↓</a>
+        <ForumSectionLink {lang} place="weltbeobachtung" section="quelle" />
+      </div>
+      <div>
+        <blockquote>
+          <p>{t("„Öffne das Portal Lichtung.“", "“Open the Clearing portal.”")}</p>
+          <p>{t("„Nutze zur Anmeldung dein Brücke-Konto.“", "“Use your Bridge account to sign in.”")}</p>
+        </blockquote>
+        {answers.map(([answer,feedback]) =>
+          <details name="comparison">
+            <summary>{answer}</summary>
+            <p>{feedback}</p>
+          </details>)}
+      </div>
+    </section>
+
+    <CareStep {lang} scenario="portal" />
+    <section class="follow" aria-labelledby="follow-title">
+      <h2 id="follow-title">{t("Und danach?", "What happens next?")}</h2>
+      <p>{t("A findet das Formular schneller. B weiß jetzt nicht mehr, welches Konto nötig ist. Dann pausiert ihr. Beide Erfahrungen zählen. Bei Druck oder einem Nein endet der Versuch.", "A finds the form faster. B can no longer tell which account to use. Pause there. Both experiences count. Stop if anyone feels pressured or says no.")}</p>
+      <p>{t("Nur wenn ihr beide später noch einmal darüber sprechen möchtet, notiert euch zwei Termine. Vera verschickt keine Erinnerungen.", "Only if both of you want to check back, make a note of two dates. Vera sends no reminders.")}</p>
+      <dl>
+        <dt>{t("Nach 7 Tagen", "After 7 days")}</dt>
+        <dd>{t("Was ist für jede Person leichter, gleich oder schwerer geworden?", "What got easier, stayed the same or got harder for each of you?")}</dd>
+        <dt>{t("Nach 28 Tagen", "After 28 days")}</dt>
+        <dd>{t("Habt ihr aus eigenem Antrieb wieder zusammengearbeitet?", "Did you choose to work together again?")}</dd>
+      </dl>
+    </section>
+
+    <section class="pair" id="pnas" aria-labelledby="notice-title">
+      <div>
+        <p class="label">{t("Beispiel aus der Forschung · 17.12.2026", "Research example · 17 Dec 2026")}</p>
+        <h2 id="notice-title">{t("Was hat die Zeitschrift korrigiert?", "What did the journal correct?")}</h2>
+        <ForumSectionLink {lang} place="weltbeobachtung" section="pnas" />
+      </div>
+      <div>
+        <p>{t("In einer Studie zu Community Notes auf X finden wir einen Korrekturvermerk. Müssen wir die Ergebnisse verwerfen?", "A study of Community Notes on X carries a correction. Should we discard the results?")}</p>
+        <nav aria-label={t("Veröffentlichungen", "Publications")}>
+          <a href="https://doi.org/10.1073/pnas.2503413122">{t("Originalstudie", "Original study")} ↗</a>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12867620/">{t("Korrektur lesen", "Read the correction")} ↗</a>
+        </nav>
+        <details>
+          <summary>{t("Was steht im Hinweis?", "What does the notice say?")}</summary>
+          <p>{t("Am 30. Januar 2026 ergänzte PNAS Angaben zur Zusammenarbeit zweier Autoren mit Beschäftigten von Meta und X/Twitter. Der Hinweis ändert keine berichteten Ergebnisse. Wie verlässlich die Ergebnisse sind, ist eine eigene Frage.", "On 30 January 2026 PNAS added disclosures about two authors’ collaborations with people employed by Meta and X/Twitter. The notice does not change any reported results. Their reliability needs a separate assessment.")}</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="pair" id="meldungen" aria-labelledby="feed-title">
+      <div>
+        <p class="label">{t("Die Weltbeobachtung", "World watch")}</p>
+        <h2 id="feed-title">{t("Was meldet Vera?", "What does Vera report?")}</h2>
+        <p>{t("Vera sammelt Hinweise zu Anträgen in Sachsen, wissenschaftlichen Belegen und öffentlichen Fragen zum Projekt. Automatische Funde bleiben Entwürfe. Menschen entscheiden, was im Feed erscheint.", "Vera looks at application instructions in Saxony, scientific evidence and public questions about the project. Automated findings stay in draft form. People decide what goes into the feed.")}</p>
+        <p>{t("Kopiere den Link in deinen Feedreader. Du brauchst dafür kein Konto bei Vera.", "Copy the link into your feed reader. You don’t need an account with Vera.")}</p>
+        <nav aria-label={t("Meldungen und Methode", "Updates and method")}>
+          <a rel="alternate" type="application/atom+xml" href={feed}>{t("Atom-Feed öffnen", "Open Atom feed")} ↗</a>
+          <a href={project.repository + "/blob/main/docs/weltbeobachtung.md"}>{t("Prüfverfahren auf GitHub", "Review process on GitHub")} ↗</a>
+        </nav>
+      </div>
+      <div>
+        <h3>{t("Wo fehlt etwas?", "What did we miss?")}</h3>
+        <p>{t("Du kannst zuerst auf deinem Gerät in vorbereiteten Antworten suchen. Die Frage bleibt bei dir.", "You can search prepared answers on your device first. Your question stays with you.")}</p>
+        <a href={pathFor(lang, "index", t("frag-mich", "ask-me"))}>{t("Vera fragen", "Ask Vera")} →</a>
+        <p>{t("Du hast einen Fehler entdeckt? Ein Einwand lässt sich lokal vorbereiten. Auf GitHub wird er beim Absenden öffentlich. Lass persönliche Angaben weg.", "Found a mistake? You can prepare an objection locally. Submitting it on GitHub makes it public. Leave out personal details.")}</p>
+        <a href={pathFor(lang, "regelkreis", "korrektur")}>{t("Zur Korrektur", "How to suggest a correction")} →</a>
+      </div>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .watch {max-width:71rem; overflow-wrap:anywhere; --gap:clamp(2rem,4vw,4rem);}
+  .watch header,.pair {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap); padding-block:var(--gap); align-items:center;}
+  .watch header {padding-block:clamp(2.5rem,6vw,6rem);}
+  .watch h1 {font-size:clamp(2.9rem,6.6vw,5.75rem); line-height:1.04; margin:.27em 0 .36em;}
+  .watch em {display:block; color:var(--vera-ice);}
+  .watch figure {margin:0;}
+  .watch svg {width:100%; display:block;}
+  .watch .lead {font-size:clamp(1.05rem,1.58vw,1.28rem); max-width:42ch;}
+  .watch .label {color:var(--vera-signal); font:var(--content-label); text-transform:uppercase; letter-spacing:.12em; margin:0;}
+  .watch nav {display:flex;flex-wrap:wrap;gap:0 1.4rem;}
+  .watch a {display:inline-flex; align-items:center; min-height:44px; color:var(--vera-paper); font-size:.94rem; text-decoration:underline; text-underline-offset:.35em; text-decoration-color:#8c939b;}
+  .watch a:hover,.watch summary:hover {color:var(--vera-ice);}
+  .pair {align-items:start; border-top:1px solid var(--vera-line);}
+  .watch h2 {font:400 clamp(1.9rem,4.2vw,3.55rem)/1.12 var(--serif); letter-spacing:-.03em; margin:.35em 0;}
+  .watch h3 {font:400 clamp(1.6rem,2.4vw,2.2rem)/1.2 var(--serif); margin:0;}
+  .watch p {margin:.8em 0; max-width:58ch; line-height:1.6;}
+  .watch blockquote {margin:0 0 1.5rem; font:400 clamp(1.2rem,2.2vw,1.65rem)/1.3 var(--serif);}
+  .watch blockquote p {border-left:2px solid currentColor; padding-left:.9rem; color:var(--vera-ice); line-height:1.32; margin:0 0 .6em;}
+  .watch blockquote p + p {color:var(--vera-signal);}
+  .watch details {border-top:1px solid var(--vera-line);}
+  .watch summary {cursor:pointer; padding:.75rem 0; display:flex; justify-content:space-between; gap:1rem; align-items:center; list-style:none;}
+  .watch summary::-webkit-details-marker {display:none;}
+  .watch summary::after {content:"+"; color:var(--vera-ice); font:1.3rem var(--vera-mono);}
+  .watch details[open] summary::after {content:"−";}
+  .watch details p {margin-top:0;}
+  .watch :global(#versuch) {border-block:1px solid var(--vera-line); padding:var(--gap) 0; background:none;}
+  .watch :global(#versuch .narrow),.follow {width:min(100%,48rem); margin-inline:auto;}
+  .watch :global(#versuch summary) {color:var(--vera-ice);}
+  .watch :global(#versuch select) {min-width:0; max-width:100%;}
+  .watch :global(#versuch label) {grid-template-columns:minmax(0,1fr);}
+  .follow {padding-block:var(--gap);}
+  .follow p {max-width:none;}
+  dl {display:grid; grid-template-columns:auto 1fr; gap:1rem 2rem; margin:1.5rem 0 0;}
+  dt {font:var(--content-label); color:var(--vera-ice); padding-top:.35em; text-transform:uppercase; letter-spacing:.07em;}
+  dd {margin:0;}
+  @media(max-width:50rem) {
+    .watch header,.pair {grid-template-columns:1fr; gap:1.5rem;}
+    .watch figure {width:min(22rem,90%); margin:auto;}
+    .watch h1 {font-size:clamp(2.9rem,11vw,4.5rem);}
+  }
+  @media(max-width:31rem) {
+    dl {grid-template-columns:1fr; gap:.3rem;}
+    dt + dd {margin-bottom:.75rem;}
+  }
+</style>

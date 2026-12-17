@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <id>https://alexanderr1991.github.io/Vera/weltbeobachtung/en.atom</id>
+  <link rel="self" type="application/atom+xml" href="https://alexanderr1991.github.io/Vera/weltbeobachtung/en.atom"/>
+  <link rel="alternate" href="https://alexanderr1991.github.io/Vera/en/weltbeobachtung/"/>
+  <title>Vera · World watch</title>
+  <updated>2026-12-17T10:20:00Z</updated>
+  <author><name>Vera</name></author>
+  <entry>
+    <id>https://alexanderr1991.github.io/Vera/weltbeobachtung/en.atom#pnas-2600635123</id>
+    <title>What did PNAS correct in the Community Notes study?</title>
+    <updated>2026-12-17T10:20:00Z</updated>
+    <link href="https://alexanderr1991.github.io/Vera/en/weltbeobachtung/#pnas"/>
+    <link rel="related" href="https://doi.org/10.1073/pnas.2503413122"/>
+    <link rel="related" href="https://doi.org/10.1073/pnas.2600635123"/>
+    <summary>The notice dated 30 January 2026 adds disclosures about two authors’ collaborations with people employed by Meta and X/Twitter. It does not change any reported result. Ask which claim a correction actually affects.</summary>
+  </entry>
+  <entry>
+    <id>https://alexanderr1991.github.io/Vera/weltbeobachtung/en.atom#start</id>
+    <title>Two reasons, one action</title>
+    <updated>2026-12-17T10:19:00Z</updated>
+    <link href="https://alexanderr1991.github.io/Vera/en/weltbeobachtung/#quelle"/>
+    <summary>Two people want to improve the same sentence for different reasons. Distinguish a portal from an account in a fictional example. After seven days, ask what became easier. After four weeks, see whether both chose to work together again.</summary>
+  </entry>
+</feed>

@@ -11,6 +11,7 @@ const triggers = {
   "pages.yml": ["pull_request", "push", "schedule", "workflow_dispatch"],
   "lean.yml": ["pull_request", "push"],
   "angriffsschwarm.yml": ["schedule", "workflow_dispatch"],
+  "weltbeobachtung.yml": ["push", "schedule", "workflow_dispatch"],
   "wahrheitsschwarm.yml": ["schedule", "workflow_dispatch"]
 };
 const mainOnly = "github.ref == 'refs/heads/main' && github.event_name != 'pull_request'";
@@ -60,6 +61,31 @@ test("all workflow permissions, events, external actions and checkouts stay boun
   assert.ok(pages.jobs.build.steps.some(step => step.run?.startsWith("npm ci --ignore-scripts ")));
   assert.ok(pages.jobs.build.steps.some(step => step.run?.includes("npm run build")));
   assert.ok(pages.jobs.deploy);
+});
+
+test("world watch stays on the upstream main branch with a pause switch and two draft files", () => {
+  const flow = workflows["weltbeobachtung.yml"];
+  assert.deepEqual(flow.on.push, {
+    branches: ["main"],
+    paths: [".github/workflows/weltbeobachtung.yml", "scripts/weltbeobachtung/**"]
+  });
+  assert.deepEqual(flow.on.schedule, [{ cron: "37 5 * * *" }]);
+  assert.equal(flow.concurrency["cancel-in-progress"], false);
+  assert.doesNotMatch(JSON.stringify(flow), /\b(?:secrets|github\.token|gh_token|github_token)\b/i);
+  assert.deepEqual(Object.keys(flow.jobs), ["observe"]);
+  const job = flow.jobs.observe;
+  assert.equal(job.if, "github.repository == 'AlexanderR1991/Vera' && github.ref == 'refs/heads/main' && vars.VERA_WORLD_WATCH_PAUSED != 'true'");
+  assert.equal(job["timeout-minutes"], 12);
+  assert.deepEqual(job.steps.map(step => step.uses?.split("@")[0] ?? step.run), [
+    "actions/checkout", "actions/setup-python",
+    "python -B scripts/weltbeobachtung/watch.py --online", "actions/upload-artifact"
+  ]);
+  assert.deepEqual(job.steps.at(-1).with, {
+    name: "vera-world-draft-${{ github.run_id }}-${{ github.run_attempt }}",
+    path: "work/weltbeobachtung/report.json\nwork/weltbeobachtung/report.md",
+    "if-no-files-found": "error",
+    "retention-days": 7
+  });
 });
 
 test("reject permission drift even if a workflow keeps its read-only default", () => {

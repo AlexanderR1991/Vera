@@ -6,7 +6,7 @@ import missionCopy from "../src/lib/mission-copy.json" with {type:"json"};
 import {fields,topics,topicStates,selfReviews} from "../src/lib/tree.mjs";
 import {forumPlacePath,forumSourcePath,getForumPlaces} from "../src/lib/forum-places.mjs";
 import {publicReasonCards} from "../src/lib/public-reason-cards.mjs";
-const out=join(process.cwd(),"dist"),slugs=["index","weltnews-ki-frieden","einwand","quellenprobe","projektobservatorium","die-bruecke","philosophischer-motor","vorausgerichteter-motor","streitfragen","grundfragen","kunst-und-erkenntnis","mission","kollektive-intelligenz","regelkreis","entitaet","ki-und-mensch","kollektive-moral","baum-des-wissens","esoterik-katalog","aussagen","forum","fragen-und-ki-prompt","forschungsstrom","atlas","bibliothek","lesestueck-wahrheit","manifest","pruefstand","methode","mitwirken","erkenntnishorizont","warum-liebe-wirkt","politik-die-dem-menschen-dient","bruecken-zwischen-den-religionen","militaer-und-verantwortung","medizin","ernaehrung-und-verantwortung","angriffsschwarm"],errors=[];
+const out=join(process.cwd(),"dist"),slugs=["index","weltbeobachtung","weltnews-ki-frieden","einwand","quellenprobe","projektobservatorium","die-bruecke","philosophischer-motor","vorausgerichteter-motor","streitfragen","grundfragen","kunst-und-erkenntnis","mission","kollektive-intelligenz","regelkreis","entitaet","ki-und-mensch","kollektive-moral","baum-des-wissens","esoterik-katalog","aussagen","forum","fragen-und-ki-prompt","forschungsstrom","atlas","bibliothek","lesestueck-wahrheit","manifest","pruefstand","methode","mitwirken","erkenntnishorizont","warum-liebe-wirkt","politik-die-dem-menschen-dient","bruecken-zwischen-den-religionen","militaer-und-verantwortung","medizin","ernaehrung-und-verantwortung","angriffsschwarm"],errors=[];
 for(const lang of ["de","en"]){
  const invitation=lang==="de"?"Bitte hilf mir besser zu werden.":"Please help me get better.";
  const feedbackLink=`href="/Vera/${lang}/mitwirken/#rueckmeldung"`;
@@ -22,6 +22,14 @@ for(const lang of ["de","en"]){
   if(!footer.includes(invitation)||!footer.includes(feedbackLink))errors.push("Missing feedback invitation in footer of "+file);
   const main=html.split("</main>")[0];
   if(slug==="index" && !main.includes(`href="/Vera/${lang}/quellenprobe/"`))errors.push("Source lab missing from home "+lang);
+  if(slug==="weltbeobachtung"){
+   const feed="weltbeobachtung/"+lang+".atom";
+   const xml=await readFile(join(out,feed),"utf8");
+   if(!["quelle","versuch","pnas","meldungen"].every(id=>html.includes('id="'+id+'"')) ||
+      !html.includes('href="/Vera/'+feed+'"') || !xml.includes('xml:lang="'+lang+'"') ||
+      !xml.includes("/Vera/"+lang+"/weltbeobachtung/")) errors.push("Broken world watch route or feed "+lang);
+   await access(join(out,"images/pinnwand/weltbeobachtung.svg"));
+  }
   if(slug==="weltnews-ki-frieden"){
    const cover="images/weltnews-01-"+lang+".jpg";
    if(!html.includes('property="og:image" content="https://alexanderr1991.github.io/Vera/'+cover+'"') ||
@@ -353,7 +361,7 @@ for(const lang of ["de","en"]){
  }
  const boardRoutes={
   ...workshopRoutes,
-  peace:"weltnews-ki-frieden/",
+  peace:"weltnews-ki-frieden/", watch:"weltbeobachtung/",
   nutrition:"ernaehrung-und-verantwortung/", politics:"politik-die-dem-menschen-dient/",
   medicine:"medizin/", religions:"bruecken-zwischen-den-religionen/", symbols:"esoterik-katalog/",
   dialogue:"schnittmengen/#vermittlung", rules:"vorausgerichteter-motor/",
@@ -378,7 +386,7 @@ for(const lang of ["de","en"]){
     !neuro.includes('role="status"')||!neuro.includes("3 → 3 → 3")||
     !home.includes(lang==="de"?'href="#hypothesen"':'href="#hypotheses"'))
   errors.push("Missing synthetic lab controls, script-free trace or research-cover entry for "+lang);
- const boardArt=["peace","gespraechsspiegel","table","graph","wave","custodiae","atlas","bridge","nutrition","politics","medicine","religions","symbols","dialogue","rules","parenting","justice","world-model","obsidian","disagreement","neurology"];
+ const boardArt=["weltbeobachtung","peace","gespraechsspiegel","table","graph","wave","custodiae","atlas","bridge","nutrition","politics","medicine","religions","symbols","dialogue","rules","parenting","justice","world-model","obsidian","disagreement","neurology"];
  if(cards.size!==Object.keys(boardRoutes).length+1||
     Object.entries(boardRoutes).some(([id,route])=>cards.get(id)!==`/Vera/${lang}/${route}`)||
     cards.get("first-step")!==(lang==="de"?"#erkenntnis":"#insight")||

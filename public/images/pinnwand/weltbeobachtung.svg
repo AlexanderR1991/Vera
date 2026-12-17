@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 240" fill="none">
+  <circle cx="140" cy="120" r="111" stroke="#edf9ff" opacity=".54" stroke-dasharray="642 56" transform="rotate(-16 140 120)"/>
+  <defs>
+    <g id="wing" stroke-width=".92" opacity=".76">
+      <path d="M0 0 C115 -64 143 -53 115 0 S32 78 0 0"/>
+      <path d="M0 0 C115 -68 139 -49 115 4 S36 74 0 0"/>
+      <path d="M0 0 C114 -72 135 -45 114 8 S40 70 0 0"/>
+      <path d="M0 0 C112 -76 131 -41 112 12 S44 66 0 0"/>
+      <path d="M0 0 C110 -79 128 -37 110 15 S47 63 0 0"/>
+      <path d="M0 0 C108 -82 125 -33 108 18 S50 60 0 0"/>
+      <path d="M0 0 C105 -85 122 -29 105 21 S53 57 0 0"/>
+      <path d="M0 0 C102 -88 119 -25 102 24 S56 54 0 0"/>
+      <path d="M0 0 C98 -90 117 -21 98 26 S58 52 0 0"/>
+      <path d="M0 0 C94 -91 116 -17 94 27 S59 51 0 0"/>
+      <path d="M0 0 C90 -92 115 -13 90 28 S60 50 0 0"/>
+      <path d="M0 0 C86 -93 114 -9 86 29 S61 49 0 0"/>
+      <path d="M0 0 C82 -93 114 -5 82 29 S61 49 0 0"/>
+      <path d="M0 0 C78 -92 115 -1 78 28 S60 50 0 0"/>
+      <path d="M0 0 C74 -91 116 3 74 27 S59 51 0 0"/>
+      <path d="M0 0 C70 -90 117 7 70 26 S58 52 0 0"/>
+      <path d="M0 0 C66 -88 119 11 66 24 S56 54 0 0"/>
+      <path d="M0 0 C63 -85 122 15 63 21 S53 57 0 0"/>
+      <path d="M0 0 C60 -82 125 19 60 18 S50 60 0 0"/>
+      <path d="M0 0 C58 -79 128 23 58 15 S47 63 0 0"/>
+      <path d="M0 0 C56 -76 131 27 56 12 S44 66 0 0"/>
+      <path d="M0 0 C54 -72 135 31 54 8 S40 70 0 0"/>
+      <path d="M0 0 C53 -68 139 35 53 4 S36 74 0 0"/>
+      <path d="M0 0 C53 -64 143 39 53 0 S32 78 0 0"/>
+    </g>
+  </defs>
+  <use href="#wing" transform="translate(140 120)" stroke="#ffb571"/>
+  <use href="#wing" transform="translate(140 120) scale(-1 1)" stroke="#adf1ec"/>
+  <circle cx="140" cy="120" r="4" fill="#ffffec"/>
+</svg>

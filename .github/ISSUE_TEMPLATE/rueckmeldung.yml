@@ -1,5 +1,6 @@
 name: "Rückmeldung / Feedback"
 description: "Melde, was unklar ist, fehlt oder nicht funktioniert / Tell Vera what is unclear, missing or broken"
+title: "[Rückmeldung / Feedback] "
 body:
   - type: markdown
     attributes:
