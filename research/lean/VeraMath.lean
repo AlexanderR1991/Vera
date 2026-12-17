@@ -14,3 +14,4 @@ import VeraMath.Mandate
 import VeraMath.ReleaseRace
 import VeraMath.HiddenErrors
 import VeraMath.LeanLove
+import VeraMath.ScaleQueue
