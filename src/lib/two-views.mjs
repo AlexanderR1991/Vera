@@ -13,7 +13,22 @@ const mask = word => Array.from({length:7}, (_,y) => [...word].map(c=>glyphs[c][
 const occupied = row => [...row].flatMap((bit,i)=>bit==="1"?[i]:[]);
 
 export function twoViews(lang) {
-  const words = lang === "de" ? ["ICH","WIR"] : ["ME","WE"];
+  return buildViews(lang === "de" ? ["ICH","WIR"] : ["ME","WE"]);
+}
+
+export function weAndI() {
+  const model = buildViews(["WE","I"]);
+  // Keep the 36-cube solution in place. The two bars of I allow extra
+  // depths, so these 13 cubes can be removed without moving any others.
+  const extra = [
+    [0,0,2],[6,0,0],
+    [1,6,1],[1,6,2],[5,6,0],[5,6,2],[8,6,0],[8,6,1],
+    [9,6,1],[9,6,2],[10,6,0],[11,6,1],[12,6,2]
+  ];
+  return {...model, sculpture:[...model.sparse,...extra]};
+}
+
+function buildViews(words) {
   const [front, side] = words.map(mask);
   const full = [], sparse = [];
   front.forEach((row,y) => {

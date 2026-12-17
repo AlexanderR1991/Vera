@@ -246,7 +246,10 @@ for (const [file, lang, id] of [
  // before the pinboard, even without client scripts or opening a disclosure.
  const lead = (html.match(/<section class="home-opening"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "").split("<details")[0];
  const puzzle = html.match(/<section[^>]*data-cube-game[^>]*>[\s\S]*?<\/section>/)?.[0] ?? "";
- if (!lead.includes('href="#ich-wir"') || !puzzle.includes('id="ich-wir"') ||
+ const sculpture = html.match(/<section[^>]*id="we-i"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? "";
+ if (lang==="en" ? !['data-count="49"','data-count="36"','data-angle="45"','data-static'].every(key=>sculpture.includes(key)) : !!sculpture)
+   errors.push("Incorrect WE and I experiment or locale on "+file);
+ if (!lead.includes(lang==="de" ? 'href="#ich-wir"' : 'href="#we-i"') || !puzzle.includes('id="ich-wir"') ||
      !puzzle.includes('data-fallback') || (puzzle.match(/data-pick="\d"/g) ?? []).length !== 9 ||
      !puzzle.includes(`href="/Vera/${lang}/mathematik-des-ungedachten/#ich-wir"`)) {
   errors.push("Missing cube puzzle, static example or chapter link on "+file);
