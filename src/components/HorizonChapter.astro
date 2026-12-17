@@ -1,5 +1,7 @@
 ---
 import Layout from "../layouts/SiteLayout.astro";
+import PoleDiagram from "./PoleDiagram.astro";
+import { horizon, singularity } from "../lib/knowledge-answers.mjs";
 import Diagram from "./HorizonDiagram.astro";
 import copy from "../lib/horizon-copy.json" with { type: "json" };
 import {pathFor} from "../lib/paths.mjs";
@@ -27,6 +29,20 @@ const discussion="https://github.com/AlexanderR1991/Vera/discussions";
 </div>
 <div class="horizon-thesis"><span>{t.strongest}</span><blockquote>{t.strongestText}</blockquote></div>
 </div></section>
+<section class="section pole" id="nordpol" aria-labelledby="pole-title">
+  <div class="container pole__grid">
+    <div>
+      <p class="section-kicker">{lang === "de" ? "Eine Koordinatensingularität" : "A coordinate singularity"}</p>
+      <h2 id="pole-title">{horizon[lang].question}</h2>
+      <p>{horizon[lang].answer}</p>
+      <p>{lang === "de" ? "Um den Nordpol zu finden, genügt eine Angabe. Er liegt bei 90° nördlicher Breite. Der gewählte Meridian beschreibt deinen Weg dorthin." : "A latitude of 90° north is enough to locate the pole. The meridian you choose describes your route to it."}</p>
+      <p>{singularity[lang].followUp}</p>
+      <p><a class="subtle-link" href={pathFor(lang, "aussagen", "H-001")}>{lang === "de" ? "Wo das Bild vom Horizont an Grenzen stößt" : "Where the horizon metaphor falls short"} →</a></p>
+      <p><a class="subtle-link" href={pathFor(lang, "regelkreis", "widerlegung")}>{lang === "de" ? "Warum Vera die Frage zuerst offenließ" : "Why Vera missed the connection"} →</a></p>
+    </div>
+    <PoleDiagram lang={lang} />
+  </div>
+</section>
 <section class="section horizon-child"><div class="narrow">
 <p class="section-kicker">{t.questionEyebrow}</p><h2>{t.questionTitle}</h2><p>{t.questionBody}</p><blockquote>{t.questionAside}</blockquote>
 </div></section>
@@ -48,3 +64,12 @@ const discussion="https://github.com/AlexanderR1991/Vera/discussions";
 <div class="horizon-return"><a href={pathFor(lang,"atlas")} class="subtle-link">{t.atlas}</a></div>
 </div></section>
 </Layout>
+
+<style>
+  .pole { scroll-margin-top: 5rem; border-top: 1px solid var(--line); }
+  .pole__grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .pole h2 { font: clamp(1.7rem, 3.2vw, 2.85rem)/1.16 var(--serif); margin: 1rem 0 1.5rem; text-wrap: balance; }
+  .pole p { max-width: 62ch; }
+  .pole a { display: inline-block; line-height: 1.6; }
+  @media (max-width: 48rem) { .pole__grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
