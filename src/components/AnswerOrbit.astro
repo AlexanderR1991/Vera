@@ -1,0 +1,60 @@
+---
+const {lang} = Astro.props;
+// One fine loop per example, with every tenth position picked out on the rim.
+const positions = Array.from({length: 100}, (_, i) => {
+  const phase = i / 99;
+  const angle = -13 + phase * 320;
+  const tilt = 39 * Math.sin(2 * phase * Math.PI + .48);
+  return {angle: angle.toFixed(2), tilt: tilt.toFixed(2), wide: i % 10 === 9,
+    radius: (36 + 32 * (1 + Math.cos(phase * 2 * Math.PI + .9))).toFixed(2)};
+});
+---
+<figure class="orbit">
+  <svg viewBox="0 0 530 486" fill="none" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="filament" x1="65" x2="-65" y1="60" y2="-60" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#f8ab79" /><stop offset=".35" stop-color="#ffcfaf" />
+        <stop offset=".64" stop-color="#f5eee0" /><stop offset="1" stop-color="#92cee5" />
+      </linearGradient>
+      <radialGradient id="corona">
+        <stop stop-color="#ff9d67" stop-opacity=".45" /><stop offset=".4" stop-color="#ff9d67" stop-opacity=".09"/>
+        <stop offset="1" stop-color="#ff9d67" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <g transform="translate(249 245)">
+      <g stroke="#c6d9df" opacity=".36" stroke-width=".75">
+        <circle r="219" stroke-dasharray="1 5" />
+        <circle r="201" stroke-dasharray="1123 140" transform="rotate(-13)" />
+        <circle r="58" stroke-dasharray="320 45" transform="rotate(-13)" />
+        <path d="M-235 0H-63 M63 0H235 M0 -233V-64 M0 64V233" stroke-dasharray="3 5"/>
+        <path d="M-225 0h12 M0 -225v12 M213 0h12 M0 213v12" />
+      </g>
+      <g transform="translate(-249 -245)" stroke="url(#filament)" stroke-width=".94" opacity=".82">
+        {positions.map(({angle, tilt, radius}) =>
+          <path transform={`translate(249 245) rotate(${angle}) translate(131 0) rotate(${tilt})`}
+            d={`M-66 0A66 ${radius} 0 1 1 66 0A66 ${radius} 0 1 1 -66 0`} />)}
+      </g>
+      {positions.map(({angle,wide}) =>
+        <g transform={`rotate(${angle})`}>
+          <circle cx="210" r={wide ? 2.45 : 1.22} fill={wide ? "#ffe4c5" : "#cdd9dc"} />
+          {wide && <path d="M215 0h9" stroke="#ffe4c5" />}
+        </g>)}
+      <g transform="rotate(-33)">
+        <path d="M51 0H233" stroke="#ffa476" stroke-width=".9" stroke-dasharray="2 4"/>
+        <circle cx="210" r="52" fill="url(#corona)"/>
+        <circle cx="210" r="12" stroke="#ffa476"/>
+        <path d="M210 -23V23M187 0H233" stroke="#ffa476" stroke-width=".8" />
+        <circle cx="210" r="4" fill="#ffdcbd"/>
+      </g>
+      <text x="198" y="-138" fill="#ffb38b" font-size="17" font-family="var(--vera-mono)">101</text>
+      <text x="0" y="24" fill="#f3ede4" text-anchor="middle" font-family="var(--serif)" font-style="italic" font-size="80">?</text>
+    </g>
+  </svg>
+  <figcaption>{lang==="de" ? "100 richtige Antworten. Die nächste ist offen." : "100 correct answers. The next is an open question."}</figcaption>
+</figure>
+<style>
+  .orbit {margin:0; width:min(100%,34rem); justify-self:center;}
+  .orbit svg {display:block; width:100%; overflow:visible;}
+  .orbit figcaption {text-align:center; font:400 .78rem/1.5 var(--vera-mono); color:var(--vera-dim); margin-top:.5rem;}
+  @media(max-width:50rem) {.orbit {width:min(100%,23rem);}}
+</style>

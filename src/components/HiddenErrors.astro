@@ -1,0 +1,156 @@
+---
+import {describeErrors, example, reference, markAt} from "../lib/hidden-errors.mjs";
+const {lang, proof} = Astro.props;
+const t = (de:string, en:string) => lang==="de" ? de : en;
+const presets = [
+  [98, 30, t("Beispiel", "Example")],
+  [98, 50, t("Gleichstand", "Break-even")],
+  [98, 90, t("Gegenprobe", "Keep detection fixed")],
+];
+---
+<div class="comparison" data-hidden-errors>
+  <div class="settings" hidden data-inputs>
+    <div class="sliders">
+      <label>
+        <span>{t("Wie oft liegt die KI richtig?", "How often is the AI right?")} <b data-percent aria-hidden="true">{example.accuracy} %</b></span>
+        <input type="range" min="90" max="100" step="1" value={example.accuracy} data-accuracy />
+      </label>
+      <label>
+        <span>{t("Welchen Anteil der Fehler erkennen wir?", "What share of errors do we catch?")} <b data-rate aria-hidden="true">{example.detection} %</b></span>
+        <input type="range" min="0" max="100" step="10" value={example.detection} data-detection />
+      </label>
+    </div>
+    <div class="presets">
+      {presets.map(([a,d,title])=><button type="button" data-p={a} data-d={d}>{title}</button>)}
+    </div>
+  </div>
+  <noscript><p>{t("Hier siehst du die Rechnung mit festen Werten. Wenn du JavaScript aktivierst, kannst du Fall B ändern.", "The worked example has fixed values. Enable JavaScript to change case B.")}</p></noscript>
+  <figure>
+    <figcaption>
+      <span>{t("Ein Zeichen je KI-Fehler", "One mark per AI error")}</span>
+      <span><i data-mark="caught"></i>{t("erkannt", "caught")}</span>
+      <span><i data-mark="missed"></i>{t("übersehen", "missed")}</span>
+    </figcaption>
+    <div class="cases">
+      {[reference,example].map((result,index)=>{
+        const {summary,tally} = describeErrors(lang,result);
+        return <div data-case={index ? "b" : "a"}>
+          <div class="case-title">
+            <h3>{index ? t("B · Dein Fall","B · Your case") : t("A · Vergleich","A · Reference")}</h3>
+            <strong data-missed>{result.missed}</strong>
+          </div>
+          <p data-summary>{summary}</p>
+          <div class="marks" aria-hidden="true">
+            {Array.from({length:100},(_,i)=><i data-mark={markAt(i,result)}></i>)}
+          </div>
+          <p data-tally>{tally}</p>
+        </div>
+      })}
+    </div>
+  </figure>
+  <p class="verdict" aria-live="polite" aria-atomic="true">
+    <span data-conclusion>{describeErrors(lang,example).conclusion}</span>
+    <span data-working>{t("20 Fehler × 70 % übersehen = 14", "20 errors × 70% missed = 14")}</span>
+  </p>
+  <details>
+    <summary>{t("Warum liegt die Schwelle im Beispiel bei 50 %?", "Why is 50% the turning point in the example?")}</summary>
+    <div class="derivation">
+      <div>
+        <p>{t("In A sind 100 von 1.000 Antworten falsch. Wir entdecken 90 davon. Das lässt 10 Fehler übrig.", "In A, 100 out of 1,000 answers are wrong. We catch 90 of them. That leaves 10.")}</p>
+        <p>{t("Bei 98 % richtigen Antworten bleiben 20 Fehler. Um mit A gleichzuziehen, müssen wir 10 davon erkennen. Das ist genau die Hälfte. Erkennen wir wie in A wieder 90 %, übersehen wir nur noch 2.", "At 98% accuracy there are 20 errors. To match A we have to catch 10 of them, exactly half. If we still catch 90% as in A, we miss just 2.")}</p>
+        <p>{t("Ab 99 % richtigen Antworten gibt es höchstens 10 Fehler. Selbst wenn alle unentdeckt bleiben, kann B in dieser Rechnung nicht schlechter abschneiden als A.", "At 99% accuracy or higher there are at most 10 errors. Even if every error goes unnoticed, B cannot do worse than A on this measure.")}</p>
+      </div>
+      <div>
+        <p class="equation">U = 1{t(".", ",")}000 × (1 − p) × (1 − d)</p>
+        <p>{t("p ist der Anteil richtiger Antworten, d der Anteil erkannter Fehler unter den falschen Antworten. Beide sind Zahlen zwischen 0 und 1. U ist die erwartete Zahl übersehener Fehler. Ohne Fehler ist U null und d entfällt.", "p is the share of correct answers. Among wrong answers, d is the share we catch. Both range from 0 to 1. U is the expected number of missed errors. With no errors, U is zero and d is undefined.")}</p>
+        <p>{t("Lean prüft diese Vergleiche für ganze Prozentpunkte. Um Rundungen zu vermeiden, rechnet der Beweis in Zehnteln eines Fehlers.", "Lean checks these comparisons for whole percentage points. The proof counts tenths of an error to avoid rounding.")}</p>
+        <a href={proof}>{t("Beweis in Lean lesen", "Read the Lean proof")} ↗</a>
+      </div>
+    </div>
+  </details>
+</div>
+
+<script>
+  import {hiddenErrors, markAt, describeErrors} from "../lib/hidden-errors.mjs";
+  const root = document.querySelector<HTMLElement>("[data-hidden-errors]")!;
+  const lang = document.documentElement.lang;
+  const accuracy = root.querySelector<HTMLInputElement>("[data-accuracy]")!;
+  const detection = root.querySelector<HTMLInputElement>("[data-detection]")!;
+  const plot = root.querySelector<HTMLElement>("[data-case=b]")!;
+  const marks = plot.querySelectorAll<HTMLElement>("[data-mark]");
+  const presets = root.querySelectorAll<HTMLButtonElement>("[data-p]");
+  function update() {
+    const result = hiddenErrors(accuracy.valueAsNumber, detection.valueAsNumber);
+    const {summary, tally, conclusion} = describeErrors(lang, result);
+    const rate = result.detection;
+    const percent = (n:number) => n + (lang === "de" ? " %" : "%");
+    detection.disabled = rate === null;
+    accuracy.setAttribute("aria-valuetext",percent(result.accuracy));
+    detection.setAttribute("aria-valuetext",rate === null ? "–" : percent(rate));
+    root.querySelector("[data-percent]")!.textContent = percent(result.accuracy);
+    root.querySelector("[data-rate]")!.textContent = rate === null ? "–" : percent(rate);
+    plot.querySelector("[data-missed]")!.textContent = String(result.missed);
+    plot.querySelector("[data-summary]")!.textContent = summary;
+    plot.querySelector("[data-tally]")!.textContent = tally;
+    marks.forEach((mark,i) => { mark.dataset.mark = markAt(i,result); });
+    root.querySelector("[data-conclusion]")!.textContent = conclusion;
+    root.querySelector("[data-working]")!.textContent = rate === null ? summary
+      : lang === "de" ? `${result.errors} Fehler × ${100-rate} % übersehen = ${result.missed}`
+      : `${result.errors} errors × ${100-rate}% missed = ${result.missed}`;
+    for (const button of presets) {
+      button.setAttribute("aria-pressed", String(button.dataset.p===accuracy.value && button.dataset.d===detection.value));
+    }
+  }
+  for (const button of presets) button.addEventListener("click", () => {
+    accuracy.value = button.dataset.p!;
+    detection.value = button.dataset.d!;
+    update();
+  });
+  root.addEventListener("input", update);
+  update();
+  root.querySelector<HTMLElement>("[data-inputs]")!.hidden = false;
+</script>
+
+<style>
+  .comparison {margin:2rem 0 1rem; font-variant-numeric:tabular-nums;}
+  .sliders, .cases, .derivation {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.5rem,5vw,5rem);}
+  .settings {padding:1.35rem clamp(1rem,2.4vw,2rem); background:var(--vera-panel); border-top:1px solid var(--vera-line);}
+  .sliders label {display:flex; flex-direction:column; justify-content:space-between; color:var(--vera-paper); line-height:1.35;}
+  .sliders label span, .case-title, .verdict {display:flex; justify-content:space-between; align-items:baseline; gap:.75rem;}
+  .sliders b {color:var(--vera-ice); white-space:nowrap; font:500 1.1rem var(--vera-mono);}
+  .sliders input {width:100%; margin:.25rem 0; height:2.5rem; accent-color:var(--vera-ice); cursor:pointer;}
+  .sliders input:disabled {opacity:.3; cursor:default;}
+  .presets {display:flex; flex-wrap:wrap; gap:.5rem;}
+  .presets button {padding:.45rem 1rem; min-height:44px; border:1px solid #6f747b; color:var(--vera-paper); background:transparent; font-size:.94rem;}
+  .presets button:hover {border-color:var(--vera-paper);}
+  .presets button[aria-pressed="true"] {background:var(--vera-ice); color:var(--vera-ink); border-color:var(--vera-ice);}
+  figure {margin:1.8rem 0 1rem;}
+  figcaption, figcaption span {display:flex; align-items:center; flex-wrap:wrap; gap:.4rem 1.4rem;}
+  figcaption {color:var(--vera-dim); font-size:.94rem; padding-bottom:.9rem; border-bottom:1px solid var(--vera-line);}
+  figcaption span {gap:.6rem;}
+  .cases {padding-block:1.4rem;}
+  .case-title {align-items:center;}
+  .case-title h3 {font:400 1.5rem/1.2 var(--serif); letter-spacing:-.02em; margin:0;}
+  .case-title strong {font:400 clamp(2.5rem,4vw,3.8rem)/1 var(--serif); color:var(--vera-signal);}
+  .cases p {font-size:.98rem; line-height:1.45; margin:.4rem 0 0;}
+  .cases [data-tally] {color:var(--vera-paper);}
+  .marks {display:grid; grid-template-columns:repeat(20,minmax(0,1fr)); justify-items:center; gap:clamp(.65rem,1vw,.92rem) 0; padding-block:1.45rem;}
+  [data-mark] {display:block; width:clamp(.5rem,.86vw,.74rem); aspect-ratio:1; border-radius:50%;}
+  [data-mark="caught"] {border:1.35px solid var(--vera-ice);}
+  [data-mark="missed"] {background:var(--vera-signal); border-radius:0; transform:rotate(45deg) scale(.9);}
+  [data-mark="empty"] {background:#494e54; transform:scale(.22);}
+  .verdict {flex-wrap:wrap; padding:1.15rem 0; margin:0; border-top:1px solid var(--vera-line); color:var(--vera-paper); font:400 clamp(1.45rem,2.6vw,2.1rem)/1.25 var(--serif); letter-spacing:-.02em;}
+  [data-working] {font:400 .94rem/1.55 var(--vera-mono); color:var(--vera-signal); letter-spacing:0;}
+  .equation {color:var(--vera-paper); font:italic 1.4rem/1.45 var(--serif);}
+  .derivation {padding-block:.65rem;}
+  @media(max-width:50rem) {
+    .sliders, .derivation, .cases {grid-template-columns:1fr; gap:.75rem;}
+    .cases {gap:1.55rem;}
+    .cases > div {max-width:29rem; width:100%; margin-inline:auto;}
+    .cases [data-summary] {min-height:0;}
+    .presets button {padding:.4rem .6rem;}
+    .marks {padding-block:1.1rem;}
+    .derivation {gap:0;}
+  }
+  @media(forced-colors:active) {[data-mark="missed"] {background:CanvasText; forced-color-adjust:none;}}
+</style>

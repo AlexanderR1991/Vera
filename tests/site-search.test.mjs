@@ -212,3 +212,16 @@ test("bilingual searches lead straight to the three-way calculator and source ed
     assert.ok(searchEntries(index,evidence)[0].href.endsWith("/quellenprobe/#eigen"));
   }
 });
+
+test("the chapter and the 101st answer have distinct search destinations in both languages", () => {
+  for (const [lang, title, trial] of [
+    ["de", "Die Mathematik des noch Ungedachten", "Die 101. Antwort"],
+    ["en", "The Mathematics of the Yet Unimagined", "The 101st answer"]
+  ]) {
+    const index = prepareSearchEntries(buildSiteSearchIndex(lang).entries);
+    const path = `/Vera/${lang}/mathematik-des-ungedachten/`;
+    assert.equal(searchEntries(index, title, 1, lang)[0].href, path);
+    assert.equal(searchEntries(index, trial, 1, lang)[0].href, path + "#antwort-101");
+    assert.equal(searchEntries(index, "Blender OBJ", 1, lang)[0].href, path + "#ich-wir");
+  }
+});

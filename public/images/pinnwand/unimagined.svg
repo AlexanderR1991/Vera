@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -120 240 240" width="240" height="240">
+  <defs>
+    <radialGradient id="light">
+      <stop stop-color="#fde7b3"/>
+      <stop offset=".18" stop-color="#76584a"/>
+      <stop offset=".55" stop-color="#2b3038"/>
+      <stop offset="1" stop-color="#111317"/>
+    </radialGradient>
+    <!-- Ten arms of ten points surround the question raised by answer 101. -->
+    <g id="arm" fill="#e1eff5">
+      <path d="M17.3 10Q23.2 9.5 28.2 6Q33.8 2.3 37.4 -3.9Q41.5 -10.6 42.4 -18.9Q43.6 -27.8 41 -36.9Q38.5 -46.9 32 -55.4Q25.3 -64.8 15.1 -71.2Q4.4 -78.3 -8.5 -81.2Q-22.3 -84.4 -36.8 -82.6Q-52.2 -80.9 -66.4 -73.7" stroke="#bce3f7" fill="none" stroke-width=".75" opacity=".55"/>
+      <circle cx="17.3" cy="10" r="1.3"/>
+      <circle cx="28.2" cy="6" r="1.5"/>
+      <circle cx="37.4" cy="-3.9" r="1.8"/>
+      <circle cx="42.4" cy="-18.9" r="2"/>
+      <circle cx="41" cy="-36.9" r="2.3"/>
+      <circle cx="32" cy="-55.4" r="2.5"/>
+      <circle cx="15.1" cy="-71.2" r="2.7"/>
+      <circle cx="-8.5" cy="-81.2" r="3"/>
+      <circle cx="-36.8" cy="-82.6" r="3.2"/>
+      <circle cx="-66.4" cy="-73.7" r="3.5"/>
+    </g>
+  </defs>
+  <rect x="-120" y="-120" width="240" height="240" fill="url(#light)"/>
+  <circle r="111" fill="none" stroke="#adbfcc" stroke-width=".8" opacity=".63" stroke-dasharray="669 29" transform="rotate(-38)"/>
+  <use href="#arm" transform="rotate(0)"/>
+  <use href="#arm" transform="rotate(36)"/>
+  <use href="#arm" transform="rotate(72)"/>
+  <use href="#arm" transform="rotate(108)"/>
+  <use href="#arm" transform="rotate(144)"/>
+  <use href="#arm" transform="rotate(180)"/>
+  <use href="#arm" transform="rotate(216)"/>
+  <use href="#arm" transform="rotate(252)"/>
+  <use href="#arm" transform="rotate(288)"/>
+  <use href="#arm" transform="rotate(324)"/>
+  <path d="M0 -16Q1 -1 16 0Q1 1 0 16Q-1 1 -16 0Q-1 -1 0 -16Z" fill="#fff9df"/>
+</svg>

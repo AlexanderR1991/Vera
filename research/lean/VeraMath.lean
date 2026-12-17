@@ -12,3 +12,4 @@ import VeraMath.OriginLoss
 import VeraMath.Stop
 import VeraMath.Mandate
 import VeraMath.ReleaseRace
+import VeraMath.HiddenErrors

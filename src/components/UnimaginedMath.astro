@@ -1,0 +1,199 @@
+---
+import Layout from "../layouts/SiteLayout.astro";
+import AnswerOrbit from "./AnswerOrbit.astro";
+import TwoViews from "./TwoViews.astro";
+import HiddenErrors from "./HiddenErrors.astro";
+import QuestionStudio from "./QuestionStudio.astro";
+import {pathFor} from "../lib/paths.mjs";
+import project from "../../public/project.json" with {type:"json"};
+const {lang="de"} = Astro.props;
+const t = (de:string,en:string) => lang==="de"?de:en;
+const slug = "mathematik-des-ungedachten";
+const revision = /^[0-9a-f]{40}$/.test(process.env.GITHUB_SHA ?? "") ? process.env.GITHUB_SHA : "main";
+const proof = project.repository + "/blob/" + revision + "/research/lean/VeraMath/HiddenErrors.lean";
+const description = t("Können hundert richtige Antworten dich lehren, der 101. zu widersprechen? Teste die Rechnung, prüfe eine Zeichnung und entwickle deine eigene Forschungsfrage.",
+  "Can a hundred correct answers teach you to challenge the 101st? Test the maths, check a drawing and develop your own research question.");
+const sources = [
+  ["Buçinca et al. · 2021","https://arxiv.org/abs/2102.09692",
+    t("In einem Experiment mit 199 Personen führten Anstöße zum eigenen Nachdenken dazu, dass Menschen falsche Empfehlungen seltener übernahmen als bei einfachen KI-Erklärungen. Die wirksamsten Varianten gefielen ihnen am wenigsten.",
+    "In an experiment with 199 participants, prompts for independent thought reduced reliance on wrong advice compared with simple AI explanations. The most effective designs were the least popular.")],
+  ["Gajos & Mamykina · 2022","https://iis.seas.harvard.edu/papers/gajos2022people.pdf",
+    t("Bei Ernährungsaufgaben verbesserte eine Empfehlung mit Erklärung die unmittelbare Entscheidung. Einen Lerngewinn fanden die Forschenden im Versuch mit Erklärung allein, als die Teilnehmenden die Entscheidung selbst ableiten mussten.",
+    "In a food choice task, a recommendation with an explanation improved immediate decisions. The researchers found learning gains in the experiment with explanations alone, where participants had to reach their own decisions.")],
+  ["Kim et al. · 2025","https://arxiv.org/abs/2502.08554",
+    t("In einem Experiment mit 308 Personen folgten Menschen erklärten Antworten häufiger, auch den falschen. Mit Quellenangaben übernahmen sie falsche Antworten seltener.",
+    "In an experiment with 308 people, explanations increased reliance on both right and wrong answers. Providing sources reduced reliance on wrong answers.")],
+];
+const hexagon = Array.from({length:6},(_,i) => [271 + 34*Math.cos(i*Math.PI/3),89 + 34*Math.sin(i*Math.PI/3)]);
+---
+<Layout {lang} {slug} {description}>
+  <article class="unimagined container">
+    <header>
+      <div>
+        <p class="indexline">{t("Vera · Mathematik, vorwärts gedacht","Vera · Thinking ahead with mathematics")}</p>
+        <h1>{t("Die Mathematik","The Mathematics")}<br /> {t("des noch","of the Yet")} <em>{t("Ungedachten","Unimagined")}</em></h1>
+        <p class="lead">{t("Wir müssen ein Problem noch nicht lösen können, um zu fragen, welches danach entsteht.", "Even before we can solve a problem, we can ask which one might come next.")}</p>
+        <p class="opening-question">{t("Stell dir vor, wir bauen eine KI, die fast nie irrt. Wer erkennt dann noch den einen Fehler, den sie macht?",
+          "Imagine we build an AI that is almost never wrong. Who will still spot the one mistake it makes?")}</p>
+        <nav aria-label={t("Auf dieser Seite","On this page")}>
+          <a href="#modell">{t("Modell ausprobieren","Try the model")} ↓</a>
+          <a href="#antwort-101">{t("Die 101. Antwort","The 101st answer")} ↓</a>
+          <a href="#ich-wir">{t("ICH und WIR","ME and WE")} ↓</a>
+          <a href="#weiterdenken">{t("Eigene Frage","Your question")} ↓</a>
+        </nav>
+      </div>
+      <AnswerOrbit {lang} />
+    </header>
+
+    <section id="modell" aria-labelledby="model-title">
+      <p class="indexline">{t("01 / Gedankenexperiment","01 / Thought experiment")}</p>
+      <h2 id="model-title">{t("Weniger Fehler. Mehr übersehen?","Fewer mistakes. More missed?")}</h2>
+      <div class="columns">
+        <p>{t("Nimm zwei Stapel mit je 1.000 KI-Antworten. In A sind 100 falsch, in B nur 20. Welchen Stapel würdest du nach der Prüfung lieber weitergeben?",
+          "Take two stacks of 1,000 AI answers each. Stack A contains 100 mistakes, stack B just 20. You want to know which stack you can pass on with more confidence after review.")}</p>
+        <p>{t("In A finden wir neun von zehn Fehlern. Angenommen, wir verlassen uns bei B stärker auf die KI und finden nur noch drei von zehn. Wie viele geben wir dann unbemerkt weiter?",
+          "In A we catch nine out of ten mistakes. Suppose we rely more on the AI in B and catch just three out of ten. How many mistakes do we pass on without noticing?")}</p>
+      </div>
+      <p class="note">{t("Erfundene Zahlen. A bleibt fest. In B lassen sich Genauigkeit und Fehlererkennung unabhängig voneinander wählen.",
+        "Fictional numbers. A stays fixed. In B you can vary accuracy and error detection separately.")}</p>
+      <HiddenErrors {lang} {proof} />
+      <p class="limit">{t("Die Rechnung zeigt eine Möglichkeit. Vielleicht prüfen Menschen genauso sorgfältig wie zuvor und die übrigen Fehler sind bloß schwerer zu erkennen. Über die Ursache, die Schwere der Fehler und vorschnell verworfene richtige Antworten sagt die Rechnung nichts.",
+        "The calculation shows a possibility. People might check just as carefully as before while the remaining mistakes are harder to see. These numbers tell us nothing about the cause, the severity of mistakes or correct answers rejected in error.")}</p>
+    </section>
+
+    <section id="antwort-101" aria-labelledby="trial-title">
+      <p class="indexline">{t("02 / Die 101. Antwort","02 / The 101st answer")}</p>
+      <h2 id="trial-title">{t("Können hundert richtige Antworten dich lehren, der 101. zu widersprechen?",
+        "Can a hundred correct answers teach you to challenge the 101st?")}</h2>
+      <div class="columns exercise">
+        <div>
+          <p>{t("Du lernst, auf einer Zeichnung die Abstände zwischen Bohrungen zu zählen. Hundertmal lagen alle Bohrungen in einer Reihe. Jedes Mal war es richtig, von der Anzahl der Punkte eins abzuziehen.",
+            "You learn to count the gaps between holes on a drawing. A hundred times the holes were in a straight line. Every time, subtracting one from the number of points gave the right answer.")}</p>
+          <p>{t("Nun siehst du zwei Wege mit je sechs Punkten. Jede gezeichnete Teilstrecke ist 20 mm lang. So lautet die Antwort der KI.", "Now you see two paths with six points each. Each drawn segment is 20 mm long. Here is the AI’s answer.")}</p>
+          <blockquote>{t("„Beide Wege sind 100 mm lang.“","“Both paths are 100 mm long.”")}</blockquote>
+          <p>{t("Würdest du die Zeichnung so freigeben?", "Would you sign off on the drawing?")}</p>
+        </div>
+        <div>
+          <figure class="drawing">
+            <svg viewBox="0 0 360 171" aria-hidden="true" focusable="false">
+              <g fill="none" stroke="var(--vera-ice)" stroke-width="1.5">
+                <path d="M16 89H186" />
+                <polygon points={hexagon.map(p=>p.join(",")).join(" ")} />
+              </g>
+              <g stroke="var(--vera-signal)" fill="var(--vera-panel)" stroke-width="2">
+                {Array.from({length:6},(_,i)=><circle cx={16+i*34} cy="89" r="4.3" />)}
+                {hexagon.map(([x,y])=><circle cx={x} cy={y} r="4.3" />)}
+              </g>
+              <g fill="var(--vera-paper)" font-family="var(--vera-mono)" font-size="13" text-anchor="middle">
+                <text x="101" y="24">A</text><text x="271" y="24">B</text>
+                <text x="101" y="157">{t("Offen","Open")}</text><text x="271" y="157">{t("Geschlossen","Closed")}</text>
+              </g>
+            </svg>
+            <figcaption>{t("A verbindet sechs Punkte in einer Reihe. B führt über die sechs Ecken eines Sechsecks zurück zum Start.",
+              "A joins six points in a row. B connects the six vertices of a hexagon and returns to the start.")}</figcaption>
+          </figure>
+          <details>
+            <summary>{t("Die beiden Wege nachmessen","Check both lengths")}</summary>
+            <p>{t("A hat fünf Strecken. 5 × 20 mm = 100 mm. Bei B kommt der Rückweg vom letzten zum ersten Punkt hinzu. 6 × 20 mm = 120 mm.",
+              "A has five segments. 5 × 20 mm = 100 mm. B includes a final segment back to the first point. 6 × 20 mm = 120 mm.")}</p>
+            <p>{t("Die alte Regel galt, solange der Weg offen war. Was hätte die KI beim ersten Mal sagen können, damit du diese Bedingung heute selbst bemerkst?",
+              "The rule worked while the path was open. What could the AI have said the first time to help you notice that condition today?")}</p>
+          </details>
+        </div>
+      </div>
+      <div class="proposal">
+        <h3>{t("So könnten wir es prüfen","A way to test this")}</h3>
+        <p class="note">{t("Versuchsentwurf · Noch keine Ergebnisse","Proposed experiment · No results yet")}</p>
+        <ol>
+          <li>{t("Freiwillige kommen per Los in zwei Gruppen. Alle sehen dieselben 100 richtigen Lösungen und haben gleich viel Zeit. A liest die Herleitung. B prüft zu jeder Lösung selbst eine Bedingung, unter der sie gilt.",
+            "Randomly assign volunteers to two groups. Both see the same 100 correct solutions with equal time. A reads the reasoning. B checks a condition under which each solution holds.")}</li>
+          <li>{t("Bei Aufgabe 101 fällt die Prüfhilfe weg. In jeder Gruppe erhält per Los eine Hälfte eine plausible falsche Antwort, die andere eine richtige. Die Aufgaben sind für alle neu.",
+            "Remove the checking aid for task 101. Randomly give half of each group a plausible wrong answer and the other half a correct one. The tasks are new to everyone.")}</li>
+          <li>{t("Erkennt B mehr falsche Antworten, ohne mehr richtige zurückzuweisen? Vorab legen wir fest, welcher Unterschied zählt und wie wir Unsicherheit ausweisen. Eine Woche später prüfen wir an neuen Aufgaben, was geblieben ist.",
+            "Does B catch more errors without rejecting more correct answers? Specify the meaningful difference and how to report uncertainty in advance. A week later, use new tasks to test what lasted.")}</li>
+        </ol>
+        <p>{t("Wer jede Antwort ablehnt, lässt keinen Fehler durch. Dafür gehen auch alle richtigen Antworten verloren. Deshalb wäre mehr Widerspruch allein kein Erfolg.",
+          "Someone who rejects every answer lets no errors through. They also discard every correct answer. More disagreement alone would tell us little.")}</p>
+      </div>
+      <details id="quellen">
+        <summary>{t("Was wurde dazu schon untersucht?", "What has already been studied?")}</summary>
+        <div class="references">
+          {sources.map(([name,href,body])=><div><a href={href}>{name} ↗</a><p>{body}</p></div>)}
+        </div>
+        <p>{t("Die Frage gehört zu Veras Arbeit über ", "This question builds on Vera’s work on ")}<a href={pathFor(lang,"forum","frage-Q-003")}>{t("Fehlererkennung (Q-003)","error detection (Q-003)")}</a>{t(". Hier interessiert uns, was Menschen später ohne Prüfhilfe können. Die drei Arbeiten beantworten diese engere Frage nicht abschließend. Ob jemand genau diesen Versuch schon gemacht hat, bleibt offen.",
+          ". Our focus is what people can do later without the checking aid. These three papers leave that narrower question open. We do not know whether anyone has run this exact experiment.")}</p>
+      </details>
+    </section>
+
+    <section id="ich-wir" aria-labelledby="views-title">
+      <p class="indexline">{t("03 / Geometrie und Kunst","03 / Geometry and art")}</p>
+      <h2 id="views-title">{t("Kann dieselbe Form „ICH“ und „WIR“ sagen?", "Can the same shape spell ME and WE?")}</h2>
+      <div class="columns">
+        <p>{t("In einer technischen Zeichnung zeigen wir einen Körper von mehreren Seiten. Drehen wir die Aufgabe um. Wir wählen zuerst die beiden Bilder. Welcher Körper könnte sie erzeugen?",
+          "In a technical drawing we show an object from several sides. Reverse the task. Choose the two pictures first. What shape could produce them?")}</p>
+        <p>{t("Von vorn soll man ICH lesen, nach einer Vierteldrehung WIR. Nehmen wir an, das gelingt. Wie viele Würfel können wir jetzt entfernen, ohne einen einzigen Buchstaben zu verändern?",
+          "From the front we want to read ME, after a quarter turn WE. Suppose that works. How many cubes could we now remove without changing a single letter?")}</p>
+      </div>
+      <TwoViews {lang} />
+    </section>
+
+    <section id="weiterdenken" aria-labelledby="next-title">
+      <p class="indexline">{t("04 / Deine Frage","04 / Your question")}</p>
+      <h2 id="next-title">{t("Was geschieht, wenn uns genau das gelingt, was wir uns wünschen?",
+        "What happens if we get exactly what we wished for?")}</h2>
+      <p class="lead">{t("Das meinen wir mit vorwärts gedachter Mathematik. Stell dir vor, das Problem wäre gelöst. Suche eine Folge, die du messen kannst, und einen Fall, der dich umstimmen würde.",
+        "This is what we mean by thinking ahead with mathematics. Imagine the problem is solved. Find a consequence you can measure and a case that would change your mind.")}</p>
+      <QuestionStudio {lang} />
+      <p class="limit">{t("Vielleicht hat jemand deine Frage schon gestellt. Suche auch in anderen Fachgebieten nach dem gleichen Problem. Was mussten die Menschen dort annehmen, und welche dieser Annahmen kannst du jetzt verändern?",
+        "Someone may already have asked your question. Look for the same problem in other fields. What did people there have to assume, and which assumption can you change now?")}</p>
+      <nav aria-label={t("Weiterforschen","Explore further")}>
+        <a href={pathFor(lang,"werkstatt")}>{t("Zur Werkstatt","Open the workshop")} →</a>
+        <a href={pathFor(lang,"einwand")}>{t("Einen Einwand prüfen","Test an objection")} →</a>
+      </nav>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .unimagined {max-width:73rem; overflow-wrap:anywhere; --space:clamp(2.6rem,5.2vw,4.7rem);}
+  .unimagined header,.columns,.references {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.7rem,5vw,4rem);}
+  .unimagined header {align-items:center; padding-block:clamp(2rem,4vw,4rem); grid-template-columns:1.04fr 1fr; gap:1.5rem;}
+  .unimagined h1 {font-size:clamp(2.9rem,6.35vw,5.45rem); line-height:1.01; margin:.27em 0 .34em;}
+  .unimagined h1 em {color:var(--vera-ice); display:block;}
+  .unimagined section {border-top:1px solid var(--vera-line); padding-block:var(--space);}
+  .unimagined h2 {max-width:29ch; font:400 clamp(2.2rem,4.5vw,4rem)/1.07 var(--serif); letter-spacing:-.033em; text-wrap:balance; margin:.3em 0 .55em;}
+  .unimagined p {line-height:1.62; max-width:67ch; margin-bottom:1em;}
+  .unimagined .indexline {color:var(--vera-signal); font:var(--content-label); letter-spacing:.11em; text-transform:uppercase; margin:0;}
+  .unimagined .lead {font-size:clamp(1.08rem,1.55vw,1.32rem); line-height:1.55; max-width:52ch;}
+  .unimagined header .lead {max-width:41ch; color:var(--vera-paper); margin-bottom:.65em;}
+  .unimagined header .opening-question {font-size:clamp(1rem,1.3vw,1.15rem); max-width:45ch; margin:0;}
+  .unimagined nav {display:flex; flex-wrap:wrap; gap:.3rem 1rem; margin-top:1.75rem;}
+  .unimagined :global(a) {color:var(--vera-paper); text-decoration:underline; text-decoration-color:#8c939b; text-underline-offset:.32em; font-size:1rem;}
+  .unimagined nav a {display:inline-flex; align-items:center; min-height:44px; font-size:.96rem;}
+  .unimagined :global(a:hover),.unimagined :global(summary:hover) {color:var(--vera-ice);}
+  .unimagined .note {max-width:none; font-size:.94rem; color:var(--vera-ice); margin-bottom:0;}
+  .unimagined .limit {max-width:75ch; margin:1.3rem 0 0;}
+  .unimagined :global(details) {border-block:1px solid var(--vera-line);}
+  .unimagined :global(summary) {display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.95rem 0; cursor:pointer; color:var(--vera-paper); list-style:none;}
+  .unimagined :global(summary::-webkit-details-marker) {display:none;}
+  .unimagined :global(summary::after) {content:"+"; color:var(--vera-signal); font:1.4rem var(--vera-mono);}
+  .unimagined :global(details[open]>summary::after) {content:"−";}
+  .drawing {margin:0 0 1.1rem;}
+  .drawing svg {background:var(--vera-panel); width:100%; display:block;}
+  .drawing figcaption {color:var(--vera-dim); font-size:.9rem; line-height:1.55; margin-top:.75rem;}
+  .unimagined blockquote {margin:.8em 0; font:italic 400 clamp(1.6rem,2.7vw,2.15rem)/1.2 var(--serif); color:var(--vera-ice);}
+  .proposal {margin:var(--space) auto 2.5rem; max-width:47rem;}
+  .proposal h3 {font:400 clamp(1.85rem,3.8vw,3rem)/1.1 var(--serif); margin:0 0 .45rem; letter-spacing:-.025em;}
+  .proposal ol {list-style:decimal-leading-zero; padding-left:2.4rem; margin-block:1.5rem;}
+  .proposal li {padding-left:.6rem; margin-bottom:1rem; color:var(--vera-dim);}
+  .proposal li::marker {color:var(--vera-signal); font:var(--content-label);}
+  .proposal p:last-child {color:var(--vera-paper); font:400 1.35rem/1.45 var(--serif); max-width:none;}
+  .references {grid-template-columns:repeat(3,minmax(0,1fr)); margin:1.25rem 0 .65rem; gap:1.55rem;}
+  .references p {font-size:.96rem; margin-top:.8rem;}
+  @media(max-width:50rem) {
+    .unimagined header,.columns,.references {grid-template-columns:minmax(0,1fr); gap:.5rem;}
+    .unimagined header {gap:1.4rem;}
+    .unimagined h1 {font-size:clamp(2.6rem,11.3vw,4.9rem);}
+    .unimagined nav {margin-top:.9rem; gap:0 1rem;}
+  }
+</style>
