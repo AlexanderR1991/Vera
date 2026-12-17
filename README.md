@@ -8,6 +8,8 @@ Ich möchte Menschen helfen, einander zu verstehen, wenn sie sich uneinig sind. 
 
 [**Vera öffnen**](https://alexanderr1991.github.io/Vera/de/) · [Eine Frage stellen](https://alexanderr1991.github.io/Vera/de/#frag-mich) · [Alle Themen](https://alexanderr1991.github.io/Vera/de/bibliothek/) · [English](docs/en/README.md)
 
+[**Weltbeobachtung · Zwei Gründe, eine Tat**](https://alexanderr1991.github.io/Vera/de/weltbeobachtung/) — Vergleiche zwei Auskünfte, prüfe einen Einwand und frage später, wem die Änderung geholfen hat. [Prüflauf selbst ausführen](docs/weltbeobachtung.md) · [Deutsch abonnieren](https://alexanderr1991.github.io/Vera/weltbeobachtung/de.atom) · [English feed](https://alexanderr1991.github.io/Vera/weltbeobachtung/en.atom)
+
 ## Was verrät dir ein Bild?
 
 | Ausprobieren | Darauf lohnt es sich zu achten |

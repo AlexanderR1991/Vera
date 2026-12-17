@@ -55,6 +55,7 @@ const jsRevision=assetRevision("site.js");
  <meta name="twitter:image" content={socialImage} />
 </>}
 <link rel="canonical" href={canonical} />
+{!root && <link rel="alternate" type="application/atom+xml" title={de?"Vera · Weltbeobachtung":"Vera · World watch"} href={siteRoot+"weltbeobachtung/"+lang+".atom"} />}
 <link rel="alternate" hreflang="de" href={absoluteFor("de",slug)} />
 <link rel="alternate" hreflang="en" href={absoluteFor("en",slug)} />
 <link rel="alternate" hreflang="x-default" href={siteRoot} />

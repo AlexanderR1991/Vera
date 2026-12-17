@@ -2,7 +2,19 @@
 import { listeningInvitation } from "../lib/first-answer.mjs";
 const { lang = "de", scenario = "listening" } = Astro.props;
 const t = (de: string, en: string) => lang === "en" ? en : de;
-const step = scenario === "meal" ? {
+const step = scenario === "portal" ? {
+  id: "versuch",
+  kicker: t("Ein Versuch zu zweit", "An exercise for two"),
+  title: t("Welcher Satz hilft euch beiden?", "Which sentence helps both of you?"),
+  intro: t("Eine Person möchte die Anleitung kürzen. Die andere befürchtet, dass dann der Name des Kontos fehlt. Gebt zuerst den Einwand des Gegenübers wieder. Stimmt das so für die andere Person?", "One of you wants shorter instructions. The other worries that the name of the account will be left out. First put the other person’s concern into your own words. Did you get it right?"),
+  invitation: t("Wollen wir aus beiden Hinweisen einen Satz machen und dann getrennt sagen, wo wir uns womit anmelden würden?", "Shall we turn both hints into one sentence and then each say where we would sign in and which account we would use?"),
+  boundary: t("Bei Schweigen bleibt die Frage offen. Ein Nein beendet den Versuch. Tragt keine Namen oder Zugangsdaten ein. Die Seite verschickt nichts und kann nicht prüfen, wer antwortet.", "Silence leaves the question open. A no ends the exercise. Leave out names and login details. The page sends no entries and cannot tell who is answering."),
+  ready: t("Probiert den Satz auf Papier aus. Danach kann jede Person selbst sagen, was leichter oder schwerer wurde.", "Try the sentence on paper. Then each of you can say what got easier or harder."),
+  question: t("Wie gut finde ich mich mit unserem Satz zurecht?", "How easy is it to follow our wording?"),
+  helped: t("Leichter als vorher", "Easier than before"),
+  worse: t("Schwerer als vorher", "Harder than before"),
+  offline: t("Ihr könnt die Einladung auf Papier ändern oder ablehnen. Wenn ihr beide möchtet, probiert sie aus. Sagt danach getrennt, ob es leichter, genauso leicht oder schwerer wurde.", "You can change the invitation on paper or decline it. If both of you wish, try it and then say separately whether it was easier, the same or harder.")
+} : scenario === "meal" ? {
   id: "mahlzeit-anbieten",
   kicker: t("Eine Mahlzeit zu zweit teilen", "Sharing a meal with one other person"),
   title: t("Möchtest du etwas Suppe?", "Would you like some soup?"),

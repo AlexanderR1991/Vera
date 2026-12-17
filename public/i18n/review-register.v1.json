@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15",
+  "updated_at": "2026-12-17",
   "source_language": "de",
   "target_language": "en",
   "scope": "Language coverage and editorial review. Draft and unassessed are not independently approved.",
@@ -322,6 +322,13 @@
         "review_url": null
       },
       "warum-liebe-wirkt": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed_at": null,
+        "source_commit": null,
+        "review_url": null
+      },
+      "weltbeobachtung": {
         "status": "draft",
         "reviewer": null,
         "reviewed_at": null,
@@ -1156,6 +1163,15 @@
       "review_url": null
     },
     "quellenprobe.md": {
+      "status": "shared_bilingual",
+      "priority": "support",
+      "target": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "source_commit": null,
+      "review_url": null
+    },
+    "weltbeobachtung.md": {
       "status": "shared_bilingual",
       "priority": "support",
       "target": null,
