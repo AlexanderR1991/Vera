@@ -43,7 +43,7 @@ $$
 
 Mindestniveau und maximaler Gruppenunterschied werden vor der Messung festgelegt. Die Auswertung zählt Beiträge. Eine Aussage über einzelne Menschen setzt zusätzlich voraus, dass Mehrfacheingaben und Zugangsbarrieren untersucht werden.
 
-**Welche Prüfrunde beantwortet ein Abschluss?** Nach einem Einspruch kann eine erneute Prüfung zum selben Ergebnis kommen. Die lokale Warteschlange nimmt beim Abschluss die Beitrags-ID, das Ergebnis und die Begründung entgegen. Während die neue Runde läuft, kann sie eine verspätete Wiederholung des ersten Abschlusses anhand dieser Angaben allein nicht erkennen. Ein Host mit verzögerter Zustellung braucht dafür eine Kennung der ausgegebenen Prüfrunde. Nur eine Antwort für die laufende Runde darf diese abschließen. Das Ergebnis selbst darf gleich bleiben.
+**Welche Prüfrunde beantwortet ein Abschluss?** Der lokale Prototyp bindet jeden Abschluss an Beitrags-ID und Rundennummer. Nach Einspruch oder abgebrochenem Auftrag erhält die nächste Vergabe eine neue Runde. Eine verspätete Antwort für die alte Runde kann die neue nicht schließen, selbst wenn der Wortlaut identisch ist. Der [Skalierungstest](skalierung.md) prüft Wiederanlauf aus einer lokalen Ereignisliste und explizite Kapazitätsgrenzen. Ein echter Host muss die Wiederherstellung atomar, dauerhaft und gegen unbefugte Rücksetzung sichern.
 
 ## Korrekturgraph
 
@@ -84,7 +84,7 @@ Der lokale Versuch prüft Rechenregeln und Prüfreihenfolge. Ein öffentliches E
 
 Every accepted contribution has the same right to an explainable first review and an appeal. A substantiated objection can change a central premise and many of its consequences. Endorsements and reasons are recorded separately. The atlas is the visible map. The correction graph connects premises to the conclusions that rely on them.
 
-**Which review turn does a reply complete?** A fresh review after an appeal can reach the same conclusion. The local queue accepts a submission ID, outcome and reason. Once the new review is under way, those fields alone cannot distinguish its reply from a delayed copy of the first one. A host with delayed delivery needs to bind each reply to the turn it issued. Only a reply for the current turn may close it, even when both turns reach the same outcome.
+**Which review turn does a reply complete?** The local prototype binds a completion to its submission ID and assignment round. After an appeal or an explicitly abandoned assignment, reassignment increments the round. A late reply cannot close the new round even with identical wording. The [scaling probe](skalierung.md#english) checks replay and capacity limits. Real operation still needs atomic durable and rollback-protected host state.
 
 Run `node scripts/vera-correction-wave.mjs` from the repository root. The local exercise submits 10,000 similar endorsements and one objection in another language. The objection arrives last and is reviewed second. The fixture supplies a verified counterexample to universal access. Two conclusions lose their grounds and another survives through a separate justification. The revised graph adds a conclusion to review alternative access routes. Pass a [scenario file](#ausprobieren) with initial facts and rules, revision patches and claim IDs to inspect. The [“Vera, Welle” session command](vera.md#eine-welle-starten) requests a project review from an AI session.
 
