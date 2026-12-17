@@ -45,6 +45,12 @@ export function buildSiteSearchIndex(lang) {
   add("page", lang === "de" ? "Was ist eine Woche Vorsprung wert?" : "What is a week’s head start worth?",
     lang === "de" ? "Zwei KI-Teams im Wettlauf. Ändere den Anreiz und vergleiche die vier Ergebnisse." : "Two AI teams in a race. Change the incentive and compare all four outcomes.",
     route(lang,"weltnews-ki-frieden","modell"), lang === "de" ? "G20 Frieden Weltnews China USA Spieltheorie Gefangenendilemma" : "G20 peace world news China US game theory prisoner’s dilemma");
+  add("page", lang === "de" ? "Die 101. Antwort" : "The 101st answer",
+    lang === "de" ? "Können hundert richtige Antworten dich lehren, der 101. zu widersprechen?" : "Can a hundred correct answers teach you to challenge the 101st?",
+    route(lang,"mathematik-des-ungedachten","antwort-101"), lang === "de" ? "KI Vertrauen Fehler erkennen Fehlalarm Gegenprobe Versuch" : "AI trust error detection false alarm experiment");
+  add("page", lang === "de" ? "ICH und WIR" : "ME and WE",
+    lang === "de" ? "Ein 3D-Modell aus 49 Würfeln zeigt zwei Wörter." : "One 3D model made of 40 cubes spells two words.",
+    route(lang,"mathematik-des-ungedachten","ich-wir"), lang === "de" ? "Geometrie Kunst Würfel Projektion Blender OBJ" : "geometry art cubes projection Blender OBJ");
   add("page", lang === "de" ? "Singularität" : "Singularity",
     lang === "de" ? "Drei Wachstumskurven und die Frage nach der technologischen Singularität" : "Three growth curves and the question of a technological singularity",
     route(lang,"synthetische-neurologie","singularitaet"), lang === "de" ? "Sättigung exponentiell Rückkopplung KI" : "saturation exponential feedback AI");

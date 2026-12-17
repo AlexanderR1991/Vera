@@ -1,0 +1,148 @@
+---
+const {lang} = Astro.props;
+const t = (de:string,en:string) => lang==="de"?de:en;
+const fields = [
+  t("Was gelingt immer besser?", "What keeps improving?"),
+  t("Welche neue Frage entsteht daraus?", "What new question does this raise?"),
+  t("Wie könntest du es prüfen?", "How could you test it?"),
+  t("Was würde deine Vermutung entkräften?", "What would count against your hunch?"),
+];
+const examples = [
+  [
+    t("Vermittlung","Mediation"),
+    t("Wir legen Streit immer schneller bei.", "We settle disputes faster and faster."),
+    t("Werden leise Einwände noch gehört?", "Are quiet objections still heard?"),
+    t("Vergleiche zwei Gesprächsformen. Halte vorab vertraulich fest, welche Einwände jeder Person wichtig sind. Wie viele davon kann die Gegenseite am nächsten Tag korrekt wiedergeben?", "Compare two ways of holding a meeting. First ask each person privately which objections matter to them. How many can the other side accurately restate the next day?"),
+    t("Nach der schnelleren Einigung können beide Seiten ebenso viele Einwände richtig wiedergeben oder sogar mehr.", "After the faster agreement, each side can restate at least as many objections correctly."),
+  ],
+  [
+    t("Lernen","Learning"),
+    t("Jede Aufgabe kommt mit einer perfekten Erklärung.", "Every task comes with a perfect explanation."),
+    t("Finden wir bei einer fremden Aufgabe noch selbst den ersten Schritt?", "Can we still find the first step on an unfamiliar problem by ourselves?"),
+    t("Eine Gruppe liest Musterlösungen, eine zweite versucht zuerst selbst einen Ansatz. Eine Woche später beginnen beide ohne Hilfe eine neue Aufgabe. Vergleiche bei gleicher Übungszeit, wie oft der erste Schritt trägt.", "One group reads worked solutions, another tries a first step before reading. Give them equal practice time. A week later, compare how often each group finds a valid first step on an unfamiliar problem without help."),
+    t("Die Gruppe mit sofortiger Erklärung findet mindestens ebenso oft einen tragfähigen Einstieg.", "The immediate explanation group finds a valid first step at least as often."),
+  ],
+  [
+    t("Automatisierung","Automation"),
+    t("Unsere Software bemaßt jede Zeichnung automatisch.", "Our software dimensions every drawing automatically."),
+    t("Erkennt das Team noch, wenn die Zeichnung von der falschen Kante ausgeht?", "Can the team still spot a dimension taken from the wrong edge?"),
+    t("Vergleiche nach gleicher Übungszeit mit und ohne Automatik neue Übungszeichnungen. Nur bei einigen ist der Bezugspunkt vertauscht. Zähle Treffer und Fehlalarme getrennt.", "Give two teams equal practice time, with or without automation. In a new set of training drawings only some dimensions refer to the wrong edge. Count detections and false alarms separately."),
+    t("Mit Automatik geübte Personen finden mindestens ebenso viele vertauschte Bezüge ohne zusätzliche Fehlalarme.", "People who practised with automation spot at least as many incorrect references with no extra false alarms."),
+  ],
+  [t("Eigene Idee","Your idea"),"","","",""],
+];
+---
+<div class="studio" data-studio>
+  <div data-editor hidden>
+    <div class="topics" role="group" aria-label={t("Ausgangspunkt wählen", "Choose a starting point")}>
+      {examples.map(([name,...lines],i)=><button type="button" aria-pressed={i===0?"true":"false"} data-lines={JSON.stringify(lines)}>{name}</button>)}
+    </div>
+    <div class="draft">
+      <div>
+        {fields.map((label,i)=><label>
+          <span>{label}</span>
+          <textarea maxlength="1200" autocomplete="off" rows={i<2?2:4} placeholder={examples[0][i+1]}></textarea>
+        </label>)}
+      </div>
+      <div class="sheet">
+        <p class="folio">{t("Meine Forschungsfrage", "My research question")}</p>
+        <p class="goal" data-line></p>
+        <h3 data-line></h3>
+        <h4>{t("Versuch", "Test")}</h4>
+        <p data-line></p>
+        <h4>{t("Gegenprobe", "Counterexample")}</h4>
+        <p data-line></p>
+        <div class="actions">
+          <button type="button" data-save>{t("Als Text speichern", "Save as text")} ↓</button>
+          <button type="button" data-copy>{t("Kopieren", "Copy")}</button>
+        </div>
+        <p class="notice" role="status"></p>
+        <p class="privacy">{t("Dein Entwurf bleibt in diesem Tab. Speichere ihn vor dem Schließen oder Neuladen. Vera sendet deine Eingaben an niemanden.", "Your draft stays in this tab. Save it before closing or reloading. Vera sends your entries to no one.")}</p>
+      </div>
+    </div>
+  </div>
+  <noscript>
+    {examples.slice(0,3).map(([name,...lines])=><details>
+      <summary>{name}</summary>
+      {lines.map((text,i)=><p><strong>{fields[i]}</strong> {text}</p>)}
+    </details>)}
+    <p>{t("Für deine eigene Frage kannst du diese vier Schritte auf Papier durchgehen.", "Try the same four steps on paper for your own question.")}</p>
+  </noscript>
+</div>
+
+<script>
+  const studio = document.querySelector<HTMLElement>("[data-studio]")!;
+  const de = document.documentElement.lang === "de";
+  const topics = Array.from(studio.querySelectorAll<HTMLButtonElement>("[data-lines]"));
+  const drafts: string[][] = topics.map(button => JSON.parse(button.dataset.lines!));
+  const fields = Array.from(studio.querySelectorAll("textarea"));
+  const lines = studio.querySelectorAll<HTMLElement>("[data-line]");
+  const labels = Array.from(studio.querySelectorAll("label span"), item => item.textContent!);
+  const notice = studio.querySelector<HTMLElement>(".notice")!;
+  const save = studio.querySelector<HTMLButtonElement>("[data-save]")!;
+  const copy = studio.querySelector<HTMLButtonElement>("[data-copy]")!;
+  let active = 0;
+  function show() {
+    const draft = drafts[active];
+    fields.forEach((field,i) => {
+      draft[i] = field.value;
+      lines[i].textContent = field.value.trim() || labels[i];
+      lines[i].classList.toggle("blank", !field.value.trim());
+    });
+    save.disabled = copy.disabled = !draft.some(value => value.trim());
+    notice.textContent = "";
+  }
+  function select(index:number) {
+    active = index;
+    topics.forEach((button,i) => button.setAttribute("aria-pressed",String(index===i)));
+    fields.forEach((field,i) => { field.value = drafts[index][i]; });
+    show();
+  }
+  const exportText = () => labels.map((label,i) => label + "\n" + (drafts[active][i].trim() || "…")).join("\n\n");
+  topics.forEach((button,i) => button.addEventListener("click", () => select(i)));
+  fields.forEach(field => field.addEventListener("input",show));
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(exportText());
+      notice.textContent = de ? "Entwurf kopiert." : "Draft copied.";
+    } catch {
+      notice.textContent = de ? "Kopieren nicht möglich. Markiere den Text oder speichere ihn als Datei." : "Copy unavailable. Select the text or save it as a file.";
+    }
+  });
+  save.addEventListener("click", () => {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([exportText()+"\n"],{type:"text/plain;charset=utf-8"}));
+    link.download = de ? "Vera-Forschungsfrage.txt" : "Vera-research-question.txt";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+  });
+  select(0);
+  studio.querySelector<HTMLElement>("[data-editor]")!.hidden = false;
+</script>
+
+<style>
+  .topics,.actions {display:flex; gap:.5rem; flex-wrap:wrap;}
+  .topics {margin:1.75rem 0;}
+  button {min-height:44px; background:transparent; color:var(--vera-paper); padding:.55rem .95rem; border:1px solid #6f747b; font-size:.94rem;}
+  button:hover {border-color:var(--vera-paper);}
+  button[aria-pressed="true"],button[data-save] {background:var(--vera-ice); color:var(--vera-ink); border-color:var(--vera-ice);}
+  button:disabled {opacity:.55; cursor:default;}
+  .draft {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.6rem,5vw,4rem);}
+  .draft label {display:block;}
+  .draft label+label {margin-top:1rem;}
+  .draft label span {display:block; margin-bottom:.45rem;}
+  .draft textarea {display:block; width:100%; min-height:4rem; resize:vertical; border:1px solid #666d71; border-radius:0; color:var(--vera-paper); line-height:1.45; background:var(--vera-panel); padding:.75rem; font-size:1rem; field-sizing:content;}
+  .draft textarea::placeholder {color:#a7adb3;}
+  .sheet {border-top:1px solid var(--vera-signal); padding-top:1.25rem;}
+  .sheet .folio, .sheet h4 {font:var(--content-label); text-transform:uppercase; letter-spacing:.09em; color:var(--vera-signal); margin:0 0 .75rem;}
+  .sheet h4 {color:var(--vera-ice); margin:1.5rem 0 .35rem;}
+  .sheet .goal {color:var(--vera-paper); margin:1.4rem 0 .45rem;}
+  .sheet h3 {font:400 clamp(1.75rem,3vw,2.4rem)/1.14 var(--serif); letter-spacing:-.02em; margin:0;}
+  .sheet [data-line] {white-space:pre-wrap; overflow-wrap:anywhere;}
+  .sheet :global(.blank) {color:var(--vera-dim); font-style:italic;}
+  .sheet .privacy,.sheet .notice {font-size:.92rem; margin:.8rem 0 0;}
+  .sheet .notice {color:var(--vera-ice);}
+  .sheet .notice:empty {display:none;}
+  .actions {margin-top:1.65rem;}
+  @media(max-width:50rem) {.draft {grid-template-columns:minmax(0,1fr);}.topics button {flex-grow:1;}}
+</style>

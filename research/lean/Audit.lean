@@ -86,3 +86,7 @@ assumptions supplied as theorem parameters; no world model is asserted here.
 #print axioms VeraMath.ReleaseRace.incentives_iff
 #print axioms VeraMath.ReleaseRace.both_tests_better
 #print axioms VeraMath.ReleaseRace.example_three
+#print axioms VeraMath.HiddenErrors.worked_example
+#print axioms VeraMath.HiddenErrors.threshold_98
+#print axioms VeraMath.HiddenErrors.bound_99
+#print axioms VeraMath.HiddenErrors.fixed_detection

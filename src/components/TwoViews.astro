@@ -1,0 +1,149 @@
+---
+import {twoViews} from "../lib/two-views.mjs";
+const {lang} = Astro.props;
+const t = (de:string,en:string) => lang==="de"?de:en;
+const {words,front,side,full,sparse} = twoViews(lang);
+---
+<div data-two-views>
+  <div class="planes">
+    {[front,side].map((mask,i)=>
+      <figure>
+        <svg viewBox="0 0 19 9" aria-hidden="true">
+          {mask.map((row,y)=>[...row].map((bit,x)=>bit==="1"&&
+            <rect x={x+(19-row.length)/2} y={y+1} width=".94" height=".94" />))}
+        </svg>
+        <figcaption>{i===0?t("Von vorn","Front"):t("Von der Seite","Side")} · {words[i]}</figcaption>
+      </figure>
+    )}
+  </div>
+  <div class="viewer" hidden>
+    <canvas width="1120" height="580" aria-hidden="true"></canvas>
+    <div class="rotate">
+      <button type="button" data-angle="0">{words[0]}</button>
+      <label>
+        <span>{t("Ansicht drehen","Rotate view")} <b data-degrees aria-hidden="true">35°</b></span>
+        <input type="range" min="0" max="90" value="35" />
+      </label>
+      <button type="button" data-angle="90">{words[1]}</button>
+    </div>
+    <div class="modes">
+      <button type="button" data-mode="full">{full.length} {t("Würfel","cubes")}</button>
+      <button type="button" data-mode="sparse">{sparse.length} {t("Würfel","cubes")}</button>
+      <button type="button" data-obj>{t("3D-Modell speichern","Save 3D model")} · OBJ ↓</button>
+    </div>
+    <p role="status"></p>
+  </div>
+  <p>{t(`Im Gittermodell reichen ${sparse.length} der ${full.length} Würfel. Beide Ansichten bleiben exakt gleich. Dazwischen sieht man zwei ganz verschiedene Gebilde.`,
+    `The grid needs only ${sparse.length} of the ${full.length} cubes. Both views stay exactly the same. From intermediate angles the two arrangements look very different.`)}</p>
+  <details>
+    <summary>{t(`Warum geht es mit weniger als ${sparse.length} Würfeln nicht?`,`Why can’t we use fewer than ${sparse.length} cubes?`)}</summary>
+    <p>{t("Lies die beiden Bilder Zeile für Zeile. Jeder Würfel kann in jeder Ansicht nur ein Feld seiner Zeile füllen. Oben braucht das ICH neun Felder, das WIR ebenfalls neun. Also brauchen wir in dieser Schicht mindestens neun Würfel.",
+      "Read the two images one row at a time. Each cube can fill just one cell in its row in each view. In the top row ME needs seven cells and WE also needs seven. So we need at least seven cubes in this layer.")}</p>
+    <p>{t("Kombiniere das erste benötigte Feld der Vorderansicht mit dem ersten der Seitenansicht. Ihr Schnitt legt den Platz für einen Würfel fest. Fahre mit den nächsten beiden Feldern fort. Ist eine Liste kürzer, beginne sie wieder von vorn. So reicht in jeder Schicht genau die größere der beiden Anzahlen.",
+      "Pair the first required cell in the front view with the first in the side view. Their intersection locates one cube. Pair the next two cells and repeat. When the shorter list runs out, start it again. Each layer needs exactly the larger of the two counts.")}</p>
+    <table class="layers">
+      <thead><tr>
+      <th>{t("Schicht","Layer")}</th><th>{words[0]}</th><th>{words[1]}</th><th>{t("Minimum","Fewest")}</th>
+      </tr></thead><tbody>
+      {front.map((row,i)=>{
+        const a=row.split("1").length-1,b=side[i].split("1").length-1;
+        return <tr><th scope="row">{i+1}</th><td>{a}</td><td>{b}</td><td><strong>{Math.max(a,b)}</strong></td></tr>;
+      })}
+    </tbody></table>
+    <p>{t("Das gilt für parallele Blickrichtungen je Ansicht, im rechten Winkel zueinander, und für diese festen Raster. Die Würfel dürfen im Raum schweben. Die OBJ-Datei enthält einzelne Würfel ohne Halterung.",
+      "This assumes parallel viewing rays in each of two perpendicular views, using these specific grids. Cubes can float in space. The OBJ file contains separate cubes with no supports.")}</p>
+    <p>{t("Die nächste Frage liegt über uns. Welche Bilder können dieselben 49 Würfel von oben zeigen, während ICH und WIR erhalten bleiben?",
+      "Now look down from above. What other images could the same 40 cubes form from that direction while still showing ME and WE?")}</p>
+  </details>
+</div>
+
+<script>
+  import {twoViews,cubeObject} from "../lib/two-views.mjs";
+  const viewer = document.querySelector<HTMLElement>("[data-two-views] .viewer")!;
+  const lang = document.documentElement.lang;
+  const {words,front,side,full,sparse} = twoViews(lang);
+  const canvas = viewer.querySelector("canvas")!;
+  const slider = viewer.querySelector("input")!;
+  const status = viewer.querySelector('[role="status"]')!;
+  const modes = viewer.querySelectorAll<HTMLButtonElement>("[data-mode]");
+  let cubes = full;
+  function paint() {
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const angle = slider.valueAsNumber;
+    const theta = angle * Math.PI / 180;
+    // Orthographic camera. Lift slightly between the exact two elevations.
+    const pitch = .29 * Math.sin(2*theta);
+    const c = Math.cos(theta), s = Math.sin(theta), h = Math.sin(pitch), v = Math.cos(pitch);
+    const width = front[0].length, depth = side[0].length;
+    const scale = Math.min(1010/(width*c+depth*s), 506/(7*v+(width*s+depth*c)*h));
+    const order = ([x,y,z]:number[]) => (z*c-x*s)*v-y*h;
+    const points = [[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,0,1],[1,0,1],[1,1,1],[0,1,1]];
+    const faces:[number[],string][] = [[[0,1,5,4],"#e6d9c4"],[[0,4,7,3],"#ef9469"],[[4,5,6,7],"#acd4e6"]];
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.strokeStyle = "#101316";
+    ctx.lineWidth = 1.65;
+    ctx.lineJoin = "round";
+    for (const [x,y,z] of [...cubes].sort((a,b)=>order(a)-order(b))) {
+      const corners = points.map(([dx,dy,dz])=>{
+        const X=x+dx-width/2, Y=y+dy-3.5, Z=z+dz-depth/2;
+        return [560+scale*(X*c+Z*s),290+scale*(Y*v+(Z*c-X*s)*h)];
+      });
+      for (const [indices,fill] of faces) {
+        ctx.beginPath();
+        for (const i of indices) ctx.lineTo(corners[i][0],corners[i][1]);
+        ctx.closePath();
+        ctx.fillStyle = fill;
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+    const label = angle===0 ? words[0] : angle===90 ? words[1] : (lang==="de"?"Zwischenansicht":"Intermediate view");
+    slider.setAttribute("aria-valuetext",angle+"° · "+label);
+    viewer.querySelector("[data-degrees]")!.textContent = angle+"°";
+    status.textContent = lang==="de" ? `${cubes.length} Würfel · ${label}` : `${cubes.length} cubes · ${label}`;
+    for (const button of modes) button.setAttribute("aria-pressed",String((button.dataset.mode==="full") === (cubes===full)));
+  }
+  for (const button of modes) button.addEventListener("click",()=>{
+    cubes = button.dataset.mode==="full" ? full : sparse;
+    paint();
+  });
+  for (const button of viewer.querySelectorAll<HTMLButtonElement>("[data-angle]")) button.addEventListener("click",()=>{
+    slider.value = button.dataset.angle!;
+    paint();
+  });
+  viewer.querySelector("[data-obj]")!.addEventListener("click",()=>{
+    const link=document.createElement("a");
+    link.href=URL.createObjectURL(new Blob([cubeObject(cubes)],{type:"text/plain;charset=utf-8"}));
+    link.download="Vera-"+words.join("-")+"-"+cubes.length+".obj";
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+  });
+  if (canvas.getContext("2d")) {
+    slider.addEventListener("input",paint);
+    paint();
+    viewer.hidden=false;
+  }
+</script>
+
+<style>
+  .planes {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; width:min(100%,36rem); margin:1.75rem auto;}
+  .planes figure {margin:0; text-align:center; font:400 .86rem/1.5 var(--vera-mono); color:var(--vera-dim);}
+  .planes svg {display:block; width:100%; fill:var(--vera-ice); margin-bottom:.45rem;}
+  .planes figure+figure svg {fill:var(--vera-signal);}
+  .viewer {background:var(--vera-panel); padding:0 clamp(.85rem,2vw,2rem) 1rem; margin-bottom:1.5rem;}
+  canvas {width:min(100%,46rem); display:block; margin-inline:auto;}
+  .rotate {display:flex; align-items:center; gap:1.25rem; max-width:42rem; margin-inline:auto;}
+  label {flex:1; min-width:0; text-align:center; font-size:.94rem;}
+  label b {font-weight:400; color:var(--vera-ice); font-family:var(--vera-mono);}
+  input {display:block; width:100%; margin:0; min-height:44px; cursor:pointer; accent-color:var(--vera-ice);}
+  button {min-height:44px; background:transparent; color:var(--vera-paper); padding:.55rem .95rem; border:1px solid #6f747b; font-size:.94rem;}
+  button:hover {border-color:var(--vera-paper);}
+  button[aria-pressed="true"] {background:var(--vera-ice); color:var(--vera-ink); border-color:var(--vera-ice);}
+  .modes {display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; margin-top:.8rem;}
+  [role="status"] {font:400 .86rem/1.5 var(--vera-mono); margin:.8rem auto 0; text-align:center;}
+  [data-two-views] p {max-width:70ch;}
+  .layers {text-align:left; width:min(100%,30rem); font:400 .92rem/1.9 var(--vera-mono); color:var(--vera-dim); margin-block:1.5rem;}
+  .layers strong {color:var(--vera-signal);}
+  @media(max-width:30rem) {.rotate {gap:.6rem;}button {padding:.4rem .65rem;}.layers {font-size:.8rem;}}
+</style>

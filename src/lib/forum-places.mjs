@@ -220,6 +220,7 @@ const groups = {
     ["systemdenken-im-alltag", "Wann hat ein schnellerer Schritt am Ergebnis wenig geändert?", "When did speeding up one step make little difference to the result?"],
     ["werkstatt", "An welcher Stelle hilft dir das Prüfblatt weiter, und wo bleibst du hängen?", "Where does the worksheet help you, and where do you get stuck?"],
     ["welt-mathematisch-abbilden", "Wann hat dir ein Modell geholfen, etwas zu sehen, das du vorher übersehen hast?", "When has a model helped you see something you had missed?", pair("Mathematik im Alltag", "Everyday mathematics")],
+    ["mathematik-des-ungedachten", "Wie würdest du prüfen, ob Menschen Fehler besser erkennen oder einfach öfter widersprechen?", "How would you distinguish getting better at catching errors from simply disagreeing more often?"],
     ["erkenntnisnavigator", "Welche Verbindung würdest du beim Erkunden gern finden?", "Which connection would you like to find as you explore?"],
     ["gegenprobe-01", "Wann kann es fürsorglich sein, für jemanden zu entscheiden?", "When could deciding for someone be an act of care?"],
     ["philosophischer-motor", "Welche Annahme im Modell verändert das Ergebnis am stärksten?", "Which assumption changes the model’s result the most?"],
