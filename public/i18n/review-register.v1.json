@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17",
+  "updated_at": "2026-12-19",
   "source_language": "de",
   "target_language": "en",
   "scope": "Language coverage and editorial review. Draft and unassessed are not independently approved.",
@@ -406,6 +406,13 @@
         "review_url": null
       },
       "streitfragen": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed_at": null,
+        "source_commit": null,
+        "review_url": null
+      },
+      "mcp": {
         "status": "draft",
         "reviewer": null,
         "reviewed_at": null,

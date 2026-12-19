@@ -120,6 +120,7 @@ const intro=t("Vier Gutachten, vier Quellen. Nimm eine weg und schau nach, welch
       <p class="readout">{["supports","challenges"].map((side,k)=><span>{k?t("Dagegen", "Against"):t("Dafür", "For")} <b>{report.rows.filter((r:any)=>r.polarity===side&&!r.reason).length}</b></span>)}</p>
     </details>)}
     <p>{t("Eine zurückgezogene Meldung bleibt zurückgezogen, selbst wenn die Korrektur später fehlt. Wer eine Abschrift als eigene Beobachtung einträgt, erhält ein irreführendes Ergebnis.", "A retracted report stays retracted even if the correction later becomes unavailable. Mislabel a copy as a separate observation and the result will mislead you.")}</p>
+    <a href={pathFor(lang,"mcp")}>{t("Wie deine KI die Quellenprobe per MCP nutzen könnte", "How your AI could use the source check via MCP")} →</a>
   </section>
   <WikiCase lang={lang} blob={blob}/>
   <SourceCase lang={lang}/>
