@@ -37,3 +37,21 @@ export function timetable(corrected = false) {
     }))
   };
 }
+
+// Three papers report the same claim. Only the evening paper's source varies.
+// An unreported source must never be treated as a new observation.
+export function clockReports(evening) {
+  const sources = {copy:["release"], witness:["observation"], unknown:null};
+  if (!Object.hasOwn(sources, evening)) throw new TypeError("Unknown evening source");
+  const target = {subject:"tower-clock", predicate:"running", slot:"this-morning"};
+  const papers = ["morning", "local", "evening"];
+  return {
+    version:1, target,
+    nodes:[
+      {id:"release", needs:[]},
+      ...(evening === "witness" ? [{id:"observation", needs:[]}] : []),
+      ...papers.map(id => ({id, needs:id === "evening" ? sources[evening] : ["release"]}))
+    ],
+    notes:papers.map(id => ({...target, id, issuer:id, polarity:"supports"}))
+  };
+}

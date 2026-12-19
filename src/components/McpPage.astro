@@ -1,0 +1,251 @@
+---
+import "../styles/experiments.css";
+import Layout from "../layouts/SiteLayout.astro";
+import {pathFor} from "../lib/paths.mjs";
+import {clockReports} from "../lib/source-examples.mjs";
+import {traceSources} from "../lib/source-trace.mjs";
+
+interface Props { lang:"de"|"en" }
+const {lang} = Astro.props;
+const t = (de:string, en:string) => lang === "de" ? de : en;
+const intro = t(
+  "Über MCP könnte deine KI Veras Quellenprobe direkt im Gespräch nutzen. Drei Zeitungen melden dasselbe. Wie viele Belege bleiben, wenn eine Quelle wegfällt?",
+  "MCP could bring Vera’s source check into your AI conversation. Three papers run the same story. What evidence survives if one source falls away?"
+);
+const scenarios = [
+  {
+    id:"copy", label:t("Pressemitteilung","Press release"),
+    story:t("Auch das Abendblatt zitiert die Stadt. Damit hängen alle drei Meldungen an derselben Mitteilung. Die Uhr könnte trotzdem laufen.",
+      "The Evening Post also quotes the town. All three stories depend on a single release. The clock might still be running.")
+  },
+  {
+    id:"witness", label:t("Eigene Beobachtung","Firsthand account"),
+    story:t("Eine Reporterin des Abendblatts sah den Minutenzeiger von der Zwei zur Drei wandern. Das stützt die Meldung für diese fünf Minuten. Ob die Uhr richtig geht, ist eine andere Frage.",
+      "An Evening Post reporter watched the minute hand move from two to three. Her account supports the claim for those five minutes. Whether the clock keeps accurate time is a separate question.")
+  },
+  {
+    id:"unknown", label:t("Herkunft offen","Unknown source"),
+    story:t("Das Abendblatt nennt keine Quelle. Es könnte abgeschrieben oder selbst nachgesehen haben. Frag die Redaktion, wie sie zu ihrer Meldung kam.",
+      "The Evening Post gives no source. It may have copied the release or checked the clock itself. Ask the newsroom how it got the story.")
+  }
+].map(scenario => {
+  const result = traceSources(clockReports(scenario.id), "release");
+  const kept = result.rows.filter(row => !row.reason).length;
+  const verdict = result.unresolved.length ? t("Herkunft ungeklärt","Source unresolved")
+    : kept ? t("Eine Meldung bleibt belegt","One report still has evidence")
+    : t("Kein Beleg bleibt übrig","No evidence remains");
+  return {...scenario, rows:result.rows, verdict, kept};
+});
+const names = [t("Morgenblatt","Morning News"),t("Stadtpost","City Post"),t("Abendblatt","Evening Post")];
+const roman = ["XII","I","II","III","IV","V","VI","VII","VIII","IX","X","XI"];
+---
+<Layout lang={lang} slug="mcp" description={intro}>
+  <article class="mcp vera-experiment">
+    <header>
+      <div>
+        <p class="eyebrow">{t("MCP  /  Ein Vorschlag","MCP  /  A proposal")}</p>
+        <h1>{t("Warum Vera","Why bring Vera")} <em>{t("in deiner KI?","into your AI?")}</em></h1>
+        <p class="lead">{t("Drei Zeitungen schreiben, die alte Turmuhr laufe wieder. Deine KI findet alle drei Artikel. Aber wer hat die Zeiger wandern sehen?",
+          "Three papers say the old clock in the tower is running again. Your AI finds all three stories. But who actually saw the hands move?")}</p>
+        <p>{t("Mit dem offenen Standard MCP könnte deine KI Veras Quellenprobe direkt im Gespräch aufrufen. Hier kannst du die Prüfung schon ausprobieren.",
+          "MCP is an open standard that could let your AI call Vera’s source check right in the conversation. You can try the check here today.")}</p>
+        <a href="#probe">{t("Die drei Meldungen prüfen","Check the three reports")} ↓</a>
+      </div>
+      <figure class="clock">
+        <svg viewBox="-202 -176 404 352" fill="none" stroke="currentColor" role="img"
+          aria-label={t("Zwei Stellungen des Minutenzeigers im Abstand von fünf Minuten. Gestrichelt zehn nach zehn, durchgezogen Viertel nach zehn.",
+          "Two minute hand positions five minutes apart. Dashed at ten past ten, solid at a quarter past ten.")}>
+          <defs>
+            <pattern id="dial-hatch" width="4" height="4" patternTransform="rotate(36)" patternUnits="userSpaceOnUse">
+              <path d="M1 0V4" stroke-width=".8" />
+            </pattern>
+          </defs>
+          <g opacity=".43" stroke-width=".75">
+            <circle r="165" stroke-dasharray="2 5"/>
+            <path d="M-193 0H193M0-175V175M-124-124L124 124M-124 124L124-124" stroke-dasharray="12 3 2 3"/>
+            <path d="M-151-142H-133M-142-151V-133M133-142H151M142-151V-133M-151 142H-133M-142 133V151M133 142H151M142 133V151"/>
+            <circle r="78"/>
+            <circle r="74"/>
+          </g>
+          <circle r="148" stroke="url(#dial-hatch)" stroke-width="8"/>
+          {[153,143,130,126,91,88].map(r=><circle r={r} stroke-width={r===143?1.6:.8}/>)}
+          {Array.from({length:60},(_,i)=>
+            <path d={i%5?"M0-140V-134":"M0-143V-130"} stroke-width={i%5?1:2.6} transform={"rotate("+i*6+")"}/>
+          )}
+          {roman.map((n,i)=><text transform={"rotate("+i*30+")"} y="-101" stroke="none" text-anchor="middle" fill="var(--vera-paper)" font-size="21">{n}</text>)}
+          <g stroke="var(--tool-accent)">
+            <path d="M0 0L106.52-61.5" stroke-dasharray="4 3" stroke-width="2"/>
+            <path d="M0 0L106.52-61.5A123 123 0 0 1 123 0Z" fill="var(--tool-accent)" fill-opacity=".09" stroke="none"/>
+            <path d="M135.96-78.5A157 157 0 0 1 157 0" stroke-width="2.4"/>
+            <path d="M0 0L110-3L126 0L110 3Z" fill="var(--tool-accent)"/>
+            <circle cx="136" cy="-78.5" r="4" fill="var(--vera-ink)" stroke-width="2"/>
+            <circle cx="157" r="4" fill="var(--tool-accent)"/>
+          </g>
+          <path d="M0 17L-3-29L-7-48L0-85L7-48L3-29Z" transform="rotate(-52.5)" fill="var(--tool-cool-wash)" stroke-width="1.8"/>
+          <circle r="9" fill="var(--vera-ink)" stroke-width="2"/>
+          <circle r="3" fill="var(--tool-accent)" stroke="none"/>
+        </svg>
+        <figcaption>{t("Gedankenexperiment","Thought experiment")} · 10:10 – 10:15</figcaption>
+      </figure>
+    </header>
+
+    <section id="probe" aria-labelledby="origin">
+      <p class="eyebrow">{t("Quellenprobe  /  Erfundenes Beispiel","Source check  /  Fictional example")}</p>
+      <h2 id="origin">{t("Drei Meldungen. Wie viele Quellen?","Three reports. How many sources?")}</h2>
+      <p>{t("Morgenblatt und Stadtpost zitieren die Pressemitteilung der Stadt. Ändere nur die Herkunft der dritten Meldung. Was bleibt belegt, wenn du die Pressemitteilung weglässt?",
+        "The Morning News and City Post quote the town’s press release. Change only the source of the third story. What evidence remains if you set the release aside?")}</p>
+      <fieldset hidden data-clock-options>
+        <legend>{t("Worauf stützt sich das Abendblatt?","What does the Evening Post rely on?")}</legend>
+        {scenarios.map(({id,label},i)=><label>
+          <input type="radio" name="evening" value={id} checked={i===0}/>
+          <span>{label}</span>
+        </label>)}
+      </fieldset>
+      <noscript><p>{t("Hier sind alle drei Möglichkeiten im Vergleich.","All three possibilities are shown below.")}</p></noscript>
+      <div aria-live="polite" aria-atomic="true">
+        {scenarios.map(({id,label,rows,story,verdict,kept})=>
+          <figure class="case" data-clock-case={id} data-kept={kept}>
+            <div class="map" aria-hidden="true">
+              <div class="roots">
+                <span>{t("Pressemitteilung","Press release")}</span>
+                {id!=="copy" && <span class:list={{uncertain:id==="unknown"}}>{id==="witness"?t("Reporterin","Reporter"):t("Unbekannt","Unknown")}</span>}
+              </div>
+              <svg viewBox="0 0 100 150" preserveAspectRatio="none" fill="none">
+                {rows.map((row,i)=>
+                  <path d={"M0 "+(row.reason==="lost"?50:125)+" C50 "+(row.reason==="lost"?50:125)+" 50 "+(25+50*i)+" 100 "+(25+50*i)}
+                    class={row.reason??"kept"} vector-effect="non-scaling-stroke" />
+                )}
+              </svg>
+              <div class="papers">
+                {rows.map((row,i)=><span class={row.reason??"kept"}>{names[i]}</span>)}
+              </div>
+            </div>
+            <figcaption>
+              <p class="variant">{t("Abendblatt","Evening Post")} · {label}</p>
+              <p class="eyebrow">{t("Ohne die Pressemitteilung","Without the press release")}</p>
+              <h3>{verdict}</h3>
+              <p>{story}</p>
+            </figcaption>
+          </figure>
+        )}
+      </div>
+      <p class="note">{t("Jede Linie verbindet eine Zeitung mit ihrer Quelle. Gestrichelt bedeutet „ungeklärt“. Vera kann diese Verbindungen aus drei Links allein nicht erkennen. Trägt jemand eine Abschrift als eigene Beobachtung ein, führt die Rechnung in die Irre.",
+        "Lines show which source each paper cites. A dashed line marks an unknown source. Vera cannot infer these relationships from three URLs alone. If someone labels a copy as a firsthand account, the result will mislead you.")}</p>
+    </section>
+
+    <section class="chapter">
+      <h2>{t("Wozu braucht es dafür MCP?","Why use MCP for this?")}</h2>
+      <div>
+        <p>{t("Für diese eine Frage genügt die Seite. Interessant wird MCP, wenn du beim Lesen häufiger über drei fast identische Meldungen stolperst und schon mit deiner KI darüber sprichst.",
+          "For this one question, the page is enough. MCP becomes useful if you often come across near-identical stories while discussing the news with your AI.")}</p>
+        <p>{t("Das Model Context Protocol (MCP) legt fest, wie eine KI-Anwendung ein Werkzeug aufruft und das Ergebnis zurückbekommt. Über einen MCP-Server könnte Vera dieselbe Prüfung für verschiedene Anwendungen anbieten. Du könntest die KI wechseln und die Rechnung mit denselben Angaben wiederholen.",
+          "The Model Context Protocol (MCP) defines how AI applications call tools and receive results. A Vera server could offer the same source check to several applications. You could switch assistants and repeat the check with the same inputs.")}</p>
+        <blockquote>{t("„Zeig mir, was von deiner Antwort bleibt, wenn wir die Pressemitteilung weglassen.“",
+          "“Show me what’s left of your answer if we set the press release aside.”")}</blockquote>
+        <p>{t("Die KI würde dir zuerst zeigen, welche Quellen sie den Artikeln zuordnet. Du könntest die Zuordnung berichtigen. Erst mit deiner Zustimmung würde sie diese Angaben an Vera schicken. Vera gäbe zurück, welche Belege wegfallen und welche Herkunft ungeklärt ist.",
+          "Your assistant would first show you the sources it assigned to each story. You could correct them. Only with your approval would it send those source relationships to Vera. Vera would return which reports lost their evidence and whose sources were still unknown.")}</p>
+        <p>{t("So könntest du eine Antwort mitten im Gespräch prüfen, ohne die Artikel in ein zweites Werkzeug zu übertragen. Vera bräuchte dafür kein eigenes Sprachmodell. Ob die Uhr läuft, muss weiterhin jemand nachsehen.",
+          "You could check an answer mid-conversation without copying the articles into a second tool. Vera wouldn’t need a language model of its own to do this. Someone still has to look at the clock.")}</p>
+        <a href="https://modelcontextprotocol.io/docs/getting-started/intro">{t("Offizielle Einführung in MCP (Englisch)","Official introduction to MCP")}</a>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <h2>{t("Woran würden wir merken, dass es hilft?","How would we know it helps?")}</h2>
+      <div>
+        <p><strong>{t("Heute läuft die Quellenprobe hier auf der Seite. Einen Vera-MCP-Server gibt es noch nicht.",
+          "The source check works on this page today. There is no Vera MCP server yet.")}</strong></p>
+        <p>{t("Für einen ersten Versuch würden wir nur die Zuordnung der Quellen freigeben. Der private Chat bliebe außen vor. Das Werkzeug dürfte weder Dateien ändern noch etwas veröffentlichen. Du könntest es jederzeit abschalten.",
+          "In a first trial, only the source relationships would be shared. The private chat would stay out of the request. The tool would have no permission to edit files or publish anything. You could turn it off at any time.")}</p>
+        <p>{t("Wir würden dieselben Fälle mit der Webseite, mit der KI allein und mit der KI samt Quellenprobe vergleichen. Erkennen Menschen häufiger, dass zwei Artikel auf dieselbe Mitteilung zurückgehen? Bemerken sie auch, wenn die KI eine Quelle falsch zugeordnet hat?",
+          "We would compare the same cases using this page, an assistant alone and the same assistant with the source check. Do people notice more often when two stories rely on the same release? Do they also notice when the assistant assigns the wrong source?")}</p>
+        <p>{t("Wenn Menschen einer falschen Antwort mit Vera stärker vertrauen, wäre das ein Grund, den Versuch zu stoppen.",
+          "If adding Vera made people more confident in a wrong answer, that would be a reason to stop the trial.")}</p>
+        <nav aria-label={t("Weiterprüfen","Explore further")}>
+          <a href={pathFor(lang,"quellenprobe","eigen")}>{t("Eigene Quellen vergleichen","Compare your own sources")} →</a>
+          <a href={pathFor(lang,"einwand","entwurf")}>{t("Einen Einwand festhalten","Record an objection")} →</a>
+        </nav>
+      </div>
+    </section>
+  </article>
+</Layout>
+
+<script>
+  const options = document.querySelector<HTMLFieldSetElement>("[data-clock-options]");
+  if (options) {
+    const cases = document.querySelectorAll<HTMLElement>("[data-clock-case]");
+    const update = () => {
+      const current = options.querySelector<HTMLInputElement>(":checked")?.value;
+      for (const item of cases) item.hidden = item.dataset.clockCase !== current;
+    };
+    options.addEventListener("change", update);
+    update();
+    options.hidden = false;
+  }
+</script>
+
+<style>
+  .mcp {width:min(68rem, 100% - clamp(2.2rem,9vw,8rem));margin:auto;color:var(--vera-paper);padding-bottom:4rem}
+  .mcp [hidden] {display:none!important}
+  header,.chapter,.case {display:grid;align-items:center;gap:clamp(1.5rem,5vw,5rem);grid-template-columns:1.45fr 1fr}
+  header,section {padding-block:clamp(2rem,4.6vw,4rem)}
+  section {border-top:1px solid var(--vera-line)}
+  h1,h2,h3,figure,blockquote,p {margin:0}
+  h1 {font-size:clamp(3rem,6.6vw,5.75rem);line-height:1.01}
+  h1 em {color:var(--tool-cool);display:block}
+  h2 {font-size:clamp(2.05rem,4.1vw,3.55rem);line-height:1.09}
+  h3 {font:400 clamp(1.65rem,2.7vw,2.2rem)/1.13 var(--serif);letter-spacing:-.02em}
+  p {max-width:70ch;line-height:1.55;font-size:1.08rem}
+  p + p,h1 + p,h2 + p,h3 + p {margin-top:1rem}
+  p.eyebrow {color:var(--tool-accent);margin:0 0 .85rem}
+  p.lead {font-size:clamp(1.21rem,2.1vw,1.52rem);line-height:1.42;color:var(--vera-paper)}
+  a {display:inline-block;color:var(--tool-cool);font-weight:600;text-decoration:underline;text-underline-offset:.25em;padding:.66rem 0}
+  p + a,nav {margin-top:.65rem}
+  .clock {color:var(--tool-cool);text-align:center}
+  .clock svg {display:block;width:100%;font-family:var(--serif)}
+  .clock figcaption,.variant {color:var(--vera-dim);font:.77rem/1.6 var(--vera-mono);margin-top:.7rem}
+  fieldset {border:0;padding:0;min-width:0;margin:1.7rem 0 0}
+  legend {font-size:1.12rem;font-weight:600;margin-bottom:.75rem;padding:0}
+  label {display:inline-flex;align-items:center;gap:.55rem;border:1px solid var(--tool-edge);min-height:46px;padding:.55rem 1rem;margin:0 .4rem .45rem 0;cursor:pointer;line-height:1.25}
+  label:has(:checked) {background:var(--tool-cool-wash);color:var(--tool-cool);border-color:currentColor}
+  label:has(:focus-visible) {outline:2px solid var(--tool-accent);outline-offset:3px}
+  input {accent-color:var(--tool-cool);width:1rem;height:1rem;margin:0;flex-shrink:0}
+  .case {grid-template-columns:1fr 1fr;border-block:1px solid var(--vera-line);padding:1.65rem 0;margin-top:1rem}
+  .case + .case {border-top:0}
+  fieldset:not([hidden]) ~ div .case {border-top:1px solid var(--vera-line)}
+  fieldset:not([hidden]) ~ div .variant {display:none}
+  .map {--row:3.55rem;display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;align-items:stretch;color:var(--tool-cool);font-size:1rem}
+  .map svg {width:100%;height:calc(3 * var(--row));min-width:0;stroke:currentColor;stroke-width:1.8}
+  .map .unknown {stroke-dasharray:4 4;color:var(--tool-accent)}
+  .map .kept {color:var(--tool-accent)}
+  .roots,.papers {display:grid;grid-template-rows:repeat(3,var(--row));align-items:center}
+  .roots span:first-child {grid-row:1/3}
+  .roots span {display:flex;align-items:center;gap:.65rem}
+  .roots span::after,.papers span::before {content:"";width:.53rem;height:.53rem;flex-shrink:0;background:currentColor;border-radius:50%}
+  .roots span::after {margin-left:auto}
+  .roots span + span {color:var(--tool-accent)}
+  .roots .uncertain::after,.papers .unknown::before {background:none;border:1px solid currentColor}
+  .papers span {display:flex;align-items:center;gap:.65rem}
+  p.note {font-size:.96rem;margin-top:1rem;max-width:90ch}
+  .chapter {align-items:start;grid-template-columns:1fr 1.58fr}
+  .chapter h2 {font-size:clamp(2rem,3.6vw,2.85rem)}
+  .chapter strong {color:var(--vera-paper)}
+  blockquote {color:var(--tool-cool);font:italic 400 clamp(1.5rem,2.65vw,2.1rem)/1.22 var(--serif);margin:1.5rem 0}
+  nav {display:flex;flex-wrap:wrap;column-gap:1.5rem}
+  @media(max-width:50rem) {
+    header,.chapter,.case {grid-template-columns:1fr;gap:1.5rem}
+    .clock {width:min(85%,18rem);margin-inline:auto}
+    .map {max-width:32rem;width:100%;margin-inline:auto}
+    .case {padding-block:1.3rem}
+  }
+  @media(max-width:34rem) {
+    .map {--row:2.8rem;font-size:clamp(.78rem,3.7vw,.97rem)}
+    .roots span,.papers span {gap:.32rem}
+    label {display:flex;margin-right:0}
+  }
+  @media print {
+    .mcp fieldset {display:none}
+    .mcp .case[hidden] {display:grid!important}
+    .mcp .case .variant {display:block!important}
+  }
+</style>

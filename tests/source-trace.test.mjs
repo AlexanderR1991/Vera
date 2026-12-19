@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import {oneLoss, traceSources} from "../src/lib/source-trace.mjs";
-import {attribution, timetable, papers, exhibits} from "../src/lib/source-examples.mjs";
+import {attribution, timetable, papers, exhibits, clockReports} from "../src/lib/source-examples.mjs";
 
 test("identical counts and all six pair intersections hide different responses to loss", () => {
   const profile = rows => rows.flatMap((r, i) => rows.slice(i).map(s => [...r].filter(x => s.includes(x)).length));
@@ -89,4 +89,19 @@ test("offline CLI can replay declarations but never imports its own verdict as e
   assert.equal(JSON.parse(answer.stdout).status, "open");
   assert.equal(run(["-"],answer.stdout).status, 1);
   assert.equal(run(["-"],"private example").stderr, "Invalid JSON\n");
+});
+
+test("the clock reports distinguish a copy, a witness and an unknown source", () => {
+  for (const [source, status, remaining] of [
+    ["copy", "open", []], ["witness", "supported", ["evening"]], ["unknown", "unresolved", []]
+  ]) {
+    const input = clockReports(source);
+    assert.equal(traceSources(input).rows.length, 3);
+    const result = traceSources(input, "release");
+    assert.equal(result.status, status);
+    assert.deepEqual(result.rows.filter(row => !row.reason).map(row => row.id), remaining);
+    assert.deepEqual(result.unresolved, source === "unknown" ? ["evening"] : []);
+    assert.equal(result.audit.independence_verified, false);
+  }
+  assert.throws(() => clockReports("other"), /Unknown evening source/);
 });

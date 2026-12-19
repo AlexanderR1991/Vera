@@ -8,7 +8,7 @@ export const shelves = [
     "weltnews-ki-frieden","streitfragen","vorausgerichteter-motor","philosophischer-motor","die-bruecke","pruefstand",
   ]},
   { id: "praxis", de:"Etwas ausprobieren", en:"Try an exercise", routes:[
-    "werkstatt","gespraechsspiegel","schnittmengen","einwand","quellenprobe","gegenprobe-01",
+    "werkstatt","gespraechsspiegel","schnittmengen","einwand","quellenprobe","mcp","gegenprobe-01",
     "systemdenken-im-alltag","spiel","obsidian","fragen-und-ki-prompt",
   ]},
   { id: "leben", de:"Miteinander leben", en:"Living together", routes:[

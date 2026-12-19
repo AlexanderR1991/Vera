@@ -6,7 +6,7 @@ import missionCopy from "../src/lib/mission-copy.json" with {type:"json"};
 import {fields,topics,topicStates,selfReviews} from "../src/lib/tree.mjs";
 import {forumPlacePath,forumSourcePath,getForumPlaces} from "../src/lib/forum-places.mjs";
 import {publicReasonCards} from "../src/lib/public-reason-cards.mjs";
-const out=join(process.cwd(),"dist"),slugs=["index","mathematik-des-ungedachten","weltbeobachtung","weltnews-ki-frieden","einwand","quellenprobe","projektobservatorium","die-bruecke","philosophischer-motor","vorausgerichteter-motor","streitfragen","grundfragen","kunst-und-erkenntnis","mission","kollektive-intelligenz","regelkreis","entitaet","ki-und-mensch","kollektive-moral","baum-des-wissens","esoterik-katalog","aussagen","forum","fragen-und-ki-prompt","forschungsstrom","atlas","bibliothek","lesestueck-wahrheit","manifest","pruefstand","methode","mitwirken","erkenntnishorizont","warum-liebe-wirkt","politik-die-dem-menschen-dient","bruecken-zwischen-den-religionen","militaer-und-verantwortung","medizin","ernaehrung-und-verantwortung","angriffsschwarm"],errors=[];
+const out=join(process.cwd(),"dist"),slugs=["index","mathematik-des-ungedachten","weltbeobachtung","weltnews-ki-frieden","einwand","quellenprobe","mcp","projektobservatorium","die-bruecke","philosophischer-motor","vorausgerichteter-motor","streitfragen","grundfragen","kunst-und-erkenntnis","mission","kollektive-intelligenz","regelkreis","entitaet","ki-und-mensch","kollektive-moral","baum-des-wissens","esoterik-katalog","aussagen","forum","fragen-und-ki-prompt","forschungsstrom","atlas","bibliothek","lesestueck-wahrheit","manifest","pruefstand","methode","mitwirken","erkenntnishorizont","warum-liebe-wirkt","politik-die-dem-menschen-dient","bruecken-zwischen-den-religionen","militaer-und-verantwortung","medizin","ernaehrung-und-verantwortung","angriffsschwarm"],errors=[];
 for(const lang of ["de","en"]){
  const invitation=lang==="de"?"Bitte hilf mir besser zu werden.":"Please help me get better.";
  const feedbackLink=`href="/Vera/${lang}/mitwirken/#rueckmeldung"`;
@@ -45,6 +45,12 @@ for(const lang of ["de","en"]){
       !main.includes("<noscript") || !main.includes('data-stable="true"'))
     errors.push("Missing news preview, game, proof or counterexample for "+lang);
    try{await access(join(out,cover));}catch{errors.push("Missing news preview image "+cover);}
+  }
+  if(slug==="mcp"){
+   const outcomes=[...main.matchAll(/data-clock-case="(\w+)" data-kept="(\d+)"/g)].map(([,id,n])=>id+n);
+   if(outcomes.join()!=="copy0,witness1,unknown0" || !main.includes("Model Context Protocol") ||
+      !main.includes("data-clock-options") || !main.includes("<noscript>") || !main.includes(`href="/Vera/${lang}/quellenprobe/#eigen"`))
+     errors.push("Missing source comparison or unexpected result on the MCP page "+lang);
   }
   if(slug==="quellenprobe"){
    for (const id of ["m87","eigen","kopie"]) if(!main.includes('id="'+id+'"')) errors.push("Missing source lab section "+id+" in "+lang);

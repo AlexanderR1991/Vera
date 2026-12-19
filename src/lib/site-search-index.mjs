@@ -29,9 +29,12 @@ export function buildSiteSearchIndex(lang) {
     });
   };
 
+  const pageDescriptions = {
+    medizin: lang === "de" ? "Medizin und verantwortliche Evidenzprüfung" : "Medicine and responsible evidence review",
+    mcp: lang === "de" ? "Wie deine KI Veras Quellenprobe über MCP (Model Context Protocol) nutzen könnte" : "How your AI could use Vera’s source check via MCP (Model Context Protocol)"
+  };
   for (const [slug, title] of Object.entries(ui[lang].titles)) {
-    add("page", title, slug === "medizin" ? (lang === "de" ? "Medizin und verantwortliche Evidenzprüfung" : "Medicine and responsible evidence review") :
-      lang === "de" ? "Veröffentlichte Projektseite" : "Published project page",
+    add("page", title, pageDescriptions[slug] ?? (lang === "de" ? "Veröffentlichte Projektseite" : "Published project page"),
       route(lang, slug), slug.replace(/-/g, " ") + (slug === "index" ? " WIRKLICH REALLY" : ""));
   }
   add("page", lang === "de" ? "Miete zu dritt teilen" : "Split rent three ways",
