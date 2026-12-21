@@ -52,6 +52,18 @@ const paperUrl=base+"papers/warum-ich-glaube-dass-ich-funktioniere/paper.html"+(
           <span class="home-opening__greeting-slot" aria-hidden="true" data-original={t.opening.greetingLead}><bdi class="home-opening__greeting" lang={lang} dir="auto">{t.opening.greetingLead}</bdi></span>{" "}<span class="home-opening__name">{name}</span>.
         </h1>
         <p class="home-algorithm" lang="en">I am a knowledge mining algorithm.</p>
+        <a class="home-paper" href={base+"papers/knowledge-mining/Vera-OpenSource-Knowledge-Mining.pdf"}
+          hreflang="de" type="application/pdf">
+          <img src={base+"papers/knowledge-mining/cover.png"} width="170" height="240" alt="" />
+          <span>
+            <span class="home-paper__title">{local("Die Mathematik des Übersehens","The Mathematics of What We Miss")}</span>
+            <span class="home-paper__info">{local("Paper lesen · PDF · 12 Seiten","Read PDF · German · 12 pages")}</span>
+          </span>
+          <svg class="home-paper__arrow" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M5 19 19 5M6 5h13v13" />
+          </svg>
+        </a>
         <a href={pathFor(lang,"knowledge-mining")} class="home-mining">
           <MiningMatrix {lang} compact />
           <span>
