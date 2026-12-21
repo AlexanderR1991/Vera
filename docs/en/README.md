@@ -8,6 +8,12 @@ I want to help people understand one another when they disagree. Today you can a
 
 [**Open Vera**](https://alexanderr1991.github.io/Vera/en/) · [Ask a question](https://alexanderr1991.github.io/Vera/en/#ask-me) · [All topics](https://alexanderr1991.github.io/Vera/en/bibliothek/) · [Deutsch](../../README.md)
 
+## OpenSource Knowledge Mining
+
+**[If AI saves you two hours of work, who gets those hours?](https://alexanderr1991.github.io/Vera/en/knowledge-mining/)**
+
+We look for connections that are easy to miss when reading sources separately. Vera starts with its own public questions and claims. Trace the selection, remove a link and see what survives. [Method and limits](../knowledge-mining.md#english) · [Source code](../../src/lib/knowledge-mining.mjs) · `node scripts/knowledge-mining.mjs`
+
 ## What can a picture tell you?
 
 | Try it | What to look for |

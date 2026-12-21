@@ -34,6 +34,8 @@ Der Ausgangsstand ist auf den **Quellcommit** `8dbeedf4c21a9e51d032fd78431ad3584
 
 **Blindstellen:** Zeichenketten finden keine verlässlich semantischen Synonyme, Negationen, Ironie oder begrifflich äquivalente Probleme. Eine häufige Wortverbindung kann trivial, irreführend oder dogmatisch sein. Es gibt keine garantierte Vollständigkeit.
 
+[OpenSource Knowledge Mining](knowledge-mining.md) prüft ergänzend, welche bisher fehlenden Direktverweise eine weitere Aussage samt Einwänden erschließen. Die Suche liest die Register und gibt Vorschläge lokal aus. Sie verändert weder Fragen noch Teilbefunde.
+
 ## 4. Die zwei Register und warum wir sie trennen
 
 ### A. Grundfragen (offene Forschungsagenda)
@@ -42,7 +44,7 @@ Der Ausgangsstand ist auf den **Quellcommit** `8dbeedf4c21a9e51d032fd78431ad3584
 
 - `source_paths` führen zu konkreten öffentlich zugänglichen, versionierten Projektdateien, **nicht** zu automatisch überprüften Quellenbeweisen.
 - Beziehungen dürfen `depends_on`, `subquestion_of`, `related_to`, `alternative_framing` tragen. Die beiden gerichteten Beziehungen bilden keinen Zyklus. Eine Verbindung ist ohne dokumentierte Begründung nicht zulässig.
-- Bezüge zum **kleinen Fragenatlas** `Q-001`…`Q-006` werden referenziert, aber die beiden Register werden **nicht** blind zusammengeführt.
+- Bezüge zum **kleinen Fragenatlas** `Q-001`…`Q-007` werden referenziert, aber die beiden Register werden **nicht** blind zusammengeführt.
 - Alle U-Fragen bleiben anfechtbar; die Auswahl einer Frage oder ihre Häufigkeit verleiht keine Erkenntnisreife.
 
 ### B. Geprüfte Teilbefunde (derzeit leer)

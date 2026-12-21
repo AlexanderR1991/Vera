@@ -18,7 +18,7 @@
       "paper": "Das Diskussionspapier lesen",
       "models": "Veras Entscheidungsmodelle ausprobieren"
     },
-    "metaDescription": "Vera möchte ein Open-Source-KI-Modell werden. Stell eine Frage, zeichne mit Mathematik und verfolge, wie ein Impuls durch ein Netz wandert.",
+    "metaDescription": "OpenSource Knowledge Mining mit Vera. Sieh, wie ein Algorithmus Fragen und Aussagen verbindet, und prüfe seine Vorschläge selbst.",
     "motto": "Mit Philosophie Menschen zu einem Konsens bringen.",
     "play": "Eine Runde spielen",
     "status": "Die unabhängige Fachprüfung der Beispiele und die Erprobung der Methode stehen aus.",
@@ -45,7 +45,7 @@
       "paper": "Read the English summary of the discussion paper",
       "models": "Try Vera’s decision models"
     },
-    "metaDescription": "Vera aims to become an open-source AI model. Ask a question, draw with mathematics and see how a pulse travels through a network.",
+    "metaDescription": "OpenSource Knowledge Mining with Vera. See how an algorithm links questions to claims and test its suggestions yourself.",
     "motto": "Bringing people closer to consensus through philosophy.",
     "play": "Play a round",
     "status": "The examples still await independent expert review. The method’s effectiveness also remains an open question.",

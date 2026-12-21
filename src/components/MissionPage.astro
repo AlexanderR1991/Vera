@@ -32,6 +32,10 @@ const points=values=>values.map((v,i)=>x(i)+","+y(v)).join(" ");
       lead={t("Vera soll ein Open-Source-KI-Modell werden, das Menschen in Konflikten hilft. Du sollst sehen können, wie eine Antwort zustande kommt und welcher Einwand sie ändern würde.",
         "Vera aims to become an open-source AI model that helps people in conflict. You should be able to trace an answer to its sources and see what might change it.")}
       links={chapters}>
+      <p><a href={pathFor(lang,"knowledge-mining")}>OpenSource Knowledge Mining →</a>
+        {t("Wir suchen in öffentlichen Quellen nach übersehenen Zusammenhängen. Du kannst jeden Schritt prüfen und die Suchregel selbst ändern.",
+          "We look for overlooked connections in public sources. You can check every step and change the search rule yourself.")}
+      </p>
       <p class="status" id="opensource-ki">
         {t("Heute gibt es hier eine offene Werkstatt mit Texten und Experimenten. Noch keine eigenständig veröffentlichte Vera-KI.",
           "Today you can explore texts and experiments in an open workshop. Vera has yet to release its own AI model.")}

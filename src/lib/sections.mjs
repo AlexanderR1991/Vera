@@ -19,7 +19,7 @@ export const shelves = [
     "kunst-und-erkenntnis","bruecken-zwischen-den-religionen","esoterik-katalog","esoterik-und-mathematik","erkenntnishorizont",
   ]},
   { id: "wissen", de:"Wissen und Belege", en:"Knowledge and evidence", routes:[
-    "atlas","baum-des-wissens","erkenntnisnavigator","grundfragen","aussagen","weltbeobachtung","forschungsstrom","angriffsschwarm",
+    "atlas","baum-des-wissens","erkenntnisnavigator","grundfragen","knowledge-mining","aussagen","weltbeobachtung","forschungsstrom","angriffsschwarm",
   ]},
   { id: "entwicklung", de:"Wie Vera entsteht", en:"Building Vera", routes:[
     "kollektive-intelligenz","entitaet","kollektive-moral","projektstatus","projektobservatorium","repository","forum","mitwirken",

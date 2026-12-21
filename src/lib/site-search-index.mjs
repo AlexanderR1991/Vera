@@ -30,6 +30,7 @@ export function buildSiteSearchIndex(lang) {
   };
 
   const pageDescriptions = {
+    "knowledge-mining": lang === "de" ? "Wem gehören die zwei Stunden, die KI dir spart? Wie Vera Fragen verknüpft und wie du den Fund prüfst." : "Who gets the two hours AI saves you? See how Vera connects questions and test the result.",
     medizin: lang === "de" ? "Medizin und verantwortliche Evidenzprüfung" : "Medicine and responsible evidence review",
     mcp: lang === "de" ? "Wie deine KI Veras Quellenprobe über MCP (Model Context Protocol) nutzen könnte" : "How your AI could use Vera’s source check via MCP (Model Context Protocol)"
   };
