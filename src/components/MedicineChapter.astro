@@ -1,4 +1,5 @@
 ---
+import DiaryExperiment from "./DiaryExperiment.astro";
 import Layout from "../layouts/SiteLayout.astro";
 import ForumSectionLink from "./ForumSectionLink.astro";
 import {pathFor} from "../lib/paths.mjs";
@@ -33,6 +34,7 @@ const evidenceForm = project.repository + "/issues/new?" + new URLSearchParams({
       <p class="mission-lead">{lead}</p>
       <nav class="mission-toc" aria-label={t("Auf dieser Seite", "On this page")}>
         <a href="#cast">{t("Am Beispiel versuchen", "Try the example")}</a>
+        <a href="#tagebuch">{t("Eine Rückfrage ausprobieren","Test a follow-up question")}</a>
         <a href="#pruefen">{t("Eine Aussage prüfen", "Examine a claim")}</a>
         <a href="#mitmachen">{t("Eine Quelle einbringen", "Contribute a source")}</a>
       </nav>
@@ -75,6 +77,8 @@ const evidenceForm = project.repository + "/issues/new?" + new URLSearchParams({
       )} <a href="https://www.iqwig.de/methoden/allgemeine-methoden_v8-0.pdf">{t("IQWiG, Allgemeine Methoden 8.0, Abschnitt 3.1.2", "IQWiG, General Methods 8.0, section 3.1.2 (German PDF)")} ↗</a></p>
       <p><a href={challengeRule}>{t("Einen Einwand gegen diese Regel einreichen", "Submit an objection to this rule")} ↗</a></p>
     </section>
+
+    <DiaryExperiment {lang} />
 
     <section id="pruefen">
       <h2>{t("Bring einen Satz aus der Medizin mit", "Bring one medical claim")}</h2>

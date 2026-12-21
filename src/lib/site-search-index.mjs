@@ -38,6 +38,9 @@ export function buildSiteSearchIndex(lang) {
     add("page", title, pageDescriptions[slug] ?? (lang === "de" ? "Veröffentlichte Projektseite" : "Published project page"),
       route(lang, slug), slug.replace(/-/g, " ") + (slug === "index" ? " WIRKLICH REALLY" : ""));
   }
+  add("page", lang === "de" ? "Wann lohnt sich eine Rückfrage?" : "When is a follow-up worth asking?",
+    lang === "de" ? "Medizinische Forschung für den Alltag. Die Studie PRO-TECT und 64 erfundene Symptomtagebücher." : "Medical research for everyday life. The PRO-TECT trial and 64 fictional symptom diaries.",
+    route(lang,"medizin","tagebuch"), lang === "de" ? "Algorithmus Krebs Onkologie Datenlücken" : "Algorithm cancer oncology missing entries");
   add("page", lang === "de" ? "Miete zu dritt teilen" : "Split rent three ways",
     lang === "de" ? "Miete in der WG nach Einkommen oder gleichmäßig aufteilen" : "Compare equal shares with splitting by income",
     route(lang,"schnittmengen","miete-zu-dritt"));
