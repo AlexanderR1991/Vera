@@ -246,6 +246,11 @@ const { ENTITY_QUERIES } = await import("../src/lib/vera-entity-catalog.mjs");
 const { queryVera } = await import("../src/lib/vera-entity.mjs");
 const leanLovePdf = "papers/lean-love/Lean-Love.pdf";
 await access(join(out, leanLovePdf));
+const miningPdf = "papers/knowledge-mining/Vera-OpenSource-Knowledge-Mining.pdf";
+const miningCover = "papers/knowledge-mining/cover.png";
+await access(join(out, miningCover));
+if (!(await readFile(join(out, miningPdf))).subarray(0,5).equals(Buffer.from("%PDF-")))
+ errors.push("Invalid knowledge mining PDF");
 for (const [file, lang, id] of [
  ["index.html", "de", "vera-fragen"],
  ["de/index.html", "de", "vera-fragen"],
@@ -267,6 +272,10 @@ for (const [file, lang, id] of [
    errors.push("Missing algorithm introduction or matrix on " + file);
  if (!lead.includes(`href="/Vera/${leanLovePdf}"`) || !html.includes("VeraMath/LeanLove.lean"))
    errors.push("Missing Lean = Love paper or proof link on "+file);
+ const paper = lead.match(/<a\b[^>]*class="home-paper"[^>]*>[\s\S]*?<\/a>/)?.[0] ?? "";
+ if (![`href="/Vera/${miningPdf}"`, `src="/Vera/${miningCover}"`, 'hreflang="de"', 'type="application/pdf"',
+       lang === "de" ? "Paper lesen" : "Read PDF · German"].every(token => paper.includes(token)))
+   errors.push("Missing direct link to the German knowledge mining paper on "+file);
  const puzzle = html.match(/<section[^>]*data-cube-game[^>]*>[\s\S]*?<\/section>/)?.[0] ?? "";
  const sculpture = html.match(/<section[^>]*id="we-i"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? "";
  if (lang==="en" ? !['data-count="49"','data-count="36"','data-angle="45"','data-static'].every(key=>sculpture.includes(key)) : !!sculpture)
