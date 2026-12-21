@@ -96,6 +96,7 @@ if(errors.length){console.error(errors.join("\n"));process.exit(1);}
 for(const lang of ["de","en"]){
  const chapter=await readFile(join(out,lang,"politik-die-dem-menschen-dient","index.html"),"utf8");
  for(const token of ["civitas-figure","civitas-rights","civitas-tradeoffs","civitas-hypothesis-grid",
+    'id="fluss"','href="#p-g"','id="p-g"',lang==="de"?"Die Mehrheit wechselt.":"The majority changes.",
     "civitas-counter__grid","oecd.org/en/topics/ai-principles.html","gesetze-im-internet.de"]){
    if(!chapter.includes(token))errors.push("Civic chapter "+lang+" lacks "+token);
  }

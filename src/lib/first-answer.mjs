@@ -65,6 +65,23 @@ const conversations = [
     }
   },
   {
+    path: "politik-die-dem-menschen-dient/#fluss",
+    de: {
+      question: "Was ist das beste politische System für den gesamten Planeten?",
+      aliases: ["Was ist das beste politische System für die ganze Welt?", "Welches politische System wäre für die Menschheit am besten?", "Brauchen wir eine Weltregierung?"],
+      action: "Das Gedankenexperiment am Fluss",
+      answer: "Ich würde eine föderale Demokratie prüfen. Möglichst viel bleibt vor Ort. Wo Entscheidungen Menschen jenseits der Grenze treffen, brauchen auch sie Mitsprache und wirksamen Einspruch. Wie viel gemeinsame Macht das erfordert, ist offen.",
+      followUp: "Welche Macht würdest du einer Weltregierung auch dann geben, wenn die Partei gewinnt, der du am wenigsten vertraust?"
+    },
+    en: {
+      question: "What is the best political system for the entire planet?",
+      aliases: ["What is the best political system for the world?", "What political system would be best for humanity?", "Do we need a world government?"],
+      action: "Try the river thought experiment",
+      answer: "I’d explore a federal democracy. Keep decisions local wherever possible. When the consequences cross borders, people on the other side need a voice and an effective way to appeal. How much shared power that requires is an open question.",
+      followUp: "What powers would you give a world government even if the party you trust least won the election?"
+    }
+  },
+  {
     path: "weltnews-ki-frieden/",
     de: {
       question: "Zwingt uns KI zum Frieden?",

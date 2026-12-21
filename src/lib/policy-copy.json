@@ -20,6 +20,29 @@
     "principleLabel": "P-00 · PHILOSOPHISCHE ARBEITSDEFINITION",
     "principle": "Politik ist die fortlaufende, überprüfbare Gestaltung gemeinsamer Regeln zwischen Menschen, deren Interessen und Überzeugungen nicht vollständig übereinstimmen.",
     "principleNote": "Diese Definition setzt eine normative Richtung: Macht soll Menschen dienen, nicht Menschen der Macht. Sie ist keine naturwissenschaftliche Erkenntnis und keine Behauptung, dass nur ein politisches System alle Konflikte lösen könne.",
+    "river": {
+      "label": "Gedankenexperiment · Zwei Städte, ein Fluss",
+      "title": "Wer darf über den Fluss entscheiden?",
+      "scene": "Eine Stadt erlaubt einer Fabrik, Abwasser in den Fluss zu leiten. Die Fabrik schafft vor Ort Arbeitsplätze. Für die Reinigung des Wassers zahlt die Nachbarstadt flussabwärts. Du schreibst die Regeln für beide Städte. Erst danach wird ausgelost, in welcher du lebst.",
+      "prompt": "Was sollen die beiden Städte gemeinsam entscheiden? Was darf jede für sich regeln?",
+      "turns": [
+        [
+          "Du lebst flussabwärts.",
+          "Deine Wasserrechnung steigt. Den Stadtrat, der die Einleitung erlaubt hat, kannst du nicht abwählen. Darfst du die Messdaten einsehen und eine unabhängige Prüfung verlangen, bevor der nächste Schaden entsteht?"
+        ],
+        [
+          "Du lebst flussaufwärts.",
+          "Dein Betrieb kann die Belastung durch einen neuen Filter senken. Ein gemeinsamer Rat will auch die Schichtpläne festlegen. Wenn der Filter das Wasser zu jeder Tageszeit schützt, wozu braucht der Rat diese Befugnis?"
+        ],
+        [
+          "Die Mehrheit wechselt.",
+          "Jetzt führt die Partei, der du am wenigsten vertraust, den gemeinsamen Rat. Sie lässt nur noch die eigene Behörde messen. Wer kann eine zweite Messung durchsetzen und eine Entscheidung des Rates aufheben?"
+        ]
+      ],
+      "principle": "Wer die Folgen trägt, braucht eine Stimme. Wer mehr Macht verlangt, muss zeigen, wofür.",
+      "world": "Ersetze den Fluss durch die Atmosphäre. Eine demokratische Weltföderation mit eng begrenzten Aufgaben wäre eine Möglichkeit. Wenn ein verbindliches Abkommen die Menschen genauso gut schützt und ihnen dieselben Einspruchsrechte gibt, wozu braucht es dann mehr gemeinsame Macht?",
+      "link": "Hilft ein Einspruch am Fluss?"
+    },
     "rightsLabel": "UNSER NORMATIVER AUSGANGSPUNKT",
     "rightsTitle": "Sechs Bindungen der Macht.",
     "rights": [
@@ -174,6 +197,13 @@
         "idea": "Eigentums-, Mitbestimmungs- und Verteilungsregeln können beeinflussen, wem Produktivitätsgewinne zugutekommen.",
         "test": "Vergleiche über Zeit Firmen oder Regionen bei ähnlicher Technik: Lohn- und Kapitaleinkommen, Arbeitszeit, Mitbestimmung, Steuern; kontrolliere Branche, Konjunktur und Auswahl.",
         "against": "Technologie, Qualifikation, globale Preise, demografische Veränderungen und Selbstselektion könnten einen großen Teil der Unterschiede erklären."
+      },
+      {
+        "code": "P-G",
+        "title": "Wie schnell endet der Schaden?",
+        "idea": "Ein eigenes Einspruchsrecht für Menschen flussabwärts könnte dazu führen, dass die zuständige Stelle eine schädliche Einleitung früher stoppt.",
+        "test": "Vergleiche ähnliche Flussgebiete mit und ohne direkten Einspruch. Miss die Zeit vom ersten unabhängig belegten Schaden bis zur wirksamen Abhilfe. Zähle ungelöste Fälle gesondert.",
+        "against": "Vielleicht messen die Behörden dort einfach häufiger. Hohe Kosten könnten gerade die am stärksten Betroffenen vom Einspruch abhalten."
       }
     ],
     "aiLabel": "DIE NEUE MACHTFRAGE",
@@ -206,12 +236,12 @@
       [
         "05",
         "Legitim entscheiden und kontrollieren",
-        "Zuständigkeiten, demokratische Verfahren, unabhängige Überprüfung und Widerspruch ermöglichen."
+        "Wer entscheidet mit welchem demokratischen Auftrag? Wo können auch Betroffene ohne Stimmrecht die Entscheidung und die Zuständigkeit unabhängig prüfen lassen?"
       ],
       [
         "06",
         "Evaluation und Revision vorsehen",
-        "Vorab Kriterien festlegen; Fehlentwicklungen erkennbar machen; Regeln begründet verändern."
+        "Lege vorab fest, woran du Erfolg und Schaden erkennst, wer die Maßnahme korrigieren oder stoppen kann und wann eine übertragene Befugnis zurückgeht."
       ]
     ],
     "counterLabel": "WAS DIESER ENTWURF NICHT IST",
@@ -435,6 +465,29 @@
     "principleLabel": "P-00 · PHILOSOPHICAL WORKING DEFINITION",
     "principle": "Politics is the ongoing, accountable shaping of shared rules among people whose interests and convictions never fully coincide.",
     "principleNote": "This definition advances a normative direction: power should serve people, not the other way around. It is not a scientific finding, nor a claim that one political model can eliminate every conflict.",
+    "river": {
+      "label": "Thought experiment · Two towns, one river",
+      "title": "Who gets to decide what happens to the river?",
+      "scene": "A town lets a factory discharge wastewater into the river. The factory creates local jobs. The town downstream pays to clean the water. You write the rules for both towns. Only then do you draw lots to find out which one you live in.",
+      "prompt": "What should the two towns decide together? What should each decide for itself?",
+      "turns": [
+        [
+          "You live downstream.",
+          "Your water bill goes up. You can’t vote out the council that approved the discharge. Can you see the measurements and demand an independent review before more harm occurs?"
+        ],
+        [
+          "You live upstream.",
+          "A new filter could reduce pollution at the factory where you work. A joint council also wants to set shift schedules. If the filter protects the water around the clock, why does the council need that power?"
+        ],
+        [
+          "The majority changes.",
+          "The party you trust least now leads the joint council. It allows only its own agency to test the water. Who can insist on a second test and overturn a council decision?"
+        ]
+      ],
+      "principle": "Those who bear the consequences need a voice. Those seeking more power must show why they need it.",
+      "world": "Replace the river with the atmosphere. A democratic world federation with narrowly defined powers is one possibility. If a binding treaty offered the same protection and the same right to appeal, what further powers would anyone need?",
+      "link": "Would a right to appeal help downstream?"
+    },
     "rightsLabel": "OUR NORMATIVE STARTING POINT",
     "rightsTitle": "Six restraints on power.",
     "rights": [
@@ -589,6 +642,13 @@
         "idea": "Rules on ownership, participation and redistribution may influence who benefits from productivity gains.",
         "test": "Compare firms or regions with similar technology over time: wages, capital income, hours, participation and taxation; account for industry, cycles and selection.",
         "against": "Technology, skills, global prices, demographics and self-selection might explain much of the observed differences."
+      },
+      {
+        "code": "P-G",
+        "title": "How quickly does the harm stop?",
+        "idea": "Giving downstream residents a direct right to challenge a discharge might prompt the responsible authority to stop it sooner.",
+        "test": "Compare similar river basins with and without a direct right to appeal. Measure time from the first independently documented harm to effective relief. Count unresolved cases separately.",
+        "against": "Authorities might simply test the water more often. High costs could prevent those most affected from filing an appeal."
       }
     ],
     "aiLabel": "THE NEW QUESTION OF POWER",
@@ -621,12 +681,12 @@
       [
         "05",
         "Decide legitimately and oversee",
-        "Make responsibilities, democratic procedures, independent review, and avenues for appeal visible."
+        "Who decides, and with what democratic mandate? Where can people without a vote get an independent review of both the decision and the authority to make it?"
       ],
       [
         "06",
         "Evaluate and revise",
-        "Agree on criteria in advance; identify failures; change policies with reasons."
+        "Agree in advance on signs of success and harm, who can revise or halt the measure and when a delegated power returns to the local level."
       ]
     ],
     "counterLabel": "WHAT THIS PROPOSAL IS NOT",
