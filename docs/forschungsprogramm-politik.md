@@ -1,6 +1,6 @@
 # Politik, die dem Menschen dient – Forschungsprogramm / Politics That Serves People
 
-**Status:** Version 0.7 · 2026-11-07. Überparteilicher philosophischer Entwurf und offene institutionelle Forschungsagenda. **Keine wissenschaftlich validierte Staatslehre, kein Wahlprogramm und keine unabhängige Begutachtung.**
+**Status:** Version 0.8 · 2026-12-21. Überparteilicher philosophischer Entwurf und offene institutionelle Forschungsagenda. **Keine wissenschaftlich validierte Staatslehre, kein Wahlprogramm und keine unabhängige Begutachtung.**
 
 ## Leitfrage / Central question
 
@@ -73,6 +73,26 @@ Marx analysiert Lohnarbeit, Mehrwert und Kapitalakkumulation als zusammenhängen
 
 **Further inquiry (EN):** Marx's structural critique motivates a contestable hypothesis about ownership, bargaining power and distribution. German co-determination, Norway's sovereign fund, worker cooperatives, historical shortage economies and China's reform-period poverty reduction provide **context-sensitive countertests**, not a verdict for one ideology. Distributional outcomes and moral fairness require different standards of assessment. The [bilingual political chapter](https://alexanderr1991.github.io/Vera/en/politik-die-dem-menschen-dient/#eigentum-und-macht) exposes the same cases and limitations in English.
 
+## Wer darf über den Fluss entscheiden? / Who gets to decide what happens to the river?
+
+**Gedankenexperiment · [Deutsch](https://alexanderr1991.github.io/Vera/de/politik-die-dem-menschen-dient/#fluss) · [English](https://alexanderr1991.github.io/Vera/en/politik-die-dem-menschen-dient/#fluss)**
+
+Eine Stadt erlaubt einer Fabrik, Abwasser einzuleiten. Die Arbeitsplätze entstehen hier, die Reinigung bezahlt die Nachbarstadt flussabwärts. Schreibe die Regeln, bevor du weißt, wo du leben wirst. Dann lass die Partei gewinnen, der du am wenigsten vertraust.
+
+**Unser Vorschlag.** Wer die Folgen trägt, braucht eine Stimme. Wer mehr Macht verlangt, muss zeigen, wofür. Die erste Forderung allein entscheidet noch nicht, welche Institution die zweite erfüllen kann.
+
+| Prüfpunkt | Was am Fluss zu klären wäre |
+|---|---|
+| Wer fehlt bei der Entscheidung? | Die Menschen flussabwärts können den Rat der Nachbarstadt nicht abwählen. Können sie Daten bekommen und selbst eine unabhängige Prüfung auslösen, auch ohne Geld für ein eigenes Gutachten? |
+| Was muss gemeinsam entschieden werden? | Vergleiche den heutigen Zustand im Beispiel mit einem verbindlichen Vertrag und einem gewählten Flussrat. Reichen gemeinsame Grenzwerte, unabhängige Messungen und durchsetzbare Abhilfe? Was geschieht, wenn eine Stadt Messungen blockiert? |
+| Wer kontrolliert die gemeinsame Macht? | Darf ein unabhängiges Gericht die Entscheidung des Flussrats aufheben? Können beide Städte eine Überschreitung seines Auftrags anfechten? Wer prüft, wann eine Befugnis zurückgegeben werden kann, ohne die Menschen flussabwärts erneut schutzlos zu lassen? |
+
+**Von zwei Städten zur Welt.** Ersetze den Fluss durch die Atmosphäre. Eine denkbare Weltföderation gäbe der Bevölkerung und den Regionen je eine Kammer. Beide müssten neuen Zuständigkeiten zustimmen. Das könnte kleinere Regionen schützen. Es könnte ihnen auch erlauben, dringenden Schutz für andere zu blockieren. Vergleiche deshalb für jede Aufgabe, welche Rechte ein engeres Abkommen tatsächlich durchsetzt und wie eine Minderheit gegen beide Modelle vorgehen kann. Die beste politische Ordnung bleibt offen.
+
+**Was uns umstimmen würde.** Erreicht ein Abkommen gleich verlässlich Schutz und Abhilfe, entfällt hier der Grund für zusätzliche Befugnisse. Kann eine Stadt trotz belegter Schäden jede Abhilfe verhindern, genügt das Abkommen in dieser Form nicht. Dasselbe gilt für einen Rat, der nach einem Machtwechsel nur eigene Messungen zulässt. Vera kann die Gegenargumente ordnen. Menschen entscheiden und müssen auch ohne Vera Einspruch erheben können.
+
+*English.* Draft the rules before you know which town you will live in. Give the first election to the party you trust least. Can downstream residents challenge upstream harm, and can either town challenge a joint council that exceeds its mandate? Compare the status quo, a binding agreement and an elected river council. On a global scale, a chamber for people and one for regions could constrain new powers or block urgent protection. Keep the narrower arrangement if it offers equally effective protection and remedies. Reconsider either model if it can suppress independent evidence or obstruct relief. No appeal should require Vera.
+
 ## Offene Hypothesen / Open hypotheses
 
 | ID | Vorschlag | Mögliche Prüfung | Gegenmodell |
@@ -83,6 +103,9 @@ Marx analysiert Lohnarbeit, Mehrwert und Kapitalakkumulation als zusammenhängen
 | P-D | Frühzeitige Maßnahmen können Verlierer technologischer Umbrüche schützen | Längsschnittdaten zu Arbeit, Löhnen, Regionen und Kompetenzen; Alternativen prüfen | Technologiefolgen unklar, Regulierungsfehler, Innovationsverluste |
 | P-E | Evaluierbare, revidierbare Politik erkennt Nebenwirkungen früher | Vergleich zeitlich begrenzter Piloten und dauerhafter Regelungen | Unsichere Daten, kurze Zeithorizonte, fehlende Verlässlichkeit |
 | P-F | Eigentum, Mitbestimmung und Verteilungsregeln beeinflussen möglicherweise, wer Produktivitätsgewinne erhält | Vergleich geeigneter Branchen, Regionen oder Unternehmen über Zeit, bei Kontrolle von Technologie, Qualifikation und Konjunktur | Selektion, exogene Preise, sektorale Struktur und andere unbeobachtete Ursachen |
+| P-G | Ein direktes Einspruchsrecht für Betroffene flussabwärts könnte die Zeit bis zur wirksamen Abhilfe verkürzen | Vergleich ähnlicher Flussgebiete mit und ohne direkten Einspruch, möglichst vor und nach Einführung | Häufigere Messungen, mehr Personal oder geringere Kosten könnten Unterschiede erklären |
+
+**Prüfplan für P-G.** Vor dem Vergleich festlegen, was als Schaden und wirksame Abhilfe zählt. Alle unabhängig belegten Fälle im gleichen Beobachtungszeitraum erfassen, auch wenn niemand Einspruch einlegt. Zeit vom ersten unabhängigen Nachweis bis zur bestätigten Abhilfe messen. Offene Fälle am Stichtag mit ihrer bisherigen Wartezeit separat ausweisen. Schweregrad, Messhäufigkeit, Ressourcen und Zugangskosten vergleichen. Bleiben mehr Fälle ungelöst, reicht eine kürzere Bearbeitungszeit der erledigten Fälle als Erfolgsbeleg nicht aus. Dieser Vergleich prüft nur einen möglichen Effekt des Einspruchsrechts. Die Legitimität einer Weltföderation bleibt eine eigene Frage.
 
 Alle Hypothesen sind **nicht vorregistrierte, ungeprüfte Arbeitsvorschläge**. Eigene Studien erfordern unabhängige Planung und ggf. ethische sowie datenschutzrechtliche Prüfung.
 
@@ -139,9 +162,9 @@ Für KI-gestützte Produktivitäts- und Aufgabenveränderungen werden **konkurri
 2. Normative Prämissen und Grundrechte prüfen.
 3. Ernsthafte Alternativen einschließlich Nicht-Handeln auflisten.
 4. Datenlage, Kosten, Finanzierung und Gegenmodelle dokumentieren.
-5. Rechtmäßig und nachvollziehbar entscheiden; unabhängige Kontrolle ermöglichen.
+5. Rechtmäßig und nachvollziehbar entscheiden. Für jede übertragene Befugnis begründen, warum eine engere Lösung nicht genügt. Unabhängige Kontrolle auch für Betroffene ohne Stimmrecht ermöglichen.
 6. Messkriterien vorab festlegen und Folgen prüfen.
-7. Bei Gegenbelegen transparent revidieren.
+7. Bei Gegenbelegen transparent revidieren. Nach einem Machtwechsel erneut prüfen, wer eingreifen und wer übertragene Befugnisse begrenzen oder zurückholen kann.
 
 ## Leitplanken
 

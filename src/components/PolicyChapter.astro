@@ -24,6 +24,31 @@ const github="https://github.com/AlexanderR1991/Vera";
 <section class="section civitas-naive" id="garten"><div class="narrow">
 <p class="section-kicker">{t.naiveLabel}</p><h2>{t.naiveTitle}</h2><ForumSectionLink lang={lang} place="politik-die-dem-menschen-dient" section="garten" /><p>{t.naiveText}</p><blockquote>{t.naiveQuote}</blockquote>
 </div></section>
+<section class="section river" id="fluss" aria-labelledby="fluss-title">
+  <div class="container">
+    <p class="section-kicker">{t.river.label}</p>
+    <h2 id="fluss-title">{t.river.title}</h2>
+    <div class="river__choices">
+      <div>
+        <p>{t.river.scene}</p>
+        <p><strong>{t.river.prompt}</strong></p>
+      </div>
+      <div>
+        {t.river.turns.map(([role, question]) => (
+          <details>
+            <summary>{role}</summary>
+            <p>{question}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+    <div class="civitas-thesis">
+      <blockquote>{t.river.principle}</blockquote>
+      <p>{t.river.world}</p>
+      <a class="subtle-link" href="#p-g">{t.river.link} <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</section>
 <section class="section section--paper" id="grundsaetze"><div class="container">
 <p class="section-kicker">{t.rightsLabel}</p><h2 class="civitas-section-title">{t.rightsTitle}</h2>
 <div class="civitas-rights">{t.rights.map(([n,title,description])=><article><span>{n} / 06</span><h3>{title}</h3><p>{description}</p></article>)}</div>
@@ -105,3 +130,24 @@ const github="https://github.com/AlexanderR1991/Vera";
 <div class="button-row"><a class="subtle-link" href={pathFor(lang,"bibliothek")}>{t.back}</a><a class="subtle-link" href={pathFor(lang,"warum-liebe-wirkt")}>{t.love}</a><a class="subtle-link" href={pathFor(lang,"pruefstand")}>{t.proof}</a></div>
 </div></section>
 </Layout>
+
+<style>
+  .river__choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 5vw, 5rem);
+    margin-top: 2rem;
+  }
+  .river__choices strong { color: var(--text); }
+  .river details { border-top: 1px solid var(--line); }
+  .river details:last-child { border-bottom: 1px solid var(--line); }
+  .river summary { padding: .85rem 0; cursor: pointer; font-size: 1.1rem; }
+  .river summary::marker { color: var(--gold); }
+  .river summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  @media (max-width: 760px) {
+    .river__choices { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media print {
+    .river details::details-content { content-visibility: visible; }
+  }
+</style>
