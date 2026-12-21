@@ -1,0 +1,176 @@
+---
+import {compareDiaries, twoDays} from "../lib/diary.mjs";
+import project from "../../public/project.json" with {type:"json"};
+const {lang} = Astro.props;
+const t = (de:string, en:string) => lang === "de" ? de : en;
+const format = (n:number) => n.toLocaleString(lang, {minimumFractionDigits:1});
+const arms = [
+  {name:t("Übliche Versorgung","Usual care"), rate:54.8, lo:50.9, hi:59.0},
+  {name:t("Mit Symptomabfrage","With symptom surveys"), rate:48.7, lo:44.7, hi:53.0}
+];
+const labels = [t("Montag","Monday"),t("Dienstag","Tuesday"),t("Mittwoch","Wednesday")];
+const days = [t("Wie sonst","As usual"),t("Schwerer","Harder"),t("Fehlt","Missing")];
+const rules = [
+  t("Nie fragen","Never ask"),t("Bei Lücken","Any gap"),
+  t("Bei offenem Ergebnis","If unresolved"),t("Antworten vorab prüfen","Test replies first")
+];
+const modes = [
+  {id:"accurate", title:t("Alle richtig","All accurate"), note:t("Die beiden letzten Regeln stellen 44 und 36 Rückfragen. Sie kommen in jedem Fall zum selben Ergebnis.", "Eight fewer prompts than asking whenever the result is unresolved. Both rules give the same result in every case.")},
+  {id:"missing", title:t("Keine Antwort","No replies"), note:t("Alle Rückfragen kosten Aufmerksamkeit. Ohne Antwort klärt sich kein einziger zusätzlicher Fall.", "Every prompt demands attention. With no replies, none of the extra questions resolve a case.")},
+  {id:"inverted", title:t("Alle vertauscht","All reversed"), note:t("Im Extremtest ist jede nachgereichte Antwort falsch. Bei jeder der drei Regeln mit Rückfrage sind jetzt 18 Ergebnisse falsch, obwohl gleich viele Fälle offen bleiben wie bei richtigen Antworten.", "In this stress test every follow-up gives the opposite answer. All three rules that ask now get 18 cases wrong, with just as many unresolved cases as for accurate replies.")}
+].map(mode => ({...mode, rows:compareDiaries(mode.id)}));
+const examples = [
+  {label:t("Tagebuch","Diary"), data:[true,null,null]},
+  {label:t("Verlauf A","History A"), data:[true,false,false]},
+  {label:t("Verlauf B","History B"), data:[true,true,true]}
+];
+const entry = (v:boolean|null) => v === null ? 2 : Number(v);
+---
+<section id="tagebuch" aria-labelledby="diary-title">
+  <p class="section-kicker">{t("Medizinische Forschung","Medical research")} / MED-T01</p>
+  <h2 id="diary-title">{t("Wann lohnt sich eine Rückfrage?","When is a follow-up worth asking?")}</h2>
+  <div class="study">
+    <div>
+      <h3>{t("Was die Studie zeigt","What the trial found")}</h3>
+      <p>{t("Wenn zwischen zwei Terminen die Übelkeit zunimmt, wie erfährt das Behandlungsteam davon? In der Studie PRO-TECT meldeten Menschen mit metastasiertem Krebs ihre Beschwerden wöchentlich online oder per Telefon. Bei starken oder zunehmenden Beschwerden benachrichtigte das System die zuständige Pflegekraft.",
+        "If nausea gets worse between appointments, how does the care team find out? In PRO-TECT, people with metastatic cancer reported symptoms weekly online or by phone. Severe or worsening symptoms triggered a notification to the nurse responsible for their care.")}</p>
+    </div>
+    <figure>
+      <figcaption>{t("Mindestens ein Besuch in der Notaufnahme innerhalb eines Jahres","At least one emergency department visit within one year")}</figcaption>
+      {arms.map(({name,rate,lo,hi}) => <div class="arm">
+        <span>{name}</span><b>{format(rate)} %</b>
+        <div class="track" aria-hidden="true"><i style={{width:rate+"%"}}></i></div>
+        <small>{t("95-%-Konfidenzintervall","95% confidence interval")} {format(lo)}–{format(hi)} %</small>
+      </div>)}
+      <small>{t("Geschätzte Anteile auf einer Skala von 0 bis 100 %. Der Unterschied beträgt 6,1 Prozentpunkte.","Estimated percentages on a 0 to 100% scale. The difference is 6.1 percentage points.")}</small>
+    </figure>
+  </div>
+  <p>{t("Das Studienteam teilte 52 US-Praxen mit 1.191 Teilnehmenden per Los den beiden Gruppen zu. Auch die gesundheitsbezogene Lebensqualität verschlechterte sich mit der Abfrage später, im Median nach 15,6 statt 12,2 Monaten. Beides waren sekundäre Endpunkte. Beim Hauptziel, dem Gesamtüberleben, zeigte sich kein statistisch signifikanter Unterschied.",
+    "Researchers randomly assigned 52 US practices with 1,191 participants to the two groups. Health-related quality of life also declined later with symptom surveys, after a median of 15.6 versus 12.2 months. Both outcomes were secondary. Overall survival, the primary outcome, did not differ significantly.")}</p>
+  <p>{t("Die Studie prüfte das Zusammenspiel von Abfragen, Software und Behandlungsteam. Wie viel der Algorithmus allein beitrug, bleibt offen.", "The trial evaluated surveys, software and clinical care together. The contribution of the algorithm alone remains uncertain.")} <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12184200/">{t("Basch et al., Nature Medicine 2025, Abb. 2–4","Basch et al., Nature Medicine 2025, Figs. 2–4")}</a></p>
+
+  <div class="experiment">
+    <div>
+      <p class="section-kicker">{t("Eigenes Experiment · frei erfunden","Our experiment · fictional data")}</p>
+      <h3>{t("Der Weg zum Briefkasten","The walk to the mailbox")}</h3>
+      <p>{t("Am Montag fiel Lea der kurze Weg schwerer als sonst. Für Dienstag und Mittwoch fehlen die Einträge. War der Weg an mindestens zwei der drei Tage schwerer?", "On Monday, Lea found the short walk harder than usual. Tuesday and Wednesday are blank. Was the walk harder on at least two of the three days?")}</p>
+      <p>{t("Das ist eine Zählaufgabe mit einer erfundenen Grenze. Sie gehört weder zur Studie noch zur medizinischen Beurteilung einer Person.", "This counting exercise uses an invented threshold. It is separate from the trial and cannot assess anyone’s health.")}</p>
+    </div>
+    <figure>
+      <table class="week">
+        <caption>{t("Ein Tagebuch, zwei mögliche Verläufe","One diary, two possible histories")}</caption>
+        <thead><tr><td></td>{labels.map(label=><th scope="col">{label}</th>)}<th scope="col">{t("≥ 2 Tage","≥ 2 days")}</th></tr></thead>
+        <tbody>{examples.map(({label,data})=><tr>
+          <th scope="row">{label}</th>
+          {data.map(day=><td><i aria-hidden="true" data-day={entry(day)}></i>{days[entry(day)]}</td>)}
+          <td>{[t("Nein","No"),t("Ja","Yes"),t("Offen","Open")][entry(twoDays(data))]}</td>
+        </tr>)}</tbody>
+      </table>
+      <figcaption>{t("Beide Verläufe passen. War der Dienstag schwerer, steht das Ja fest. War er wie sonst, fehlt immer noch der Mittwoch.", "Both histories fit. If Tuesday was harder, the answer is yes. If Tuesday was as usual, Wednesday still matters.")}</figcaption>
+    </figure>
+  </div>
+
+  <h3>{t("Eine Rückfrage pro Tagebuch","One follow-up per diary")}</h3>
+  <p>{t("Ich teste vier Regeln an denselben 64 Fällen. Dafür kombiniere ich alle acht möglichen Verläufe mit allen acht Möglichkeiten, Einträge wegzulassen. Jede Kombination zählt einmal. Wie häufig sie im Alltag vorkommt, weiß ich nicht.",
+    "I test four rules on the same 64 cases. I pair all eight possible histories with all eight ways entries could be missing. Each combination counts once. Their real-world frequencies are unknown.")}</p>
+  <p>{t("Jede Regel darf höchstens einmal nach dem ersten fehlenden Tag fragen. Die letzte Regel probiert vorab beide möglichen Antworten aus. Sie fragt nur, wenn das Ergebnis noch offen ist und mindestens eine Antwort es klären könnte. Auch eine unbeantwortete Nachfrage zählt.",
+    "Each rule may ask at most once about the earliest missing day. The last rule tries both possible replies in advance. It asks only if the result is still open and at least one reply could settle it. Even an unanswered prompt counts.")}</p>
+  <fieldset>
+    <legend>{t("Ändere die Antworten auf die Rückfragen","Change the replies to follow-up questions")}</legend>
+    {modes.map(({id,title},i)=><label><input type="radio" name="diary-mode" value={id} checked={i===0}/>{title}</label>)}
+    {modes.map(({id,rows,note,title})=><div class="results" data-replies={id}>
+      <table class="counts">
+        <caption>{title} · {t("64 erfundene Fälle","64 fictional cases")}</caption>
+        <thead><tr>
+          <th scope="col">{t("Regel","Rule")}</th><th scope="col">{t("Fragen","Prompts")}</th>
+          <th scope="col">{t("Richtig","Correct")}</th><th scope="col">{t("Falsch","Wrong")}</th><th scope="col">{t("Offen","Open")}</th>
+        </tr></thead>
+        <tbody>{rows.map((row,i)=><tr>
+          <th scope="row">{rules[i]}</th>
+          <td><span class="meter" aria-hidden="true"><i style={{width:100*row.prompts/64+"%"}}></i></span>{row.prompts}</td>
+          <td>{row.correct}</td><td>{row.wrong}</td><td>{row.open}</td>
+        </tr>)}</tbody>
+      </table>
+      <small>{t("Die Balken zeigen die Zahl der Rückfragen in 64 Fällen. Für die Auswertung vergleiche ich die Antwort mit dem vollständigen Verlauf.", "Bars show prompts per 64 cases. I check each answer against the complete history.")}</small>
+      <p>{note} {t("In", "In")} <strong>{rows[3].openYes} {t("von","of")} {rows[3].open}</strong> {t("offenen Fällen der letzten Regel war der Weg tatsächlich an mindestens zwei Tagen schwerer.", "unresolved cases under the last rule, the walk really was harder on at least two days.")}</p>
+    </div>)}
+  </fieldset>
+  <aside>
+    <h3>{t("Wen übersehe ich?","Who am I missing?")}</h3>
+    <p>{t("Gegenüber der Regel „Bei offenem Ergebnis“ spart die letzte Regel acht Rückfragen. Sie überspringt genau die acht ganz leeren Tagebücher. Eine einzige Antwort kann die Zählfrage dort nie klären. Vielleicht hätte Lea aber gerade dann gern mit jemandem gesprochen.",
+      "Compared with asking whenever the result is open, the last rule saves eight prompts. It skips exactly the eight completely blank diaries. A single reply can never settle the count in those cases. Yet this might be exactly when Lea would have liked to talk to someone.")}</p>
+    <p>{t("Lea sollte jederzeit um ein Gespräch bitten können, auch ohne einen einzigen Eintrag. Ob weniger Fragen wirklich entlasten, müssten Betroffene und Behandlungsteams gemeinsam prüfen. Würde gewünschter Kontakt ausbleiben, wäre das ein Grund, den Versuch zu stoppen.",
+      "People must be free to request contact regardless of the count. Patients and care teams would need to test whether fewer questions really reduce burden. Missing a wanted contact would be a reason to stop the experiment.")}</p>
+  </aside>
+  <p class="credit">{t("KI-gestützter Entwurf ohne unabhängige medizinische Fachprüfung. Dieses Beispiel erhebt keine Gesundheitsdaten und sendet keine Meldung.", "AI-assisted draft awaiting independent clinical review. This example collects no health data and sends no notifications.")} <a href={project.repository+"/blob/main/src/lib/diary.mjs"}>{t("Rechenregeln lesen","Read the rules")}</a></p>
+</section>
+<style>
+  #tagebuch {--rule:1px solid var(--vera-line); scroll-margin-top:1rem}
+  #tagebuch h2 {font:400 clamp(2.2rem,4.7vw,4.8rem)/1.08 var(--serif);letter-spacing:-.04em}
+  #tagebuch h3 {font-size:clamp(1.35rem,2.1vw,1.9rem)}
+  #tagebuch p {max-width:80ch;margin:0 0 1.15rem;line-height:1.62}
+  #tagebuch .section-kicker {color:var(--vera-signal);font:.8rem/1.5 var(--vera-mono);text-transform:uppercase;letter-spacing:.065em}
+  .study,.experiment {display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:clamp(1rem,5vw,5rem);margin-block:2rem 1rem}
+  .experiment {border-top:var(--rule);padding-top:2rem;margin-block:2.5rem}
+  figure {margin:0;min-width:0}
+  .study figcaption, caption {font-weight:600;text-align:left;line-height:1.45}
+  .arm {margin-block:1.25rem;font-size:.95rem;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.45rem}
+  .arm small {grid-column:1/-1;font-size:.81rem}
+  .arm b {font:500 1.33rem var(--vera-mono)}
+  .track,.meter {display:block;height:.5rem;background:var(--vera-line);grid-column:1/-1}
+  .track i,.meter i {display:block;height:100%;background:var(--vera-dim)}
+  .arm+.arm .track i,.meter i {background:var(--vera-ice)}
+  .arm+.arm b {color:var(--vera-ice)}
+  small,.experiment figcaption,.credit {display:block;color:var(--vera-dim);font-size:.875rem;line-height:1.5}
+  table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:0 0 1rem}
+  th,td {padding:.8rem .35rem;border-bottom:var(--rule);line-height:1.35;text-align:center}
+  th {font-size:.9rem;font-weight:400}
+  thead th {color:var(--vera-dim)}
+  tr>:first-child {text-align:left;padding-left:0}
+  tr>:last-child {padding-right:0}
+  .week {font-size:.85rem}
+  .week td i {display:block;width:.82rem;height:.82rem;margin:0 auto .32rem;border:1px solid var(--vera-ice);border-radius:100%}
+  .week [data-day="1"] {background:var(--vera-ice)}
+  .week td i[data-day="2"] {border:2px dashed var(--vera-signal);border-radius:0}
+  .week td:last-child {font-weight:600}
+  .week tbody tr:first-child {background:var(--vera-panel)}
+  fieldset {margin:1.75rem 0 2.25rem;min-width:0;border:0;padding:0}
+  legend {font-weight:600;padding:0 0 .4rem}
+  label {display:inline-flex;gap:.48rem;min-height:44px;align-items:center;margin-right:1rem;cursor:pointer}
+  input {margin:0;accent-color:var(--vera-ice);width:1.15rem;height:1.15rem}
+  label:has(input:checked) {color:var(--vera-ice)}
+  .results {margin-top:1.25rem}
+  @supports selector(:has(*)) {
+    fieldset:not(:has([value="accurate"]:checked)) [data-replies="accurate"],
+    fieldset:not(:has([value="missing"]:checked)) [data-replies="missing"],
+    fieldset:not(:has([value="inverted"]:checked)) [data-replies="inverted"] {display:none}
+  }
+  .counts caption {font:500 .84rem/1.35 var(--vera-mono);color:var(--vera-ice)}
+  .counts td {font:500 1.2rem var(--vera-mono)}
+  .counts th {font-size:1rem}
+  .counts th:first-child {width:30%}
+  .counts tr>:nth-child(2) {width:31%;text-align:right;padding-right:2rem}
+  .meter {display:inline-block;width:calc(100% - 3.2rem);margin-right:1rem;vertical-align:middle}
+  .counts tr:last-child td,.counts tbody tr:last-child th {color:var(--vera-ice)}
+  #tagebuch .results p {margin-top:1rem}
+  #tagebuch strong {color:var(--vera-paper)}
+  aside {padding-left:clamp(1.1rem,3vw,2rem);border-left:2px solid var(--vera-signal);margin:2rem 0}
+  @media(max-width:57rem) {
+    .study,.experiment {grid-template-columns:minmax(0,1fr);gap:.5rem}
+    .study {margin-bottom:1.7rem}
+  }
+  @media(max-width:39rem) {
+    .counts th,.week th,.week td {font-size:clamp(.75rem,3vw,.9rem);overflow-wrap:anywhere}
+    th,td {padding:.8rem .14rem}
+    .counts td {font-size:1rem}
+    .counts tr>:nth-child(2) {padding-right:.25rem;text-align:center;width:22%}
+    .meter {display:block;width:90%;margin:0 auto .45rem;height:.3rem}
+    .counts th:first-child {width:26%}
+    .week {table-layout:fixed}
+    .week th:nth-child(4) {width:22%}
+    .week th:last-child {width:15%}
+    .week caption {font-size:1rem}
+    .arm {font-size:.86rem}
+    .arm b {font-size:1.05rem}
+  }
+</style>

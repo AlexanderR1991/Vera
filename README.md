@@ -16,6 +16,10 @@ Wir suchen nach Zusammenhängen, die man beim Lesen einzelner Quellen leicht üb
 
 [**Weltbeobachtung · Zwei Gründe, eine Tat**](https://alexanderr1991.github.io/Vera/de/weltbeobachtung/) — Vergleiche zwei Auskünfte, prüfe einen Einwand und frage später, wem die Änderung geholfen hat. [Prüflauf selbst ausführen](docs/weltbeobachtung.md) · [Deutsch abonnieren](https://alexanderr1991.github.io/Vera/weltbeobachtung/de.atom) · [English feed](https://alexanderr1991.github.io/Vera/weltbeobachtung/en.atom)
 
+**[Medizinische Forschung · Wann lohnt sich eine Rückfrage?](https://alexanderr1991.github.io/Vera/de/medizin/#tagebuch)**
+
+Was hat sich in der Krebsversorgung durch wöchentliche Symptomabfragen verändert? Lies die [Studie PRO-TECT](https://pmc.ncbi.nlm.nih.gov/articles/PMC12184200/). Teste anschließend unabhängig davon an 64 erfundenen Tagebüchern, welche Rückfrage eine Lücke klären könnte und wer dabei leicht übersehen wird. [Rechenregeln](src/lib/diary.mjs) · `node --test tests/diary.test.mjs`
+
 ## Was verrät dir ein Bild?
 
 | Ausprobieren | Darauf lohnt es sich zu achten |
