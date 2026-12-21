@@ -78,7 +78,7 @@ npm run training:plan
 | Ort | Was liegt dort? |
 | --- | --- |
 | [src/pages](../src/pages) · [src/components](../src/components) | Routen und Bausteine der Astro-Website. Die deutsche und die englische Startseite verwenden dieselbe [Startseitenkomponente](../src/components/MissionHome.astro). |
-| [src/lib](../src/lib) | Prüfprogramme und gemeinsame Seitendaten, darunter die [DE/EN-Startseitentexte](../src/lib/mission-copy.json) und die [wechselnden Begrüßungen](../src/lib/home-greetings.mjs). |
+| [src/lib](../src/lib) | Prüfprogramme und gemeinsame Seitendaten, darunter die [DE/EN-Startseitentexte](../src/lib/mission-copy.json) und die [Sprachwahl für Veras Begrüßung](../src/lib/home-greetings.mjs). |
 | [public/knowledge](../public/knowledge) · [public/protocol](../public/protocol) | Öffentliche Aussagen, Fragen und Verfahrensregeln als versionierte Daten. |
 | [runtime](../runtime/README.md) · [evals](../evals/README.md) | Gemeinsame lokale Modellanbindung und reproduzierbarer T0/T1/T2-Vergleich. |
 | [data](../data/README.md) · [training](../training/README.md) | Validierung zulässiger Lerndaten, Export und Trainingsplanung mit offenen Voraussetzungen. |

@@ -3,6 +3,7 @@ import {access,readFile,readdir} from "node:fs/promises";
 import {join} from "node:path";
 import {shelves} from "../src/lib/sections.mjs";
 import missionCopy from "../src/lib/mission-copy.json" with {type:"json"};
+import {fixedGreetingLanguage} from "../src/lib/home-greetings.mjs";
 import {fields,topics,topicStates,selfReviews} from "../src/lib/tree.mjs";
 import {forumPlacePath,forumSourcePath,getForumPlaces} from "../src/lib/forum-places.mjs";
 import {publicReasonCards} from "../src/lib/public-reason-cards.mjs";
@@ -266,6 +267,16 @@ for (const [file, lang, id] of [
  // The local objection tool and the visitor's own question must be reachable
  // before the pinboard, even without client scripts or opening a disclosure.
  const lead = (html.match(/<section class="home-opening"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "").split("<details")[0];
+ const greetingLang = fixedGreetingLanguage ?? lang;
+ const {greetingLead} = missionCopy[greetingLang].opening;
+ const heading = lead.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/)?.[0] ?? "";
+ const name = lang === "de" ? project.name : project.english_name;
+ if (!lead.includes("<circle ") || lead.indexOf("<circle ") >= lead.indexOf(greetingLead) ||
+     !heading.split(">")[0].includes(`lang="${greetingLang}"`) ||
+     !heading.includes(`aria-label="${greetingLead} ${name}."`) ||
+     !heading.includes(`<bdi class="home-opening__greeting" lang="${greetingLang}" dir="auto">${greetingLead}</bdi>`) ||
+     !heading.includes(`<span class="home-opening__name">${name}</span>.`))
+   errors.push("Incorrect opening greeting on " + file);
  if (!lead.includes("I am a knowledge mining algorithm.") || !lead.includes(`href="/Vera/${lang}/knowledge-mining/"`) ||
      !lead.includes("OpenSource Knowledge Mining") || !lead.includes("16 × 7 = 112") ||
      (lead.match(/class="candidate(?: removable)?"/g) ?? []).length !== 2)
@@ -339,8 +350,7 @@ const stats=summarizeProject(registry,topics,discovery,criticism);
 for(const lang of ["de","en"]){
  const name=lang==="de"?project.name:project.english_name;
  const home=await readFile(join(out,lang,"index.html"),"utf8");
- const heading=home.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/)?.[0];
- const {greetingLead,request,ambition,rules,paper}=missionCopy[lang].opening;
+ const {request,ambition,rules,paper}=missionCopy[lang].opening;
  // Test the independent regions rather than an accidental order of closing tags.
  const hero=home.match(/<section class="home-opening"[^>]*>([\s\S]*?)<\/section>/)?.[1]??"";
  const pinboard=home.match(/<section class="industrial-board"[^>]*>([\s\S]*?)<\/section>/)?.[1]??"";
@@ -369,10 +379,7 @@ for(const lang of ["de","en"]){
    errors.push("Missing self-study reading path or download for "+lang);
  }
  const introOrder=[ambition,rulesHref,rules,paperHref,paper].map(text=>about.indexOf(text));
- if(!hero.includes('<circle ')||hero.indexOf('<circle ')>=hero.indexOf(greetingLead)||!heading?.includes(`aria-label="${greetingLead} ${name}."`)||
-    !heading.includes(`<bdi class="home-opening__greeting" lang="${lang}" dir="auto">${greetingLead}</bdi>`)||
-    !heading.includes(`<span class="home-opening__name">${name}</span>.`)||
-    introOrder.some((position,index)=>position<0||(index>0&&position<=introOrder[index-1])))
+ if(introOrder.some((position,index)=>position<0||(index>0&&position<=introOrder[index-1])))
    errors.push("Missing or out-of-order Vera introduction for "+lang);
  if(!hero.includes('stroke-dasharray="346 14"')||!hero.includes('transform="rotate(-38 100 100)"')||
     hero.includes('id="first-question"'))

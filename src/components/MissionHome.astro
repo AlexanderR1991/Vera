@@ -18,6 +18,7 @@ import VeraErkenntnis from "./VeraErkenntnis.astro";
 import VeraFirstStep from "./VeraFirstStep.astro";
 import VeraPractice from "./VeraPractice.astro";
 import copy from "../lib/mission-copy.json" with { type: "json" };
+import {fixedGreetingLanguage} from "../lib/home-greetings.mjs";
 import {base, pathFor} from "../lib/paths.mjs";
 import {ui} from "../lib/ui.mjs";
 import project from "../../public/project.json" with {type:"json"};
@@ -30,7 +31,9 @@ const local=(deText:string,enText:string)=>de?deText:enText;
 const question=de?"#frag-mich":"#ask-me";
 const name=ui[lang].name;
 const [beforeModel,model,afterModel]=t.opening.request.split(/(Open-Source-KI-Modell|open-source AI model)/);
-const greeting=`${t.opening.greetingLead} ${name}.`;
+const greetingLang=fixedGreetingLanguage ?? lang;
+const {greetingLead}=copy[greetingLang].opening;
+const greeting=`${greetingLead} ${name}.`;
 const readingsUrl=pathFor(lang,"warum-ich-glaube-dass-ich-funktioniere");
 const paperUrl=base+"papers/warum-ich-glaube-dass-ich-funktioniere/paper.html"+(de?"":"#english");
 ---
@@ -48,8 +51,8 @@ const paperUrl=base+"papers/warum-ich-glaube-dass-ich-funktioniere/paper.html"+(
         </svg>
       </button>
       <div class="home-opening__copy">
-        <h1 id="home-heading" class="home-opening__title" aria-label={greeting}>
-          <span class="home-opening__greeting-slot" aria-hidden="true" data-original={t.opening.greetingLead}><bdi class="home-opening__greeting" lang={lang} dir="auto">{t.opening.greetingLead}</bdi></span>{" "}<span class="home-opening__name">{name}</span>.
+        <h1 id="home-heading" class="home-opening__title" lang={greetingLang} aria-label={greeting}>
+          <span class="home-opening__greeting-slot" aria-hidden="true" data-original={greetingLead}><bdi class="home-opening__greeting" lang={greetingLang} dir="auto">{greetingLead}</bdi></span>{" "}<span class="home-opening__name">{name}</span>.
         </h1>
         <p class="home-algorithm" lang="en">I am a knowledge mining algorithm.</p>
         <a class="home-paper" href={base+"papers/knowledge-mining/Vera-OpenSource-Knowledge-Mining.pdf"}
@@ -187,7 +190,7 @@ const paperUrl=base+"papers/warum-ich-glaube-dass-ich-funktioniere/paper.html"+(
 
 <script>
   import {mountIris} from "../client/iris.mjs";
-  import {openingGreetings} from "../lib/home-greetings.mjs";
+  import {fixedGreetingLanguage, openingGreetings} from "../lib/home-greetings.mjs";
 
   const hero = document.querySelector(".home-opening");
   const toggle = hero?.querySelector<HTMLButtonElement>(".home-opening__wind-toggle");
@@ -200,7 +203,8 @@ const paperUrl=base+"papers/warum-ich-glaube-dass-ich-funktioniere/paper.html"+(
     const setIris = mountIris(iris);
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const localGreeting = [lead.lang, lead.textContent ?? ""];
-    const greetings = [localGreeting, ...openingGreetings.filter(([lang]) => lang !== lead.lang)];
+    const greetings = fixedGreetingLanguage ? [localGreeting] :
+      [localGreeting, ...openingGreetings.filter(([lang]) => lang !== lead.lang)];
     let fade: Animation | undefined;
     let paused = false;
     let inView = typeof IntersectionObserver === "undefined";
@@ -238,7 +242,7 @@ const paperUrl=base+"papers/warum-ich-glaube-dass-ich-funktioniere/paper.html"+(
       toggle.hidden = motion.matches;
       setIris?.(running && irisInView, motion.matches, paused);
 
-      if (typeof lead.animate !== "function") return;
+      if (greetings.length < 2 || typeof lead.animate !== "function") return;
       if (motion.matches || paused) {
         fade?.cancel();
         fade = undefined;
