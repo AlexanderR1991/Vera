@@ -1,5 +1,8 @@
 import copy from "./mission-copy.json" with {type: "json"};
 
+// Set to null to restore the page-local greeting and multilingual rotation.
+export const fixedGreetingLanguage = "en";
+
 // Use a standalone greeting where a natural introduction cannot end with the name.
 export const openingGreetings = [
   ["es", "Hola, soy"],
