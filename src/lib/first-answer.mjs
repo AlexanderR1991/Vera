@@ -31,6 +31,23 @@ export const listeningInvitation = {
 // Short conversation starters grounded in the exercises linked below.
 const conversations = [
   {
+    path: "knowledge-mining/",
+    de: {
+      question: "Was ist OpenSource Knowledge Mining?",
+      aliases: ["OpenSource Knowledge Mining", "Open Source Knowledge Mining", "Was ist Open Source Knowledge Mining?", "Was ist Knowledge Mining?", "Knowledge Mining"],
+      action: "Den Weg durch den Fragenatlas prüfen",
+      answer: "Ich suche in öffentlichen Quellen nach Zusammenhängen, die leicht zu übersehen sind. Du kannst nachlesen, woher jede Spur kommt, die Suchregel ändern und prüfen, ob der Vorschlag noch trägt.",
+      followUp: "Stell dir vor, KI spart dir zwei Stunden Arbeit. Woran würdest du erkennen, ob du dadurch mehr freie Zeit hast?"
+    },
+    en: {
+      question: "What is OpenSource Knowledge Mining?",
+      aliases: ["OpenSource Knowledge Mining", "Open Source Knowledge Mining", "What is open source knowledge mining?", "What is knowledge mining?", "Knowledge mining"],
+      action: "Check the path through the question atlas",
+      answer: "I look for connections in public sources that are easy to miss. You can trace each lead to its source, change the search rule and check whether the suggestion still holds up.",
+      followUp: "Imagine AI saves you two hours of work. How would you tell whether that gave you more time off?"
+    }
+  },
+  {
     path: "synthetische-neurologie/#singularitaet",
     de: {
       question: "Was ist die technologische Singularität?",

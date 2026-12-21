@@ -1,0 +1,237 @@
+---
+import "../styles/experiments.css";
+import Layout from "../layouts/SiteLayout.astro";
+import MiningMatrix from "./MiningMatrix.astro";
+import {pilot, comparison, columns, rows} from "../lib/mining-pilot.mjs";
+import {pathFor} from "../lib/paths.mjs";
+import project from "../../public/project.json" with {type:"json"};
+interface Props { lang:"de"|"en" }
+const {lang} = Astro.props;
+const t = (de:string, en:string) => lang === "de" ? de : en;
+const url = (slug:string, id = "") => pathFor(lang,slug,id);
+const revision = process.env.GITHUB_SHA ?? "";
+const source = project.repository + "/blob/" + (/^[a-f0-9]{40}$/.test(revision) ? revision : "main") + "/";
+const {pairs, direct, overlap, bridged, novel} = pilot.counts;
+const reduced = comparison.counts;
+const intro = t("Ich suche in öffentlichen Quellen nach übersehenen Zusammenhängen. Du kannst dieselben Daten nehmen, eine Annahme ändern und mir widersprechen.",
+  "I look for overlooked connections in public sources. You can use the same data, change one assumption and challenge my result.");
+const paths = [
+  {u:"U-011",via:"Q-005",q:"Q-007",claim:"P-001",
+   title:t("Wer bekommt die Zeit?","Who gets the time?"),
+   text:t("Wer über den Einsatz von KI entscheidet und wer von ihr profitiert, können verschiedene Menschen sein. Wie viel dabei die Verhandlungsmacht ausmacht, ist eine offene Hypothese.",
+     "The person who decides to use AI and the person who benefits may be different people. How much bargaining power matters remains an open hypothesis.")},
+  {u:"U-008",via:"Q-003",q:"Q-005",claim:"G-005",
+   title:t("Wer behält die Wahl?","Who keeps the choice?"),
+   text:t("Eine Hilfe kann schneller werden und dir zugleich die Wahl nehmen. Darfst du einen Vorschlag ablehnen und trotzdem Hilfe bekommen? Auch die ganze Aufgabe freiwillig abzugeben kann selbstbestimmt sein.",
+     "Faster support can leave you with fewer choices. Can you refuse a suggestion and still get help? Choosing to delegate the entire task can itself be an act of agency.")}
+];
+// These are editorial interpretations of two particular paths. Require a fresh look if they change.
+for (const path of paths) {
+  const match = pilot.candidates.find(c=>c.universal===path.u && c.question===path.q);
+  if (!match?.claims.includes(path.claim) || !match.bridges.some(b=>b.from===path.q&&b.to===path.via)) {
+    throw new Error("Recheck the mining example for " + path.u);
+  }
+}
+const scenarios = [0,1,2].map(extra => ({extra, free:2-extra, hours:6+extra}));
+const scales = [1,2,4].map(factor=>({factor,m:columns.length*factor,n:rows.length*factor}));
+---
+<Layout lang={lang} slug="knowledge-mining" description={intro}>
+<article class="mining vera-experiment container">
+  <header id="gegenprobe">
+    <div>
+      <p class="eyebrow">OpenSource Knowledge Mining</p>
+      <h1>{t("Was verbindet","What connects")} <em>{t("zwei Fragen?","two questions?")}</em></h1>
+      <p class="lead">{intro}</p>
+      <p>{t("Ich vergleiche jede Grundfrage mit jeder Frage aus dem Atlas. Jedes Feld steht für ein Paar. Die Rauten zeigen, wo sich ein zusätzlicher Verweis lohnen könnte.",
+        "I compare each broad question with each question in the atlas. Each position represents one pair. Diamonds mark possible new links.")}</p>
+      <a href="#zeit">{t("Wem gehören zwei gesparte Stunden?","Who gets two hours saved?")} ↓</a><br/>
+      <a href="#warum">{t("Warum wir auswählen müssen","Why we have to choose")} ↓</a>
+    </div>
+    <div class="experiment">
+      <figure>
+        <MiningMatrix {lang}/>
+        <figcaption>{t("Spalten sind Grundfragen, Zeilen sind Atlasfragen. Ein Kreuz markiert ein Paar ohne direkten Verweis oder Vorschlag.",
+          "Columns represent broad questions and rows represent atlas questions. A cross marks a pair with no direct link or suggestion.")}</figcaption>
+      </figure>
+      <label class="switch"><input type="checkbox" id="omit-link" aria-controls="mining-result" />
+        {t("Verbindung Q-007 ↔ Q-005 ausblenden","Remove the Q-007 ↔ Q-005 link")}</label>
+      <div id="mining-result" role="status" aria-atomic="true">
+        <p class="equation">{columns.length} × {rows.length} = {pairs} <em>→ <span class="full">{novel}</span><span class="cut">{reduced.novel}</span></em></p>
+        <p class="full">{t("Zwei Vorschläge. U-011 mit Q-007 führt zur Verteilung von Zeit, U-008 mit Q-005 zur Selbstbestimmung.","Two suggestions. U-011 with Q-007 concerns the distribution of time, U-008 with Q-005 concerns agency.")}</p>
+        <p class="cut">{t("Ein Vorschlag bleibt. Ohne den Bezug zur KI-Entscheidung entfällt der Weg von U-011 zu Q-007. Die Frage nach der Zeit bleibt offen.","One suggestion survives. Removing the link to AI decisions removes the path from U-011 to Q-007. The question about time remains open.")}</p>
+      </div>
+    </div>
+  </header>
+
+  <section id="regel">
+    <div>
+      <p class="eyebrow">{t("01 / Die Suchregel","01 / The search rule")}</p>
+      <h2>{t("Was bleibt","What survives")} <em>{t("von den","of the")} {pairs} {t("Paaren?","pairs?")}</em></h2>
+      <p>{t("Die Rechnung prüft Verweise in drei öffentlichen Registern. Welche Verbindung etwas bedeutet, müssen Menschen am Text prüfen.",
+        "The calculation checks links in three public registers. People need to read the passages to decide which connections matter.")}</p>
+      <ol class="steps">
+        <li><b>{pairs} − {direct} = {pairs-direct}</b>{t("Bereits verknüpfte Paare scheiden aus.","Exclude pairs already linked.")}</li>
+        <li><b>{overlap}</b>{t("Mindestens zwei Themen stimmen überein.","At least two topics match.")}</li>
+        <li><b><span class="full">{bridged}</span><span class="cut">{reduced.bridged}</span></b>{t("Die Atlasfrage hat einen begründeten Bezug zu einer bereits verknüpften Frage.","The atlas question has a documented relation to one already linked.")}</li>
+        <li><b><span class="full">{novel}</span><span class="cut">{reduced.novel}</span></b>{t("Sie führt zu einer Aussage, die keine der direkt verknüpften Fragen erschließt.","It leads to a claim none of the directly linked questions offers.")}</li>
+      </ol>
+      <details>
+        <summary>{t("Warum scheidet U-012 mit Q-002 aus?","Why exclude U-012 with Q-002?")}</summary>
+        <p>{t("Q-002 führt zu H-001. U-012 erreicht dieselbe Aussage schon über Q-006. Die andere Formulierung kann trotzdem nützlich sein. Auch die Schwelle von zwei Themen ist unsere Wahl. Sie kann eine gute Verbindung übersehen.",
+          "Q-002 leads to H-001. U-012 already reaches that claim through Q-006. The other wording could still help. We also chose the two-topic threshold. It can miss a good connection.")}</p>
+      </details>
+    </div>
+    <div>
+      <p class="eyebrow">{t("Mit allen Verweisen · ungeprüft","All links present · unreviewed")}</p>
+      {paths.map(path=><div class="reading">
+        <h3>{path.title}</h3>
+        <div class="trail">
+          <a href={url("grundfragen",path.u.toLowerCase())}>{path.u}</a> ·
+          <a href={url("forum","frage-"+path.via)}>{path.via}</a> ·
+          <a href={url("forum","frage-"+path.q)}>{path.q}</a> ·
+          <a href={url("aussagen",path.claim)}>{path.claim}</a>
+        </div>
+        <p>{path.text}</p>
+        <details>
+          <summary>{t("Die drei Fragen nachlesen","Read the three questions")}</summary>
+          {[path.u,path.via,path.q].map(id=><p><strong>{id}</strong> · {[...columns,...rows].find(x=>x.id===id)!.question[lang]}</p>)}
+        </details>
+      </div>)}
+    </div>
+  </section>
+
+  <section id="zeit">
+    <div>
+      <p class="eyebrow">{t("02 / Gedankenexperiment","02 / Thought experiment")}</p>
+      <h2>{t("Wenn KI dir zwei Stunden spart,","If AI saves you two hours,")} <em>{t("wem gehören sie?","who gets them?")}</em></h2>
+      <p>{t("Du brauchst für dieselbe Arbeit bei gleicher Qualität sechs statt acht Stunden. Wie viel früher gehst du nach Hause?","You do the same work to the same standard in six hours instead of eight. How much earlier do you go home?")}</p>
+      <p>{t("Diese Frage stand bereits im","The question was already in the")} <a href={url("forum","alltag-ki-arbeit")}>{t("Forum","forum")}</a>.
+        {t("Der Algorithmus schlägt einen kürzeren Weg zur Verteilungshypothese vor. Das Beispiel haben wir dazu geschrieben.",
+        "The algorithm suggests a shorter path to the distribution hypothesis. We wrote this example to explore it.")}</p>
+    </div>
+    <div>
+      <fieldset class="shift">
+        <legend>{t("Wie viel zusätzliche Arbeit kommt dazu?","How much additional work is assigned?")}</legend>
+        {scenarios.map(s=><label><input type="radio" name="extra" value={s.extra} checked={s.extra===1}/> {s.extra} h</label>)}
+        <div aria-live="polite">
+          {scenarios.map(s=><div class={'case case-'+s.extra}>
+            <div class="hours" aria-hidden="true">
+              {Array.from({length:8},(_,i)=><span class={i<6?"task":i<s.hours?"extra":"free"}>{i+1}</span>)}
+            </div>
+            <p class="caption">{t("6 h Aufgabe","6 h original task")} · <span>{s.extra} h {t("zusätzlich","extra")}</span> · {s.free} h {t("frei","off")}</p>
+            <p class="equation">8 − (6 + {s.extra}) = <em>{s.free} h</em></p>
+            <p>{s.free===0?t("Du arbeitest weiter acht Stunden. Dein Feierabend bleibt gleich.","You still work eight hours. Your shift ends at the same time."):
+              s.free===1?t("Du arbeitest sieben Stunden und gehst eine Stunde früher.","You work seven hours and leave one hour earlier."):
+              t("Du arbeitest sechs Stunden und gehst zwei Stunden früher.","You work six hours and leave two hours earlier.")}</p>
+          </div>)}
+        </div>
+      </fieldset>
+      <p>{t("Der Zeitgewinn bei der Aufgabe bleibt immer gleich. Für den Feierabend zählt, was danach auf deinem Tisch landet.",
+        "The time saved on the task stays the same. When you leave depends on what lands on your desk next.")}</p>
+      <p>{t("Für einen echten Vergleich bräuchten wir Arbeitszeiten, Lohn und Auslastung ähnlicher Teams vor und nach der Umstellung. Auch mehr Aufträge könnten erklären, warum niemand früher geht.",
+        "A real comparison needs hours, pay and workload for similar teams before and after the change. More orders could also explain why nobody leaves earlier.")}</p>
+    </div>
+  </section>
+
+  <section id="warum">
+    <div>
+      <p class="eyebrow">{t("03 / Mathematik der Auswahl","03 / The mathematics of selection")}</p>
+      <h2>{t("Was wird","What becomes")} <em>{t("unausweichlich?","inevitable?")}</em></h2>
+      <p class="lead">{t("Ein Mensch kann einen entscheidenden Satz lesen und trotzdem die Stelle übersehen, die ihn widerlegt. Sie steht vielleicht in einem ganz anderen Fachgebiet.",
+        "You can read a crucial sentence and still miss the passage that refutes it. It may belong to another field entirely.")}</p>
+      <p>{t("Wer jede von m Fragen mit jeder von n anderen vergleichen will, hat m × n Paare vor sich. Verdoppeln sich beide Kataloge, vervierfacht sich die Zahl der Paare.",
+        "Matching each of m questions against each of n others gives m × n pairs. Double both catalogues and the number of pairs quadruples.")}</p>
+      <figure class="scale">
+        {scales.map(s=><div><span>{s.m} × {s.n}</span><i style={`width:${100*s.factor**2/16}%`}></i><b>{s.m*s.n}</b></div>)}
+        <figcaption>{t("Balkenlänge = Zahl der Paare. Nur die erste Zeile zeigt den heutigen Bestand. Die anderen sind Rechenbeispiele.",
+          "Bar length represents pairs. Only the first row uses today’s registers. The others are illustrations.")}</figcaption>
+      </figure>
+    </div>
+    <div>
+      <p class="equation">m × n &gt; B</p>
+      <p>{t("B ist die Zahl der Paare, die Menschen in der verfügbaren Zeit sorgfältig prüfen können. Bleibt dieses Zeitbudget fest, müssen wir auswählen. Wer auch in großen Beständen systematisch nach Gegenbelegen suchen will, braucht dafür wiederholbare Regeln.",
+        "B is the number of pairs people can check carefully in the time available. With that budget fixed, we have to choose. Searching systematically for counterevidence across large collections calls for repeatable rules.")}</p>
+      <p>{t("Stell dir vor, tausend KI-Systeme erzählen dieselbe Geschichte aus einer einzigen Mitteilung. Eine Reporterin prüft sie vor Ort und widerspricht. Wer nach Häufigkeit sortiert, schiebt ausgerechnet die unabhängige Beobachtung ans Ende.",
+        "Imagine a thousand AI systems retelling one press release. A reporter checks the story on the ground and disagrees. Ranking by frequency could put the independent observation last.")}</p>
+      <p>{t("Auch wer einfach den ersten Treffern folgt, hat eine Auswahl getroffen. Dann entscheidet die Reihenfolge mit darüber, welcher Einwand uns überhaupt begegnet.",
+        "Even following the first search results is a choice. Their order helps determine which objections we ever encounter.")}</p>
+      <p>{t("Darum wollen wir die Auswahl offenlegen. Wer eine andere Regel ausprobiert, kann sichtbar machen, was unsere übergeht. Bei einer kleinen, klaren Frage kann direktes Nachlesen schneller und besser sein.",
+        "That is why we open the selection process. Trying another rule can reveal what ours leaves out. For a small, clear question, direct reading may work better.")}</p>
+      <p>{t("Die Quellenprobe zeigt, wie man einem gemeinsamen Ursprung nachgeht. Der Algorithmus hier durchsucht alle Fragenpaare und verkürzt die Leseliste. Ob Menschen so die wichtigsten Einwände besser finden, müssen wir testen.",
+        "The source check illustrates how to trace a shared origin. This algorithm scans every pair of questions and shortens the reading list. Whether it helps people find the most important objections remains to be tested.")}</p>
+    </div>
+  </section>
+  <section id="code">
+    <div>
+      <p class="eyebrow">{t("04 / Offener Quellcode","04 / Open source")}</p>
+      <h2>{t("Widerlege","Challenge")} <em>{t("meine Auswahl.","my selection.")}</em></h2>
+      <p>{t("Die drei Register, der Code und die Gegenprobe sind offen. Die Auswahl läuft lokal ohne Sprachmodell. Sie verändert weder die Quellen noch ihren Prüfstand.",
+        "All three registers, the code and the countercheck are open. The selection runs locally without a language model. It leaves sources and review status unchanged.")}</p>
+      <a href={source+"docs/knowledge-mining.md"+t("","#english")}>{t("Methode und Daten","Method and data")} ↗</a> ·
+      <a href={source+"src/lib/knowledge-mining.mjs"}>{t("Algorithmus","Algorithm")} ↗</a> ·
+      <a href={source+"tests/knowledge-mining.test.mjs"}>Tests ↗</a>
+    </div>
+    <div>
+      <p>{t("Im Vera-Projekt mit Node.js ab 22.12 ausführen. Die zweite Zeile entfernt den Verweis nur für diesen Durchlauf.",
+        "Run in the Vera checkout with Node.js 22.12 or later. The second command removes the link for one run only.")}</p>
+      <pre><code>node scripts/knowledge-mining.mjs
+node scripts/knowledge-mining.mjs --without Q-007 Q-005</code></pre>
+      <p>{t("Finde eine wichtige Verbindung, die meine Regel übersieht. Würde sie jemandem helfen, die eigene Antwort zu ändern?",
+        "Find an important connection my rule misses. Would it help someone reconsider their answer?")}</p>
+      <a href={url("quellenprobe")}>{t("Sind die Quellen unabhängig?","Are the sources independent?")} →</a>
+    </div>
+  </section>
+</article>
+</Layout>
+<style>
+  .mining {max-width:76rem}
+  header,section {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,7vw,7.5rem);padding-block:clamp(2.4rem,5vw,5.25rem)}
+  header {align-items:center}
+  section {border-top:1px solid var(--vera-line)}
+  .mining h1 {font-size:clamp(3rem,6.4vw,6.3rem);line-height:1.02;margin:.24em 0}
+  .mining h2 {font-size:clamp(2.25rem,4vw,4rem);line-height:1.06;margin:.35em 0}
+  .mining h3 {font:400 1.65rem/1.26 var(--serif);letter-spacing:-.02em;margin:.4em 0}
+  .mining p {margin:0 0 1em;text-wrap:pretty}
+  .mining .lead {font:400 clamp(1.2rem,1.7vw,1.56rem)/1.44 var(--serif);color:var(--vera-paper)}
+  .mining em,.mining .eyebrow {color:var(--vera-ice)}
+  .mining a,summary {color:var(--vera-ice);text-decoration:underline;text-underline-offset:.25em}
+  summary,header a {line-height:1.6;padding-block:.5rem}
+  header a {display:inline-block}
+  .mining :is(a,summary):hover {color:var(--vera-paper)}
+  figure {margin:0}
+  figcaption,.caption {font:400 .86rem/1.5 var(--sans);color:var(--vera-dim)}
+  label {display:inline-flex;align-items:center;gap:.55rem;min-height:44px;cursor:pointer}
+  input {width:1.15rem;height:1.15rem;margin:0;accent-color:var(--vera-signal);flex-shrink:0}
+  .switch {border-block:1px solid var(--vera-line);display:flex;margin:1.1rem 0;padding:.6rem 0}
+  .mining .equation {color:var(--vera-paper);font:400 clamp(1.9rem,3.8vw,3.6rem)/1.15 var(--serif);letter-spacing:-.025em;margin:.12em 0 .25em;font-variant-numeric:tabular-nums}
+  .equation em,.caption span {color:var(--vera-signal);font-style:normal}
+  #mining-result {min-height:9.6rem}
+  .cut,.mining:has(#omit-link:checked) .full,.case {display:none}
+  .mining:has(#omit-link:checked) .cut {display:revert}
+  .steps {list-style:none;padding:0;margin:1.4rem 0}
+  .steps li {display:grid;grid-template-columns:7.3rem 1fr;gap:.5rem;padding-block:.9rem;border-block-start:1px solid var(--vera-line)}
+  .steps b,.trail,.scale div {font:400 .92rem/1.55 var(--vera-mono)}
+  .steps b {color:var(--vera-signal)}
+  .reading+.reading {margin-top:1.5rem;padding-top:1.15rem;border-top:1px solid var(--vera-line)}
+  .trail {display:flex;flex-wrap:wrap;gap:.4em;color:var(--vera-dim);margin:.75rem 0}
+  .shift {min-inline-size:0;margin:0 0 1rem;padding:0;border:0}
+  .shift legend {padding:0;margin:0 0 .5rem}
+  .shift label {padding:0 1.5rem 0 0}
+  .shift:has([value="0"]:checked) .case-0,.shift:has([value="1"]:checked) .case-1,.shift:has([value="2"]:checked) .case-2 {display:block}
+  .hours {display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:1rem 0 .6rem}
+  .hours span {display:grid;place-items:center;min-height:3rem;font:.8rem var(--vera-mono);background:var(--vera-ice);color:var(--vera-ink)}
+  .hours .extra {background:var(--vera-signal)}
+  .hours .free {border:1px dashed var(--vera-dim);color:var(--vera-paper);background:transparent}
+  .scale {margin-top:2rem}
+  .scale div {display:grid;grid-template-columns:5rem 1fr 3rem;gap:.65rem;align-items:center;margin-bottom:1.15rem;text-align:right}
+  .scale i {height:1rem;background:var(--vera-ice)}
+  .scale div:first-child i {background:var(--vera-signal)}
+  pre {white-space:pre-wrap;overflow-wrap:anywhere;padding-block:1.25rem;margin:1.4rem 0;border-block:1px solid var(--vera-line);font:.9rem/2 var(--vera-mono)}
+  @media(max-width:50rem) {
+    header,section {grid-template-columns:minmax(0,1fr);gap:1.6rem}
+    .steps li {grid-template-columns:6.4rem 1fr}
+    .steps b {font-size:.8rem}
+    #mining-result {min-height:0}
+    .experiment {max-width:34rem}
+  }
+</style>

@@ -202,6 +202,7 @@ const groups = {
     ["baum-des-wissens", "Welche zwei Äste gehören für deine Frage zusammen?", "Which two branches come together for your question?"],
     ["bibliothek", "Welches Werk oder welche Lesart fehlt hier?", "Which work or reading is missing here?"],
     ["lesestueck-wahrheit", "Wann hast du zuletzt etwas für wahr gehalten und später anders gesehen?", "When did you last hold something to be true and later change your mind?"],
+    ["knowledge-mining", "Welche Verbindung würdest du streichen und welche Beobachtung würde dich umstimmen?", "Which connection would you reject and what observation could change your mind?"],
     ["grundfragen", "Welche Frage begegnet dir in mehreren Lebensbereichen?", "Which question keeps coming up in different parts of your life?"],
     ["erkenntnishorizont", "Wo endet die Reichweite einer Erklärung, der du vertraust?", "Where does an explanation you trust reach its limits?"],
     ["kunst-und-erkenntnis", "Was fällt dir an einem Werk auf, das jemand anderes übersehen könnte?", "What do you notice in a work that another person might miss?"],

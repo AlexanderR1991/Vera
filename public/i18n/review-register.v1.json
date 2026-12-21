@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-21",
   "source_language": "de",
   "target_language": "en",
   "scope": "Language coverage and editorial review. Draft and unassessed are not independently approved.",
@@ -412,6 +412,13 @@
         "source_commit": null,
         "review_url": null
       },
+      "knowledge-mining": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed_at": null,
+        "source_commit": null,
+        "review_url": null
+      },
       "mcp": {
         "status": "draft",
         "reviewer": null,
@@ -649,6 +656,15 @@
       "status": "unassessed",
       "priority": "support",
       "target": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "source_commit": null,
+      "review_url": null
+    },
+    "knowledge-mining.md": {
+      "status": "shared_bilingual",
+      "priority": "support",
+      "target": "docs/knowledge-mining.md",
       "reviewer": null,
       "reviewed_at": null,
       "source_commit": null,

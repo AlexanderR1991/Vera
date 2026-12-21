@@ -1,0 +1,38 @@
+---
+import {cells, rows, columns, pilot} from "../lib/mining-pilot.mjs";
+const {lang, compact = false} = Astro.props;
+const t = (de:string, en:string) => lang === "de" ? de : en;
+const width = columns.length * 22;
+const height = rows.length * 22;
+const view = compact ? `0 0 ${width} ${height}` : `-35 -28 ${width+39} ${height+64}`;
+const number = (id:string) => id.split("-")[1].replace(/^0/, "");
+---
+<svg class="matrix" viewBox={view} fill="none" aria-hidden="true" focusable="false">
+  {!compact && <>
+    <text class="axis" x={width/2} y="-16">{t("Grundfragen","Broad questions")} · U</text>
+    {columns.map((u,i)=><text x={i*22+11} y="-2">{number(u.id)}</text>)}
+    {rows.map((q,i)=><text x="-12" y={i*22+14}>{number(q.id)}</text>)}
+    <text transform={`translate(-28 ${height/2}) rotate(-90)`} class="axis">{t("Atlasfragen","Atlas questions")} · Q</text>
+    <path d={`M0 0V${height}H${width}`} stroke="var(--vera-line)" />
+    <circle cx="7" cy={height+17} r="3" fill="var(--vera-ice)"/>
+    <text class="legend" x="16" y={height+20}>{pilot.counts.direct} {t("direkt verknüpft","direct links")}</text>
+    <path d={`M${width/2} ${height+12}l5 5-5 5-5-5z`} fill="var(--vera-signal)"/>
+    <text class="legend" x={width/2+10} y={height+20}>{t("Vorschlag","Proposed link")}</text>
+  </>}
+  {cells.map(cell=><g transform={`translate(${cell.x*22+11} ${cell.y*22+11})`}>
+    {cell.direct ? <circle r={compact?5:3.3} fill="var(--vera-ice)"/> :
+      <path d="M-2.4 0h4.8M0-2.4v4.8" stroke={compact?"#636c74":"#59646e"} stroke-width={compact?2:1}/>}
+    {cell.proposed && <g class:list={["candidate",{"removable":cell.lost}]}>
+      <rect x="-5.5" y="-5.5" width="11" height="11" transform="rotate(45)" fill="var(--vera-signal)"/>
+      {!compact&&<circle r="10" stroke="var(--vera-signal)" stroke-width=".6"/>}
+    </g>}
+  </g>)}
+</svg>
+<style>
+  .matrix {display:block;width:100%;height:auto;overflow:visible}
+  text {text-anchor:middle;fill:var(--vera-dim);font:8px var(--vera-mono)}
+  .axis,.legend {font-size:9px;fill:var(--vera-paper)}
+  .legend {text-anchor:start}
+  .candidate {opacity:1}
+  :global(.mining:has(#omit-link:checked)) .removable {display:none}
+</style>

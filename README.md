@@ -8,6 +8,12 @@ Ich möchte Menschen helfen, einander zu verstehen, wenn sie sich uneinig sind. 
 
 [**Vera öffnen**](https://alexanderr1991.github.io/Vera/de/) · [Eine Frage stellen](https://alexanderr1991.github.io/Vera/de/#frag-mich) · [Alle Themen](https://alexanderr1991.github.io/Vera/de/bibliothek/) · [English](docs/en/README.md)
 
+## OpenSource Knowledge Mining
+
+**[Wenn KI dir zwei Stunden Arbeit spart, wem gehören diese zwei Stunden?](https://alexanderr1991.github.io/Vera/de/knowledge-mining/)**
+
+Wir suchen nach Zusammenhängen, die man beim Lesen einzelner Quellen leicht übersieht. Vera vergleicht dafür zunächst die eigenen öffentlichen Fragen und Aussagen. Du kannst die Auswahl nachvollziehen, eine Verbindung entfernen und prüfen, was übrig bleibt. [Suchregel und Grenzen](docs/knowledge-mining.md) · [Quellcode](src/lib/knowledge-mining.mjs) · `node scripts/knowledge-mining.mjs`
+
 [**Weltbeobachtung · Zwei Gründe, eine Tat**](https://alexanderr1991.github.io/Vera/de/weltbeobachtung/) — Vergleiche zwei Auskünfte, prüfe einen Einwand und frage später, wem die Änderung geholfen hat. [Prüflauf selbst ausführen](docs/weltbeobachtung.md) · [Deutsch abonnieren](https://alexanderr1991.github.io/Vera/weltbeobachtung/de.atom) · [English feed](https://alexanderr1991.github.io/Vera/weltbeobachtung/en.atom)
 
 ## Was verrät dir ein Bild?

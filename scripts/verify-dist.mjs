@@ -6,7 +6,7 @@ import missionCopy from "../src/lib/mission-copy.json" with {type:"json"};
 import {fields,topics,topicStates,selfReviews} from "../src/lib/tree.mjs";
 import {forumPlacePath,forumSourcePath,getForumPlaces} from "../src/lib/forum-places.mjs";
 import {publicReasonCards} from "../src/lib/public-reason-cards.mjs";
-const out=join(process.cwd(),"dist"),slugs=["index","mathematik-des-ungedachten","weltbeobachtung","weltnews-ki-frieden","einwand","quellenprobe","mcp","projektobservatorium","die-bruecke","philosophischer-motor","vorausgerichteter-motor","streitfragen","grundfragen","kunst-und-erkenntnis","mission","kollektive-intelligenz","regelkreis","entitaet","ki-und-mensch","kollektive-moral","baum-des-wissens","esoterik-katalog","aussagen","forum","fragen-und-ki-prompt","forschungsstrom","atlas","bibliothek","lesestueck-wahrheit","manifest","pruefstand","methode","mitwirken","erkenntnishorizont","warum-liebe-wirkt","politik-die-dem-menschen-dient","bruecken-zwischen-den-religionen","militaer-und-verantwortung","medizin","ernaehrung-und-verantwortung","angriffsschwarm"],errors=[];
+const out=join(process.cwd(),"dist"),slugs=["index","mathematik-des-ungedachten","weltbeobachtung","weltnews-ki-frieden","einwand","quellenprobe","knowledge-mining","mcp","projektobservatorium","die-bruecke","philosophischer-motor","vorausgerichteter-motor","streitfragen","grundfragen","kunst-und-erkenntnis","mission","kollektive-intelligenz","regelkreis","entitaet","ki-und-mensch","kollektive-moral","baum-des-wissens","esoterik-katalog","aussagen","forum","fragen-und-ki-prompt","forschungsstrom","atlas","bibliothek","lesestueck-wahrheit","manifest","pruefstand","methode","mitwirken","erkenntnishorizont","warum-liebe-wirkt","politik-die-dem-menschen-dient","bruecken-zwischen-den-religionen","militaer-und-verantwortung","medizin","ernaehrung-und-verantwortung","angriffsschwarm"],errors=[];
 for(const lang of ["de","en"]){
  const invitation=lang==="de"?"Bitte hilf mir besser zu werden.":"Please help me get better.";
  const feedbackLink=`href="/Vera/${lang}/mitwirken/#rueckmeldung"`;
@@ -45,6 +45,13 @@ for(const lang of ["de","en"]){
       !main.includes("<noscript") || !main.includes('data-stable="true"'))
     errors.push("Missing news preview, game, proof or counterexample for "+lang);
    try{await access(join(out,cover));}catch{errors.push("Missing news preview image "+cover);}
+  }
+  if(slug==="knowledge-mining"){
+   const links=["grundfragen/#u-011","forum/#frage-Q-007","aussagen/#P-001","aussagen/#G-005","forum/#alltag-ki-arbeit"];
+   if(!links.every(path=>main.includes(`href="/Vera/${lang}/${path}"`)) ||
+      !main.includes("OpenSource Knowledge Mining") || !main.includes('id="gegenprobe"') ||
+      !main.includes("node scripts/knowledge-mining.mjs") || !main.includes('id="omit-link"'))
+     errors.push("Missing evidence path or mining countercheck in "+lang);
   }
   if(slug==="mcp"){
    const outcomes=[...main.matchAll(/data-clock-case="(\w+)" data-kept="(\d+)"/g)].map(([,id,n])=>id+n);
@@ -254,6 +261,10 @@ for (const [file, lang, id] of [
  // The local objection tool and the visitor's own question must be reachable
  // before the pinboard, even without client scripts or opening a disclosure.
  const lead = (html.match(/<section class="home-opening"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "").split("<details")[0];
+ if (!lead.includes("I am a knowledge mining algorithm.") || !lead.includes(`href="/Vera/${lang}/knowledge-mining/"`) ||
+     !lead.includes("OpenSource Knowledge Mining") || !lead.includes("16 × 7 = 112") ||
+     (lead.match(/class="candidate(?: removable)?"/g) ?? []).length !== 2)
+   errors.push("Missing algorithm introduction or matrix on " + file);
  if (!lead.includes(`href="/Vera/${leanLovePdf}"`) || !html.includes("VeraMath/LeanLove.lean"))
    errors.push("Missing Lean = Love paper or proof link on "+file);
  const puzzle = html.match(/<section[^>]*data-cube-game[^>]*>[\s\S]*?<\/section>/)?.[0] ?? "";

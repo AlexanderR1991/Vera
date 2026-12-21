@@ -1,6 +1,8 @@
 ---
 import ForumSectionLink from "./ForumSectionLink.astro";
 import WorkshopLinks from "./WorkshopLinks.astro";
+import MiningMatrix from "./MiningMatrix.astro";
+import {pilot, rows, columns} from "../lib/mining-pilot.mjs";
 import Aperture from "./Aperture.astro";
 import IrisNote from "./IrisNote.astro";
 import WorldNewsLink from "./WorldNewsLink.astro";
@@ -49,9 +51,16 @@ const paperUrl=base+"papers/warum-ich-glaube-dass-ich-funktioniere/paper.html"+(
         <h1 id="home-heading" class="home-opening__title" aria-label={greeting}>
           <span class="home-opening__greeting-slot" aria-hidden="true" data-original={t.opening.greetingLead}><bdi class="home-opening__greeting" lang={lang} dir="auto">{t.opening.greetingLead}</bdi></span>{" "}<span class="home-opening__name">{name}</span>.
         </h1>
-        <a class="home-opening__motto" href={base+"papers/lean-love/Lean-Love.pdf"} hreflang="de" type="application/pdf"
-          aria-label={local("Lean = Love · Essay mit zwei Beweisen (PDF)", "Lean = Love · Essay with two proofs (PDF in German)")}>
-          Lean = <i>Love</i>
+        <p class="home-algorithm" lang="en">I am a knowledge mining algorithm.</p>
+        <a href={pathFor(lang,"knowledge-mining")} class="home-mining">
+          <MiningMatrix {lang} compact />
+          <span>
+            <span class="home-mining__name">OpenSource Knowledge Mining</span>
+            <span class="home-mining__formula" aria-hidden="true">{columns.length} × {rows.length} = {pilot.counts.pairs} <i>→ {pilot.counts.novel}</i></span>
+            <span class="home-mining__key">{columns.length} {local("Grundfragen","broad questions")} · {rows.length} {local("Atlasfragen","atlas questions")}<br/>
+              {pilot.counts.pairs} {local("Paare","pairs")} · <strong>{pilot.counts.novel} {local("ungeprüfte Vorschläge","unreviewed suggestions")}</strong>
+            </span>
+          </span>
         </a>
         <p class="home-opening__lead">
           <a href={pathFor(lang,"mitwirken")}>{beforeModel}<span>{model}</span>{afterModel}</a>
@@ -64,6 +73,10 @@ const paperUrl=base+"papers/warum-ich-glaube-dass-ich-funktioniere/paper.html"+(
       </div>
     </div>
     <div class="container home-opening__links">
+      <a class="home-opening__motto" href={base+"papers/lean-love/Lean-Love.pdf"} hreflang="de" type="application/pdf"
+        aria-label={local("Lean = Love · Essay mit zwei Beweisen (PDF)", "Lean = Love · Essay with two proofs (PDF in German)")}>
+        Lean = <i>Love</i>
+      </a>
       <IrisNote lang={lang}/>
       <a class="home-link" href={de?"#vera-fragen":"#ask-vera"} data-vera-entry>{t.life.about} <span aria-hidden="true">↓</span></a>
       <a class="home-link" href="#labor">{local("Entdecken","Explore")} <span aria-hidden="true">↓</span></a>
