@@ -18,11 +18,12 @@ const start = shifts(3);
       </div>
     </div>
   ))}
-  <label hidden>
-    <span>{t("Zusätzliche Übergabezeit im Team","Extra handover time across the team")}</span>
-    <output for="shift-hours">+3 h</output>
+  <div class="handover" hidden>
+    <label for="shift-hours">{t("Zusätzliche Übergabezeit im Team","Extra handover time across the team")}</label>
+    <span data-extra aria-hidden="true">+3 h</span>
     <input id="shift-hours" type="range" min="0" max="18" step="3" value="3"/>
-  </label>
+  </div>
+  <noscript>{t("Übergabezeit im Team insgesamt +3 h.", "Total extra handover time +3 h.")}</noscript>
   <p aria-live="polite" aria-atomic="true">{t("Höchste Einzellast","Largest workload")} <b>12 → <span data-each>9</span> h</b>
     <br/>{t("Gesamtzeit","Total hours")} <b>24 → <span data-total>27</span> h</b></p>
   <details>
@@ -39,7 +40,8 @@ const start = shifts(3);
     const slider=root.querySelector("input")!;
     const update=()=>{
       const {each,total}=shifts(slider.valueAsNumber);
-      root.querySelector("output")!.value="+"+slider.value+" h";
+      slider.setAttribute("aria-valuetext", slider.value + (document.documentElement.lang === "de" ? " Stunden" : " hours"));
+      root.querySelector("[data-extra]")!.textContent="+"+slider.value+" h";
       for (const bar of root.querySelectorAll<HTMLElement>(".shared")) {
         bar.style.setProperty("--h",String(each));
         bar.querySelector("span")!.textContent=each+" h";
@@ -48,7 +50,7 @@ const start = shifts(3);
       root.querySelector("[data-total]")!.textContent=String(total);
     };
     slider.addEventListener("input", update);
-    root.querySelector("label")!.hidden=false;
+    root.querySelector<HTMLElement>(".handover")!.hidden=false;
     update();
   }
 </script>
@@ -63,8 +65,8 @@ const start = shifts(3);
   .bar{display:block;width:calc(var(--h) / 14 * 100%);height:1.2rem;line-height:1.2rem;text-align:right}
   .bar:first-child{background:var(--cool);margin-bottom:.24rem}
   .bar span{display:inline-block;transform:translateX(calc(100% + .55rem));white-space:nowrap}
-  label:not([hidden]){display:grid;align-items:center;grid-template-columns:1fr auto;gap:.35rem .75rem;margin-top:1.65rem;font-size:.96rem}
-  output{color:var(--warm);font:500 1.1rem var(--vera-mono)}
+  .handover:not([hidden]){display:grid;align-items:center;grid-template-columns:1fr auto;gap:.35rem .75rem;margin-top:1.65rem;font-size:.96rem}
+  [data-extra]{color:var(--warm);font:500 1.1rem var(--vera-mono)}
   input{grid-column:1/-1;width:100%;margin:0;accent-color:var(--warm);min-height:2.5rem;cursor:pointer}
   p{margin:1rem 0 0;line-height:1.65}
   p b{color:var(--vera-paper);white-space:nowrap}

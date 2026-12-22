@@ -49,6 +49,10 @@ for(const lang of ["de","en"]){
    try{await access(join(out,cover));}catch{errors.push("Missing news preview image "+cover);}
   }
   if(slug===researchSlug){
+    const hoursLabel=lang==="de" ? "Zusätzliche Übergabezeit im Team" : "Extra handover time across the team";
+    if(!main.match(/<label\b[^>]*for="shift-hours"[^>]*>([^<]+)<\/label>/)?.[1].includes(hoursLabel) ||
+       !/<input\b[^>]*id="shift-hours"[^>]*type="range"/.test(main))
+      errors.push("Missing localized handover slider label in "+lang);
     for(const entry of research){
       if(!main.includes('id="'+entry.id+'"') || !main.includes(entry.title[lang]) ||
          !main.includes('href="'+entry.url+'"') || !main.includes('/tests/research-'+entry.experiment+'.test.mjs'))
