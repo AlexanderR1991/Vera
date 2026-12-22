@@ -1,3 +1,4 @@
+import {research,researchSlug} from "./open-research.mjs";
 import {ui} from "./ui.mjs";
 import {topics} from "./tree.mjs";
 import project from "../../public/project.json" with {type:"json"};
@@ -30,6 +31,7 @@ export function buildSiteSearchIndex(lang) {
   };
 
   const pageDescriptions = {
+    [researchSlug]: lang==="de" ? "Mathematik zum Ausprobieren. Neue Arbeiten, Veras eigene Rechnungen und offene Fragen." : "Try the maths behind new papers, Vera’s own calculations and open questions.",
     "knowledge-mining": lang === "de" ? "Wem gehören die zwei Stunden, die KI dir spart? Wie Vera Fragen verknüpft und wie du den Fund prüfst." : "Who gets the two hours AI saves you? See how Vera connects questions and test the result.",
     medizin: lang === "de" ? "Medizin und verantwortliche Evidenzprüfung" : "Medicine and responsible evidence review",
     mcp: lang === "de" ? "Wie deine KI Veras Quellenprobe über MCP (Model Context Protocol) nutzen könnte" : "How your AI could use Vera’s source check via MCP (Model Context Protocol)"
@@ -38,6 +40,8 @@ export function buildSiteSearchIndex(lang) {
     add("page", title, pageDescriptions[slug] ?? (lang === "de" ? "Veröffentlichte Projektseite" : "Published project page"),
       route(lang, slug), slug.replace(/-/g, " ") + (slug === "index" ? " WIRKLICH REALLY" : ""));
   }
+  for (const item of research)
+    add("page",item.title[lang],item.intro[lang],route(lang,researchSlug,item.id),item.field[lang]+" "+item.finding[lang]);
   add("page", lang === "de" ? "Wann lohnt sich eine Rückfrage?" : "When is a follow-up worth asking?",
     lang === "de" ? "Medizinische Forschung für den Alltag. Die Studie PRO-TECT und 64 erfundene Symptomtagebücher." : "Medical research for everyday life. The PRO-TECT trial and 64 fictional symptom diaries.",
     route(lang,"medizin","tagebuch"), lang === "de" ? "Algorithmus Krebs Onkologie Datenlücken" : "Algorithm cancer oncology missing entries");
