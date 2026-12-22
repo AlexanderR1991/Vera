@@ -1,0 +1,135 @@
+---
+import { bookTrial, bookY, registrations, revisionCounts } from "../lib/research-books.mjs";
+
+interface Props { lang: "de" | "en" }
+const { lang } = Astro.props;
+const t = (de: string, en: string) => lang === "de" ? de : en;
+const stock = 100;
+const trial = bookTrial(stock, lang);
+const counts = revisionCounts(registrations);
+const points = registrations.map((n, i) => `${100 + i * 200},${bookY(n)}`).join(" ");
+---
+<div class="books" data-book-trial lang={lang}>
+  <figure>
+    <figcaption>{t(
+      "Eine fiktive Schule korrigiert zweimal die Anmeldeliste für denselben Stichtag. Reicht es für ein Buch pro Kind?",
+      "A fictional school corrects its registration list twice for the same date. Is there one book for every child?"
+    )}</figcaption>
+    <div class="key">
+      <span>{t("Anmeldungen", "Registrations")}</span>
+      <strong data-stock>{trial.label}</strong>
+    </div>
+    <label hidden>
+      <span class="sr">{t("Anzahl der Bücher im Bestand", "Number of books in stock")}</span>
+      <span aria-hidden="true">94</span>
+      <input type="range" min="94" max="105" step="1" value={stock} />
+      <span aria-hidden="true">105</span>
+    </label>
+    <svg viewBox="0 0 600 156" aria-hidden="true" focusable="false">
+      <line x1="0" x2="600" y1={bookY(stock)} y2={bookY(stock)} stroke-dasharray="6 6" />
+      <polyline points={points} fill="none" />
+      {trial.editions.map(({ n, enough }, i) => (
+        <circle cx={100 + 200 * i} cy={bookY(n)} r="9" data-enough={String(enough)} />
+      ))}
+    </svg>
+    <div class="answers" aria-live="polite" aria-atomic="true">
+      <div class="versions">
+        {trial.editions.map(({ n, answer, enough, balance }, i) => (
+          <div data-edition data-enough={String(enough)}>
+            <small>{t(`${i + 1}. Fassung`, `Version ${i + 1}`)}</small>
+            <b>{n}<span class="sr"> {t("Anmeldungen", "registrations")}</span></b>
+            <strong>{answer}</strong>
+            <span data-balance>{balance}</span>
+          </div>
+        ))}
+      </div>
+      <p data-finding>{trial.finding}</p>
+    </div>
+  </figure>
+  <details>
+    <summary>{t("Welche fünf Bestände täuschen uns?", "Which five stock levels hide a shortage?")}</summary>
+    <p>{t(
+      "Unter 96 Büchern lautet die Antwort immer Nein, ab 103 immer Ja. Bei 96 bis 102 Büchern wechselt sie mindestens einmal. Der Vergleich der ersten und letzten Liste zeigt das nur bei 96 und 97. Mit 98 bis 102 Büchern bleibt der Wechsel verborgen.",
+      "Below 96 books the answer is always no. At 103 or more it is always yes. From 96 through 102 the answer changes at least once. Comparing the first and last lists reveals a change only at 96 and 97. With 98 through 102 books the change stays hidden."
+    )}</p>
+    <p>{t(
+      "Das gilt für beliebig viele Fassungen bei festem Bestand. Ab dem kleinsten Wert reicht es mindestens einmal. Unter dem größten Wert fehlt mindestens einmal ein Buch. Die Differenz zählt also alle ganzzahligen Bestände mit einem Wechsel. Davon ziehen wir die Bestände ab, bei denen Anfang und Ende verschiedene Antworten geben.",
+      "The rule works for any number of versions with fixed stock. At or above the lowest count, there are enough books at least once. Below the highest count there is a shortage at least once. Their difference counts all whole stock levels with a change. Subtract the levels where the first and last answers differ."
+    )}</p>
+    <div class="math">
+      <span>{t("Verborgene Fälle", "Hidden cases")}</span>
+      <span>{t("Maximum − Minimum − |Ende − Anfang|", "Maximum − minimum − |last − first|")}</span>
+      <b>103 − 96 − |98 − 96| = {counts.hidden}</b>
+    </div>
+    <p>{t(
+      "Wie oft die Antwort wechselt, bleibt offen. Bei 100 Büchern führt 99 → 100 → 99 → 101 zu einem Wechsel, 99 → 101 → 100 → 101 zu drei. Anfang, Ende und Extremwerte stimmen überein.",
+      "How often the answer changes remains open. With 100 books, 99 → 100 → 99 → 101 gives one change, while 99 → 101 → 100 → 101 gives three. The endpoints and extremes are identical."
+    )}</p>
+    <p>{t(
+      "Wir haben alle 46.656 Folgen aus sechs Fassungen mit Werten von 0 bis 5 für je sechs Bestände von 0 bis 5 geprüft. In 192.250 der 279.936 Fälle wechselte die Antwort. In 101.530 Fällen übersah der Vergleich von Anfang und Ende den Wechsel. Diese Zahlen beschreiben nur den Rechenversuch.",
+      "We tested all 46,656 sequences of six versions with counts from 0 to 5 at each stock level from 0 to 5. The answer changed in 192,250 of 279,936 cases. Comparing the first and last versions missed the change in 101,530 cases. These counts describe the simulation alone."
+    )}</p>
+  </details>
+</div>
+
+<script>
+  import { bookTrial, bookY } from "../lib/research-books.mjs";
+  for (const root of document.querySelectorAll<HTMLElement>("[data-book-trial]")) {
+    const input = root.querySelector("input")!;
+    const dots = root.querySelectorAll("circle");
+    const line = root.querySelector("line")!;
+    const rows = root.querySelectorAll<HTMLElement>("[data-edition]");
+    function update() {
+      const stock = input.valueAsNumber;
+      const { label, editions, finding } = bookTrial(stock, root.lang);
+      input.setAttribute("aria-valuetext", label);
+      root.querySelector("[data-stock]")!.textContent = label;
+      for (const y of ["y1", "y2"]) line.setAttribute(y, String(bookY(stock)));
+      rows.forEach((row, i) => {
+        const { answer, balance, enough } = editions[i];
+        row.dataset.enough = dots[i].dataset.enough = String(enough);
+        row.querySelector("strong")!.textContent = answer;
+        row.querySelector("[data-balance]")!.textContent = balance;
+      });
+      root.querySelector("[data-finding]")!.textContent = finding;
+    }
+    input.addEventListener("input", update);
+    update();
+    root.querySelector("label")!.hidden = false;
+  }
+</script>
+
+<style>
+  .books { color: var(--vera-paper); font-variant-numeric: tabular-nums; min-width: 0; overflow-wrap: anywhere; }
+  .books [hidden] { display: none; }
+  .books figure { margin: 0; }
+  figcaption, .books p { max-width: 65ch; line-height: 1.55; }
+  .key, label { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+  .key { flex-wrap: wrap; margin-top: 1.35rem; font-size: .96rem; }
+  .key span::before, .key strong::before { content: ''; display: inline-block; vertical-align: middle; margin-right: .4rem; }
+  .key span::before { width: .56rem; height: .56rem; border-radius: 50%; background: currentColor; }
+  .key strong::before { width: 1.4rem; border-top: 2px dashed currentColor; }
+  label { color: var(--vera-dim); font: .85rem var(--vera-mono); }
+  input { flex: 1; min-width: 0; height: 44px; margin: 0; cursor: pointer; accent-color: var(--vera-ice); }
+  :is(input,summary):focus-visible { outline: 2px solid var(--vera-signal); outline-offset: 3px; }
+  svg { display: block; width: 100%; margin: .85rem 0; }
+  line, polyline { stroke: var(--vera-paper); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  polyline { stroke: var(--vera-dim); }
+  circle { fill: currentColor; stroke: var(--vera-ink); stroke-width: 2; }
+  [data-enough="true"] { color: var(--vera-ice); }
+  [data-enough="false"] { color: var(--vera-signal); }
+  .versions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center; }
+  .versions :is(small,b,strong) { display: block; }
+  .versions small { color: var(--vera-dim); font-size: clamp(.76rem, 2.8vw, .9rem); }
+  .versions b { color: var(--vera-paper); font: 500 1.15rem/1.5 var(--vera-mono); }
+  .versions strong { font: 400 clamp(1.7rem, 5vw, 2.5rem)/1.24 var(--serif); }
+  [data-balance] { font-size: .92rem; }
+  .books [data-finding] { margin: 1.2rem 0 .4rem; color: var(--vera-paper); }
+  summary { cursor: pointer; padding: .65rem 0; color: var(--vera-ice); }
+  .books details p { margin: .5rem 0 1rem; }
+  .math { display: grid; gap: .3rem; margin: 1.2rem 0; }
+  .math span:first-child { color: var(--vera-dim); }
+  .math b { font: 500 clamp(1rem, 3vw, 1.25rem)/1.4 var(--vera-mono); color: var(--vera-ice); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media print { label { display: none; } }
+</style>

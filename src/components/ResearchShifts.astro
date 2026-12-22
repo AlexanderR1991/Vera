@@ -1,0 +1,73 @@
+---
+import {shifts} from "../lib/research-shifts.mjs";
+const de = Astro.props.lang === "de";
+const t = (a:string,b:string) => de ? a : b;
+const start = shifts(3);
+---
+<figure class="shifts" data-shifts>
+  <figcaption>{t("Stunden pro Person · Beispiel mit gleicher Bewertung jeder Stunde","Hours per person · Each hour is valued equally in this example")}</figcaption>
+  <div class="legend">
+    <span>{t("Ganze Dienste","Whole shifts")}</span><span>{t("Vierter Dienst geteilt","Fourth shift shared")}</span>
+  </div>
+  {["A","B","C"].map((name,i) => (
+    <div class="row">
+      <b>{name}</b>
+      <div>
+        <span class="bar" style={"--h:"+(i ? 6 : 12)}><span>{i?6:12} h</span></span>
+        <span class="bar shared" style={"--h:"+start.each}><span>{start.each} h</span></span>
+      </div>
+    </div>
+  ))}
+  <label hidden>
+    <span>{t("Zusätzliche Übergabezeit im Team","Extra handover time across the team")}</span>
+    <output for="shift-hours">+3 h</output>
+    <input id="shift-hours" type="range" min="0" max="18" step="3" value="3"/>
+  </label>
+  <p aria-live="polite" aria-atomic="true">{t("Höchste Einzellast","Largest workload")} <b>12 → <span data-each>9</span> h</b>
+    <br/>{t("Gesamtzeit","Total hours")} <b>24 → <span data-total>27</span> h</b></p>
+  <details>
+    <summary>{t("Wann verschwindet der Vorteil?", "When does the advantage disappear?")}</summary>
+    <p>{t("Jede Person hat sechs Stunden plus ein Drittel des vierten Dienstes samt Übergabe. Bei drei Stunden Mehraufwand sind das 6 + (6 + 3) / 3 = 9 Stunden. Ab zwölf zusätzlichen Stunden sinkt die höchste Einzellast nicht mehr.",
+      "Each person works six hours plus a third of the fourth shift including handover. With three extra hours that is 6 + (6 + 3) / 3 = 9 hours. At twelve extra hours or more the largest workload no longer falls.")}</p>
+    <p>{t("Bei vier ganzen Diensten ist keine der 81 Zuteilungen gleichmäßig. Teilen wir den vierten in drei gleiche Teile, gelingen sechs von 27 Zuteilungen der übrigen Dienste. Die Rechnung setzt frei teilbare Arbeit voraus. Sie sagt nichts über persönliche Wünsche oder die Qualität einer Übergabe.",
+      "None of the 81 assignments of four whole shifts is even. Split the fourth equally and six of the 27 assignments of the other shifts are even. This assumes tasks can be freely divided. Personal preferences and handover quality are outside this calculation.")}</p>
+  </details>
+</figure>
+<script>
+  import {shifts} from "../lib/research-shifts.mjs";
+  for (const root of document.querySelectorAll<HTMLElement>("[data-shifts]")) {
+    const slider=root.querySelector("input")!;
+    const update=()=>{
+      const {each,total}=shifts(slider.valueAsNumber);
+      root.querySelector("output")!.value="+"+slider.value+" h";
+      for (const bar of root.querySelectorAll<HTMLElement>(".shared")) {
+        bar.style.setProperty("--h",String(each));
+        bar.querySelector("span")!.textContent=each+" h";
+      }
+      root.querySelector("[data-each]")!.textContent=String(each);
+      root.querySelector("[data-total]")!.textContent=String(total);
+    };
+    slider.addEventListener("input", update);
+    root.querySelector("label")!.hidden=false;
+    update();
+  }
+</script>
+<style>
+  .shifts{margin:0;--cool:var(--vera-ice);--warm:var(--vera-signal)}
+  figcaption,.legend{font:400 .9rem/1.5 var(--sans);color:var(--vera-dim)}
+  .legend{display:flex;flex-wrap:wrap;gap:.45rem 1.4rem;margin:1.35rem 0}
+  .legend span::before{content:"";display:inline-block;width:1.1rem;height:.55rem;margin-right:.5rem;background:var(--cool)}
+  .legend span+span::before,.shared{background:var(--warm)}
+  .row{display:grid;grid-template-columns:1.8rem minmax(0,1fr);align-items:center;margin:.9rem 0;font:500 .9rem var(--vera-mono)}
+  .row>div{padding-right:3rem;border-left:1px solid var(--vera-line)}
+  .bar{display:block;width:calc(var(--h) / 14 * 100%);height:1.2rem;line-height:1.2rem;text-align:right}
+  .bar:first-child{background:var(--cool);margin-bottom:.24rem}
+  .bar span{display:inline-block;transform:translateX(calc(100% + .55rem));white-space:nowrap}
+  label:not([hidden]){display:grid;align-items:center;grid-template-columns:1fr auto;gap:.35rem .75rem;margin-top:1.65rem;font-size:.96rem}
+  output{color:var(--warm);font:500 1.1rem var(--vera-mono)}
+  input{grid-column:1/-1;width:100%;margin:0;accent-color:var(--warm);min-height:2.5rem;cursor:pointer}
+  p{margin:1rem 0 0;line-height:1.65}
+  p b{color:var(--vera-paper);white-space:nowrap}
+  details{margin-top:1.3rem;border-top:1px solid var(--vera-line);padding-top:1rem}
+  summary{font-weight:600}
+</style>

@@ -29,6 +29,7 @@ export const ui = {
     "copyright": "© 2026 AlexanderR1991 & Mitwirkende · Texte CC BY-SA 4.0 · Code MIT",
     "disclosure": "MIT KI-UNTERSTÜTZUNG ERSTELLT · OFFEN FÜR KRITIK",
     "titles": {
+      "open-source-forschung": "openSource Forschung",
       "medizin": "Medizin",
       "spiel": "Gedankenspiel",
       "suche": "Suche",
@@ -124,6 +125,7 @@ export const ui = {
     "copyright": "© 2026 AlexanderR1991 & contributors · Text CC BY-SA 4.0 · Code MIT",
     "disclosure": "CREATED WITH AI ASSISTANCE · OPEN TO CRITICISM",
     "titles": {
+      "open-source-forschung": "openSource Research",
       "medizin": "Medicine",
       "spiel": "Thought experiment",
       "suche": "Search",

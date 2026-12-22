@@ -1,0 +1,103 @@
+---
+import { routeTrial } from "../lib/research-routes.mjs";
+interface Props { lang: "de" | "en" }
+const { lang } = Astro.props;
+const t = (de: string, en: string) => lang === "en" ? en : de;
+const trials = [routeTrial(1), routeTrial(2)];
+const stations: Record<string, [number, number]> = {
+  A: [28, 43], Y: [184, 43], C: [340, 43],
+  B: [28, 149], X: [184, 149], D: [340, 149],
+};
+// Trim the arrows at each station. Offsets keep the travel times clear of the tracks.
+const tracks = Object.keys(trials[0].times).map(key => {
+  const [x, y] = stations[key[0]], [u, v] = stations[key[1]];
+  const angle = Math.atan2(v - y, u - x) * 180 / Math.PI;
+  const end = Math.hypot(u - x, v - y) - 25;
+  return { key, transform: `translate(${x} ${y}) rotate(${angle})`, end,
+    labelX: (x + u) / 2, labelY: (y + v) / 2 + (key.includes("Y") ? -11 : 23) };
+});
+---
+<figure class="routes">
+  <figcaption>{t(
+    "Zwei Pakete sollen von A nach C und von B nach D. Die Pfeile zeigen die Förderrichtung, die Zahlen die Fahrzeit in Sekunden. Durchgezogene Linien zeigen die gewählten Wege.",
+    "Two parcels travel from A to C and from B to D. Arrows show belt direction and numbers give travel time in seconds. Solid lines show the selected routes."
+  )}</figcaption>
+  <fieldset>
+    <legend>{t("Wie lange dauert A → Y?", "How long does A → Y take?")}</legend>
+    {trials.map(({ times }) => (
+      <label>
+        <input type="radio" name="route-ay" value={times.AY} checked={times.AY === 1} />
+        {times.AY} {times.AY === 1 ? t("Sekunde", "second") : t("Sekunden", "seconds")}
+      </label>
+    ))}
+  </fieldset>
+  <div aria-live="polite" aria-atomic="true">
+    {trials.map(({ times, viaY, viaX, deliveryB, disjointShortest }) => (
+      <div class="trial" data-ay={times.AY}>
+        <svg viewBox="0 0 368 192" role="img" aria-label={t(
+          `A → Y → C dauert ${times.AY} + 1 Sekunden. A → X → C und B → X → D dauern jeweils 1 + 1 Sekunden. Von B aus führt kein Weg über Y.`,
+          `A → Y → C takes ${times.AY} + 1 seconds. A → X → C and B → X → D each take 1 + 1 seconds. B cannot reach Y.`
+        )}>
+          {tracks.map(({ key, transform, end, labelX, labelY }) => (
+            <g class={key === "BX" || key === "XD" ? "second" : key.includes("Y") === disjointShortest ? "first" : "other"}>
+              <g transform={transform} stroke="currentColor" fill="none" stroke-width="2.4">
+                <path d={`M24 0 H${end}`} />
+                <polyline points={`${end-9},-5 ${end},0 ${end-9},5`} />
+              </g>
+              <text x={labelX} y={labelY}>{times[key]}</text>
+            </g>
+          ))}
+          {Object.entries(stations).map(([name, [x, y]]) => (
+            <g class={"BXD".includes(name) ? "second" : "first"}>
+              <circle cx={x} cy={y} r="18" stroke="currentColor" fill="none" stroke-width="1.5" />
+              {name === "X" && !disjointShortest && <circle class="first" cx={x} cy={y} r="22" stroke="currentColor" fill="none" stroke-width="1.5" />}
+              <text class="station" x={x} y={y + 6}>{name}</text>
+            </g>
+          ))}
+        </svg>
+        <p class="routes-choices">
+          <span class="first">{disjointShortest ? "A → Y → C" : "A → X → C"} · {Math.min(viaY, viaX)} s</span>
+          <span class="second">B → X → D · {deliveryB} s</span>
+        </p>
+        <p>{disjointShortest ? t(
+          "Beide Pakete nehmen einen kürzesten Weg und teilen sich keine Station. Für das erste Paket wäre X genauso schnell. Nur über Y bleibt X für das zweite Paket frei.",
+          "Both parcels take a shortest route without sharing a station. X would be just as fast for the first parcel. Only Y leaves X free for the second."
+        ) : t(
+          `Beide kürzesten Wege führen jetzt über X. Getrennte Wege gibt es weiterhin, doch über Y braucht das erste Paket ${viaY} statt ${viaX} Sekunden.`,
+          `Both shortest routes now pass through X. Separate routes still exist, but going via Y takes the first parcel ${viaY} seconds instead of ${viaX}.`
+        )}</p>
+      </div>
+    ))}
+  </div>
+  <p class="limit">{t(
+    "Vera vergleicht hier drei Wege mit erfundenen Zeiten. Der Versuch bildet weder Wartezeiten noch den Algorithmus der Studie ab.",
+    "Vera compares three routes with fictional travel times. This example omits queues and does not implement the paper’s algorithm."
+  )}</p>
+</figure>
+<style>
+  .routes { margin: 0; color: var(--vera-paper); font: 400 1rem/1.55 var(--sans); }
+  .routes p { margin: .7rem 0 0; color: inherit; }
+  .routes figcaption, .routes .limit { font-size: .92rem; color: var(--vera-dim); }
+  .routes fieldset { display: none; padding: 0; border: 0; min-width: 0; margin: 1.1rem 0 .45rem; }
+  .routes legend { padding: 0; font-weight: 600; }
+  .routes label { display: inline-flex; gap: .55rem; margin-right: 1.35rem; min-height: 44px; align-items: center; cursor: pointer; }
+  .routes input { margin: 0; width: 1.1rem; height: 1.1rem; accent-color: var(--vera-ice); cursor: pointer; }
+  .routes input:focus-visible { outline: 2px solid var(--vera-signal); outline-offset: 4px; }
+  .routes svg { display: block; width: 100%; max-width: 32rem; margin: 1rem auto; }
+  .routes text { fill: currentColor; text-anchor: middle; font: 500 17px var(--vera-mono); }
+  .routes .station { font-size: 19px; font-weight: 700; }
+  .routes .first { color: var(--vera-ice); }
+  .routes .second { color: var(--vera-signal); }
+  .routes .other { color: var(--vera-dim); }
+  .routes .other path { stroke-dasharray: 4 5; stroke-width: 1.5; }
+  .routes .routes-choices { display: flex; flex-wrap: wrap; gap: .25rem 1.7rem; justify-content: center; font: 500 .94rem/1.5 var(--vera-mono); }
+  .routes .trial { break-inside: avoid; }
+  /* Both cases remain visible in print and in browsers without :has(). */
+  @media screen {
+    @supports selector(:has(:checked)) {
+      .routes fieldset { display: block; }
+      .routes:has(input[value="1"]:checked) [data-ay="2"],
+      .routes:has(input[value="2"]:checked) [data-ay="1"] { display: none; }
+    }
+  }
+</style>

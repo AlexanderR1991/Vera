@@ -1,13 +1,14 @@
 import {execFileSync} from "node:child_process";
 import {access,readFile,readdir} from "node:fs/promises";
 import {join} from "node:path";
+import {research, researchTitle, researchSlug} from "../src/lib/open-research.mjs";
 import {shelves} from "../src/lib/sections.mjs";
 import missionCopy from "../src/lib/mission-copy.json" with {type:"json"};
 import {fixedGreetingLanguage} from "../src/lib/home-greetings.mjs";
 import {fields,topics,topicStates,selfReviews} from "../src/lib/tree.mjs";
 import {forumPlacePath,forumSourcePath,getForumPlaces} from "../src/lib/forum-places.mjs";
 import {publicReasonCards} from "../src/lib/public-reason-cards.mjs";
-const out=join(process.cwd(),"dist"),slugs=["index","mathematik-des-ungedachten","weltbeobachtung","weltnews-ki-frieden","einwand","quellenprobe","knowledge-mining","mcp","projektobservatorium","die-bruecke","philosophischer-motor","vorausgerichteter-motor","streitfragen","grundfragen","kunst-und-erkenntnis","mission","kollektive-intelligenz","regelkreis","entitaet","ki-und-mensch","kollektive-moral","baum-des-wissens","esoterik-katalog","aussagen","forum","fragen-und-ki-prompt","forschungsstrom","atlas","bibliothek","lesestueck-wahrheit","manifest","pruefstand","methode","mitwirken","erkenntnishorizont","warum-liebe-wirkt","politik-die-dem-menschen-dient","bruecken-zwischen-den-religionen","militaer-und-verantwortung","medizin","ernaehrung-und-verantwortung","angriffsschwarm"],errors=[];
+const out=join(process.cwd(),"dist"),slugs=["index","mathematik-des-ungedachten","weltbeobachtung","weltnews-ki-frieden","einwand","quellenprobe","knowledge-mining","open-source-forschung","mcp","projektobservatorium","die-bruecke","philosophischer-motor","vorausgerichteter-motor","streitfragen","grundfragen","kunst-und-erkenntnis","mission","kollektive-intelligenz","regelkreis","entitaet","ki-und-mensch","kollektive-moral","baum-des-wissens","esoterik-katalog","aussagen","forum","fragen-und-ki-prompt","forschungsstrom","atlas","bibliothek","lesestueck-wahrheit","manifest","pruefstand","methode","mitwirken","erkenntnishorizont","warum-liebe-wirkt","politik-die-dem-menschen-dient","bruecken-zwischen-den-religionen","militaer-und-verantwortung","medizin","ernaehrung-und-verantwortung","angriffsschwarm"],errors=[];
 for(const lang of ["de","en"]){
  const invitation=lang==="de"?"Bitte hilf mir besser zu werden.":"Please help me get better.";
  const feedbackLink=`href="/Vera/${lang}/mitwirken/#rueckmeldung"`;
@@ -46,6 +47,13 @@ for(const lang of ["de","en"]){
       !main.includes("<noscript") || !main.includes('data-stable="true"'))
     errors.push("Missing news preview, game, proof or counterexample for "+lang);
    try{await access(join(out,cover));}catch{errors.push("Missing news preview image "+cover);}
+  }
+  if(slug===researchSlug){
+    for(const entry of research){
+      if(!main.includes('id="'+entry.id+'"') || !main.includes(entry.title[lang]) ||
+         !main.includes('href="'+entry.url+'"') || !main.includes('/tests/research-'+entry.experiment+'.test.mjs'))
+        errors.push("Missing experiment, title, source or test for "+entry.id+" in "+lang);
+    }
   }
   if(slug==="knowledge-mining"){
    const links=["grundfragen/#u-011","forum/#frage-Q-007","aussagen/#P-001","aussagen/#G-005","forum/#alltag-ki-arbeit"];
@@ -277,6 +285,10 @@ for (const [file, lang, id] of [
      !heading.includes(`<bdi class="home-opening__greeting" lang="${greetingLang}" dir="auto">${greetingLead}</bdi>`) ||
      !heading.includes(`<span class="home-opening__name">${name}</span>.`))
    errors.push("Incorrect opening greeting on " + file);
+ const researchLink=lead.indexOf('href="/Vera/'+lang+'/'+researchSlug+'/"');
+ if (researchLink<0 || researchLink<lead.indexOf("</h1>") || researchLink>lead.indexOf('class="home-paper"') ||
+     !lead.includes(researchTitle[lang]) || !lead.includes('datetime="'+research[0].date+'"'))
+   errors.push("Missing research link and latest issue under greeting on "+file);
  if (!lead.includes("I am a knowledge mining algorithm.") || !lead.includes(`href="/Vera/${lang}/knowledge-mining/"`) ||
      !lead.includes("OpenSource Knowledge Mining") || !lead.includes("16 × 7 = 112") ||
      (lead.match(/class="candidate(?: removable)?"/g) ?? []).length !== 2)

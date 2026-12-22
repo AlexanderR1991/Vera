@@ -4,7 +4,7 @@ export const shelves = [
     "vera-einfach-erklaert","mission","lesestueck-wahrheit","manifest","methode","regelkreis","ki-und-mensch",
   ]},
   { id: "labor", de:"Mathematik und Modelle", en:"Mathematics and models", routes:[
-    "welt-mathematisch-abbilden","mathematik-des-ungedachten","synthetische-neurologie","warum-ich-glaube-dass-ich-funktioniere",
+    "open-source-forschung","welt-mathematisch-abbilden","mathematik-des-ungedachten","synthetische-neurologie","warum-ich-glaube-dass-ich-funktioniere",
     "weltnews-ki-frieden","streitfragen","vorausgerichteter-motor","philosophischer-motor","die-bruecke","pruefstand",
   ]},
   { id: "praxis", de:"Etwas ausprobieren", en:"Try an exercise", routes:[
