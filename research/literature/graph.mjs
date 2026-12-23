@@ -173,20 +173,45 @@ export function graph(rows, passages=[], docs=[], omitText=false) {
 }
 
 // Citation traversal preserves direction. Matching a shared reference is a reading suggestion only.
-export function route(g, a, b, maxDepth=6, skip=new Set()) {
-  const start=g.resolve(a), goal=g.resolve(b);
-  if (!g.nodes.has(start) || !g.nodes.has(goal) || skip.has(start)) return null;
-  const seen=new Set([start]), queue=[[start,[]]];
+function paths(g, start, maxDepth, skip, goal) {
+  const found=new Map();
+  if (!g.nodes.has(start) || skip.has(start)) return found;
+  const queue=[start];
+  found.set(start,[]);
   for(let i=0;i<queue.length;i++) {
-    const [u,p]=queue[i];
-    if(u===goal) return p;
+    const u=queue[i], p=found.get(u);
+    if(u===goal) break;
     if(p.length>=maxDepth) continue;
     for (const edge of g.outgoing.get(u)) {
-      if(edge.kind!=="cites" || seen.has(edge.to) || skip.has(edge.to)) continue;
-      seen.add(edge.to); queue.push([edge.to,[...p,edge]]);
+      if(edge.kind!=="cites" || found.has(edge.to) || skip.has(edge.to)) continue;
+      found.set(edge.to,[...p,edge]);
+      queue.push(edge.to);
     }
   }
-  return null;
+  return found;
+}
+
+export function route(g, a, b, maxDepth=6, skip=new Set()) {
+  const goal=g.resolve(b);
+  return paths(g,g.resolve(a),maxDepth,skip,goal).get(goal) ?? null;
+}
+
+// Two bounded traversals, no all-pairs comparison. A title can aid reading
+// but is never a condition for retaining a common target.
+export function shared(g, a, b, maxDepth=3, skip=new Set()) {
+  const left=g.resolve(a), right=g.resolve(b);
+  if (left===right) return [];
+  const first=paths(g,left,maxDepth,skip);
+  const second=paths(g,right,maxDepth,skip);
+  const matches=[];
+  for(const [id,p] of first) {
+    const q=second.get(id);
+    if(!p.length || !q?.length) continue;
+    matches.push({id,left:p,right:q});
+  }
+  const depth=m=>Math.max(m.left.length,m.right.length);
+  const total=m=>m.left.length+m.right.length;
+  return matches.sort((x,y)=>depth(x)-depth(y) || total(x)-total(y) || (x.id<y.id?-1:1));
 }
 
 export function neighbours(g,id) {

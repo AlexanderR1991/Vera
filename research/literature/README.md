@@ -13,6 +13,8 @@ flowchart TD
 
 [BERT, S. 3 und 11](https://aclanthology.org/N19-1423.pdf#page=3) · [Transformer, § 3.1](https://arxiv.org/pdf/1706.03762#page=3) · [ResNet, S. 3](https://arxiv.org/pdf/1512.03385#page=3) · [Noise2Astro, S. 1](https://arxiv.org/pdf/2209.07071#page=1) · [U-Net, S. 1](https://arxiv.org/pdf/1505.04597#page=1)
 
+**Was findet die Suche selbst?** Der Standardlauf folgt von BERT und Noise2Astro aus jeweils höchstens drei Zitaten. Er findet zwölf gemeinsame Zielkennungen. Nur für eine davon liegt im Ausschnitt ein Titel vor, nämlich VGG. Die übrigen elf bleiben in `common_targets` mit beiden Wegen sichtbar. Eine gemeinsame Kennung bedeutet weder einen gemeinsamen Befund noch einen direkten Austausch zwischen den Autoren.
+
 **Gegenprobe.** Blende die Textstellen aus. Dann fehlt im gespeicherten OpenAlex-Datensatz von BERT die Kante zur hier gewählten Transformer-ID. Die Veröffentlichung nennt die Arbeit ausdrücklich. Eine andere Fassung im Index bleibt möglich. Die Zuordnung bezieht sich auf das zitierte Werk, die exakte Fassung bleibt offen. Ebenso wenig sagt der Weg über VGG, dass BERT Galaxien erkennen kann.
 
 ## Offline prüfen
@@ -23,6 +25,7 @@ Im Projektverzeichnis mit Node.js ab 22.12 ausführen. Die ersten Befehle lesen 
 node research/literature/demo.mjs
 node research/literature/demo.mjs --index-only
 node research/literature/demo.mjs arxiv:2209.07071 arxiv:0908.2062
+node research/literature/demo.mjs W2963341956 arxiv:2209.07071
 node research/literature/demo.mjs --scan
 node --experimental-sqlite --test tests/literature.test.mjs
 ```
@@ -50,7 +53,7 @@ KI-Entwurf zur Prüfung, 23. Dezember 2026. Am [Ausgangsstand](https://github.co
 
 ## Wie wächst das Netz?
 
-Der [Graph](graph.mjs) unterscheidet Zitat, Fassung und Projektverweis. Eine eindeutige DOI verbindet Anbieterkennungen. Bei konkurrierenden Zuordnungen bleiben die Knoten getrennt. Titelgleichheit reicht nie aus. Eine Breitensuche folgt höchstens sechs Zitaten in ihrer tatsächlichen Richtung. Ein fehlender Weg gilt nur für den geladenen Ausschnitt. Die umgekehrte Liste der Zitate findet Arbeiten mit gemeinsamen Referenzen. Diese Vorschläge verändern keine Aussage, keinen Prüfstatus und keine Stimme in Vera.
+Der [Graph](graph.mjs) unterscheidet Zitat, Fassung und Projektverweis. Eine eindeutige DOI verbindet Anbieterkennungen. Bei konkurrierenden Zuordnungen bleiben die Knoten getrennt. Titelgleichheit reicht nie aus. Eine Breitensuche folgt höchstens sechs Zitaten in ihrer tatsächlichen Richtung. Ein fehlender Weg gilt nur für den geladenen Ausschnitt. Zwei begrenzte Suchen mit anschließendem Vergleich der Zielkennungen finden gemeinsame Vorarbeiten. Die umgekehrte Liste der Zitate findet Arbeiten mit gemeinsamen Referenzen. Diese Vorschläge verändern keine Aussage, keinen Prüfstatus und keine Stimme in Vera.
 
 Der [lokale Index](store.mjs) wächst unabhängig von der Website in `work/literature.sqlite`. Er speichert Anbieterstände, beide Suchrichtungen und eine Warteschlange. Die Projekttexte und Textbelege werden lokal zugelesen. Im Beispiel sind die ersten Befehle offline. Nur der letzte Befehl fragt externe Metadaten ab.
 
@@ -64,7 +67,7 @@ node --experimental-sqlite research/literature/index.mjs grow 10
 
 `grow` sendet nur die jeweils nächste offene Kennung an [OpenAlex](https://help.openalex.org/api/authentication/) oder [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/). Nur öffentliche Kennungen einreihen. Ein Lauf erlaubt 1 bis 100 Anfragen, einzeln mit Pause. Bei HTTP 404 wartet die Kennung sieben Tage. Sonstige Fehler und abweichende IDs stoppen den Lauf. Vor dem Fortsetzen die Anbietergrenzen beachten. Für reine arXiv-Kennungen gibt es hier keinen automatischen Abruf. Keine geplanten Läufe, Konten, kostenpflichtigen Dienste oder automatischen Veröffentlichungen.
 
-`show` zeigt ein lokales Fenster mit bis zu 40 eingehenden Arbeiten pro Kennung und Metadaten für die ersten 40 ausgehenden Ziele pro Startwerk, soweit vorhanden. Es enthält die Referenzen der geladenen Arbeiten. Die Statistik der Datenbank zählt Anbieterlinks vor der Zusammenführung. Sie hat einen anderen Umfang als die Offline-Demo.
+`show` zeigt ein lokales Fenster mit bis zu 40 eingehenden Arbeiten pro Kennung und Metadaten für die ersten 40 ausgehenden Ziele pro Startwerk, soweit vorhanden. Es enthält die Referenzen der geladenen Arbeiten. Für Textbelege lädt es zusätzlich die zugehörigen Anbieterkennungen, sofern vorhanden. Die Statistik der Datenbank zählt Anbieterlinks vor der Zusammenführung. Sie hat einen anderen Umfang als die Offline-Demo.
 
 ### Große Datenbestände
 

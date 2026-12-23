@@ -1,7 +1,7 @@
 import {mkdirSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {openIndex,grow,ingestFile} from "./store.mjs";
-import {key,graph,neighbours,route} from "./graph.mjs";
+import {key,graph,neighbours,route,shared} from "./graph.mjs";
 import {project} from "./project.mjs";
 
 const [action,...args] = process.argv.slice(2);
@@ -38,7 +38,8 @@ try {
       id:a,title:node?.title||null,flags:[...node?.flags||[]],
       sources:node?.rows.map(({source,stamp})=>({source,stamp})),
       outgoing:g.outgoing.get(a)||[],incoming:g.incoming.get(a)||[],
-      candidates:neighbours(g,a),path:b ? route(g,a,b) : undefined});
+      candidates:neighbours(g,a),path:b ? route(g,a,b) : undefined,
+      common_targets:b ? shared(g,a,b) : undefined});
   } else if(action!=="stats" || args.length) {
     throw Error("Use seed [--scan], load LABEL FILE, queue ID..., grow COUNT, show ID [ID] or stats");
   }

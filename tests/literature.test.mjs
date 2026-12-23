@@ -4,7 +4,7 @@ import {mkdtempSync,writeFileSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {gzipSync} from "node:zlib";
-import {graph,key,record,unpack,neighbours,route,mentions,veraStream} from "../research/literature/graph.mjs";
+import {graph,key,shared,record,unpack,neighbours,route,mentions,veraStream} from "../research/literature/graph.mjs";
 import {project} from "../research/literature/project.mjs";
 
 const raw=(id,refs=[],doi=null)=>({id:"https://openalex.org/"+id,doi,title:"Same title",referenced_works:refs});
@@ -81,7 +81,13 @@ test("offline snapshot, source ablation and two reading paths to VGG",()=>{
   assert.equal(route(g,"W2963341956","W1686810756").length,3);
   assert.equal(route(g,"arxiv:2209.07071","W1686810756").length,2);
   assert.equal(route(g,"arxiv:2209.07071","arxiv:0908.2062").length,2);
+  const targets=shared(g,"W2963341956","arxiv:2209.07071");
+  assert.equal(targets.length,12);
+  assert.deepEqual(targets.filter(x=>g.nodes.get(x.id).title).map(x=>x.id),["W1686810756"]);
+  assert.equal(shared(g,"W2963341956","arxiv:2209.07071",2).length,0);
+  assert.equal(shared(g,"W2963341956","arxiv:2209.07071",3,new Set(["W2626778328"])).length,0);
   const index=graph(frozen,passages,[],true);
+  assert.equal(shared(index,"W2963341956","arxiv:2209.07071").length,0);
   assert.equal(index.counts.cites,2748);
   assert.equal(route(index,"W2963341956","W2626778328"),null);
   const complete=graph(rows,passages,docs);
