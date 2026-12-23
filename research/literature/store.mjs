@@ -78,7 +78,7 @@ export function openIndex(path) {
       db.exec("COMMIT");
     } catch (e) { db.exec("ROLLBACK"); throw e; }
   }
-  function window(ids) {
+  function window(ids,contextIds=[]) {
     // Limit incoming works, not their reference lists. Include every candidate
     // for DOI mapping (two are enough to detect an ambiguous OpenAlex alias).
     const loaded=new Map(), conflicts=new Set();
@@ -101,6 +101,8 @@ export function openIndex(path) {
       load(id);
       for (const {src} of via.all(id)) load(src);
     }
+    // Include curated endpoints even when an index omits the citation.
+    for (const id of contextIds) load(id);
     for (const row of [...loaded.values()]) if (row.alias) load(row.alias);
     return {rows:[...loaded.values()],conflicts:[...conflicts]};
   }

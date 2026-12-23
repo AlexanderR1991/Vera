@@ -2,7 +2,10 @@
 export function key(input) {
   if (typeof input !== "string") return null;
   if (input.length > 1024) return null;
-  let s = input.trim().replace(/^https?:\/\/(?:www\.)?(?:dx\.)?(?:doi\.org\/|openalex\.org\/|arxiv\.org\/(?:abs|pdf)\/)/i, "");
+  let s = input.trim()
+    .replace(/^https?:\/\/(?:www\.|dx\.)?doi\.org\//i,"doi:")
+    .replace(/^https?:\/\/(?:www\.)?openalex\.org\//i,"oa:")
+    .replace(/^https?:\/\/(?:www\.)?arxiv\.org\/(?:abs|pdf)\//i,"arxiv:");
   if (/^doi:/i.test(s) && !/^doi:10\./i.test(s)) return null;
   if (/^oa:/i.test(s) && !/^oa:w\d+$/i.test(s)) return null;
   if (/^arxiv:/i.test(s) && !/^arxiv:\d{4}\./i.test(s)) return null;
@@ -67,9 +70,21 @@ export function mentions(text) {
   // Conservative candidate extraction from project links. Retain the line.
   const found = new Map();
   text.split(/\r?\n/).forEach((line,i) => {
-    for (const hit of line.matchAll(/https?:\/\/(?:doi\.org\/10\.\d{4,9}\/[^\s"'<>)?#]+|arxiv\.org\/(?:abs|pdf)\/\d{4}\.\d{4,5}(?:v\d+)?)/gi)) {
-      const id = key(hit[0].replace(/[.,]+$/,""));
-      if (id && line[hit.index+hit[0].length]!=="(" && !found.has(id)) found.set(id,i+1);
+    for (const hit of line.matchAll(/https?:\/\/(?:doi\.org\/10\.\d{4,9}\/[^\s"'<>?#]+|arxiv\.org\/(?:abs|pdf)\/\d{4}\.\d{4,5}(?:v\d+)?)/gi)) {
+      let url=hit[0].replace(/[.,]+$/,"");
+      // A closing Markdown delimiter is outside the DOI. Keep balanced
+      // parentheses inside real journal identifiers. Skip incomplete ones.
+      let balance=0;
+      for (const [pos,ch] of [...url].entries()) {
+        if(ch==="(") balance++;
+        if(ch===")" && --balance<0) {
+          url=[...url].slice(0,pos).join("");
+          balance=0;
+          break;
+        }
+      }
+      const id=balance===0 && key(url);
+      if (id && !found.has(id)) found.set(id,i+1);
     }
   });
   return [...found];

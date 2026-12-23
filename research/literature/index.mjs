@@ -24,8 +24,9 @@ try {
     db.write([],null,0,args.map(key));
   } else if(action==="show" && [1,2].includes(args.length) && args.every(key)) {
     const ids=args.map(key);
-    const {rows,conflicts}=db.window(ids);
     const local=project();
+    const context=new Set(local.passages.flatMap(([a,b])=>[a,b]));
+    const {rows,conflicts}=db.window(ids,context);
     // Only the provider revisions selected by the database are current.
     const extra=local.rows.filter(r=>r.source==="arXiv" || r.source==="Vera");
     const present=new Set([...rows,...extra].map(r=>r.id));

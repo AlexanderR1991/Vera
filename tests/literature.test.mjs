@@ -23,6 +23,12 @@ test("literal identifiers, explicit versions, unknown URLs and links in Vera",()
   assert.equal(key("https://arxiv.org/pdf/1906.11238v1.pdf"),"arxiv:1906.11238v1");
   assert.equal(key("https://example.org/W1"),null);
   assert.equal(key("doi:W1"),null);
+  assert.equal(key("https://doi.org/W123"),null);
+  assert.equal(key("https://openalex.org/10.1234/abc"),null);
+  assert.equal(key("https://arxiv.org/abs/W123"),null);
+  assert.deepEqual(mentions("[a](https://doi.org/10.1016/0003-2697(76)90527-3)"),
+    [["doi:10.1016/0003-2697(76)90527-3",1]]);
+  assert.deepEqual(mentions("https://doi.org/10.1016/a(b"),[]);
   assert.deepEqual(mentions("X\n[a](https://doi.org/10.1234/A)\nhttps://doi.org/10.1234/a"),[["doi:10.1234/a",2]]);
   assert.throws(()=>veraStream([{id:"W1",url:"https://openalex.org/W2"}]));
   assert.throws(()=>unpack({title:"No ID"}));
@@ -131,5 +137,19 @@ test("bounded growth without real requests and no writes on mismatched IDs or ra
     assert.equal(calls.length,2);
     assert.equal(db.next(),undefined);
     assert.equal(db.stats().pending,1);
+  } finally {db.close();}
+});
+
+test("a single BERT lookup can use the missing link in the text layer",async t=>{
+  const mod=await sqlite(t); if(!mod) return;
+  const db=mod.openIndex(":memory:");
+  try {
+    const {rows,passages}=project();
+    db.write(rows.filter(r=>r.source==="OpenAlex"||r.source==="Crossref"));
+    const context=new Set(passages.flatMap(([a,b])=>[a,b]));
+    const selected=db.window(["W2963341956"],context).rows;
+    const g=graph([...selected,...rows.filter(r=>r.source==="arXiv")],passages);
+    assert.equal(route(g,"W2963341956","W2626778328")[0].evidence[0].source,"Text");
+    assert.equal(db.stats().provider_links,2748);
   } finally {db.close();}
 });
