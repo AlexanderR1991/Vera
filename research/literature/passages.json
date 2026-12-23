@@ -1,0 +1,20 @@
+[
+  ["W2963341956","W2626778328","https://aclanthology.org/N19-1423.pdf#page=3","BERT baut auf dem Transformer-Encoder auf. Der Text nennt Vaswani et al. (2017), Literaturverzeichnis S. 11. Die genaue Ausgabe bleibt offen.","Architektur"],
+  ["W2626778328","W2194775991","https://arxiv.org/pdf/1706.03762#page=3","§ 3.1 übernimmt Restverbindungen um die Teilschichten. Verweis [11].","Übernahme"],
+  ["W2194775991","W1686810756","https://arxiv.org/pdf/1512.03385#page=3","Das Vergleichsnetz orientiert sich am Entwurf von VGG [41]. Das gilt nicht für die Erfindung der Restverbindungen.","Vorbild"],
+  ["W1686810756","W2108598243","https://arxiv.org/pdf/1409.1556#page=1","Die Einleitung nennt ImageNet als großes Bildarchiv. Sie unterscheidet den Datensatz vom Wettbewerb.","Datengrundlage"],
+  ["W1901129140","W1686810756","https://arxiv.org/pdf/1505.04597#page=1","U-Net nennt VGG als Beispiel für tiefere Netze [12]. Das ist ein historischer Bezug.","Kontext"],
+  ["arxiv:2209.07071","W1901129140","https://arxiv.org/pdf/2209.07071#page=1","Die Autoren vergleichen U-Net und DnCNN an simulierten Galaxien.","Versuch"],
+  ["arxiv:2209.07071","arxiv:1803.04189","https://arxiv.org/pdf/2209.07071#page=1","Noise2Astro erprobt Noise2Noise an simulierten astronomischen Bildern.","Anwendung"],
+  ["arxiv:2209.07071","arxiv:1901.11365","https://arxiv.org/pdf/2209.07071#page=1","Die Einleitung nennt Batson und Royer als verwandte Arbeit. Getestet wird Noise2Noise.","Kontext"],
+  ["arxiv:1901.11365","arxiv:0908.2062","https://proceedings.mlr.press/v97/batson19a/batson19a.pdf#page=5","§ 3.2 beschreibt, wie die Kreuzvalidierung bei der Wahl der Anzahl an Hauptkomponenten hilft.","Statistik"],
+  ["arxiv:1901.11365","arxiv:1803.04189","https://arxiv.org/pdf/1901.11365#page=3","§ 2 untersucht, welche Unabhängigkeit das Lernen aus verrauschten Daten voraussetzt.","Voraussetzung"],
+  ["arxiv:1901.11365","arxiv:1811.12766","https://arxiv.org/pdf/1901.11365#page=3","§ 2 verweist auf die Ausrichtung benachbarter Videobilder mittels optischem Fluss.","Verweis"],
+  ["arxiv:1811.12766","arxiv:1803.04189","https://openaccess.thecvf.com/content_CVPR_2019/papers/Ehret_Model-Blind_Video_Denoising_via_Frame-To-Frame_Training_CVPR_2019_paper.pdf#page=2","Die Videoarbeit überträgt das Lernen mit zwei verrauschten Bildern auf aufeinanderfolgende Frames [25].","Übertragung"],
+  ["arxiv:1803.04189","W1901129140","https://arxiv.org/pdf/1803.04189#page=3","Noise2Noise verwendet unter anderem ein U-Net. Der Anhang erläutert den Aufbau.","Architektur"],
+  ["arxiv:1901.11365","W1901129140","https://arxiv.org/pdf/1901.11365#page=14","Im Anhang erläutert Noise2Self das an U-Net angelehnte Modell.","Architektur"],
+  ["arxiv:1906.11238v1","arxiv:1906.11241","https://arxiv.org/pdf/1906.11238v1#page=5","Die Übersicht verweist bei der Rekonstruktion des M87-Bildes auf Arbeit IV. Beide verwenden Beobachtungen derselben Kampagne.","Gleiche Messkampagne"],
+  ["arxiv:1912.05511","arxiv:1609.05807","https://arxiv.org/pdf/1912.05511#page=11","Literaturverzeichnis [34] nennt die Arbeit über Zielkonflikte bei Risikowerten.","Verweis"],
+  ["arxiv:2405.06624","arxiv:1611.08219","https://arxiv.org/pdf/2405.06624#page=22","Das Literaturverzeichnis nennt The Off-Switch Game.","Verweis"],
+  ["arxiv:2611.10624v2","arxiv:2111.01784","https://arxiv.org/pdf/2611.10624v2#page=15","Die Arbeit zur Zeitplanung führt die frühere Dichtevermutung unter [14] an.","Verweis"]
+]
