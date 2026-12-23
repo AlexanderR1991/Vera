@@ -4,6 +4,22 @@ const both = (de, en) => ({de, en});
 export const researchTitle = both("openSource Forschung", "openSource Research");
 export const research = [
   {
+    id: "pruefpause", date: "2026-12-23", experiment: "reserve",
+    field: both("Zeitplanung", "Scheduling"),
+    title: both("Wie werden aus 12 Stunden zwei freie Tage?", "How can 12 hours free up two days?"),
+    intro: both("Eine Bibliothek prüft täglich eine Angabe. Vergleiche beim Bücherbus die Fristen von 7 und 7½ Tagen.",
+      "A library checks one fact a day. Try a 7-day period and a 7½-day period for checking the bus schedule."),
+    kind: both("Preprint vom 7. November 2026 · aktualisiert am 18. Dezember", "Preprint dated 7 November 2026 · revised 18 December"),
+    finding: both("Eine Frist von 7½ Tagen verlangt mindestens eine Prüfung in je acht Tagen, zwei in je 15, drei in je 23 und so weiter. Man rundet erst nach dem Multiplizieren auf. Fujiwara und Kollegen zeigen für solche Fristen, dass ein wiederholbarer Plan existiert, wenn die Summe der Kehrwerte höchstens 5/6 beträgt. Alle drei Beispiele liegen darüber. Wie viel Zeit frei bleibt, rechnen wir selbst aus.",
+      "A period of 7½ days requires at least one check in every eight days, two in every 15, three in every 23, and so on. Round up only after multiplying. Fujiwara and colleagues show that a repeating schedule exists for such periods if their reciprocals sum to at most 5/6. All three examples exceed that threshold. We calculate the spare time ourselves."),
+    cite: "Fujiwara, Gutowski, Ouchi & Wolff · Real-Period Pinwheel Scheduling · Thm. 3",
+    url: "https://arxiv.org/html/2611.10624v2",
+    use: both("Eine Redaktion könnte die freien Tage im Kalender markieren, bevor sie eine Antwortfrist verspricht. Ein Hinweis kurz nach einem freien Tag muss womöglich warten. Wie gut die Prüfung ausfällt, sagt der Plan nicht.",
+      "An editorial team could mark spare days on its calendar before promising a response time. A tip arriving just after a spare day may have to wait. The schedule says nothing about the quality of a check."),
+    next: both("Was ändert sich, wenn ein Hinweis nur einen halben Tag kostet und sich auch die Routineprüfungen teilen lassen?",
+      "What changes if each tip takes half a day and routine checks can also be split?")
+  },
+  {
     id: "uebergabe", date: "2026-12-22", experiment: "shifts",
     field: both("Faire Verteilung", "Fair division"),
     title: both("Kann Teilen mehr Arbeit machen?", "Can sharing create more work?"),

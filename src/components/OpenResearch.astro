@@ -5,6 +5,8 @@ import {pathFor} from "../lib/paths.mjs";
 import {research, researchTitle, researchSlug, issueDate} from "../lib/open-research.mjs";
 import project from "../../public/project.json" with {type:"json"};
 import {shifts} from "../lib/research-shifts.mjs";
+import Gallery from "./ResearchGallery.astro";
+import Reserve from "./ResearchReserve.astro";
 import Shifts from "./ResearchShifts.astro";
 import Routes from "./ResearchRoutes.astro";
 import Books from "./ResearchBooks.astro";
@@ -18,39 +20,32 @@ const demos={shifts:Shifts, routes:Routes, books:Books, residues:Residues};
 const sha=process.env.GITHUB_SHA ?? "";
 const source=project.repository+"/blob/"+(/^[a-f0-9]{40}$/.test(sha)?sha:"main")+"/";
 const newest=research[0].date;
-const recent=research.filter(entry=>entry.date===newest);
-const older=research.slice(recent.length);
+
 ---
 <Layout lang={lang} slug={researchSlug} description={intro}>
   <div class="journal vera-experiment container">
     <header id="ausgabe">
-      <div>
-        <p class="issue">{t("Ausgabe", "Issue")} <time datetime={newest}>{issueDate(newest,lang)}</time></p>
-        <h1>{researchTitle[lang]}</h1>
-        <p class="intro">{intro}</p>
-      </div>
-      <nav aria-label={t("In dieser Ausgabe", "In this issue")}>
-        {recent.map((item,i)=><a href={"#"+item.id}><span>{String(i+1).padStart(2,"0")}</span>{item.field[lang]}<b aria-hidden="true">↓</b></a>)}
-        <a href="#zusage"><span>+</span>{t("Zwei Versuche verbinden","Connect two experiments")}<b aria-hidden="true">↓</b></a>
-      </nav>
+      <h1>{researchTitle[lang]}</h1>
+      <time datetime={newest}>{issueDate(newest,lang)}</time>
     </header>
-    {older.length>0&&<details class="archive">
-      <summary>{t("Frühere Ausgaben","Previous issues")}</summary>
-      {older.map(item=><a href={"#"+item.id}>{issueDate(item.date,lang)} · {item.title[lang]}</a>)}
-    </details>}
     {research.map((item,i)=>{
       const Demo=demos[item.experiment as keyof typeof demos];
-      return <section id={item.id} aria-labelledby={item.id+"-title"}>
+      return <Fragment><section id={item.id} aria-labelledby={item.id+"-title"}>
         <div class="row-title">
-          <a class="issue" href={"#"+item.id}>{item.date===newest ? String(i+1).padStart(2,"0") : issueDate(item.date,lang)} / {item.field[lang]}</a>
-          <a class="up" href="#ausgabe">{t("Zur Übersicht","Contents")} ↑</a>
+          <a class="issue" href={"#"+item.id}>{i===0?t("Modellversuch","Model experiment"):issueDate(item.date,lang)} · {item.field[lang]}</a>
+          {i===0?<a class="up" href="#entdecken">{t("Mehr Versuche","More experiments")} ↓</a>:<a class="up" href="#ausgabe">{t("Zur Übersicht","Contents")} ↑</a>}
         </div>
-        <div class="question">
+        {item.experiment==="reserve"?
+          <Reserve {lang} {item} />:
+          <div class="question">
           <div class="text">
             <h2 id={item.id+"-title"}>{item.title[lang]}</h2>
             <p class="lead">{item.intro[lang]}</p>
           </div>
           <div class="trial"><Demo lang={lang} /></div>
+          </div>}
+        <details class="evidence" open={item.experiment!=="reserve"}>
+          <summary>{t("Was sagt die Forschung?","What does the research say?")}</summary>
           <div class="context">
             <h3>{item.kind[lang]}</h3>
             <p>{item.finding[lang]}</p>
@@ -58,7 +53,6 @@ const older=research.slice(recent.length);
             <h3>{t("Was wir damit tun können","What we can do with it")}</h3>
             <p>{item.use[lang]}</p>
           </div>
-        </div>
         <div class="next">
           <p><span>{t("Offene Frage","Open question")}</span>{item.next[lang]}</p>
           <div>
@@ -66,7 +60,9 @@ const older=research.slice(recent.length);
             <a href={source+"tests/research-"+item.experiment+".test.mjs"}>{t("Test nachrechnen","Reproduce")} →</a>
           </div>
         </div>
+        </details>
       </section>
+      {i===0&&<Gallery {lang} />}</Fragment>
     })}
     <section id="zusage" aria-labelledby="zusage-title">
       <div class="row-title">
@@ -108,6 +104,7 @@ const older=research.slice(recent.length);
       <h2>{t("Was würde das Ergebnis ändern?","What would change the result?")}</h2>
       <p>{t("Wir suchen täglich nach neuen Ansätzen. Nach Freigabe erscheint hier die nächste Ausgabe. Die Beispiele sind konstruiert und mit KI entwickelt. Unsere Tests prüfen die Beispiele. Eine unabhängige fachliche Prüfung der eigenen Rechnungen und ihrer Neuheit steht aus.",
         "We look for new ideas every day. The next issue appears after approval. Our examples are synthetic and developed with AI. Our tests check those examples. Our calculations and their novelty still need independent review.")}</p>
+      <a href={project.repository+"/commits/main/src/lib/open-research.mjs"}>{t("Änderungen auf GitHub","Revision history on GitHub")} →</a>
       <a href={pathFor(lang,"mitwirken","rueckmeldung")}>{t("Einen Fehler zeigen","Point out an error")} →</a>
       <a href={source+"docs/open-research.md"}>{t("Methode und Vorarbeiten","Method and prior work")} →</a>
       <a href={pathFor(lang,"forschungsstrom")}>{t("Weitere Quellen im Forschungsstrom","More sources in the research stream")} →</a>
@@ -116,22 +113,32 @@ const older=research.slice(recent.length);
 </Layout>
 <style>
   .journal{max-width:76rem;margin-inline:auto;--space:clamp(2rem,4.7vw,5.25rem)}
-  header,.question{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0 var(--space)}
-  header{align-items:center;padding:clamp(2.2rem,5vw,5rem) 0}
+  .question{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0 var(--space)}
+  header{display:flex;align-items:center;gap:.25rem 1.5rem;flex-wrap:wrap;padding:clamp(.75rem,2vw,1.7rem) 0}
   h1,h2,h3,p{margin:0}
-  .journal h1{font-size:clamp(2.15rem,4.85vw,4.75rem);line-height:1.04;letter-spacing:-.052em;margin-block:1.2rem}
+  .journal h1{font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.2;letter-spacing:-.03em}
+  header time{font:400 .8rem/1.5 var(--vera-mono);color:var(--vera-dim)}
+  header time{margin-left:auto}
+  .evidence{border-block-start:1px solid var(--vera-line)}
+  .evidence summary{padding:1rem 0;line-height:1.4;font-weight:500;min-height:3.5rem}
+  .evidence .context{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--space)}
+  .evidence .context :is(h3,p):nth-of-type(2){grid-column:2}
+  .evidence .cite{grid-area:3/1}
+  .evidence .context h3{grid-row:1;margin-top:.7rem}
+  .evidence .context p{grid-row:2}
+  .question+.evidence{margin-top:1.6rem}
+  #pruefpause{padding-bottom:1.4rem}
+  #ausgabe+section{padding-top:clamp(1.25rem,3vw,2.55rem)}
+  .journal #ausgabe+section .row-title{margin-bottom:1rem}
   .journal h2{font-size:clamp(2.1rem,3.8vw,3.55rem);line-height:1.04;margin-bottom:1.1rem}
   .issue,.next span{font:500 .78rem/1.6 var(--vera-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--vera-signal)}
-  .intro,.lead{font-size:clamp(1.13rem,1.5vw,1.33rem);line-height:1.45;text-wrap:pretty;max-width:46ch}
-  nav a,.row-title{display:flex;align-items:center;gap:1.25rem}
-  nav a{border-bottom:1px solid var(--vera-line);font-weight:500;min-height:3.1rem;font-size:1.06rem}
-  nav span{font:400 .8rem var(--vera-mono);color:var(--vera-dim)}
-  nav b{margin-left:auto;color:var(--vera-ice)}
+  .lead{font-size:clamp(1.13rem,1.5vw,1.33rem);line-height:1.45;text-wrap:pretty;max-width:46ch}
+  .row-title{display:flex;align-items:center;gap:1.25rem}
   a:hover{text-decoration:underline;text-underline-offset:.25em}
   section,.method{padding-block:var(--space);border-top:1px solid #52575a}
   section{scroll-margin-top:0}
   .row-title{justify-content:space-between;margin-bottom:1.45rem}
-  .up,.cite,.next a,.method a,.archive a{font-size:.92rem;color:var(--vera-ice)}
+  .up,.cite,.next a,.method a{font-size:.92rem;color:var(--vera-ice)}
   .up{flex-shrink:0}
   .trial{min-width:0;grid-column:2;grid-row:1/3;align-self:start;padding:clamp(1rem,2.1vw,1.9rem);background:var(--vera-panel)}
   .question{grid-template-rows:auto 1fr}
@@ -140,7 +147,7 @@ const older=research.slice(recent.length);
   .cite{display:inline-block;margin-top:.7rem;line-height:1.4}
   .next{display:flex;justify-content:space-between;align-items:end;gap:1rem 2rem;flex-wrap:wrap;margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--vera-line)}
   .next p{font:italic 400 1.33rem/1.4 var(--serif);max-width:52ch;color:var(--vera-paper);text-wrap:pretty}
-  .next span,.archive a{display:block;margin-bottom:.3rem}
+  .next span{display:block;margin-bottom:.3rem}
   .next a+a,.method a{display:inline-block;margin-inline-start:1.25rem}
   table{width:100%;margin-bottom:1.35rem;border-collapse:collapse;font-variant-numeric:tabular-nums}
   caption{text-align:left;margin-bottom:.85rem}
@@ -151,13 +158,20 @@ const older=research.slice(recent.length);
   @media(max-width:26rem){td,th{font-size:.91rem}thead th{font-size:.77rem}}
   .method p{max-width:74ch;margin-bottom:1.1rem}
   .method a{margin:0 1.5rem .85rem 0}
-  .archive{padding-bottom:1rem}
+
   @media(max-width:54rem){
-    header,.question{display:block}
+    .question,.evidence .context{display:block}
+    .evidence .context h3{margin-top:1.2rem}
+    header{gap:.15rem .8rem}
+    #ausgabe+section{padding-top:0}
+    .journal #ausgabe+section .row-title{min-height:44px;margin-bottom:.3rem}
+    .journal #ausgabe+section .row-title a{padding:.75rem 0}
+    .journal h1{font-size:clamp(1.13rem,5.1vw,1.35rem)}
+    header time{font-size:.69rem}
     .journal{max-width:42rem}
-    nav{margin-top:1.2rem}
     .trial{margin-block:1.6rem}
     .row-title{gap:.65rem}
     .row-title .issue,.up{font-size:.74rem;letter-spacing:.02em}
+    .journal #ausgabe+section .row-title .issue{font-size:.68rem;letter-spacing:.015em}
   }
 </style>
