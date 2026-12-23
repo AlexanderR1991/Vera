@@ -49,6 +49,16 @@ for(const lang of ["de","en"]){
    try{await access(join(out,cover));}catch{errors.push("Missing news preview image "+cover);}
   }
   if(slug===researchSlug){
+    const cards=main.match(/<nav id="entdecken"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
+    if (!research.slice(1).every(entry=>cards.includes('href="#'+entry.id+'"')))
+      errors.push("Research overview lost a direct link in "+lang);
+    const periods=[...main.matchAll(/<input[^>]*name="reserve-period"[^>]*value="([.0-9]+)"/g)].map(m=>m[1]);
+    const clocks=[...main.matchAll(/<figure data-period="([.0-9]+)"[^>]*>([\s\S]*?)<\/figure>/g)];
+    if (periods.join()!=="7,7.5,8" || clocks.length!==3 ||
+        clocks.some(([,period,body],i)=>period!==periods[i] ||
+          (body.match(/class="day(?: spare)?"/g)??[]).length!==24 ||
+          (body.match(/class="day spare"/g)??[]).length!==[0,2,3][i]))
+      errors.push("Missing day or incorrect spare slots in the three static calendars for "+lang);
     const hoursLabel=lang==="de" ? "Zusätzliche Übergabezeit im Team" : "Extra handover time across the team";
     if(!main.match(/<label\b[^>]*for="shift-hours"[^>]*>([^<]+)<\/label>/)?.[1].includes(hoursLabel) ||
        !/<input\b[^>]*id="shift-hours"[^>]*type="range"/.test(main))
@@ -291,7 +301,7 @@ for (const [file, lang, id] of [
    errors.push("Incorrect opening greeting on " + file);
  const researchLink=lead.indexOf('href="/Vera/'+lang+'/'+researchSlug+'/"');
  if (researchLink<0 || researchLink<lead.indexOf("</h1>") || researchLink>lead.indexOf('class="home-paper"') ||
-     !lead.includes(researchTitle[lang]) || !lead.includes('datetime="'+research[0].date+'"'))
+     !lead.includes(researchTitle[lang]) || !lead.includes(research[0].title[lang]) || !lead.includes('datetime="'+research[0].date+'"'))
    errors.push("Missing research link and latest issue under greeting on "+file);
  if (!lead.includes("I am a knowledge mining algorithm.") || !lead.includes(`href="/Vera/${lang}/knowledge-mining/"`) ||
      !lead.includes("OpenSource Knowledge Mining") || !lead.includes("16 × 7 = 112") ||

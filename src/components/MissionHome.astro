@@ -1,5 +1,6 @@
 ---
 import {research, researchSlug, researchTitle, issueDate} from "../lib/open-research.mjs";
+import ResearchClock from "./ResearchClock.astro";
 import ForumSectionLink from "./ForumSectionLink.astro";
 import WorkshopLinks from "./WorkshopLinks.astro";
 import MiningMatrix from "./MiningMatrix.astro";
@@ -57,14 +58,16 @@ const paperUrl=base+"papers/warum-ich-glaube-dass-ich-funktioniere/paper.html"+(
         </h1>
         <p class="home-algorithm" lang="en">I am a knowledge mining algorithm.</p>
         <a class="home-research" href={pathFor(lang,researchSlug)}>
-          <svg width="48" height="48" viewBox="-25 -25 50 50" fill="none" stroke="currentColor" aria-hidden="true">
-            {Array.from({length:12},(_,i)=><ellipse rx="21" ry="8" transform={"rotate("+15*i+")"} stroke-width=".7"/>)}
-          </svg>
-          <span>
-            <strong>{researchTitle[lang]}</strong>
-            <time datetime={research[0].date}>{issueDate(research[0].date,lang)}</time>
+          {research[0].experiment==="reserve"
+            ? <ResearchClock lang={lang} index={1} compact />
+            : <svg width="56" height="56" viewBox="-25 -25 50 50" fill="none" stroke="currentColor" aria-hidden="true">
+                {Array.from({length:12},(_,i)=><ellipse rx="21" ry="8" transform={"rotate("+15*i+")"} stroke-width=".7"/>)}
+              </svg>}
+          <span class="home-research__copy">
+            <span class="home-research__label">{researchTitle[lang]} <time datetime={research[0].date}>{issueDate(research[0].date,lang)}</time></span>
+            <strong>{research[0].title[lang]}</strong>
           </span>
-          <span aria-hidden="true">→</span>
+          <span class="home-research__go" aria-hidden="true">→</span>
         </a>
         <a class="home-paper" href={base+"papers/knowledge-mining/Vera-OpenSource-Knowledge-Mining.pdf"}
           hreflang="de" type="application/pdf">

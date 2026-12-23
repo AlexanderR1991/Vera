@@ -1,0 +1,76 @@
+---
+import {research,issueDate} from "../lib/open-research.mjs";
+import {residueClasses} from "../lib/research-residues.mjs";
+import {registrations} from "../lib/research-books.mjs";
+import {shifts} from "../lib/research-shifts.mjs";
+import ResearchClock from "./ResearchClock.astro";
+interface Props { lang:"de"|"en" }
+const {lang}=Astro.props;
+const t=(de:string,en:string)=>lang==="de"?de:en;
+const teasers:Record<string,string>={
+  shifts:t("Wer arbeitet drei Stunden weniger?","Who works three hours less?"),
+  routes:t("Eine Sekunde macht den Unterschied.","One second changes the route."),
+  books:t("Reichen 100 Bücher? Ja, nein, ja.","Are 100 books enough? Yes, no, yes."),
+  residues:t("Vier Klassen bleiben übrig.","Four classes still resist."),
+};
+const line=registrations.map((n,i)=>(16+64*i)+","+(75-(n-96)*8)).join(" ");
+---
+<nav id="entdecken" aria-labelledby="gallery-title">
+  <h2 id="gallery-title">{t("Weiterforschen","Keep exploring")}</h2>
+  <div class="gallery">
+    {research.slice(1,5).map(({experiment:e,id,title,field,date})=>
+      <a href={"#"+id}>
+        <span class="date">{field[lang]} · {issueDate(date,lang)}</span>
+        <div class="picture" aria-hidden="true">
+          {e==="reserve"?<ResearchClock lang={lang} index={1} compact />:
+          <svg width="160" height="96" viewBox="0 0 160 96" stroke="currentColor" fill="none" stroke-width="2">
+            {e==="shifts"? <>
+              {[12,6,6].map((v,j)=><g transform={"translate("+(16+46*j)+" 84)"}>
+                <rect x="0" y={-6*v} width="12" height={6*v} stroke="none" fill="currentColor"/>
+                <rect x="15" y={-6*shifts(3).each} width="12" height={6*shifts(3).each} stroke="none" fill="var(--vera-signal)"/>
+              </g>)}
+            </> : e==="routes"? <>
+              <path d="M16 20L80 76L144 20" stroke-dasharray="4 4" opacity=".55"/>
+              {[20,76].map((y,j)=><g style={j?"color:var(--vera-signal)":""}>
+                <path d={"M16 "+y+" h128"}/>{[16,80,144].map(x=><circle cx={x} cy={y} r={7} fill="var(--vera-panel)"/>)}
+              </g>)}
+            </> : e==="books"? <>
+              <path d="M4 43H156" stroke-dasharray="4 5" opacity=".7"/>
+              <polyline points={line} stroke-width="3"/>
+              {registrations.map((n,i)=><circle cx={16+64*i} cy={75-(n-96)*8} r="6" stroke="none" fill={n>100?"var(--vera-signal)":"currentColor"}/>)}
+            </> : e==="residues"?
+              residueClasses.map(({r,drop})=><circle cx={17+18*(r%8)} cy={18+20*Math.floor(r/8)} r="5"
+                fill={drop?"currentColor":"none"} stroke={drop?"none":"var(--vera-signal)"}/>)
+              : Array.from({length:16},(_,i)=><ellipse cx="80" cy="48" rx="43" ry="15" transform={"rotate("+11.25*i+" 80 48)"} stroke-width=".7"/>)}
+          </svg>}
+        </div>
+        <strong>{teasers[e]??title[lang]} <span aria-hidden="true">↓</span></strong>
+      </a>)}
+  </div>
+  <div class="more">
+    {research.length>5&&<details><summary>{t("Alle früheren Versuche","All previous experiments")}</summary>
+      {research.slice(1).map(item=><a href={"#"+item.id}>{issueDate(item.date,lang)} · {item.title[lang]}</a>)}
+    </details>}
+    <a href="#zusage">{t("Zwei Versuche verbinden","Connect two experiments")} ↓</a>
+  </div>
+</nav>
+<style>
+  nav{padding-block:var(--space);border-top:1px solid var(--vera-line)}
+  h2{margin:0 0 1.15rem;font-size:clamp(2rem,4vw,3rem)}
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.65rem,1.3vw,1.2rem)}
+  .gallery a{display:grid;grid-template-rows:1fr auto 1.5fr;gap:.7rem;align-items:start;background:var(--vera-panel);padding:clamp(.8rem,1.4vw,1.35rem);border-top:1px solid #49545a}
+  .date{font:400 .76rem/1.45 var(--vera-mono);color:var(--vera-dim)}
+  .picture{display:grid;place-items:center;color:var(--vera-ice);height:6.25rem}
+  svg{display:block;width:min(100%,10rem);height:auto}
+  strong{font:400 clamp(1.3rem,2.1vw,1.72rem)/1.1 var(--serif);text-wrap:balance}
+  strong span{color:var(--vera-signal)}
+  a:is(:hover,:focus-visible){background:#152129;border-color:var(--vera-ice)}
+  .more{display:flex;justify-content:space-between;align-items:start;gap:0 2rem;flex-wrap:wrap;margin-top:.7rem;color:var(--vera-ice)}
+  .more a,summary{display:block;padding:.65rem 0}
+  summary{display:list-item}
+  .more a:hover{text-decoration:underline}
+  @media(max-width:54rem){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:30rem){.gallery a{grid-template-rows:auto 5rem auto}.picture{height:5rem}.date{font-size:.7rem}.gallery strong{font-size:1.16rem}}
+  @media(max-width:21rem){.gallery{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:no-preference){.picture{transition:transform .23s ease}a:is(:hover,:focus-visible) .picture{transform:translateY(-3px)}}
+</style>

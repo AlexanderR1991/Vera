@@ -1,0 +1,140 @@
+---
+import {trials} from "../lib/research-reserve.mjs";
+import ResearchClock from "./ResearchClock.astro";
+interface Props { lang:"de"|"en"; item:{id:string;title:Record<string,string>;intro:Record<string,string>} }
+const {lang,item}=Astro.props;
+const t=(de:string,en:string)=>lang==="de"?de:en;
+const labels=["7","7½","8"];
+const reasons=[
+  t("Rechnerisch bleiben 2,57 Tage übrig. Doch jede Lücke würde zwei Busprüfungen mindestens acht Tage auseinanderziehen.",
+    "The arithmetic leaves 2.57 days. But any spare slot would push two bus checks at least eight days apart."),
+  t("Tag 8 und Tag 20 sind frei. Die Abstände zwischen den Busprüfungen wechseln jetzt zwischen acht und vier Tagen.",
+    "Days 8 and 20 are free. The gaps between bus checks now alternate between eight and four days."),
+  t("Alle acht Tage ist ein Platz frei. Bei 7½ scheitert dieser Plan. Von Tag 5 bis 19 steht nur eine Busprüfung im Kalender.",
+    "One slot is free every eight days. This fails at 7½ because days 5 to 19 contain just one bus check.")
+];
+---
+<div class="reserve">
+  <div class="setup">
+    <h2 id={item.id+"-title"}>{item.title[lang]}</h2>
+    <p>{item.intro[lang]}</p>
+    <fieldset>
+      <legend>{t("Prüffrist in Tagen","Check interval in days")}</legend>
+      <div class="choices">
+        {labels.map((v,i)=><label><input type="radio" name="reserve-period" value={trials[i].p} checked={i===1}/><span>{v}</span></label>)}
+      </div>
+    </fieldset>
+  </div>
+  <div class="result" aria-live="polite" aria-atomic="true">
+    {trials.map(({p,free},i)=>
+      <figure data-period={p}>
+        <div class="dial"><ResearchClock {lang} index={i} /></div>
+        <figcaption>
+          <strong>{t("Maximal "+free+" von 24 Tagen frei","Up to "+free+" spare days out of 24")}</strong>
+          <span>{reasons[i]}</span>
+        </figcaption>
+      </figure>)}
+  </div>
+  <p class="key"><b>A</b> {t("Öffnungszeiten","Hours")} · <b>B</b> {t("Veranstaltungen","Events")} · <b>C</b> {t("Bücherbus","Mobile library")} · <em>+</em> {t("frei","free")}</p>
+</div>
+<details class="plans">
+  <summary>{t("Wie funktioniert der Kalender?","How does the calendar work?")}</summary>
+  <p>{t("In dieser fiktiven Bibliothek prüfen wir A mindestens einmal in je zwei Tagen und B in je vier. Bei 7½ braucht C eine Prüfung in je acht Tagen und zwei in je 15. Das gilt auch über das Ende des Kalenders hinaus.",
+     "Our fictional library checks A at least once every two days and B every four. At 7½, C needs one check in every eight days and two in every 15. All windows count, even across the end of the calendar.")}</p>
+  {trials.map(({word,free},i)=><div class="plan">
+    <b>{labels[i]} {t("Tage","days")} · {free} {t("frei","free")}</b>
+    <div class="days" aria-hidden="true">
+      {[...word].map((c,j)=><span class:list={{gap:c==="-"}}><small>{j+1}</small>{c==="-"?"+":c}</span>)}
+    </div>
+    <span class="spoken">{[...word].map((c,j)=>(j+1)+" "+(c==="-"?t("frei","spare"):c)).join(", ")}</span>
+  </div>)}
+  <p>{t("Zum Vergleich ziehen wir für A, B und C ihre Mindestanteile von 24 Tagen ab. Das ergibt 24 × (1 − ½ − ¼ − 1/p), wobei p die Frist für C ist. Bei sieben Tagen bleiben rechnerisch 2,57 Tage übrig. Kein einziger lässt sich freihalten.",
+    "For comparison, subtract the minimum shares for A, B and C from 24 days. This gives 24 × (1 − ½ − ¼ − 1/p), where p is the period for C. At seven days the calculation leaves 2.57 days. None can be kept free.")}</p>
+  <details>
+    <summary>{t("Warum 0, 2 und 3 das Maximum sind","Why 0, 2 and 3 are the maxima")}</summary>
+    <p>{t("Direkt vor und nach jedem C und jedem freien Tag muss A stehen. Liegen zwei solche Tage nur zwei oder drei Tage auseinander, fehlen in vier aufeinanderfolgenden Tagen die B-Prüfungen. Der Mindestabstand ist also vier.",
+      "C and spare days both need A on either side. If two such days are two or three days apart, four consecutive days lack B. Their minimum separation is therefore four days.")}</p>
+    <p>{t("Ein freier Tag braucht also vier Tage Abstand zum C davor und danach. Bei 7½ sind acht Tage möglich, aber zwei solche Abstände zwischen C-Prüfungen ergäben 16 statt höchstens 15 Tage. Zwischen zwei freien Tagen liegen daher mindestens 4 + 4 + 4 = 12 Tage. Bei Frist acht genügen 4 + 4 = 8. Die Pläne erreichen diese Grenzen. Fällt dagegen im Achterplan Tag 1 aus, fehlt A an Tag 1 und 2.",
+      "A spare day needs four days on either side to the nearest C. At 7½, two consecutive eight-day gaps between C checks span 16 days, exceeding 15. Spare days must therefore be at least 4 + 4 + 4 = 12 days apart. At period eight, 4 + 4 = 8 suffices. The examples attain these bounds. But losing day 1 in the eight-day plan leaves days 1 and 2 without A.")}</p>
+    <p>{t("Bei 7½ genügen die Fenster mit acht und 15 Tagen. Für je zwei verlangte C zählt ein Block von 15 Tagen, für ein übriges C einer von acht. Jeder längere Prüfzeitraum lässt sich so zerlegen.",
+      "At 7½, eight and 15 days suffice. Use a 15-day block for each pair of required C checks and an eight-day block for any odd one left. This partitions every required window.")}</p>
+  </details>
+</details>
+<details class="plans">
+  <summary>{t("Warum kann ein voller Kalender schneller sein?","Why can a full calendar be faster?")}</summary>
+  <p>{t("Zwei Hinweise kommen am gleichen Morgen. Beide brauchen je einen Tag. Die Frist für den Bücherbus bleibt bei 7½. Wann ist auch der zweite Hinweis im schlimmsten Fall geprüft? Wir zählen den Ankunftstag mit.",
+    "Two tips arrive on the same morning. Each takes a full day. The bus interval stays at 7½. In the worst case, when can the second check be completed? The arrival day counts as day one.")}</p>
+  <div class="bars">
+    <span>{t("Zwei feste Lücken","Two fixed slots")}</span><b>24 {t("Tage","days")}</b>
+    <span>{t("Voll belegt, dann umgeplant","Full, then rescheduled")}</span><b>16 {t("Tage","days")}</b>
+  </div>
+  <p>{t("Im gezeigten Plan liegen zwölf Tage zwischen den freien Plätzen. Kommen beide Hinweise direkt nach einem solchen Tag, sind die nächsten Plätze erst an Tag 12 und 24 möglich. Der vergangene Tag bleibt frei, auch wenn wir die Zukunft neu planen.",
+    "In the schedule shown, free slots are twelve days apart. When both tips arrive just after a free day, the next slots can only come on days 12 and 24. Replanning the future cannot change the previous day.")}</p>
+  <p>{t("Zum Vergleich wiederholen wir vor der Ankunft immer A B A C. Dann ersetzen wir die nächste Busprüfung und die zwölf Tage später durch die beiden Hinweise. So entstehen bei den Busprüfungen nacheinander Abstände von acht, vier und acht Tagen. Das hält alle Fristen ein. Der erste Platz kommt spätestens an Tag 4, der zweite an Tag 16.",
+    "For comparison, repeat A B A C before the tips arrive. Replace the next bus check and the one twelve days later with the two tips. The remaining bus checks have gaps of eight, four and eight days around the change. All deadlines hold. The first slot comes by day 4, the second by day 16.")}</p>
+  <p>{t("Das gilt für diese beiden Ausgangspläne und ein einziges Paar von Hinweisen. Für laufend neue Anfragen haben wir es nicht gezeigt.",
+    "This compares two starting schedules and a single pair of tips. It does not establish a bound for a continuing stream of requests.")}</p>
+</details>
+<style>
+  .reserve{display:grid;grid-template-columns:1.04fr 1fr;column-gap:5%;align-items:center}
+  .setup{grid-area:1 / 1;align-self:end}
+  .reserve h2{margin:0 0 1rem;font:400 clamp(2.6rem,5.55vw,5.15rem)/.99 var(--serif);letter-spacing:-.043em;text-wrap:balance}
+  p,figure,fieldset{margin:0}
+  .setup p{font-size:clamp(1.05rem,1.58vw,1.32rem);line-height:1.46;max-width:39ch;text-wrap:pretty}
+  .result,figure{display:contents}
+  .dial{grid-area:1 / 2 / 3;align-self:center;justify-self:center;width:min(100%,52svh,32rem);background:radial-gradient(circle,#17313e80,transparent 71%)}
+  .key{grid-area:3 / 2;text-align:center;margin-top:.85rem;font:400 .86rem/1.6 var(--sans)}
+  .key b{color:var(--vera-ice)}
+  .key em{color:var(--vera-signal);font-style:normal;font-weight:700}
+  fieldset{margin-top:clamp(1.25rem,3vw,2rem);padding:0;border:0;min-width:0}
+  legend{padding:0;margin-bottom:.6rem;font:500 .8rem/1.3 var(--vera-mono);color:var(--vera-ice)}
+  .choices{display:flex;gap:.55rem;width:min(100%,22rem)}
+  label{position:relative;cursor:pointer;flex:1}
+  input,.spoken{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  label span{display:grid;place-items:center;min-height:3.2rem;border:1px solid var(--tool-edge);font:500 1.24rem var(--sans)}
+  label:hover span{border-color:var(--vera-paper)}
+  input:checked+span{color:var(--vera-ink);background:var(--vera-ice);border-color:var(--vera-ice);font-weight:700}
+  input:focus-visible+span{outline:2px solid var(--vera-signal);outline-offset:4px}
+  figcaption{grid-area:2 / 1;align-self:start;margin-top:1.4rem;line-height:1.5;max-width:45ch;min-height:8.2rem;color:var(--vera-dim)}
+  figcaption strong{display:block;color:var(--vera-signal);font-size:1.12rem;margin-bottom:.28rem}
+  summary{min-height:3.5rem;padding-block:1rem;font-weight:500;line-height:1.4}
+  .plans{border-top:1px solid var(--vera-line)}
+  .plans:first-of-type{margin-top:clamp(1.6rem,3.8vw,3rem)}
+  .plans p,.plans>details,.bars{max-width:70ch;line-height:1.6;margin:0 0 1.2rem}
+  .bars{display:grid;gap:.2rem}
+  .bars b{background:var(--tool-cool-wash);color:var(--tool-cool);text-align:right;padding:.3rem .6rem;margin-bottom:.45rem}
+  .bars b:last-child{width:66.6667%;background:var(--tool-warm-wash);color:var(--tool-accent)}
+  .days{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;margin:.45rem 0 1.35rem}
+  .days span{background:var(--tool-cool-wash);color:var(--tool-cool);text-align:center;padding:.3rem 0;font:600 1rem/1.5 var(--vera-mono)}
+  .days small{display:block;font-weight:400;font-size:.74rem}
+  .days .gap{background:var(--tool-warm-wash);color:var(--tool-accent);outline:1px solid currentColor;outline-offset:-1px}
+  @media(max-width:54rem){
+    .days{grid-template-columns:repeat(8,1fr)}
+    .reserve{display:flex;flex-direction:column;align-items:stretch}
+    .reserve h2{font-size:clamp(2.15rem,9.2vw,3.8rem);margin-bottom:.75rem}
+    .setup{align-self:stretch}
+    .setup p{font-size:1.035rem;line-height:1.38}
+    fieldset{margin-top:1rem}
+    .choices{width:100%;max-width:29rem}
+    label span{min-height:2.85rem}
+    .dial{margin:1rem auto 0;width:min(92%,max(34svh,14rem),22rem)}
+    figcaption{order:2;margin:1.15rem 0 0;min-height:7.8rem}
+    .key{margin-top:.35rem;font-size:.82rem;text-wrap:balance}
+  }
+  @media screen {
+    .reserve:has([value="7"]:checked) figure:not([data-period="7"]),
+    .reserve:has([value="7.5"]:checked) figure:not([data-period="7.5"]),
+    .reserve:has([value="8"]:checked) figure:not([data-period="8"]){display:none}
+  }
+  @supports not selector(:has(input)) {
+    .reserve,.result,figure{display:block}
+    fieldset{display:none}
+    figure:before{content:"p = " attr(data-period)}
+  }
+  @media print {
+    .reserve,.result,figure{display:block}
+    fieldset,.dial,.key{display:none}
+    figure:before{content:"p = " attr(data-period)}
+    figcaption{min-height:0;margin:.5rem 0 1rem}
+  }
+</style>

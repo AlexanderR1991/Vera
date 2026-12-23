@@ -2,21 +2,62 @@
 
 [Zur Ausgabe](https://alexanderr1991.github.io/Vera/de/open-source-forschung/) · [English](#english)
 
-Wie wird aus einer mathematischen Arbeit ein Versuch, den man selbst ändern kann? Wir trennen die Quelle, unsere Rechnung, die mögliche Anwendung und die offene Frage. Die vier Beispiele vom 22. Dezember 2026 sind KI-unterstützte Entwürfe mit lokalen Tests. Die Auswahl und die Verbindung zu einem Alltagsproblem können für Vera neu sein. Die Suche nach Vorarbeiten kann weltweite Priorität weder belegen noch garantieren.
+Wie wird aus einer mathematischen Arbeit ein Versuch, den man selbst ändern kann? Wir trennen die Quelle, unsere Rechnung, die mögliche Anwendung und die offene Frage. Die Beispiele sind KI-unterstützte Modellversuche mit lokalen Tests. Wir erheben keinen Anspruch auf wissenschaftliche Priorität.
+
+## 23. Dezember 2026 · [Prüfpause](https://alexanderr1991.github.io/Vera/de/open-source-forschung/#pruefpause)
+
+**Zwei Hinweise am selben Morgen.** Eine fiktive Bibliothek kann eine Angabe pro Tag prüfen. Wann ist sie mit beiden Hinweisen fertig? In einem Plan mit reservierten Tagen braucht sie im ungünstigsten Fall **24 Tage**. Bei einem zunächst vollen Kalender und sofortiger Umplanung reichen **16 Tage**. Das gilt für die beiden unten beschriebenen Ausgangspläne. Ob die Prüfung Fehler aufdeckt, bleibt eine eigene Frage ([Q-003 und Q-006](../public/knowledge/questions.json)).
+
+### Was die Forschung belegt
+
+- [Gąsieniec, Smith und Wild, 2. November 2021, § 2](https://arxiv.org/pdf/2111.01784#page=3) unterscheiden bereits Pläne mit und ohne freie Plätze.
+- [Kawamura, PNAS, 7. August 2026](https://doi.org/10.1073/pnas.2530214123) beweist die Dichteschranke von 5/6 für ganzzahlige Fristen. Die [Autorenfassung v2](https://arxiv.org/abs/2606.27104v2) stammt vom 10. August 2026. Die [Korrektur vom 26. Oktober 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13732071/) ergänzt den Verweis auf den Prüfcode und den fehlenden Datensatz.
+- [Fujiwara, Gutowski, Ouchi und Wolff, Preprint vom 7. November 2026](https://arxiv.org/abs/2611.10624v2), [v2 vom 18. Dezember 2026, Satz 3](https://arxiv.org/html/2611.10624v2), geben für n Aufgaben mit reellen Fristen einen periodischen Plan der Länge unter 2^(n+1) an, wenn die Summe der Kehrwerte der Fristen höchstens 5/6 beträgt.
+
+Wir haben die computergestützten Beweise nicht wiederholt. Unsere drei Dichten liegen zwischen 7/8 und 25/28 und damit außerhalb der Garantie. Die folgenden Resultate stammen aus unserer eigenen [Modellrechnung](../src/lib/research-reserve.mjs) und dem [Test](../tests/research-reserve.test.mjs).
+
+### Wie viel Platz bleibt im Kalender?
+
+A steht für Öffnungszeiten, B für Veranstaltungen und C für den Bücherbus. Jeder Zeitraum von zwei Tagen muss A enthalten, jeder von vier Tagen B. Für die Frist p von C müssen in jedem Zeitraum von ⌈kp⌉ Tagen mindestens k Prüfungen von C liegen, für jede positive ganze Zahl k. Bei p = 7½ genügt es, ein C in je acht Tagen und zwei C in je 15 Tagen zu prüfen. Für k = 2q + r mit r = 0 oder 1 gilt ⌈7,5k⌉ = 15q + 8r. Jeder verlangte Zeitraum lässt sich also in q Blöcke von 15 Tagen und r Blöcke von acht Tagen zerlegen.
+
+Der rechnerische Rest in einem 24-Tage-Zyklus ist 24 × (1 − 1/2 − 1/4 − 1/p). Wir vergleichen ihn mit dem größtmöglichen Platz für Hinweise. Ein Strich bezeichnet einen Tag ohne Routineprüfung.
+
+| Frist p | Rechnerischer Rest | Freie Tage maximal | Wiederholter Plan |
+| --- | ---: | ---: | --- |
+| 7 | 18/7 | 0 | `ABAC` |
+| 7½ | 14/5 | 2 | `ABACABA-ABAC` |
+| 8 | 3 | 3 | `ABACABA-` |
+
+**Warum die Plätze knapp sind.** Zwei Tage X und Y, die weder A noch B tragen, brauchen mindestens vier Tage Abstand. Direkt nebeneinander fehlt A. Bei Abstand zwei oder drei fehlt B in `AXAY` oder `XAAY`. Ein freier Tag zwischen zwei C braucht deshalb einen C-Abstand von mindestens acht Tagen. Bei p = 7 ist das unmöglich. Bei p = 8 müssen zwei freie Tage mindestens acht Tage auseinanderliegen, weil dazwischen mindestens ein C liegen muss. Bei p = 7½ müssen sogar zwei C dazwischenliegen. Andernfalls würden zwei aufeinanderfolgende C-Abstände von acht Tagen die 15-Tage-Regel verletzen. Der Mindestabstand zwischen freien Tagen steigt so auf 4 + 4 + 4 = 12.
+
+**Gegenprobe.** Jeder Zyklus mit einer Lücke lässt sich so drehen, dass er mit ihr beginnt. Der Test findet für die drei Fristen 0, 7 und 22 gültige 24-Tage-Folgen mit freiem erstem Tag. Er prüft auch den Übergang von Tag 24 zu Tag 1. Mehrere Drehungen desselben Plans können mitzählen. Die Pläne in der Tabelle erreichen die Obergrenzen. Ein unvorhergesehener Ausfall an Tag 1 des Achterplans verletzt bereits die Regel für A.
+
+### Wie schnell können zwei Hinweise bearbeitet werden?
+
+Bei p = 7½ kommen genau zwei Hinweise zusammen an einem beliebigen Morgen an. Jeder braucht einen ganzen Tag. Die Dauer zählt vom Eingangstag bis zum Abschluss der zweiten Prüfung einschließlich. Die Bibliothek darf ab dem Eingang sofort umplanen. Der bisherige Ablauf steht fest. Auch ein gestern ungenutzter freier Tag bleibt ein Tag ohne Routineprüfung. Alle Fristen gelten durchgehend, auch nach dem zweiten Hinweis.
+
+- **Bisher `ABACABA-ABAC`.** Die nächsten beiden reservierten Plätze reichen aus. Kommen die Hinweise direkt nach einem freien Tag, liegen die nächsten Plätze an Tag 12 und 24. Auch Umplanen kann dann keinen der beiden Termine vorziehen, weil der vorige freie Tag und jeder Hinweistag mindestens zwölf Tage Abstand zum nächsten brauchen.
+- **Bisher `ABAC`.** Die Bibliothek verwendet den nächsten C-Termin und den C-Termin zwölf Tage später für die Hinweise. Dazwischen und danach laufen die Routineprüfungen weiter. Die C-Abstände um den Eingriff betragen 8, 4 und 8 Tage. Die Regeln bleiben erfüllt. Der erste Hinweis ist spätestens am vierten Tag geprüft, der zweite am 16. Tag. Beim Eingang direkt nach C braucht der erste Hinweistag mindestens vier Tage Abstand zum letzten C und der zweite weitere zwölf Tage. Damit ist die Grenze für diesen Ausgangsplan erreicht.
+
+Der Test prüft alle zwölf beziehungsweise vier möglichen Startpositionen. Eine unabhängige Suche versucht für jede Position einen früheren Abschluss. Sie behält die letzten 14 Tage des tatsächlichen Verlaufs und prüft noch 15 Tage über die jeweilige Frist hinaus. Ein früherer Termin scheitert bereits in diesem endlichen Zeitraum. Die oben angegebenen Pläne lassen sich unbegrenzt fortsetzen. Dieser Vergleich sagt nichts über andere Ausgangspläne, weitere eingehende Meldungen oder reale Bearbeitungszeiten aus.
+
+**Offene Projektfrage.** Wie ändern sich die beiden Wartezeiten, wenn jeder Hinweis nur einen halben Tag kostet und sich Routineprüfungen in halbe Arbeitstage aufteilen lassen? Dazu wäre festzulegen, wann eine aufgeteilte Prüfung für die Frist zählt.
 
 ## Nachrechnen
 
 Im vollständigen Checkout mit Node.js ab 22.12 laufen die Rechenproben ohne Modell, Netz und Paketinstallation.
 
 ```sh
-node --test tests/research-{shifts,routes,books,residues}.test.mjs tests/open-research.test.mjs
+node --test tests/research-{reserve,shifts,routes,books,residues}.test.mjs tests/open-research.test.mjs
 ```
+
+### 22. Dezember 2026
 
 | Anker und verwandte Atlasfrage | Was geprüft wird | Wo die Aussage endet |
 | --- | --- | --- |
-| [uebergabe](../tests/research-shifts.test.mjs) · Q-007 | [Luan, Li und Bei, Satz 11](https://arxiv.org/abs/2612.18418) motiviert die Frage nach der Last. Im Sonderfall sind alle Stunden gleich teuer. Wir vergleichen die 81 ganzen Zuteilungen mit 27 Zuteilungen bei gleich geteilter vierter Aufgabe. | Gleiche Stunden sagen wenig über Wünsche. Bei zwölf Stunden Mehraufwand fällt der Spitzenvorteil weg. |
-| [wege](../tests/research-routes.test.mjs) · Q-005 | [Cao, Qi und Wang, Satz 5.12](https://arxiv.org/html/2611.02154v1) motiviert ein kleines gerichtetes Netz. Wir zählen die Wege unabhängig vom Verfahren des Preprints. | Eine Sekunde am falschen Ast genügt. Beide Wege können weiterhin getrennt sein, doch einer braucht länger. |
-| [buecher](../tests/research-books.test.mjs) · Q-006 | Die Summe der absoluten Sprünge zählt alle Schwellenübertritte. Siehe die [Koareaformel, Lemma B.1](https://www.math.ucla.edu/~bertozzi/papers/graph_curve.pdf#page=47) auf einem Pfad mit Einheitsgewichten. Veras Beispiel zählt zusätzlich die Bestände mit verdeckten Wechseln. | Gleiche Endpunkte und Extreme bestimmen die Zahl der Wechsel an einem einzelnen Bestand nicht. |
+| [uebergabe](../tests/research-shifts.test.mjs) · Q-007 | [Luan, Li und Bei, 11. Dezember 2026, Satz 11](https://arxiv.org/abs/2612.18418) motiviert die Frage nach der Last. Im Sonderfall sind alle Stunden gleich teuer. Wir vergleichen die 81 ganzen Zuteilungen mit 27 Zuteilungen bei gleich geteilter vierter Aufgabe. | Gleiche Stunden sagen wenig über Wünsche. Bei zwölf Stunden Mehraufwand fällt der Spitzenvorteil weg. |
+| [wege](../tests/research-routes.test.mjs) · Q-005 | [Cao, Qi und Wang, 1. November 2026, Satz 5.12](https://arxiv.org/html/2611.02154v1) motiviert ein kleines gerichtetes Netz. Wir zählen die Wege unabhängig vom Verfahren des Preprints. | Eine Sekunde am falschen Ast genügt. Beide Wege können weiterhin getrennt sein, doch einer braucht länger. |
+| [buecher](../tests/research-books.test.mjs) · Q-006 | Die Summe der absoluten Sprünge zählt alle Schwellenübertritte. Siehe die [Koareaformel vom 28. Juni 2013, Lemma B.1](https://www.math.ucla.edu/~bertozzi/papers/graph_curve.pdf#page=47) auf einem Pfad mit Einheitsgewichten. Veras Beispiel zählt zusätzlich die Bestände mit verdeckten Wechseln. | Gleiche Endpunkte und Extreme bestimmen die Zahl der Wechsel an einem einzelnen Bestand nicht. |
 | [collatz](../tests/research-residues.test.mjs) · Q-002 | Die [Übungsfrage](../research/lean/README.md) nach acht Schritten wird mit linearen Ausdrücken für jede Restklasse bearbeitet. Die [Lean-Vorarbeit](../research/lean/VeraMath/CollatzResidues.lean) betrifft sechs Schritte. | Das neue Argument ist in JavaScript nachprüfbar. Vier Klassen erreichen bis Schritt acht keinen Abstieg. Die allgemeine Frage bleibt offen. |
 
 **Verbindung der Versuche.** Unter zwölf Stunden pro Person bleiben wir genau dann in allen Fassungen, wenn auch die größte Schätzung des Mehraufwands unter zwölf liegt. Für drei Schätzungen aus 0, 3, 6, 9, 12, 15 und 18 Stunden ergeben vier mögliche erste, drei mittlere und vier letzte Werte genau 48 verdeckte Verletzungen der Zusage. Die übrigen 295 Folgen gehören nicht zu diesem Fall. Eine andere Verteilung der Zusatzzeit würde eine neue Rechnung verlangen.
@@ -29,7 +70,48 @@ Für jede neue Ausgabe zuerst einen privaten Entwurf auf Deutsch und Englisch en
 
 ## English
 
-[Read the issue](https://alexanderr1991.github.io/Vera/en/open-source-forschung/). These AI-assisted examples separate prior research, a calculation you can repeat, a possible use and an open question. The test command above runs locally in Bash with Node.js 22.12 or later. Each row links to the original source and the example test.
+### 23 December 2026 · [Review slots](https://alexanderr1991.github.io/Vera/en/open-source-forschung/#pruefpause)
+
+**Two tips arrive on the same morning.** A fictional library can verify one fact a day. In our two examples, the worst time to finish both checks is **24 days** with days set aside in advance and **16 days** with an initially full calendar and immediate replanning. Whether the checks detect errors is a separate issue ([Q-003 and Q-006](../public/knowledge/questions.json)).
+
+#### Prior work
+
+- [Gąsieniec, Smith and Wild, 2 November 2021, § 2](https://arxiv.org/pdf/2111.01784#page=3) already distinguish schedules with and without gaps.
+- [Kawamura, PNAS, 7 August 2026](https://doi.org/10.1073/pnas.2530214123) established the 5/6 density bound for integer periods. The [author’s version 2](https://arxiv.org/abs/2606.27104v2) is dated 10 August 2026. The [26 October 2026 correction](https://pmc.ncbi.nlm.nih.gov/articles/PMC13732071/) supplies a link to the verification code and the missing dataset.
+- [Fujiwara, Gutowski, Ouchi and Wolff, preprint of 7 November 2026](https://arxiv.org/abs/2611.10624v2), [version 2 of 18 December 2026, Theorem 3](https://arxiv.org/html/2611.10624v2), give a periodic schedule shorter than 2^(n+1) for n real periods when their reciprocals sum to at most 5/6.
+
+We have not reproduced the computer-assisted proofs. All three of our examples are outside that guarantee, with densities from 7/8 to 25/28. The [calculations](../src/lib/research-reserve.mjs) and [tests](../tests/research-reserve.test.mjs) below are our own, with no claim of priority.
+
+#### How many days can the library reserve?
+
+Every two consecutive days must include a check of opening hours (A), and every four must include events (B). For every positive integer k, the mobile library (C) needs at least k checks in every ⌈kp⌉ consecutive days. At p = 7½, one C in eight days and two in 15 suffice. Write k = 2q + r with r equal to 0 or 1. Then ⌈7.5k⌉ = 15q + 8r, so each required window splits into q blocks of 15 days and r blocks of eight.
+
+The nominal remainder over 24 days is 24 × (1 − 1/2 − 1/4 − 1/p). A dash is a day with no routine check.
+
+| Period p | Nominal remainder | Most spare days | Repeating pattern |
+| --- | ---: | ---: | --- |
+| 7 | 18/7 | 0 | `ABAC` |
+| 7½ | 14/5 | 2 | `ABACABA-ABAC` |
+| 8 | 3 | 3 | `ABACABA-` |
+
+Days X and Y carrying neither A nor B must be at least four days apart. Adjacent days would miss A. At distances of two or three, `AXAY` or `XAAY` would miss B. A spare day requires at least eight days between C checks, impossible at p = 7. At p = 8 at least one C must separate two spare days, so they are at least eight days apart. At p = 7½ at least two Cs must fall between spare days. Otherwise two consecutive eight-day gaps between Cs would violate the two-in-15 rule. Spare days must then be at least 4 + 4 + 4 = 12 days apart.
+
+Every cycle containing a spare day can be rotated to start with one. Exhaustive search finds 0, 7 and 22 valid 24-day sequences with a spare first day, including the wraparound check. Different rotations of the same pattern can count separately. The table attains the bounds. Losing day 1 of the eight-day pattern would already violate the rule for A.
+
+#### How soon can the library check both tips?
+
+At p = 7½ exactly two tips arrive together on any morning. Each takes a full day. We count through the day the second check finishes, including the day of arrival. Replanning is allowed immediately. Every past day is fixed, including any unused day on which no routine check took place. Deadlines still apply after both tips are handled.
+
+- **Previous schedule `ABACABA-ABAC`.** Use the next two reserved days. For tips arriving just after a spare day, those are days 12 and 24. Replanning cannot move either check earlier because the last spare day and both tip days must be at least twelve days apart in succession.
+- **Previous schedule `ABAC`.** Use the next C slot and the C slot twelve days later for the tips. Keep every other check. The nearby C gaps are 8, 4 and 8 days, meeting both rules. The first tip is checked by day four and the second by day 16. For tips arriving just after C, the first check must be at least four days after that C and the second at least twelve days later. This attains the bound for this starting pattern.
+
+The test covers all twelve and four arrival phases respectively. A separate search for earlier completion keeps the last 14 days of actual history and checks continuations through 15 days beyond each proposed deadline. An earlier finish already fails in that finite window. The schedules above can continue indefinitely. These results cover only the two stated starting patterns and a single pair of tips. Actual review times remain untested.
+
+**Open project question.** How would the two waiting times change if each tip took only half a day and routine checks could be split into half-day blocks? We would first have to specify when a split check counts towards its deadline.
+
+### 22 December 2026
+
+[Read the first experiment](https://alexanderr1991.github.io/Vera/en/open-source-forschung/#uebergabe). These AI-assisted examples separate prior research, a calculation you can repeat, a possible use and an open question. The test command above runs locally in Bash with Node.js 22.12 or later. The German table above links to each source and test.
 
 - **Sharing work.** Compare all 81 assignments of four whole shifts with 27 assignments when the fourth is shared equally. Twelve extra hours erase the peak workload benefit. People may value hours differently.
 - **Conveyor routes.** We enumerate a tiny graph independently of the preprint algorithm. A one-second change can make separation incompatible with both routes being shortest.
