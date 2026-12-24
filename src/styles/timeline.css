@@ -7,6 +7,10 @@ body[data-vera-history] > .footer {display:none!important}
   font:400 .76rem/1.35 var(--vera-mono);
 }
 .vt-rail.container, .vt-archive .container {max-width:1320px}
+.vera-site--home .vera-header__inner {z-index:3}
+@media (min-width:65.01rem) {
+  html:has(.vera-timeline:not([hidden])) {scroll-padding-top:126px}
+}
 .vt-rail {display:grid;grid-template-columns:auto 44px 1fr 44px auto;align-items:center}
 :is(.vt-rail,.vt-skip) button {
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
@@ -129,6 +133,7 @@ body[data-vera-history] > .footer {display:none!important}
 .vt-stage:is([data-era="iris"],[data-era="ascii"]) .vt-figure {order:0;width:min(100%,56svh,42rem)}
 .vt-stage:is([data-era="iris"],[data-era="ascii"]) h1 {font-size:clamp(2.55rem,5.1vw,5rem)}
 .vt-stage[data-era="iris"] svg {width:24%;stroke-width:1.5}
+.vt-stage[data-era="iris"] h1 span {font-style:italic}
 .vt-stage[data-era="iris"] img {mask-image:radial-gradient(closest-side,#000 84%,transparent 100%)}
 .vt-stage[data-era="ascii"] svg {width:64%}
 .vt-stage[data-era="ascii"] i {position:absolute;height:86%;transform:rotate(var(--angle));font:400 clamp(.76rem,1.2vw,1.4rem)/1 var(--vera-mono);color:#92afae}

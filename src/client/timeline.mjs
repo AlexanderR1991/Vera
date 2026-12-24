@@ -26,7 +26,7 @@ function paintCover(stage, cover, base, lang) {
     parent.append(node);
     return node;
   };
-  if (cover.tint && cover.title.endsWith("Vera.")) {
+  if ((cover.tint || cover.kind === "iris") && cover.title.endsWith("Vera.")) {
     title.textContent = cover.title.slice(0, -5);
     add(title, "span", "Vera");
     title.append(".");
@@ -194,7 +194,14 @@ export function mountTimeline(strip) {
   function restore() {
     cancelAnimationFrame(frame);
     const i = rows.findIndex(r => location.hash === "#stand-" + r.sha);
+    const leaving = i < 0 && index !== last;
     show(i < 0 ? last : i, false);
+    if (leaving && location.hash) {
+      // The target may still have been hidden during native fragment navigation.
+      let id;
+      try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+    }
   }
   input.addEventListener("input", () => {
     tip.hidden = true;
@@ -229,6 +236,7 @@ export function mountTimeline(strip) {
     };
   }
   document.addEventListener("keydown", event => {
+    if (event.target instanceof Element && event.target.closest(".vera-header details, dialog")) return;
     if (event.key === "Escape" && index !== last && !event.defaultPrevented && !document.querySelector(".vera-header details[open],dialog[open]")) {
       choose(last);
       input.focus({preventScroll:true});
