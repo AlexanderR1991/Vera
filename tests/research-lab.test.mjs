@@ -7,31 +7,38 @@ test("The original lab catalogue retains every ID and the unrated archive",()=>{
   for (const [prefix,n] of [["A",16],["R",18]]) {
     for(let i=1;i<=n;i++) assert.ok(find(prefix+i));
   }
-  assert.ok(runs.filter(r=>r.id.startsWith("A")).every(r=>r.rank==="archive"));
+  assert.ok(runs.filter(r=>r.id.startsWith("A")).every(r=>r.evidence==="archive"));
 });
-test("A better grade moves to the top, a new miss never takes a home slot",()=>{
-  const mock=(id,rank,date="2026-12-25")=>({...find("R18"),id,rank,date});
+test("A better potential rating moves to the top, a new grey entry never takes a home slot",()=>{
+  const mock=(id,impact,date="2026-12-25")=>({...find("R18"),id,impact,date});
   const rows=[mock("R1","blue"),mock("R2","orange","2026-12-22"),mock("R3","blue"),mock("R4","gray","2026-12-27")];
   const sorted=rankRuns(rows);
   assert.deepEqual(sorted.map(r=>r.id),["R2","R3","R1","R4"]);
   assert.deepEqual(selectHighlights(sorted).map(r=>r.id),["R2","R3"]);
-  assert.equal(selectHighlights([mock("R5","green"),mock("R6","open")]).length,0);
+  assert.equal(selectHighlights([mock("R5","green"),mock("R6","white")]).length,0);
   assert.equal(rows[0].id,"R1");
 });
 test("Fail the build on invalid metadata, internal references or malformed charts",()=>{
   const a=find("R9");
   assert.throws(()=>rankRuns([a,a]));
   for (const change of [{note:"internal"},{source:"https://example.org/?tracking=1"},{source:"http://example.org"},{source:"https://chatgpt.com/space/page_example"},
-    {date:"2026-02-31"},{rank:"red"},{rank:"archive"},{use:["one"]},{visual:[NaN,1]},
+    {date:"2026-02-31"},{impact:"red"},{evidence:"archive"},{evidence:"orange"},{impact:"archive"},{why:[""]},{use:["one"]},{visual:[NaN,1]},
     {chart:{...a.chart,cases:a.chart.cases.map(c=>({...c,values:[1,0]}))}}])
     assert.throws(()=>rankRuns([{...a,...change}]));
 });
 test("A withheld entry does not block the next approved run or change previous anchors",()=>{
-  const past={...find("R18"),id:"R18",rank:"blue"};
-  const next={...past,id:"R20",date:"2026-12-27",rank:"violet"};
+  const past={...find("R18"),id:"R18",impact:"blue"};
+  const next={...past,id:"R20",date:"2026-12-27",impact:"violet"};
   const top=selectHighlights(rankRuns([past,next,find("R9")]));
   assert.deepEqual(top.map(r=>anchor(r.id)),["run-r20","run-r18"]);
-  assert.deepEqual(selectHighlights(rankRuns([past,{...next,rank:"gray"},find("R9")])).map(r=>r.id),["R18","R9"]);
+  assert.deepEqual(selectHighlights(rankRuns([past,{...next,impact:"gray"},find("R9")])).map(r=>r.id),["R18","R9"]);
+});
+test("An orange idea may be untested, a confirmed benefit may stay green",()=>{
+  const idea={...find("R18"),impact:"orange",evidence:"hypothesis"};
+  const tested={...find("R9"),impact:"green",evidence:"replicated"};
+  assert.deepEqual(rankRuns([tested,idea]).map(r=>[r.impact,r.evidence]),[["orange","hypothesis"],["green","replicated"]]);
+  assert.equal(idea.evidence,"hypothesis");
+  assert.deepEqual(selectHighlights(rankRuns([tested,idea])),[idea]);
 });
 test("Site search resolves each title and application to the correct localized fragment",()=>{
   for(const lang of ["de","en"]){
