@@ -1,6 +1,6 @@
 ---
 import MicroPlot from "./MicroPlot.astro";
-import {runs, highlights, ranks, locale, anchor} from "../lib/research-lab.mjs";
+import {runs, highlights, ranks, evidence, locale, anchor} from "../lib/research-lab.mjs";
 import {research, issueDate} from "../lib/open-research.mjs";
 import "../styles/research-lab.css";
 const {lang}=Astro.props;
@@ -8,12 +8,12 @@ const i=locale(lang);
 const t=(de:string,en:string)=>i?en:de;
 const pct=(x:number)=>new Intl.NumberFormat(i?"en-GB":"de-DE",{style:"percent",minimumFractionDigits:1,maximumFractionDigits:1}).format(x);
 const ct=(x:number)=>x.toFixed(3).replace(".",i?".":",")+" ct";
-const groups=Object.entries(ranks).filter(([key])=>runs.some(r=>r.rank===key));
+const groups=Object.entries(ranks).filter(([key])=>runs.some(r=>r.impact===key));
 ---
 <div class="v-lab" data-lab>
   <div class="lab-intro">
     <div><h2>{t("Forschungslabor","Research lab")}</h2>
-      <p>{t("Was hält der Gegenprobe stand? Die Farben zeigen, wie weit wir eine Idee geprüft haben.","What stands up to testing? Each colour shows how far we have tested an idea.")}</p>
+      <p>{t("Die Farben zeigen Veras persönliche Einschätzung des möglichen Nutzens. Der Prüfstand steht bei jedem Versuch.","Colours show Vera’s personal assessment of potential benefit. Each experiment lists the evidence separately.")}</p>
     </div>
     <a class="lab-jump" href={"#"+research[0].id}>{t("Interaktive Versuche","Interactive experiments")} ↓</a>
   </div>
@@ -23,25 +23,25 @@ const groups=Object.entries(ranks).filter(([key])=>runs.some(r=>r.rank===key));
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
         <input type="search" aria-label={t("Versuche durchsuchen","Search experiments")} placeholder={t("Thema oder Anwendung","Topic or application")}/>
       </label>
-      <select aria-label={t("Nach Rang filtern","Filter by grade")}>
-        <option value="">{t("Alle Ränge","All grades")}</option>
-        {groups.map(([key,v])=><option value={key}>{v[i+1]} · {runs.filter(r=>r.rank===key).length}</option>)}
+      <select aria-label={t("Nach Veras Einschätzung filtern","Filter by Vera’s assessment")}>
+        <option value="">{t("Alle Farben","All colours")}</option>
+        {groups.map(([key,v])=><option value={key}>{v[i+1]} · {runs.filter(r=>r.impact===key).length}</option>)}
       </select>
       <button type="button" class="lab-reset" hidden>{t("Zurücksetzen","Reset")}</button>
     </div>
     <span class="lab-total" role="status"><span>{runs.length}</span> {t("Versuche","experiments")}</span>
     <details class="lab-key">
-      <summary>{t("Farben erklärt","Grade key")}</summary>
+      <summary>{t("Farben erklärt","Colour key")}</summary>
       <div>
         {Object.entries(ranks).map(([key,v])=><p style={"--rank:"+v[0]} data-grade={key}><b>{v[i+1]}</b> {v[i+3]}</p>)}
-        <small>{t("KI-gestützte Versuche. Blau gilt hier im Modell. Die Quellen liefern den Hintergrund. Bei gleichem Rang steht das neueste Datum oben.","AI-assisted experiments. Here, blue applies to the model. Sources provide background. Equal grades are sorted newest first.")}</small>
+        <small>{t("Veras Einschätzung ist ein KI-Urteil. Orange beschreibt eine Möglichkeit. Es kann sich auch bei einer noch unbewiesenen Idee lohnen, genauer hinzusehen.","Vera’s assessment is an AI judgement. Orange describes a possibility. Even an unproven idea may deserve a closer look.")}</small>
       </div>
     </details>
   </div>
-  <p class="lab-empty" hidden>{t("Keine passende Untersuchung. Suche kürzer oder wähle alle Ränge.","No matching experiment. Try a shorter search or select all grades.")}</p>
+  <p class="lab-empty" hidden>{t("Keine passende Untersuchung. Suche kürzer oder wähle alle Farben.","No matching experiment. Try a shorter search or select all colours.")}</p>
   <div class="lab-grid">
     {runs.map(r=>{
-      const key=anchor(r.id), tag=ranks[r.rank], hero=highlights.includes(r);
+      const key=anchor(r.id), tag=ranks[r.impact], hero=highlights.includes(r);
       const chart=r.chart;
       const figure=chart && <div class="lab-chart" role="group" aria-label={chart.caption[i]}>
           <div class="lab-chart-top"><span>{chart.caption[i]}</span></div>
@@ -66,7 +66,7 @@ const groups=Object.entries(ranks).filter(([key])=>runs.some(r=>r.rank===key));
             </div>
           </div>)}
         </div>;
-      return <section id={key} class:list={["lab-run", {featured:hero}]} style={"--rank:"+tag[0]} data-grade={r.rank}
+      return <section id={key} class:list={["lab-run", {featured:hero}]} style={"--rank:"+tag[0]} data-grade={r.impact}
         aria-labelledby={key+"-title"}>
         <div class="lab-id">
           <span class="lab-dot"></span><b>{r.id}</b>
@@ -75,15 +75,17 @@ const groups=Object.entries(ranks).filter(([key])=>runs.some(r=>r.rank===key));
         <div class="lab-question">
           <h3 id={key+"-title"}>{r.title[i]}</h3>
           <p>{r.use[i]}</p>
+          <div class="lab-evidence">{t("Prüfstand","Evidence")} · {evidence[r.evidence][i]}</div>
         </div>
         <span class="lab-field">{r.field[i]}</span>
         {hero && figure ? figure : <span class="lab-equation"><span>{r.math[i].split(/([→=<>≈≠±])/).map((part,k)=>k%2?<em>{part}</em>:part)}</span><MicroPlot values={r.visual} /></span>}
         <details class="lab-info">
           <summary aria-label={t("Versuchsdetails zu ","Experiment details for ")+r.id}>
-            <span>{t("Ergebnis & Grenze","Result & limits")}</span><b aria-hidden="true"></b>
+            <span>{t("Warum diese Farbe? Ergebnis & Grenze","Why this colour? Results & limits")}</span><b aria-hidden="true"></b>
           </summary>
           <div class="lab-reading">
             {!hero && figure}
+            <p class="lab-opinion"><strong>{t("Veras persönliche Einschätzung","Vera’s personal assessment")} · {tag[i+1]}</strong> {r.why[i]}</p>
             <p>{r.result[i]}</p><p><strong>{t("Grenze","Limit")}</strong> {r.limit[i]}</p>
             {r.id==="A4" && <p>{t("Die Idee stammt von Artenlisten bei eBird. Wer alles Beobachtete meldet, kann trotzdem etwas übersehen.","The analogy comes from eBird species lists. Reporting everything you noticed still allows for missed observations.")}</p>}
             {r.id==="A7" && <p>{t("Die Spiegelung von Tönen in LilyPond gab den Anstoß. Wie bei gespiegelten Tönen bleibt die Summe der beiden Abstände fest.","LilyPond’s pitch inversion inspired this example. As with paired pitches mirrored around a centre, the two distances have a fixed sum.")}</p>}

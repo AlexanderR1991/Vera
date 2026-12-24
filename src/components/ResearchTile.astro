@@ -22,7 +22,7 @@ const number=new Intl.NumberFormat(i?"en-GB":"de-DE",{maximumFractionDigits:1});
     const fraction=share?a/b:a>0?(a-b)/a:-1;
     const dial=chart && fraction>=0 && fraction<=1;
     const label=!dial?"":share?number.format(100*fraction)+"%":"−"+Math.round(100*fraction)+"%";
-    return <a class={"spot "+(j===0?"primary":"secondary")} style={"--rank:"+ranks[r.rank][0]} href={pathFor(lang,researchSlug,anchor(r.id))}>
+    return <a class={"spot "+(j===0?"primary":"secondary")} style={"--rank:"+ranks[r.impact][0]} title={(i?"Vera’s personal assessment · ":"Veras persönliche Einschätzung · ")+ranks[r.impact][i+1]} href={pathFor(lang,researchSlug,anchor(r.id))}>
       <span class="instrument" aria-hidden="true">
         {dial ? <svg viewBox="0 0 110 110" width="104" height="104" fill="none">
           <circle cx="55" cy="55" r="52" stroke="var(--rank)" stroke-opacity=".16" stroke-dasharray="1 3"/>
@@ -36,10 +36,10 @@ const number=new Intl.NumberFormat(i?"en-GB":"de-DE",{maximumFractionDigits:1});
         </svg> : <MicroPlot values={r.visual}/>}
       </span>
       <span class="spot-body">
-        <span class="topic">{r.field[i]} <span> / </span> {ranks[r.rank][i+1]} {r.rank==="blue"&&(i?"· Model":"· Modell")}</span>
+        <span class="topic">{i?"Vera’s personal assessment":"Veras persönliche Einschätzung"} <span> / </span> {ranks[r.impact][i+1]}</span>
         <strong>{r.title[i]}</strong>
         <span class="metric">
-          {chart && <span>{chart.kind==="bars"?(i?"Avg. worst-case premium":"Ø maximaler Aufpreis"):(i?"Resolved":"Geklärt")}</span>}
+          {chart && <span>{chart.kind==="bars"?(i?"Model · avg. worst premium":"Modell · Ø max. Aufpreis"):(i?"Resolved":"Geklärt")}</span>}
           <b>{j&&share?label:r.math[i]}</b>
         </span>
       </span>
@@ -69,7 +69,7 @@ const number=new Intl.NumberFormat(i?"en-GB":"de-DE",{maximumFractionDigits:1});
   .instrument svg text{font-family:var(--serif);letter-spacing:-.03em}
   .spot-body{min-width:0;display:grid;gap:.2rem;flex:1}
   .topic,.metric{font:400 .72rem/1.42 var(--sans);display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
-  .topic{font:500 .66rem/1.4 var(--vera-mono);color:var(--rank);text-transform:uppercase;letter-spacing:.085em}
+  .topic{font:500 .76rem/1.4 var(--sans);color:var(--rank);letter-spacing:.01em}
   .topic span{opacity:.55}
   .metric{color:var(--vera-dim)}
   .metric b{font:400 .8rem/1.35 var(--vera-mono);color:var(--rank)}
@@ -77,7 +77,7 @@ const number=new Intl.NumberFormat(i?"en-GB":"de-DE",{maximumFractionDigits:1});
   .spot-go{margin-left:auto;flex:none;color:var(--vera-signal)}
   .secondary{padding-block:.55rem;gap:.7rem;min-height:3.25rem}
   .secondary .instrument{width:1.9rem}
-  .secondary .topic{display:none}
+  .secondary .topic{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .secondary .metric span{font-size:.7rem}
   .secondary .metric{justify-content:end;gap:.24rem;line-height:1}
   .secondary .spot-body{display:flex;align-items:center;gap:.6rem}
@@ -102,7 +102,7 @@ const number=new Intl.NumberFormat(i?"en-GB":"de-DE",{maximumFractionDigits:1});
     .primary .spot-go{width:1.1rem}
     .metric{gap:.06rem .5rem}
     .spot strong{font-size:clamp(1.25rem,6.1cqw,1.55rem)}
-    .topic{font-size:.61rem;letter-spacing:.035em;gap:.28rem}
+    .topic{font-size:.69rem;letter-spacing:0;gap:.16rem}
     .lab-top{font-size:.78rem}
     .lab-all{font-size:.73rem}
   }
