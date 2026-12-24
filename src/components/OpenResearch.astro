@@ -5,6 +5,8 @@ import {pathFor} from "../lib/paths.mjs";
 import {research, researchTitle, researchSlug, issueDate} from "../lib/open-research.mjs";
 import project from "../../public/project.json" with {type:"json"};
 import {shifts} from "../lib/research-shifts.mjs";
+import ResearchLab from "./ResearchLab.astro";
+import {updated} from "../lib/research-lab.mjs";
 import Gallery from "./ResearchGallery.astro";
 import Reserve from "./ResearchReserve.astro";
 import Shifts from "./ResearchShifts.astro";
@@ -19,7 +21,7 @@ const intro=t("Was können wir mit neuer Mathematik anfangen? Verändere eine An
 const demos={shifts:Shifts, routes:Routes, books:Books, residues:Residues};
 const sha=process.env.GITHUB_SHA ?? "";
 const source=project.repository+"/blob/"+(/^[a-f0-9]{40}$/.test(sha)?sha:"main")+"/";
-const newest=research[0].date;
+const newest=[updated,research[0].date].sort().at(-1);
 
 ---
 <Layout lang={lang} slug={researchSlug} description={intro}>
@@ -28,6 +30,7 @@ const newest=research[0].date;
       <h1>{researchTitle[lang]}</h1>
       <time datetime={newest}>{issueDate(newest,lang)}</time>
     </header>
+    <ResearchLab {lang} />
     {research.map((item,i)=>{
       const Demo=demos[item.experiment as keyof typeof demos];
       return <Fragment><section id={item.id} aria-labelledby={item.id+"-title"}>

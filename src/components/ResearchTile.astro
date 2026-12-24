@@ -1,0 +1,114 @@
+---
+import MicroPlot from "./MicroPlot.astro";
+import {pathFor} from "../lib/paths.mjs";
+import {research, researchTitle, researchSlug, issueDate} from "../lib/open-research.mjs";
+import {runs, highlights, ranks, locale, anchor, updated} from "../lib/research-lab.mjs";
+const {lang}=Astro.props;
+const i=locale(lang);
+const number=new Intl.NumberFormat(i?"en-GB":"de-DE",{maximumFractionDigits:1});
+---
+<div class="home-research" aria-label={researchTitle[lang]} role="group">
+  <a class="lab-top" href={pathFor(lang,researchSlug)}>
+    <span class="lab-name">{researchTitle[lang]}</span>
+    <time datetime={updated}>{issueDate(updated,lang)}</time>
+    <span class="lab-all">{runs.length} {i?"experiments":"Versuche"}
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 11 11 1 M2 1H11V10"/></svg>
+    </span>
+  </a>
+  {highlights.map((r,j)=>{
+    const chart=r.chart;
+    const [a,b]=chart?.cases[0].values??[0,0];
+    const share=chart?.kind==="share";
+    const fraction=share?a/b:a>0?(a-b)/a:-1;
+    const dial=chart && fraction>=0 && fraction<=1;
+    const label=!dial?"":share?number.format(100*fraction)+"%":"−"+Math.round(100*fraction)+"%";
+    return <a class={"spot "+(j===0?"primary":"secondary")} style={"--rank:"+ranks[r.rank][0]} href={pathFor(lang,researchSlug,anchor(r.id))}>
+      <span class="instrument" aria-hidden="true">
+        {dial ? <svg viewBox="0 0 110 110" width="104" height="104" fill="none">
+          <circle cx="55" cy="55" r="52" stroke="var(--rank)" stroke-opacity=".16" stroke-dasharray="1 3"/>
+          <circle cx="55" cy="55" r="38" stroke="var(--rank)" stroke-opacity=".24"/>
+          {Array.from({length:60},(_,k)=><path d={k%5?"M55 8V13":"M55 5V13"}
+            transform={"rotate("+k*6+" 55 55)"} stroke={k<Math.round(60*fraction)?"var(--rank)":"#394755"}
+            stroke-width={j?4:2.6}/>)}
+          <circle cx="55" cy="55" r="38" pathLength="100" stroke="var(--rank)" stroke-width="1.5" transform="rotate(-90 55 55)" stroke-dasharray={100*fraction+" 100"}/>
+          <circle cx="55" cy="17" r={j?6:3} transform={"rotate("+360*fraction+" 55 55)"} fill="var(--vera-signal)"/>
+          {j===0 ? <text x="55" y="63" text-anchor="middle" fill="currentColor" font-size={label.length>4?21:25}>{label}</text> : <circle cx="55" cy="55" r="12" fill="var(--rank)"/>}
+        </svg> : <MicroPlot values={r.visual}/>}
+      </span>
+      <span class="spot-body">
+        <span class="topic">{r.field[i]} <span> / </span> {ranks[r.rank][i+1]} {r.rank==="blue"&&(i?"· Model":"· Modell")}</span>
+        <strong>{r.title[i]}</strong>
+        <span class="metric">
+          {chart && <span>{chart.kind==="bars"?(i?"Avg. worst-case premium":"Ø maximaler Aufpreis"):(i?"Resolved":"Geklärt")}</span>}
+          <b>{j&&share?label:r.math[i]}</b>
+        </span>
+      </span>
+      <svg class="spot-go" width="24" height="16" viewBox="0 0 24 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M1 8H22M15 1L22 8L15 15"/></svg>
+    </a>
+  })}
+  {!highlights.length&&<a class="fallback" href={pathFor(lang,researchSlug,research[0].id)}>{research[0].title[lang]} →</a>}
+</div>
+<style>
+  .home-research{
+    display:grid;grid-template-columns:minmax(0,1fr);gap:0;position:relative;isolation:isolate;width:min(100%,32rem);margin:clamp(1rem,2.8svh,1.6rem) auto 0;
+    color:var(--vera-paper);text-align:left;background:linear-gradient(115deg,#101820,#0c1015 72%);
+    border:1px solid #33414d;border-radius:4px;container-type:inline-size;
+  }
+  .lab-top,.spot,.fallback{display:flex;align-items:center;color:inherit;text-decoration:none;min-height:44px;padding-inline:1.05rem}
+  .lab-top{gap:1rem;font:500 .84rem/1.3 var(--sans);color:var(--vera-ice)}
+  .lab-name,.lab-all{display:flex;align-items:center;gap:.55rem}
+  .lab-name:before{content:"";width:6px;height:6px;border-radius:50%;background:#90d3ff;box-shadow:0 0 9px 2px #84cdff60}
+  .lab-top time{font:400 .69rem/1.4 var(--vera-mono);color:var(--vera-dim)}
+  .lab-all{margin-left:auto;color:var(--vera-signal);font-size:.78rem}
+  .spot{gap:1rem;position:relative;border-top:1px solid #303b44}
+  .primary{padding-block:.75rem;background:radial-gradient(ellipse 42% 128% at 10% 47%,color-mix(in srgb,var(--rank) 13%,transparent),transparent)}
+  .primary:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#a6d9fd47 .7px,transparent 1px) 0 0/9px 9px;mask-image:linear-gradient(to right,#000,transparent 42%)}
+  .instrument{flex:none;display:grid;place-items:center;position:relative;font:500 1rem var(--serif)}
+  .primary .instrument{width:21%;max-width:6.4rem;aspect-ratio:1}
+  .instrument svg{width:100%;height:auto;overflow:visible}
+  .instrument svg text{font-family:var(--serif);letter-spacing:-.03em}
+  .spot-body{min-width:0;display:grid;gap:.2rem;flex:1}
+  .topic,.metric{font:400 .72rem/1.42 var(--sans);display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+  .topic{font:500 .66rem/1.4 var(--vera-mono);color:var(--rank);text-transform:uppercase;letter-spacing:.085em}
+  .topic span{opacity:.55}
+  .metric{color:var(--vera-dim)}
+  .metric b{font:400 .8rem/1.35 var(--vera-mono);color:var(--rank)}
+  .spot strong{font:400 clamp(1.48rem,5.6cqw,1.84rem)/1.07 var(--serif);letter-spacing:-.03em;text-wrap:balance}
+  .spot-go{margin-left:auto;flex:none;color:var(--vera-signal)}
+  .secondary{padding-block:.55rem;gap:.7rem;min-height:3.25rem}
+  .secondary .instrument{width:1.9rem}
+  .secondary .topic{display:none}
+  .secondary .metric span{font-size:.7rem}
+  .secondary .metric{justify-content:end;gap:.24rem;line-height:1}
+  .secondary .spot-body{display:flex;align-items:center;gap:.6rem}
+  .secondary .spot-body strong{font-size:clamp(1rem,3.8cqw,1.25rem);line-height:1.14;letter-spacing:-.015em}
+  .secondary .metric{margin-left:auto;text-align:right;max-width:37%}
+  .secondary .spot-go{width:1rem}
+  .home-research a:focus-visible{outline:2px solid var(--vera-signal);outline-offset:2px;z-index:2;position:relative}
+  .home-research a:is(:hover,:focus-visible){background-color:#b1dfff0b}
+  .spot:is(:hover,:focus-visible) strong,.lab-top:is(:hover,:focus-visible) .lab-name{color:white}
+  @media(prefers-reduced-motion:no-preference){
+    .home-research a,.spot-go,.instrument{transition:transform .28s ease,background-color .28s ease}
+    .spot:is(:hover,:focus-visible) .spot-go{transform:translateX(3px)}
+    .primary:is(:hover,:focus-visible) .instrument{transform:scale(1.075)}
+  }
+  @media(min-width:58rem){.home-research{margin-inline:0}}
+  @media(max-width:58rem){.home-research{width:min(100%,26rem)}}
+  @container(max-width:28rem){
+    .lab-top time{display:none}
+    .secondary .metric{max-width:26%}
+    .lab-top,.spot{padding-inline:.75rem;gap:.62rem}
+    .primary .instrument{width:24%}
+    .primary .spot-go{width:1.1rem}
+    .metric{gap:.06rem .5rem}
+    .spot strong{font-size:clamp(1.25rem,6.1cqw,1.55rem)}
+    .topic{font-size:.61rem;letter-spacing:.035em;gap:.28rem}
+    .lab-top{font-size:.78rem}
+    .lab-all{font-size:.73rem}
+  }
+  @container(max-width:19.5rem){
+    .lab-top,.spot{gap:.45rem;padding-inline:.55rem}
+    .lab-name,.lab-all{gap:.32rem}
+    .secondary .spot-go{display:none}
+  }
+</style>
