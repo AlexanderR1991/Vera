@@ -3,6 +3,7 @@ import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
 import {shelfFor} from "../lib/sections.mjs";
 import {ui,navigation} from "../lib/ui.mjs";
+import ProjectTimeline from "../components/ProjectTimeline.astro";
 import SiteSearch from "../components/SiteSearch.astro";
 import DiscussionWidget from "../components/DiscussionWidget.astro";
 import UniversalQuestionsContext from "../components/UniversalQuestionsContext.astro";
@@ -93,6 +94,7 @@ const jsRevision=assetRevision("site.js");
       <a href={pathFor("en",slug)} lang="en" hreflang="en" aria-label="EN · English" aria-current={!de?"true":undefined}>EN</a>
     </nav>
   </div>
+  {home && <ProjectTimeline {lang} />}
 </header>
 <script>
   // A fragment can name a whole shelf, a tool or a paragraph inside a disclosure.
