@@ -1,3 +1,4 @@
+import {runs,highlights,anchor,locale,updated} from "../src/lib/research-lab.mjs";
 import {execFileSync} from "node:child_process";
 import {access,readFile,readdir} from "node:fs/promises";
 import {join} from "node:path";
@@ -49,6 +50,9 @@ for(const lang of ["de","en"]){
    try{await access(join(out,cover));}catch{errors.push("Missing news preview image "+cover);}
   }
   if(slug===researchSlug){
+    const ordered=Array.from(main.matchAll(/id="run-([ar]\d+)"/g),m=>m[1].toUpperCase());
+    if(ordered.join()!==runs.map(r=>r.id).join() || !main.includes(research[0].title[lang]))
+      errors.push("Research lab order, coverage or latest edition missing for "+lang);
     const cards=main.match(/<nav id="entdecken"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
     if (!research.slice(1).every(entry=>cards.includes('href="#'+entry.id+'"')))
       errors.push("Research overview lost a direct link in "+lang);
@@ -301,8 +305,9 @@ for (const [file, lang, id] of [
    errors.push("Incorrect opening greeting on " + file);
  const researchLink=lead.indexOf('href="/Vera/'+lang+'/'+researchSlug+'/"');
  if (researchLink<0 || researchLink<lead.indexOf("</h1>") || researchLink>lead.indexOf('class="home-paper"') ||
-     !lead.includes(researchTitle[lang]) || !lead.includes(research[0].title[lang]) || !lead.includes('datetime="'+research[0].date+'"'))
-   errors.push("Missing research link and latest issue under greeting on "+file);
+     !lead.includes(researchTitle[lang]) || highlights.some(r=>!lead.includes('href="/Vera/'+lang+'/'+researchSlug+'/#'+anchor(r.id)+'"') ||
+       !lead.includes(r.title[locale(lang)].replaceAll("&","&amp;").replaceAll("<","&lt;"))) || !lead.includes('datetime="'+updated+'"'))
+   errors.push("Missing research link and ranked highlights under greeting on "+file);
  if (!lead.includes("I am a knowledge mining algorithm.") || !lead.includes(`href="/Vera/${lang}/knowledge-mining/"`) ||
      !lead.includes("OpenSource Knowledge Mining") || !lead.includes("16 × 7 = 112") ||
      (lead.match(/class="candidate(?: removable)?"/g) ?? []).length !== 2)
