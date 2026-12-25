@@ -1,0 +1,116 @@
+.sun-year {
+  --pale:#c6e8e4;--gold:#ffce86;
+  margin:1rem 0 0;scroll-margin-top:5rem;
+  color:#fff;background:#04080d;font:400 1rem/1.45 var(--sans)
+}
+.sun-year [hidden]{display:none!important}
+.sy-scene {
+  display:grid;grid-template-columns:55% 45%;grid-template-areas:"title wheel" "choice wheel";
+  grid-template-rows:1fr 1fr;position:relative;isolation:isolate;overflow:hidden;
+  padding:1.15rem 2.8% 1.15rem 4.5%
+}
+.sy-scene .sy-photo,.sy-scene::before {
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:50% 34%;z-index:-2
+}
+.sy-scene::before {
+  content:"";z-index:-1;
+  background:linear-gradient(90deg,rgba(0,6,12,.94),rgba(2,9,16,.69) 31%,rgba(2,9,16,.02) 61%),
+    linear-gradient(0deg,#020913a8,transparent 46%)
+}
+.sy-title{grid-area:title;align-self:end;padding-top:.85rem}
+.sy-issue{display:flex;align-items:center;gap:.45rem 1rem;flex-wrap:wrap}
+#ausgabe .sy-issue h1,#ausgabe .sy-issue time {
+  display:block;margin:0;padding:0;color:#e3f7f4;
+  font:500 clamp(.68rem,.97vw,.8rem)/1.4 var(--vera-mono);text-transform:uppercase;letter-spacing:.085em
+}
+#ausgabe .sy-issue time{font-size:.7rem;letter-spacing:.055em;color:#bed3de}
+#ausgabe .sy-issue time::before{content:"";display:inline-block;width:2rem;margin-right:1rem;vertical-align:middle;border-top:1px solid #aaced0}
+#ausgabe #ideas {
+  font:400 clamp(2.45rem,4.76vw,4.12rem)/1.02 var(--serif);letter-spacing:-.045em;
+  color:white;margin:1.3rem 0 0;text-shadow:0 2px 20px #000b;text-wrap:balance
+}
+#ideas em{display:block;color:#dcf4ed;font-style:italic}
+.sy-question{grid-area:choice;align-self:start;max-width:27rem;padding:1.9rem 0 .85rem}
+#ausgabe .sy-question p{color:white;font:500 1.04rem/1.45 var(--sans);margin:0 0 .62rem}
+.sy-places{display:flex;gap:.35rem;flex-wrap:wrap}
+.sy-places button{
+  display:block;flex:1;cursor:pointer;min-height:44px;background:#06131dbf;color:#f6fafc;
+  border:1px solid #9cbdc892;border-radius:3px;padding:.52rem .42rem;
+  font:500 .85rem/1.2 var(--vera-mono);white-space:nowrap;letter-spacing:0
+}
+.sy-places button:hover{border-color:white}
+.sy-places button[aria-pressed=true]{color:#04262b;background:#dcf4ed;border-color:#dcf4ed}
+.sy-slider{display:flex;align-items:center;gap:.85rem;min-height:48px;color:var(--gold);font:500 .83rem/1.3 var(--vera-mono)}
+.sy-slider span{min-width:13ch;white-space:nowrap}
+.sy-slider input{display:block;cursor:pointer;accent-color:var(--gold);margin:0;padding:0;min-width:0;width:100%;min-height:44px;flex:1}
+.sy-question small{display:block;color:#d0dfe6;font:400 .86rem/1.48 var(--sans);max-width:46ch}
+.sy-plate{
+  grid-area:wheel;position:relative;align-self:center;justify-self:center;isolation:isolate;
+  width:100%;max-width:29.25rem;aspect-ratio:1;
+  background:radial-gradient(closest-side,#040c14ed 31%,#031421c4 41%,#030f19a3 68%,#03111b55 86%,transparent)
+}
+.sy-plate svg{display:block;width:100%;height:100%;overflow:visible;user-select:none;touch-action:pan-y;cursor:crosshair}
+.sy-plate text{font:500 15px var(--vera-mono);paint-order:stroke;stroke:#04080dcc;stroke-width:3px}
+.sy-plate [data-tips]{filter:drop-shadow(0 0 2.5px #c7ffff)}
+.sy-plate [data-tip]{filter:drop-shadow(0 0 5px #ffc772)}
+.sy-value {
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:.35rem;pointer-events:none;color:var(--pale);font:500 clamp(.68rem,1vw,.8rem)/1.25 var(--vera-mono);
+  text-align:center;letter-spacing:.065em;text-transform:uppercase
+}
+.sy-value strong{color:white;font:400 clamp(1.3rem,2.4vw,2.08rem)/1.15 var(--serif);text-transform:none;white-space:nowrap;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sy-value [data-place]{color:var(--gold)}
+.sy-foot {
+  display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 1.2rem;
+  color:#c1d4de;font:400 .8rem/1.5 var(--sans);padding:.25rem 4.5%;
+  background:#080f16;border-top:1px solid #849eab4d
+}
+.sy-foot a{color:inherit;text-underline-offset:.2em}
+.sy-foot a:hover,.sy-foot summary:hover{color:white}
+.sy-foot>a{grid-area:1/1;z-index:1;justify-self:start;align-self:start;padding:.75rem 0;text-decoration:none}
+.sy-foot details{grid-area:1/1/2/-1;margin:0;padding:0;border:0}
+.sy-foot summary{display:flex;gap:.5rem;align-items:center;margin-left:auto;min-height:44px;width:fit-content;
+  color:#d5eeee;font-size:.86rem;list-style:none;padding:0}
+.sy-foot summary::-webkit-details-marker{display:none}
+.sy-foot summary::before{content:"+";font:400 1.1rem var(--vera-mono)}
+.sy-foot details[open] summary::before{content:"−"}
+.sy-notes{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem 2rem;border-top:1px solid #8096a145;padding:1.2rem 0}
+#ausgabe .sy-notes p{color:#d8e6eb;margin:0;font:400 .91rem/1.56 var(--sans)}
+#ausgabe .sy-notes p+p{margin-top:.65rem}
+.sy-notes code{font:400 .83rem/1.45 var(--vera-mono);display:block;color:#e2fff9;margin:.72rem 0;background:none;padding:0;white-space:normal}
+.sy-notes small{font-size:.77rem;line-height:1.5}
+#peace{justify-self:end;align-self:end;font:italic 400 1.13rem/1.2 var(--serif);color:var(--pale)}
+@media(max-width:68rem){
+  .sy-scene{grid-template-rows:auto auto}
+  .sy-question{padding-top:1.2rem;max-width:95%}
+  .sy-slider{gap:.5rem}
+  .sy-value strong{font-size:2.4vw}
+}
+@media(max-width:54rem){
+  .sy-scene{grid-template-columns:1fr;grid-template-areas:"title" "wheel" "choice";grid-template-rows:auto;
+    padding:1.65rem 5% 1.2rem}
+  .sy-title{padding:0}
+  .sy-scene::before{background:linear-gradient(180deg,#02070aee,transparent 35%,#04081033 56%,#040b14fa 80%)}
+  .sy-scene .sy-photo{object-position:56% 40%}
+  #ausgabe #ideas{font-size:clamp(1.65rem,8.15vw,3.8rem);margin:.98rem 0}
+  .sy-plate{max-width:23.5rem}
+  .sy-question{width:100%;max-width:27rem;justify-self:center;padding:.85rem 0 0}
+  .sy-value strong{font-size:clamp(1rem,5.25vw,1.58rem)}
+  .sy-places button{font-size:clamp(.72rem,2.9vw,.84rem);padding:.45rem .25rem}
+  .sy-notes{grid-template-columns:1fr}
+  .sy-foot{display:block;padding-block:.4rem}
+  .sy-foot>a{display:block;padding:.42rem 0}
+  .sy-foot summary{margin:0}
+  .sy-value{font-size:clamp(.58rem,2.3vw,.72rem);gap:.22rem}
+}
+@media(max-width:31rem){
+  #ausgabe .sy-issue time::before{display:none}
+  .sy-issue{gap:.22rem .8rem}
+  #ausgabe .sy-issue time{font-size:.65rem}
+}
+@media print{
+  .sy-scene .sy-photo,.sy-scene::before,.sy-controls,.sy-foot summary{display:none}
+  #ausgabe :is(h1,time,#ideas,em,.sy-question p,small){color:black}
+  .sy-plate{background:#031321;print-color-adjust:exact}
+}

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check Vera's public feedback path and the bilingual research lab."""
 import argparse
+from datetime import date
 import json
 import re
 import sys
@@ -16,6 +17,8 @@ ENTRIES = {"de": "vera-fragen", "en": "ask-vera"}
 
 
 EARTH_PHOTOS = ("upsala", "elbe", "sandy-cay")
+AURORA = "iss043-e-86375"
+LAB_TITLE = {"de": "Wir bringen Menschen auf Ideen", "en": "We give people ideas"}
 LANDSCAPES = {"ridge": (2400, 692), "harbour": (1800, 960)}
 
 
@@ -32,6 +35,10 @@ class EntryPage(Page):
         self.lab_runs = {}
         self.light_stops = set()
         self.motto = []
+        self.ideas = []
+        self.latitudes = []
+        self.year_start = ""
+        self.day_count = self.day_tips = self.range_days = 0
         self.field_views = []
         self.field_probe = False
         self.harbour_projects = set()
@@ -56,6 +63,17 @@ class EntryPage(Page):
             self.ancestors.append((tag, props))
         # Topic lists are native disclosures, so inspect their contents even
         # while collapsed. This checks delivered markup, not browser behaviour.
+        if tag == "header" and props.get("id") == "ausgabe":
+            self.year_start = props.get("data-year-start", "")
+        if any(t == "header" and p.get("id") == "ausgabe" for t, p in self.ancestors):
+            if tag == "button" and "data-lat" in props:
+                self.latitudes.append(props["data-lat"])
+            if tag == "svg":
+                self.day_count = props.get("data-calendar")
+            if tag == "path" and "data-tips" in props:
+                self.day_tips = props.get("d", "").count("M")
+            if tag == "input" and props.get("type") == "range" and props.get("aria-label"):
+                self.range_days = props.get("max")
         if tag == "stop" and depth and props.get("stop-color", "").startswith("#"):
             self.light_stops.add((self.ancestors[-2][1].get("id"), props["stop-color"]))
         if tag == "details" and props.get("data-lab-topic") == props.get("id") and props.get("id"):
@@ -113,6 +131,8 @@ class EntryPage(Page):
             self.marked_links.setdefault((marker, props[marker]), []).append(href)
 
     def handle_data(self, data):
+        if any(p.get("id") == "ideas" for _, p in self.ancestors):
+            self.ideas.append(data)
         if any(p.get("id") == "peace" and p.get("lang") == "en" for _, p in self.ancestors):
             self.motto.append(data)
 
@@ -213,12 +233,22 @@ def check_lab(read, entries):
             errors.append(f"{path}: wrong methane iris, default outcomes or comparison rules")
         if " ".join(" ".join(page.motto).split()) != "Peace between Math and Nature":
             errors.append(f"{path}: missing lab inscription")
+        if " ".join(" ".join(page.ideas).split()) != LAB_TITLE[lang]:
+            errors.append(f"{path}: wrong header message")
+        try:
+            year = date.fromisoformat(page.year_start).year
+            days = (date(year, 12, 31) - date(year, 1, 1)).days + 1
+        except ValueError:
+            days = -1
+        if (days < 0 or page.day_count != str(days) or page.day_tips != days
+                or page.range_days != str(days - 1) or page.latitudes != ["-52", "0", "52", "69"]):
+            errors.append(f"{path}: incomplete daylight calendar or controls")
         lights = {(key, colour) for key, colour in page.light_stops if key in {"light-" + t for t in page.lab_topics}}
         if len({k for k, _ in lights}) != len(page.lab_topics) or len({c for _, c in lights}) != len(page.lab_topics):
             errors.append(f"{path}: missing or repeated topic accent")
         images = {urljoin(page.canonical or SITE, src) for tag, src in page.refs if tag == "img"}
-        for name in LANDSCAPES:
-            if urljoin(SITE, f"images/forschung/{name}.png") not in images:
+        for name in ("harbour.png", f"{AURORA}.jpg"):
+            if urljoin(SITE, f"images/forschung/{name}") not in images:
                 errors.append(f"{path}: missing {name} landscape")
         if tuple(page.field_views) != EARTH_PHOTOS or not page.field_probe or any(
                 urljoin(SITE, f"images/forschung/{key}.jpg") not in images for key in EARTH_PHOTOS):
@@ -229,14 +259,14 @@ def check_lab(read, entries):
             errors.append(f"{path}: incomplete climate game")
         if not errors:
             print(f"{path}: {len(page.lab_topics)} topics, {len(page.lab_runs)} graded entries, "
-                  f"{len(page.harbour_projects)} projects, {len(page.iris_sectors)} iris sectors, three rules, game paths, R19 link, motto, three photographs, light profile, landscapes and {len(lights)} accents verified")
+                  f"{len(page.harbour_projects)} projects, {len(page.iris_sectors)} iris sectors, three rules, game paths, R19 link, motto, {days} days, four photographs, light profile, harbour and {len(lights)} accents verified")
     return errors
 
 
 def check_landscapes(live):
     errors = []
     assets = {f"{name}.png": size for name, size in LANDSCAPES.items()}
-    assets.update({f"{name}.jpg": None for name in EARTH_PHOTOS})
+    assets.update({f"{name}.jpg": None for name in (*EARTH_PHOTOS, AURORA)})
     for name, dimensions in assets.items():
         path = f"images/forschung/{name}"
         mime = "image/png" if dimensions else "image/jpeg"
