@@ -31,7 +31,7 @@ function weave(stride) {
   const colors = ["#9ab1bd","#7193b8","#9edcfb","#70ccde","#b1eeef","#d6fff5","#ff956d"];
   const light = [.105,.11,.21,.30,.42,.55,1], size = [1.4,1.3,1.6,2.1,2.6,3,6];
   const path = (d,i,dot) => '<path d="'+d+'" stroke="'+colors[i]+'" stroke-width="'+
-    (dot?size[i]:i===6?1.95:.84)+'" opacity="'+(dot?Math.min(1,light[i]*2.6):light[i])+'"/>';
+    (dot?size[i]:i===6?1.38:.64)+'" opacity="'+(dot?Math.min(1,light[i]*2.6):light[i])+'"/>';
   return links.map((d,i)=>path(d,i,false)).join("")+dots.map((d,i)=>path(d,i,true)).join("");
 }
 

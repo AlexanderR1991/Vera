@@ -44,6 +44,9 @@ class EntryPage(Page):
         self.harbour_projects = set()
         self.iris_sectors = []
         self.iris_rules = []
+        self.weave_pieces = []
+        self.weave_projects = []
+        self.weave_segments = 0
         self.game_paths = False
         self.first_question = None
         self.has_draft_heading = False
@@ -63,6 +66,12 @@ class EntryPage(Page):
             self.ancestors.append((tag, props))
         # Topic lists are native disclosures, so inspect their contents even
         # while collapsed. This checks delivered markup, not browser behaviour.
+        if tag == "path" and props.get("id") == "weave-curve":
+            self.weave_segments = props.get("d", "").count("C")
+        if tag == "g" and "data-piece" in props:
+            self.weave_pieces.append(props["data-piece"])
+        if tag == "details" and props.get("name") == "vera-worlds":
+            self.weave_projects.append(props.get("data-world"))
         if tag == "header" and props.get("id") == "ausgabe":
             self.year_start = props.get("data-year-start", "")
         if any(t == "header" and p.get("id") == "ausgabe" for t, p in self.ancestors):
@@ -295,13 +304,24 @@ def check_landscapes(live):
     return errors
 
 
+def check_weave(page, path, errors):
+    labels = [str(i) for i in range(6)]
+    if ("welten" not in page.ids - page.duplicates
+            or page.weave_pieces != labels or page.weave_projects != labels
+            or page.weave_segments != 600 or page.refs.count(("use", "#weave-curve")) != 6):
+        errors.append(f"{path}: incomplete Vera OS thread or project list")
+    else:
+        print(f"{path}#welten: six projects and six rotated pieces of 600 curves verified")
+
+
 def check_vera_os(live, revision):
     """Follow all three invitations and verify the actual artefacts, also after deploy."""
     errors = []
-    chapters = set("einheit vollkommen profil desktop neustart rueckweg mitbauen".split())
+    chapters = set("einheit vollkommen profil desktop neustart rueckweg mitbauen welten".split())
     for path, lang in (("", "de"), ("de/", "de"), ("en/", "en")):
         try:
             home = read_page(path, live)
+            check_weave(home, urljoin(SITE, path), errors)
             expected = urljoin(SITE, lang + "/vera-os/")
             if "vera-os" not in home.ids or not any(
                 tag == "a" and urljoin(urljoin(SITE, path), ref) == expected
@@ -311,12 +331,13 @@ def check_vera_os(live, revision):
             if not path:
                 continue
             page = read_page(lang + "/vera-os/", live)
+            check_weave(page, expected, errors)
             if (page.lang != lang or page.canonical != expected or page.h1_count != 1
                     or not chapters.issubset(page.ids - page.duplicates)):
                 errors.append(f"{lang}: incomplete Vera OS presentation")
             if revision and ("a", f"{REPOSITORY}/blob/{revision}/src/lib/vera-os.mjs") not in page.refs:
                 errors.append(f"{lang}: wrong Vera OS source revision")
-            print(f"{expected} checked for {lang}, seven chapters and source revision {revision}")
+            print(f"{expected} checked for {lang}, eight chapters and source revision {revision}")
         except (OSError, ValueError) as error:
             errors.append(f"{lang}: Vera OS entry: {error}")
     for name in ("vera-orbit-36", "vera-orbit-37", "vera-os"):

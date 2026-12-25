@@ -22,16 +22,17 @@ function arc(k, offset) {
   return d;
 }
 
-function tube(k) {
+function strand(k) {
   const front = !(k%2);
-  const filaments = Array.from({length:19}, (_,j) => {
-    const u = (j-9)*2.65;
-    const glow = .18 + .8 * Math.exp(-((j-6)**2)/24);
+  const filaments = Array.from({length:11}, (_,j) => {
+    const u = (j-5)*4.7;
+    const glow = .38 + .62 * Math.exp(-((j-4)**2)/10);
     return '<path d="'+arc(k,u)+'" stroke="url(#wire)" opacity="'+glow.toFixed(2)+'"/>';
   });
-  return '<g opacity="'+(front?1:.86)+'"><path d="'+arc(k,0)+'" stroke="#061419" stroke-width="57"/>'+
-    '<path d="'+arc(k,0)+'" stroke="url(#metal)" stroke-width="50"/>'+
-    '<g stroke-width="1.25">'+filaments.join("")+'</g></g>';
+  // Hide only the rear crossing so the individual wires remain visible.
+  const gap = front ? '<path d="'+arc(k,0)+'" stroke="#0e191e" stroke-width="57"/>' : "";
+  return '<g opacity="'+(front?1:.72)+'">'+gap+
+    '<g stroke-width="1.3">'+filaments.join("")+'</g></g>';
 }
 
 export function GET() {
@@ -43,16 +44,12 @@ export function GET() {
         <stop stop-color="#75c1f1"/><stop offset=".32" stop-color="#e6fffb"/>
         <stop offset=".65" stop-color="#60f5cc"/><stop offset="1" stop-color="#b3d5ff"/>
       </linearGradient>
-      <linearGradient id="metal" gradientUnits="userSpaceOnUse" x2="0" y2="560">
-        <stop stop-color="#16466d"/><stop offset=".43" stop-color="#081820"/>
-        <stop offset=".8" stop-color="#195551"/><stop offset="1" stop-color="#0e2634"/>
-      </linearGradient>
     </defs>
     <g stroke="#98cdda" opacity=".37">${ticks}
       <circle cx="320" cy="283" r="258" stroke-dasharray="1 6"/>
       <path d="M320 0v566M0 265h640" stroke-dasharray="3 7"/>
     </g>
-    <g stroke-linecap="round" stroke-linejoin="round">${[1,3,5,0,2,4].map(tube).join("")}</g>
+    <g stroke-linecap="round" stroke-linejoin="round">${[1,3,5,0,2,4].map(strand).join("")}</g>
     <g stroke="#d7fff5" stroke-width="1.5"><path d="M310 265h20m-10 -10v20"/>
       <circle cx="320" cy="265" r="16" stroke-opacity=".35"/>
     </g>
