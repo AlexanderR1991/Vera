@@ -25,6 +25,18 @@ const chapters=[
 const choices= [t("Deine Wahl","Your choice"),t("Projekt erlaubt","Project allows"),t("Test bestätigt","Tests confirm")];
 const steps=[36,37].map(step=>({step, ...orbit(step,600)}));
 const colours=["#99dbff","#f6d3ad","#7ae3cd","#bca9fb","#cddd87","#fb987d","#adc6d0","#edeaf6","#91a3df"];
+const dials=examples.map(n=>{
+  const parts=divisors(n);
+  const sum=parts.reduce((a,b)=>a+b,0);
+  const label=sum===n?t("Vollkommen","Perfect"):sum < n ?t("Lücke","Shortfall")+" "+(n-sum):t("Überhang","Excess")+" "+(sum-n);
+  const pieces=parts.flatMap((size,j)=>{
+    const start=parts.slice(0,j).reduce((a,b)=>a+b,0);
+    const first=Math.max(0,Math.min(size,n-start));
+    return [{r:109,offset:start,len:first,j},{r:82,offset:Math.max(0,start-n),len:size-first,j}].filter(p=>p.len>0);
+  });
+  return {n,parts,sum,label,pieces};
+});
+const matrix=choices.map((label,j)=>({label,j, cells:desktops.map((name,i)=>({name,i,yes:Boolean([5,6,3][j] & (2 ** i))}))}));
 const zero=profile("vera","Plasma","none",false);
 ---
 <Layout lang={lang} slug="vera-os" description={description}>
@@ -81,16 +93,7 @@ const zero=profile("vera","Plasma","none",false);
         "Try four models below. Vera OS is a proposal. The live console has booted. The desktop is still a design. The experiments run in your browser and leave your system unchanged.")}</p>
     </div>
     <div aria-live="polite">
-      {examples.map(n=>{
-        const parts=divisors(n);
-        const sum=parts.reduce((a,b)=>a+b,0);
-        const label=sum===n?t("Vollkommen","Perfect"):sum<n?t("Lücke","Shortfall")+" "+(n-sum):t("Überhang","Excess")+" "+(sum-n);
-        const pieces=parts.flatMap((size,j)=>{
-          const start=parts.slice(0,j).reduce((a,b)=>a+b,0);
-          const first=Math.max(0,Math.min(size,n-start));
-          return [{r:109,offset:start,len:first,j},{r:82,offset:Math.max(0,start-n),len:size-first,j}].filter(p=>p.len>0);
-        });
-        return <figure data-ratio={n} hidden={n!==28}>
+      {dials.map(({n,parts,sum,label,pieces})=><figure data-ratio={n} hidden={n!==28}>
           <svg class="vos-dial" viewBox="-145 -145 290 290" role="img" aria-label={n+" · "+label}>
             <g fill="none" transform="rotate(-90)">
               <circle r="130" stroke="currentColor" stroke-opacity=".4" stroke-width="5" pathLength={n} stroke-dasharray=".04 .96"/>
@@ -102,8 +105,7 @@ const zero=profile("vera","Plasma","none",false);
           </svg>
           <figcaption><span class="vos-formula">{parts.map((d,i)=><span>{i?" + ":""}<b style={"--part:"+colours[i]}>{d}</b></span>)} = {sum}</span>
             <strong>{label}</strong> {t("Jeder Bogen entspricht einem Teiler. Eine Runde entspricht der gewählten Zahl. Ein Überhang läuft innen weiter.","Each arc represents a divisor. One turn equals the chosen number. Any excess continues on the inner ring.")}</figcaption>
-        </figure>;
-      })}
+        </figure>)}
     </div>
     <noscript><p>{t("Auch ohne JavaScript kannst du alle Beispiele lesen. Für 6 gilt 1 + 2 + 3 = 6. Bei 8 fehlt 1, bei 12 bleiben 4 übrig.","All worked examples are readable without JavaScript. For 6, 1 + 2 + 3 = 6. For 8 the sum falls short by 1. For 12 it exceeds the number by 4.")}</p></noscript>
   </section>
@@ -164,12 +166,9 @@ const zero=profile("vera","Plasma","none",false);
     <div class="vos-panel">
       <div class="vos-matrix" role="group" aria-label={t("Desktop-Bedingungen","Desktop constraints")}>
         <span></span>{desktops.map(name=><strong>{name}</strong>)}
-        {choices.map((label,j)=><Fragment>
+        {matrix.map(({label,j,cells})=><Fragment>
           <span>{label}</span>
-          {desktops.map((name,i)=>{
-            const yes=Boolean([5,6,3][j] & (2 ** i));
-            return <button type="button" data-row={j} data-bit={i} aria-label={label+" · "+name} aria-pressed={yes?"true":"false"} disabled>{yes?t("Ja","Yes"):j===2?t("Offen","Open"):t("Nein","No")}</button>;
-          })}
+          {cells.map(({name,i,yes})=><button type="button" data-row={j} data-bit={i} aria-label={label+" · "+name} aria-pressed={yes?"true":"false"} disabled>{yes?t("Ja","Yes"):j===2?t("Offen","Open"):t("Nein","No")}</button>)}
         </Fragment>)}
       </div>
       <div class="vos-answer" aria-live="polite"><strong id="os-match">F = ∅</strong><p id="os-reason">{t("Test für Sway offen.","Sway test pending.")}</p></div>
