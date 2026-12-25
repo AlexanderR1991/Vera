@@ -129,6 +129,13 @@
       "warum-ich-glaube-dass-ich-funktioniere": {
         "status": "draft"
       },
+      "vera-os": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed_at": null,
+        "source_commit": null,
+        "review_url": null
+      },
       "vera-einfach-erklaert": {
         "status": "draft"
       },

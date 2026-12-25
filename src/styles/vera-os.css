@@ -1,0 +1,92 @@
+/* Shared with the home iris and the other mathematical experiments. */
+.vera-site .vos{color:var(--vera-paper);padding-bottom:4rem;--focus:#adf2dc;--edge:#476068;--panel:#0e171c}
+.vos *{box-sizing:border-box;min-width:0}
+.vos:not(.ready) .vos-live,.vos [hidden]{display:none!important}
+.vos :is(button,input,select){font:inherit;color:inherit}
+.vos button,.vos select{background:#121d24;border:1px solid var(--edge);border-radius:4px;padding:.62rem .86rem;min-height:44px;cursor:pointer;line-height:1.28;max-width:100%}
+.vos button:hover,.vos select:hover{border-color:var(--tool-cool)}
+.vos button[aria-pressed=true]:not([data-hour]),.vos button[data-status=best]{background:var(--focus);color:#08241f;border-color:var(--focus)}
+.vos button:disabled{opacity:1;cursor:default}
+.vos button[data-test]:disabled{opacity:.68}
+.vos :is(a,summary){color:var(--tool-cool);text-underline-offset:.24em;text-decoration:underline;text-decoration-thickness:1px}
+.vos .vos-nav,.vos .vos-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.vos .vos-nav{gap:.15rem clamp(.8rem,2vw,1.8rem);padding-block:1.25rem;border-bottom:1px solid var(--vera-line)}
+.vos .vos-nav a{display:flex;align-items:center;min-height:44px;color:var(--vera-paper);font-size:.96rem;text-decoration:none}
+.vos .vos-nav a:hover{text-decoration:underline}
+.vos .vos-nav button{margin-left:auto}
+.vos .vos-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:2rem clamp(2rem,5vw,5.5rem);padding:clamp(3rem,7vw,7.5rem) 0;border-bottom:1px solid var(--vera-line);scroll-margin-top:5.5rem}
+.vos .vos-cover{padding-top:clamp(2rem,4vw,4.5rem)}
+.vos .vos-wide{grid-column:1/-1}
+.vos .vos-grid :is(h1,h2){color:var(--vera-paper);line-height:1.03;letter-spacing:-.043em;font-weight:400;text-wrap:balance;margin:.27em 0 .45em}
+.vos .vos-grid h1{font-size:clamp(2.9rem,6.2vw,6.3rem);max-width:14ch}
+.vos .vos-grid h2{font-size:clamp(2.1rem,4vw,4.2rem)}
+.vos .vos-grid p{margin:0 0 1.15em;color:var(--vera-dim);line-height:1.6;max-width:63ch;font-size:clamp(1rem,1.25vw,1.16rem)}
+.vos .vos-grid .vos-lead{font-size:clamp(1.2rem,1.73vw,1.55rem);line-height:1.44;color:var(--vera-paper)}
+.vos .vos-grid .vos-meta{font:500 .82rem/1.6 var(--vera-mono,monospace);letter-spacing:.11em;text-transform:uppercase;color:var(--tool-cool)}
+.vos .vos-grid figure{width:100%;margin:0;position:relative}
+.vos img,.vos .vos-dial{display:block;width:100%;height:auto;margin:auto}
+.vos .vos-cover img{max-width:36rem}
+.vos .vos-dial{max-width:23rem}
+.vos .vos-grid figcaption,.vos .vos-grid small{font-size:.94rem;color:var(--vera-dim);line-height:1.5}
+.vos .vos-grid figcaption{max-width:54ch;margin:.85rem auto 0}
+.vos figcaption strong{display:block;color:var(--vera-paper);margin:.55em 0}
+.vos .vos-grid .vos-formula{display:block;margin:1em 0;font:400 clamp(1.06rem,1.65vw,1.44rem)/1.55 var(--vera-mono,monospace);color:var(--tool-cool)}
+.vos .vos-formula b{border-bottom:3px solid var(--part);color:var(--vera-paper);padding-bottom:2px;font-weight:500}
+.vos .vos-grid details{background:transparent;padding:0;border:0;margin:0}
+.vos .vos-grid summary{padding:.75rem 0;font-weight:500;font-size:1.04rem;line-height:1.4}
+.vos .vos-explain{max-width:74ch;padding:.7rem 0}
+.vos .vos-panel,.vos .vos-terminal,.vos .vos-record{background:var(--panel);border:1px solid var(--edge);padding:clamp(.9rem,2vw,1.9rem)}
+.vos .vos-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0}
+.vos .vos-fields label{font-size:.98rem;line-height:1.5;align-self:center}
+.vos .vos-fields select,.vos input[type=range]{display:block;width:100%;margin:.28rem 0 0;min-height:40px}
+.vos .vos-fields output{color:var(--tool-cool);font-family:var(--vera-mono,monospace)}
+.vos .vos-fields .vos-check{display:flex;gap:.6rem;align-items:center;min-height:44px}
+.vos input{accent-color:var(--focus)}
+.vos input[type=checkbox]{width:1.1rem;height:1.1rem;flex-shrink:0;margin:0}
+.vos .vos-terminal{background:radial-gradient(ellipse at 70% 40%,#132930,transparent 58%),var(--panel)}
+.vos .vos-terminal img{width:70%;max-width:15rem}
+.vos .vos-grid pre{font:400 clamp(.82rem,1.12vw,1rem)/1.6 var(--vera-mono,monospace);white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;padding:.85rem 0 0;margin:.8rem 0 0;color:var(--focus);background:transparent;border:0;border-top:1px solid var(--edge)}
+.vos .vos-matrix{display:grid;grid-template-columns:1.35fr repeat(3,minmax(0,1fr));align-items:center;gap:6px;font-size:clamp(.84rem,1.4vw,1rem)}
+.vos .vos-matrix strong{text-align:center;font-weight:500}
+.vos .vos-matrix button{padding:.5rem .1rem}
+.vos .vos-answer{border-left:2px solid var(--tool-accent);margin:1.3rem 0;padding-left:1rem}
+.vos .vos-answer strong,.vos .vos-answer p strong{display:block;color:var(--vera-paper);font:400 clamp(1.4rem,2.1vw,1.9rem)/1.22 var(--serif,serif);margin-bottom:.4rem}
+.vos .vos-answer p{margin:0;font-size:1rem}
+.vos .vos-hours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.vos .vos-hours button{display:grid;gap:.28rem;padding:.65rem .15rem;font:500 1rem/1.22 var(--vera-mono,monospace)}
+.vos .vos-hours button small{color:inherit;font:400 .82rem/1.2 system-ui,sans-serif}
+.vos .vos-hours button[data-status=off]{border-style:dashed;background:transparent;color:#a8b7bf}
+.vos .vos-hours button[data-status=blocked]{color:#ffb699;background:#301e1a}
+.vos #os-report{display:block;margin-top:.7rem}
+.vos .vos-pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.vos .vos-pair strong{display:block;font:400 3.8rem/1.4 var(--serif,serif);color:var(--tool-cool)}
+.vos .vos-file{display:flex;justify-content:space-between;color:var(--focus);font-family:var(--vera-mono,monospace);padding:1rem 0;border-block:1px solid var(--edge);margin:0 0 1rem}
+.vos #os-again{margin-top:.7rem}
+.vos .vos-final{padding-top:2rem}
+.vos .vos-final details{margin:1.6rem 0}
+.vos .vos-final .vos-controls{gap:1.4rem;margin:1.3rem 0}
+@media(max-width:850px){
+  .vos .vos-grid{grid-template-columns:1fr;gap:1.6rem}
+  .vos .vos-cover img{max-width:25rem}
+  .vos .vos-grid .vos-wide{grid-column:auto}
+  .vos .vos-nav button{margin-left:0}
+}
+@media(max-width:500px){
+  .vos .vos-fields{grid-template-columns:1fr;gap:.4rem}
+  .vos .vos-matrix{font-size:.81rem;gap:4px}
+  .vos .vos-matrix strong{font-size:.76rem}
+  .vos .vos-panel{padding:.72rem}
+  .vos .vos-grid h1{font-size:clamp(2.4rem,11vw,3.55rem)}
+  .vos .vos-nav{column-gap:.8rem}
+}
+@media print{
+  body:has(.vos) :is(.vera-header,.chapter-path,.footer,.vos-nav,.vos-live){display:none!important}
+  .vos{--focus:#135545;--panel:white;--edge:#adb6b6}
+  .vos .vos-grid{padding:1.2rem 0;break-before:page;grid-template-columns:1fr 1fr;gap:1.4rem}
+  .vos .vos-cover{break-before:auto}
+  .vos .vos-grid p{font-size:11pt}
+  .vos .vos-grid h1{font-size:38pt}
+  .vos .vos-grid h2{font-size:27pt}
+  .vos .vos-grid button,.vos .vos-terminal{print-color-adjust:exact}
+  .vos .vos-terminal{background:white}
+}

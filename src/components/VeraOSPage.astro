@@ -1,0 +1,296 @@
+---
+import Layout from "../layouts/SiteLayout.astro";
+import {ui} from "../lib/ui.mjs";
+import {base, pathFor} from "../lib/paths.mjs";
+import {orbit, people, divisors, examples, profile, desktops, hours, clock, cases} from "../lib/vera-os.mjs";
+import project from "../../public/project.json" with {type:"json"};
+import "../styles/experiments.css";
+import "../styles/vera-os.css";
+
+interface Props { lang:"de"|"en" }
+const {lang}=Astro.props;
+const t=(de:string,en:string)=>lang==="de"?de:en;
+const fmt=(n:number)=>n.toLocaleString(lang==="de"?"de-DE":"en-GB");
+const title=ui[lang].titles["vera-os"];
+const description=t("Ein Punkt für jeden Menschen. Prüfe, wie ein Weg alle verbindet, und entwirf dein eigenes Linux-Profil. Eine offene Präsentation mit vier Systemmodellen.",
+  "One point per person. Find a path that reaches everyone and design your own Linux profile. An open presentation with four system models.");
+const sha=process.env.GITHUB_SHA ?? "";
+const source=project.repository+"/blob/"+(/^[a-f0-9]{40}$/.test(sha)?sha:"main")+"/";
+const chapters=[
+  ["einheit",t("Einheit","Unity")],["vollkommen",t("Vollkommenheit","Perfection")],
+  ["profil",t("Profil","Profile")],["desktop",t("Desktop","Desktop")],
+  ["neustart",t("Neustart","Restart")],["rueckweg",t("Rückweg","Rollback")],
+  ["mitbauen",t("Mitbauen","Contribute")]
+];
+const choices= [t("Deine Wahl","Your choice"),t("Projekt erlaubt","Project allows"),t("Test bestätigt","Tests confirm")];
+const steps=[36,37].map(step=>({step, ...orbit(step,600)}));
+const colours=["#99dbff","#f6d3ad","#7ae3cd","#bca9fb","#cddd87","#fb987d","#adc6d0","#edeaf6","#91a3df"];
+const zero=profile("vera","Plasma","none",false);
+---
+<Layout lang={lang} slug="vera-os" description={description}>
+<article class="vos vera-experiment container" data-vera-os>
+  <nav class="vos-nav" aria-label={t("Kapitel der Präsentation","Presentation chapters")}>
+    {chapters.map(([id,label])=><a href={"#"+id}>{label}</a>)}
+    <button class="vos-live" type="button" data-print>{t("Drucken","Print")}</button>
+  </nav>
+
+  <section class="vos-grid vos-cover" id="einheit" aria-labelledby="os-title">
+    <div>
+      <p class="vos-meta">Vera OS &nbsp; / &nbsp; {t("Offener Systementwurf","Open system design")} 0.1</p>
+      <h1 id="os-title">{title}</h1>
+      <p class="vos-lead">{t("Stell dir die Menschheit als eine Kugel aus Lichtpunkten vor. Einer davon bist du.","Imagine humanity as a sphere of light. One of those points is you.")}</p>
+      <p>{t("Welchen Weg müssten wir gehen, um jeden Menschen genau einmal zu erreichen? Wir lassen alle Punkte an ihrem Platz und ändern nur die Regel, die sie verbindet.",
+        "Which path would reach every person exactly once? We keep every point in place and change only the rule that connects them.")}</p>
+      <div class="vos-controls vos-live" role="group" aria-label={t("Schrittweite","Step size")}>
+        {steps.map(({step})=><button type="button" data-stride={step} aria-pressed={step===37?"true":"false"}>{t("Schritt","Step")} +{step}</button>)}
+      </div>
+      <div class="vos-answer" aria-live="polite">
+        {steps.map(({step,order,count})=><p data-route={step} hidden={step!==37}>
+          <strong>{count} {count===1?t("Weg","path"):t("getrennte Wege","separate paths")}</strong>
+          {t("Vom Startpunkt aus erreichen wir ","From our starting point we reach ")}{fmt(order.length)} {t("von","of")} {fmt(people)} {t("Punkten.","points.")}
+        </p>)}
+      </div>
+    </div>
+    <figure>
+      {steps.map(({step})=><img data-globe={step} hidden={step!==37} src={base+"images/vera-orbit-"+step+".svg"} width="600" height="600" alt={step===37?t("Eine geschlossene Bahn verbindet alle 1.200 Punkte auf der Kugel.","One closed path connects all 1,200 points on the sphere."):t("Der hervorgehobene Weg erreicht 100 Punkte. Elf weitere Wege bleiben blass.","The bright path reaches 100 points. Eleven other paths remain dim.")}/>)}
+      <figcaption>{t("Orange markiert die ersten fünf Schritte ab Punkt 600. Helle Linien gehören zu seinem Weg. Die Punktgröße zeigt die räumliche Tiefe.","Orange marks the first five steps from point 600. Bright lines belong to its path. Dot size indicates depth.")}</figcaption>
+    </figure>
+    <details class="vos-wide">
+      <summary>{t("Warum ein einziger Schritt alles ändert","Why a single step changes everything")}</summary>
+      <div class="vos-explain">
+        <p>{t("Wir nummerieren die Punkte von 0 bis 1.199. Überschreiten wir die letzte Nummer, zählen wir bei 0 weiter. Die erste Rückkehr erfolgt, wenn die Zahl der Schritte mal Schrittweite ein Vielfaches von 1.200 ist.",
+        "We number the points from 0 to 1,199 and wrap back to 0. We first return when the step count multiplied by the step size is a multiple of 1,200.")}</p>
+        <p class="vos-formula">i ↦ (i + k) mod 1200<br/>L = 1200 / {t("ggT","gcd")}(1200, k)</p>
+        <p>{t("Der größte gemeinsame Teiler von 1.200 und 36 ist 12. Jeder Weg schließt sich daher nach 100 Schritten. Bei 37 ist der Teiler 1. Der Weg schließt sich erst nach 1.200 Schritten. Das ist eine Aussage über Verbindungen. Menschen dürfen eigene Ziele haben und jederzeit gehen.",
+        "The greatest common divisor of 1,200 and 36 is 12. Each path closes after 100 steps. With 37 the divisor is 1, so we return after 1,200 steps. This describes connectivity. People are free to disagree and leave at any time.")}</p>
+        <a href={pathFor(lang,"welt-mathematisch-abbilden","sehnenkreis")}>{t("Veras Sehnenkreis mit denselben 1.200 Punkten","Vera’s chord circle with the same 1,200 points")}</a>
+      </div>
+    </details>
+  </section>
+
+  <section class="vos-grid" id="vollkommen">
+    <div>
+      <p class="vos-meta">{t("Vom Kreis zum Betriebssystem","From a circle to an operating system")}</p>
+      <h2>{t("Kann ein Linux vollkommen sein?","Can a Linux system be perfect?")}</h2>
+      <p>{t("Bei einer Zahl haben wir einen genauen Maßstab. Addiere alle positiven Teiler außer der Zahl selbst. Ergeben sie die Zahl, ist sie vollkommen.","For a number we have a precise criterion. Add every positive divisor except the number itself. If the sum equals that number, it is perfect.")}</p>
+      <div class="vos-controls vos-live" role="group" aria-label={t("Zahl wählen","Choose a number")}>
+        {examples.map(n=><button type="button" data-number={n} aria-pressed={n===28?"true":"false"}>{n}</button>)}
+      </div>
+      <p class="vos-lead">{t("Für ein Betriebssystem entscheidest du, worauf es ankommt. Wir müssen dir zeigen können, ob es sein Versprechen hält.","For an operating system, you decide what matters. We must be able to show you whether it keeps its promises.")}</p>
+      <p>{t("Hier kannst du vier Modelle ausprobieren. Vera OS ist ein Entwurf. Die Live-Konsole hat bereits gebootet. Der Desktop ist noch in Planung. Alle Versuche laufen im Browser und ändern nichts an deinem System.",
+        "Try four models below. Vera OS is a proposal. The live console has booted. The desktop is still a design. The experiments run in your browser and leave your system unchanged.")}</p>
+    </div>
+    <div aria-live="polite">
+      {examples.map(n=>{
+        const parts=divisors(n);
+        const sum=parts.reduce((a,b)=>a+b,0);
+        const label=sum===n?t("Vollkommen","Perfect"):sum<n?t("Lücke","Shortfall")+" "+(n-sum):t("Überhang","Excess")+" "+(sum-n);
+        const pieces=parts.flatMap((size,j)=>{
+          const start=parts.slice(0,j).reduce((a,b)=>a+b,0);
+          const first=Math.max(0,Math.min(size,n-start));
+          return [{r:109,offset:start,len:first,j},{r:82,offset:Math.max(0,start-n),len:size-first,j}].filter(p=>p.len>0);
+        });
+        return <figure data-ratio={n} hidden={n!==28}>
+          <svg class="vos-dial" viewBox="-145 -145 290 290" role="img" aria-label={n+" · "+label}>
+            <g fill="none" transform="rotate(-90)">
+              <circle r="130" stroke="currentColor" stroke-opacity=".4" stroke-width="5" pathLength={n} stroke-dasharray=".04 .96"/>
+              <circle r="109" stroke="#455258" stroke-width="18"/>
+              {pieces.map(({r,offset,len,j})=><circle r={r} pathLength={n} stroke={colours[j]} stroke-width="18" stroke-dasharray={len+" "+(n-len)} stroke-dashoffset={-offset}/>)}
+              <path d="M66 0H142" stroke="currentColor" stroke-width="1"/>
+            </g>
+            <text text-anchor="middle" fill="currentColor" y="12" font-size="46">{n}</text>
+          </svg>
+          <figcaption><span class="vos-formula">{parts.map((d,i)=><span>{i?" + ":""}<b style={"--part:"+colours[i]}>{d}</b></span>)} = {sum}</span>
+            <strong>{label}</strong> {t("Jeder Bogen entspricht einem Teiler. Eine Runde entspricht der gewählten Zahl. Ein Überhang läuft innen weiter.","Each arc represents a divisor. One turn equals the chosen number. Any excess continues on the inner ring.")}</figcaption>
+        </figure>;
+      })}
+    </div>
+    <noscript><p>{t("Auch ohne JavaScript kannst du alle Beispiele lesen. Für 6 gilt 1 + 2 + 3 = 6. Bei 8 fehlt 1, bei 12 bleiben 4 übrig.","All worked examples are readable without JavaScript. For 6, 1 + 2 + 3 = 6. For 8 the sum falls short by 1. For 12 it exceeds the number by 4.")}</p></noscript>
+  </section>
+
+  <section id="profil" class="vos-grid">
+    <div>
+      <p class="vos-meta">{t("Modell 01 / Deine Umgebung","Model 01 / Your environment")}</p>
+      <h2>{t("Was bleibt deins?","What stays yours?")}</h2>
+      <p>{t("Du willst Arch behalten und brauchst Ubuntu-Werkzeuge für ein Projekt. Im portablen Modus bleibt die Paketverwaltung deines Rechners zuständig. Vera beschreibt die gewünschte Umgebung in einer lesbaren Datei.",
+        "You want to keep Arch and need Ubuntu tools for a project. In portable mode your distribution keeps control of the host. Vera describes the requested environment in a plain text file.")}</p>
+      <div class="vos-live vos-fields">
+        <label>{t("System","System")}<select id="os-host">
+          <option value="vera">{t("Vera OS entwerfen","Design Vera OS")}</option>
+          <option value="arch">{t("Arch Linux behalten","Keep Arch Linux")}</option>
+          <option value="debian">{t("Debian behalten","Keep Debian")}</option>
+          <option value="nixos">{t("NixOS behalten","Keep NixOS")}</option>
+          <option value="other">{t("Anderes Linux behalten","Keep another Linux")}</option>
+        </select></label>
+        <label id="os-desktop-label">Desktop<select id="os-desktop">{desktops.map(name=><option>{name}</option>)}</select></label>
+        <label>{t("Werkzeuge","Tools")}<select id="os-tool">
+          <option value="none">{t("Keine zusätzlichen","No extra tools")}</option>
+          <option value="toolbx/arch">Arch · pacman</option>
+          <option value="toolbx/ubuntu">Ubuntu · apt</option>
+          <option value="toolbx/fedora">Fedora · dnf</option>
+          <option value="vm">{t("Virtuelle Maschine","Virtual machine")}</option>
+        </select></label>
+        <label class="vos-check"><input id="os-ai" type="checkbox"/>{t("Lokale Assistenz vormerken","Request local assistance")}</label>
+      </div>
+      <p id="os-plan" aria-live="polite">{t("Plasma ist für das erste Desktop-Abbild vorgesehen. Die Hardware ist ungeprüft.","Plasma is proposed for the first desktop image. Hardware is untested.")}</p>
+      <button class="vos-live" type="button" data-download>{t("Profil herunterladen","Download profile")} · TOML</button>
+    </div>
+    <figure>
+      <div class="vos-terminal">
+        <div class="vos-meta">vera.toml &nbsp; / &nbsp; {t("Vorschau","Preview")}</div>
+        <img src={base+"images/vera-os.svg"} alt="" width="640" height="566" loading="lazy"/>
+        <pre id="os-toml">{zero}</pre>
+      </div>
+      <figcaption>{t("Der Kleeblattknoten im Hintergrund windet sich zweimal um die Achse und dreimal um den Querschnitt. Weil 2 und 3 teilerfremd sind, bleibt es ein einziger Faden.",
+        "The trefoil winds twice around the axis and three times around the cross-section. Since 2 and 3 are coprime, it is one continuous thread.")}</figcaption>
+    </figure>
+    <details class="vos-wide"><summary>{t("Welche Programme wo laufen sollen","Where programs would run")}</summary><div class="vos-explain">
+      <p><a href="https://fedoraproject.org/atomic-desktops/">Fedora Atomic Desktops</a> · {t("Vorbild für getrennte Systemabbilder mit KDE Plasma, GNOME oder Sway. Auf einem vorhandenen Linux soll Vera weder den Desktop noch den Bootloader ersetzen.","The model for separate KDE Plasma, GNOME and Sway images. On an existing Linux installation, Vera should preserve the desktop and bootloader.")}</p>
+      <p><a href="https://docs.flatpak.org/en/latest/sandbox-permissions.html">Flatpak</a> · {t("Desktop-Apps mit sichtbaren Rechten, einzelne Dateien möglichst über ein Portal freigeben.","Show desktop app permissions and use portals to grant access to specific files where possible.")}</p>
+      <p><a href="https://containertoolbx.org/doc/">Toolbx</a> · {t("Vertraute Entwicklungswerkzeuge in eigenen Umgebungen. Sie teilen Kernel, Heimverzeichnis und Zugänge wie den SSH-Agenten. Für fremden Code sieht der Entwurf einen eigenen Gast ohne voreingestellte Freigaben vor.","Separate environments for trusted tools. They share the kernel, home directory and resources such as the SSH agent. For unfamiliar code the design uses a separate guest without default shares.")} <a href="https://www.qemu.org/docs/master/system/introduction.html">QEMU</a></p>
+      <p>{t("Die Datei beschreibt einen Wunsch. Passende Adapter, geprüfte Versionen und Hardwaretests fehlen noch. Der Planer muss auch ohne Assistenz und ohne Onlinekonto funktionieren.","The file describes a request. Adapters, verified versions and hardware testing are still needed. The planner must work without AI or an online account.")}</p>
+    </div></details>
+  </section>
+
+  <section id="desktop" class="vos-grid">
+    <div>
+      <p class="vos-meta">{t("Modell 02 / Schnittmenge","Model 02 / Intersection")}</p>
+      <h2>{t("Jedes Paar passt. Und alle zusammen?","Each pair agrees. Do all three?")}</h2>
+      <p>{t("Du magst Plasma oder Sway. Dein Projekt unterstützt GNOME oder Sway. Auf dem Beispielgerät wurden Plasma und GNOME getestet. Jeder findet mit jedem eine Lösung. Für alle drei fehlt noch der Nachweis für Sway.",
+        "You like Plasma or Sway. Your project supports GNOME or Sway. Plasma and GNOME passed testing on the example device. Each pair agrees, yet the three together still lack a test for Sway.")}</p>
+      <p class="vos-formula">F = U ∩ P ∩ H</p>
+      <p>{t("U steht für deine Wahl, P für das Projekt und H für bestätigte Hardwaretests. Ändere einen Eintrag. H verwendet ausschließlich Beispieldaten.","U is your choice, P the project and H the confirmed hardware tests. Change an entry. All test data are illustrative.")}</p>
+    </div>
+    <div class="vos-panel">
+      <div class="vos-matrix" role="group" aria-label={t("Desktop-Bedingungen","Desktop constraints")}>
+        <span></span>{desktops.map(name=><strong>{name}</strong>)}
+        {choices.map((label,j)=><Fragment>
+          <span>{label}</span>
+          {desktops.map((name,i)=>{
+            const yes=Boolean([5,6,3][j] & (1<<i));
+            return <button type="button" data-row={j} data-bit={i} aria-label={label+" · "+name} aria-pressed={yes?"true":"false"} disabled>{yes?t("Ja","Yes"):j===2?t("Offen","Open"):t("Nein","No")}</button>;
+          })}
+        </Fragment>)}
+      </div>
+      <div class="vos-answer" aria-live="polite"><strong id="os-match">F = ∅</strong><p id="os-reason">{t("Test für Sway offen.","Sway test pending.")}</p></div>
+      <button type="button" class="vos-live" data-reset>{t("Beispiel laden","Restore example")}</button>
+    </div>
+    <details class="vos-wide"><summary>{t("Genau 6 von 512 Kombinationen haben diese Eigenschaft","Exactly 6 out of 512 combinations have this property")}</summary><div class="vos-explain">
+      <p>{t("Jedes der drei Paare braucht einen gemeinsamen Desktop. Derselbe Desktop kann keine zwei Paare abdecken, sonst wäre er in allen drei Mengen. Also muss jedes Paar genau einen anderen Desktop teilen. Es gibt 3 × 2 × 1 = 6 Zuordnungen.",
+        "Each pair needs a common desktop. One desktop cannot cover two pairs or it would be in all three sets. Each pair therefore shares a different desktop. There are 3 × 2 × 1 = 6 assignments.")}</p>
+      <p>{t("Neun binäre Felder ergeben 512 Muster. Davon lassen 343 keine bestätigte Option, 147 eine, 21 zwei und eines alle drei zu. Diese Anzahlen sagen nichts über die Häufigkeit auf realen Geräten aus.",
+        "Nine binary entries give 512 patterns. Of those, 343 leave no confirmed option, 147 leave one, 21 leave two and one allows all three. These counts do not estimate real-world device support.")}</p>
+    </div></details>
+  </section>
+
+  <section id="neustart" class="vos-grid">
+    <div>
+      <p class="vos-meta">{t("Modell 03 / Pareto-Auswahl","Model 03 / Pareto frontier")}</p>
+      <h2>{t("Wem gehört der Neustart?","Who decides when to restart?")}</h2>
+      <p>{t("Es ist Mitternacht. Blender rendert bis 06 Uhr. Ein Kernel-Update wartet auf den Neustart. Du willst früh aktualisieren und deine Arbeit behalten. Zwei sinnvolle Zeiten bleiben. Jetzt machst du den Schutz verbindlich.",
+        "It is midnight. Blender is rendering until 06:00. A kernel update needs a restart. You want the update early and your work intact. Two choices remain. Now make protecting your work mandatory.")}</p>
+      <p>{t("Setzt du zusätzlich eine feste Frist um 04 Uhr, müsste 6 ≤ t ≤ 4 gelten. Der Plan stoppt. Er darf keine deiner Regeln still ändern.",
+        "Add a hard deadline at 04:00 and the time would have to satisfy 6 ≤ t ≤ 4. The plan stops. It must never silently change your rules.")}</p>
+      <p class="vos-formula">min (t, 𝟙[t &lt; r])</p>
+      <p>{t("Wir minimieren Wartezeit t und Unterbrechung getrennt. Vor dem Auftragsende r zählt die Unterbrechung als 1, danach und genau bei r als 0.","We minimise delay t and interruption separately. Before completion r, interruption counts as 1. At or after r it counts as 0.")}</p>
+    </div>
+    <div class="vos-panel">
+      <div class="vos-live vos-controls">
+        {[t("Freie Wahl","Free choice"),t("Schutz","Protect"),t("Konflikt","Conflict")].map((s,i)=><button type="button" data-case={i}>{s}</button>)}
+      </div>
+      <div class="vos-live vos-fields">
+        <label>Blender <output for="os-end">06:00</output><input type="range" min="0" max="8" value="6" id="os-end"/></label>
+        <label>{t("Frist","Deadline")} <output for="os-limit">04:00</output><input type="range" min="0" max="8" value="4" id="os-limit"/></label>
+        <label class="vos-check"><input type="checkbox" id="os-protect"/>{t("Nie unterbrechen","Never interrupt")}</label>
+        <label class="vos-check"><input type="checkbox" id="os-hard"/>{t("Frist verbindlich","Hard deadline")}</label>
+      </div>
+      <div class="vos-hours" role="group" aria-label={t("Startzeiten in Stunden","Start times in hours")}>
+        {hours.map(h=><button type="button" disabled data-hour={h} data-status={h===0||h===6?"best":"later"} aria-pressed="true"><span>{clock(h)}</span><small>{h===0||h===6?t("Wahl","Pick"):t("später","later")}</small></button>)}
+      </div>
+      <div class="vos-answer" aria-live="polite"><strong id="os-choice">00:00 {t("oder","or")} 06:00</strong><p id="os-why">{t("Nur 06 Uhr lässt Blender fertig werden und ist dabei so früh wie möglich.","06:00 is the earliest time that lets Blender finish.")}</p></div>
+      <small>{t("Zeit antippen, um sie auszuschließen. „Später“ bringt keinen zusätzlichen Schutz. Kein Neustart wird ausgeführt.","Select a time to exclude it. “Later” adds no protection. No restart is performed.")}</small>
+    </div>
+    <details class="vos-wide"><summary>{t("Beweis und Gegenprobe für alle ","Proof and cross-check for all ")}{fmt(cases)} {t("Eingaben","inputs")}</summary><div class="vos-explain">
+      <p>{t("Vergleiche nur Zeiten, die alle Pflichten erfüllen. Jede zulässige Zeit fällt in eine von zwei Gruppen. Entweder sie unterbricht Blender oder sie lässt den Auftrag fertig werden. Innerhalb jeder Gruppe schlägt die früheste Zeit alle späteren. Zwischen den Gruppen gewinnt eine beim Tempo, die andere beim Schutz.",
+        "Compare only times that meet every requirement. Each feasible time either interrupts Blender or lets it finish. Within each group the earliest time beats every later one. Between groups, one wins on speed and the other on protection.")}</p>
+      <p>{t("Neun Auftragsenden × neun Fristen × vier Regelpaare × 512 Mengen aktivierter Zeiten. Direkter Vergleich und Gruppenminima ergeben 31.808 Fälle ohne Lösung, 94.562 mit einer und 39.518 mit zwei. Ein realer Rechner müsste vor dem Neustart erneut prüfen, ob der geschützte Auftrag tatsächlich fertig ist.",
+        "Nine end times × nine deadlines × four policy pairs × 512 sets of enabled times. Pairwise comparison and group minima give 31,808 cases with no solution, 94,562 with one and 39,518 with two. A real system would have to check that the protected job actually finished before restarting.")}</p>
+      <button class="vos-live" type="button" data-test>{t("Alle Fälle nachrechnen","Recheck every case")}</button>
+      <output id="os-report" aria-live="polite"></output>
+    </div></details>
+  </section>
+
+  <section id="rueckweg" class="vos-grid">
+    <div>
+      <p class="vos-meta">{t("Modell 04 / System und Daten","Model 04 / System and data")}</p>
+      <h2>{t("Was bringt ein Rückweg zurück?","What does rollback bring back?")}</h2>
+      <p>{t("Du wechselst von A auf B, speicherst im Projekt eine neue Fassung und willst zu A zurück. Der Systemstand wechselt. Deine letzte Arbeit soll bleiben.",
+      "Switch from A to B, save a new version of your project, then return to A. The operating system changes. Your latest work should stay.")}</p>
+      <p class="vos-formula">(B, B, v₁₈) → (B, A, v₁₈) → (A, A, v₁₈)</p>
+      <p>{t("Die drei Werte stehen für laufendes System, nächsten Start und Dateifassung. Starte die Simulation erneut, um einen Fehlstart auszuprobieren.","The three values are the running system, the next boot and the file revision. Reset the simulation to try a failed boot.")}</p>
+    </div>
+    <div class="vos-panel">
+      <div class="vos-pair">
+        <div><small>{t("Aktiv","Running")}</small><strong id="os-now">A</strong></div>
+        <div><small>{t("Nächster Start","Next boot")}</small><strong id="os-next">A</strong></div>
+      </div>
+      <div class="vos-file">Mulde.blend <b id="os-version">v17</b></div>
+      <p aria-live="polite" id="os-msg">{t("A läuft. B kann vorbereitet werden.","A is running. B can be staged.")}</p>
+      <div class="vos-controls vos-live" id="os-actions"></div>
+      <button class="vos-live" type="button" id="os-again">{t("Neu simulieren","Start over")}</button>
+    </div>
+    <details class="vos-wide"><summary>{t("Warum du trotzdem ein Backup brauchst","Why you still need a backup")}</summary><div class="vos-explain">
+      <p><a href="https://coreos.github.io/rpm-ostree/administrator-handbook/">rpm-ostree</a> {t("kann den nächsten Start auf den vorherigen Systemstand setzen.","can set the previous system deployment as the next boot target.")} <a href="https://ostreedev.github.io/ostree/deployment/">OSTree</a> {t("teilt /var innerhalb derselben Systemwurzel. Dort sind im Entwurf auch die persönlichen Dateien gespeichert. Eine gelöschte Datei bleibt gelöscht. Vor inkompatiblen Änderungen an Daten verlangen wir eine separat geprüfte Sicherung.",
+      "shares /var within the same stateroot. Our design stores personal files there too. A deleted file stays deleted. Incompatible data migrations require a separately tested backup.")}</p>
+    </div></details>
+  </section>
+
+  <section class="vos-grid" id="mitbauen">
+    <div>
+      <p class="vos-meta">{t("Vom Entwurf zum ersten Start","From design to first boot")}</p>
+      <h2>{t("Der erste Start.","First boot.")}</h2>
+      <p class="vos-lead">{t("Die Lichtpunkte vom Anfang sind jetzt ein Programm auf einem laufenden Linux.","The points of light from the opening are now a program on a running Linux system.")}</p>
+      <p>{t("Eine kleine Live-Konsole hat in QEMU zweimal vom ISO gestartet. Einmal mit BIOS, einmal mit UEFI. Beide Male berechnete sie dieselben Wege wie die Kugel am Anfang. Dafür brauchte sie weder eine Festplatte noch eine Netzwerkverbindung.",
+      "A minimal live console booted from the ISO twice in QEMU, once with BIOS and once with UEFI. Both runs computed the same paths as the opening sphere. Neither used a hard disk or a network connection.")}</p>
+      <p>{t("Dieser Test verwendet GRUB, einen Ubuntu-Kernel und BusyBox. Der grafische Desktop, echte Geräte, Secure Boot und der Rückweg aus dem Modell sind damit noch ungeprüft.",
+        "The test uses GRUB, an Ubuntu kernel and BusyBox. It does not validate the proposed graphical desktop, physical devices, Secure Boot or the modelled rollback.")}</p>
+    </div>
+    <figure class="vos-record">
+      <div class="vos-meta">x86_64 &nbsp; / &nbsp; Linux 6.8.0-163-generic</div>
+      <pre>VERA_READY bios 6.8.0-163-generic
+VERA_ORBIT step=36 reached=100 cycles=12
+VERA_ORBIT step=37 reached=1200 cycles=1
+VERA_HALT
+
+VERA_READY uefi 6.8.0-163-generic
+VERA_ORBIT step=36 reached=100 cycles=12
+VERA_ORBIT step=37 reached=1200 cycles=1
+VERA_HALT</pre>
+      <figcaption>{t("Auszug aus dem ersten Testlauf","Excerpt from the first test run")} · <a href={project.repository+"/actions/runs/51863129050"}>{t("Startprotokoll","Boot log")}</a> · <a href={project.repository+"/tree/5b830cd60df5d7911aa6afbbf8d7ff918889aa2f/vera-os"}>{t("Bauanleitung und Quellcode","Build instructions and source")}</a></figcaption>
+    </figure>
+    <div class="vos-wide vos-final">
+      <h2>{t("Was fehlt dir noch?","What is missing for you?")}</h2>
+      <p>{t("Ein Screenreader während der Installation? Ein bestimmtes Spiel? Eine Konfiguration, die du jahrelang verfeinert hast? Beschreibe, was nach einem Wechsel noch funktionieren muss und woran wir es testen können.",
+        "A screen reader during setup? A particular game? A configuration you have refined for years? Tell us what has to keep working and how we could test it.")}</p>
+      <a href={pathFor(lang,"forum/vera-os")}>{t("Im Forum mitarbeiten","Join the discussion")}</a>
+      <details>
+        <summary>{t("Offen nachrechnen und weiterbauen","Reproduce and build on the work")}</summary>
+        <p>{t("Die Grafiken und die vier Systemmodelle sind im Quellcode einsehbar. Die Modelltests lassen sich im Repository mit Node.js ausführen.","Inspect the graphics and the four system models in the source. Run the model tests from the repository with Node.js.")}</p>
+        <pre>node --test tests/vera-os.test.mjs</pre>
+        <div class="vos-controls">
+          <a href={source+"src/components/VeraOSPage.astro"}>{t("Präsentation","Presentation")}</a>
+          <a href={source+"src/lib/vera-os.mjs"}>{t("Rechenregeln","Model rules")}</a>
+          <a href={source+"tests/vera-os.test.mjs"}>Tests</a>
+          <a href={source+"LICENSING.md"}>{t("Lizenzen","Licences")}</a>
+        </div>
+      </details>
+      <a href={pathFor(lang,"index","vera-os")}>{t("Zur Startseite","Back to Vera")}</a>
+    </div>
+  </section>
+</article>
+</Layout>
+<script>
+  import {mount} from "../client/vera-os.mjs";
+  const article=document.querySelector("[data-vera-os]");
+  if (article) mount(article);
+</script>

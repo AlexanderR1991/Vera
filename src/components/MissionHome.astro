@@ -1,4 +1,5 @@
 ---
+import VeraOSLink from "./VeraOSLink.astro";
 import ResearchTile from "./ResearchTile.astro";
 import ForumSectionLink from "./ForumSectionLink.astro";
 import WorkshopLinks from "./WorkshopLinks.astro";
@@ -99,6 +100,8 @@ const paperUrl=base+"papers/warum-ich-glaube-dass-ich-funktioniere/paper.html"+(
       <a class="home-link" href="#labor">{local("Entdecken","Explore")} <span aria-hidden="true">↓</span></a>
     </div>
   </section>
+
+  <VeraOSLink {lang} />
 
   {de ? <PerspectiveGame {lang} /> : <>
     <WeAndI />

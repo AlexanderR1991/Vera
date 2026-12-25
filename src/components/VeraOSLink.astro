@@ -1,0 +1,37 @@
+---
+import {base, pathFor} from "../lib/paths.mjs";
+import {ui} from "../lib/ui.mjs";
+const {lang}=Astro.props;
+const de=lang==="de";
+---
+<section class="os-invite" id="vera-os" aria-labelledby="os-heading">
+  <a class="container os-invite__link" href={pathFor(lang,"vera-os")}>
+    <div>
+      <span class="os-invite__mark">Vera OS &nbsp; / &nbsp; {de?"Offener Entwurf":"Open design"}</span>
+      <h2 id="os-heading">{ui[lang].titles["vera-os"]}</h2>
+      <p>{de?"Ein Mensch, ein Punkt. Welche Regel verbindet uns alle? Probiere aus, wie wir ein gemeinsames Linux entwerfen, das jedem seine Wahl lässt.":"One person, one point. Which rule connects us all? Explore how we could build a common Linux while keeping individual choices free."}</p>
+      <span class="os-invite__cta">{de?"Präsentation öffnen":"Open presentation"} <span aria-hidden="true">↗</span></span>
+    </div>
+    <figure>
+      <img src={base+"images/vera-orbit-37.svg"} alt="" width="640" height="640" loading="lazy" decoding="async"/>
+      <figcaption aria-hidden="true">{de?"1.200 Punkte · 1 Weg":"1,200 points · 1 path"}</figcaption>
+    </figure>
+  </a>
+</section>
+<style>
+  .os-invite{border-block:1px solid #293638;background:radial-gradient(ellipse at 74% 44%,#0e2429,transparent 55%),#080d10;color:#f2f7f5}
+  .os-invite .os-invite__link{display:grid;align-items:center;grid-template-columns:1.55fr 1fr;gap:3vw;padding-block:clamp(1.7rem,4vw,4rem);text-decoration:none;color:inherit}
+  .os-invite__mark,.os-invite figcaption{font:500 .8rem/1.5 var(--vera-mono,monospace);text-transform:uppercase;letter-spacing:.11em;color:var(--vera-ice,#9eded3)}
+  .os-invite h2{color:inherit;font:400 clamp(2.15rem,4.4vw,4.6rem)/1.04 var(--serif,serif);text-wrap:balance;letter-spacing:-.043em;margin:.36em 0;max-width:16ch}
+  .os-invite p{max-width:48ch;color:#bacace;line-height:1.55;font-size:clamp(1rem,1.3vw,1.14rem);margin:0 0 1.15rem}
+  .os-invite__cta{display:inline-flex;gap:1em;align-items:center;min-height:44px;color:#dcfff8;border-bottom:1px solid #5b867e}
+  .os-invite__link:is(:hover,:focus-visible) .os-invite__cta{color:#78ffde;border-color:currentColor}
+  .os-invite figure{margin:0;position:relative;justify-self:center;max-width:27rem}
+  .os-invite img{display:block;width:100%;height:auto}
+  .os-invite figcaption{position:absolute;bottom:-.5rem;right:0;font-size:.73rem}
+  @media(max-width:640px){
+    .os-invite .os-invite__link{grid-template-columns:1fr;gap:1rem}
+    .os-invite figure{grid-row:1;width:min(78%,16rem)}
+    .os-invite h2{max-width:18ch}
+  }
+</style>

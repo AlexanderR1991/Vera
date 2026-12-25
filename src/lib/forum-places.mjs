@@ -245,6 +245,7 @@ const groups = {
     ["manifest", "Welche Regel im Grundtext würdest du an einem konkreten Fall prüfen?", "Which rule in the foundational text would you test against a specific case?"],
     ["mitwirken", "Was würde dir den ersten Beitrag erleichtern?", "What would make it easier for you to contribute?"],
     ["projektstatus", "Welcher veröffentlichte Fortschritt wäre für dich überprüfbar?", "What published progress could you verify for yourself?"],
+    ["vera-os", "Was müsste beim Wechsel zu Vera OS unbedingt erhalten bleiben?", "What would you need to keep if you switched to Vera OS?"],
     ["kubernetes", "Wie würdest du erkennen, dass ein neuer Pod dieselbe Arbeit doppelt abliefert?", "How would you spot a replacement Pod delivering the same work twice?"],
     ["projektobservatorium", "Welche Entwicklung im Projekt möchtest du nachvollziehen können?", "Which development in the project would you like to be able to trace?"],
     ["repository", "Bei welchem Ordner ist dir unklar, welche Rolle er im Projekt hat?", "Which folder’s role in the project would you like to understand better?"],
