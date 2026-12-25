@@ -88,6 +88,7 @@ const projects=[
       <details class="hc-rules">
         <summary>{t("Wie rechnet die Stadt?","How does the city work?")}</summary>
         <p>{t("Die Stadt startet mit einem Windpark und einem Solarfeld. Je drei sind möglich. Jedes Projekt wirkt sofort. Strom aus Wind und Sonne deckt zuerst den Bedarf. Ein Speicher nimmt bis zu fünf Punkte Überschuss auf und gibt sie bei Flaute ab. Das Gaskraftwerk liefert danach höchstens vier Punkte pro Runde. Jeder fehlende Punkt zählt als Versorgungslücke.","Start with one wind farm and one solar field. You can own up to three of each. Projects take effect immediately. Renewables meet demand first. A battery stores up to five surplus points for later. Gas then supplies at most four points per round. Any remaining demand counts as unmet.")}</p>
+        <p>{t("Die Breite der weißen Linien zeigt, wie viel Strom jede Quelle beiträgt. Bei Überschuss teilen wir den ungenutzten Strom für die Zeichnung anteilig auf Wind und Sonne auf. Fließt die Linie zum Speicher, lädt er. Die Formeln zeigen die gesamte Erzeugung vor diesem Abzug.","Wider white lines indicate larger contributions. The drawing splits unused power proportionally between wind and solar. A line flowing towards the battery means it is charging. The equations show generation before curtailment.")}</p>
         <p>{t("Jeder Gaspunkt kostet zwei Emissionspunkte. Das Leck verursacht zwei weitere pro Runde bis zur Reparatur. Im Spiel findet die Suche das Leck sicher. Alle Zahlen sind erfundene Spielwerte. In Wirklichkeit muss eine Reparatur geprüft werden.","Each gas point adds two emission points. The leak adds two per round until fixed. The game assumes a survey always finds it. All quantities are fictional. Real repairs require verification.")}</p>
       </details>
     </div>
@@ -96,6 +97,7 @@ const projects=[
   </div>
 </details>
 <script>
+  import {harbourFlow} from "../lib/harbour-flow.mjs";
   import {allowed,initial,weather,step,target,won,continuations,planLine,projectRow} from "../lib/climate-harbour.mjs";
   const game=document.querySelector<HTMLElement>("[data-harbour]");
   if(game){
@@ -164,6 +166,12 @@ const projects=[
         asset.classList.toggle("hc-absent",built[key]<min);
         asset.classList.toggle("hc-proposed",s[key]<min&&built[key]>=min);
       }
+      const flow=harbourFlow(s,p,weather[s.turn]);
+      for(const path of game!.querySelectorAll<SVGElement>("[data-flow]")){
+        const value=flow[path.dataset.flow! as keyof typeof flow];
+        path.setAttribute("stroke-width",String(value ? 1.5+Math.sqrt(Math.abs(value))*1.65 : 0));
+        path.classList.toggle("hc-charging",value<0);
+      }
       game!.querySelectorAll("tr").forEach(row=>Array.from(row.cells).forEach((cell,j)=>{
         cell.classList.toggle("hc-current",j===s.turn+1);
       }));
@@ -175,17 +183,17 @@ const projects=[
       say("[data-equation=leak]","CH₄ "+(built.seal?"✓":built.check?"+2":"?"));
       if(p){
         const d=weather[s.turn];
-        say("[data-equation=wind]","Pᵥ = "+built.wind+" × "+d.wind);
+        say("[data-equation=wind]","Pᵥ = "+built.wind+" × "+d.wind+" = "+built.wind*d.wind);
         say("[data-equation=demand]",p.clean+" + "+p.gas+" + "+p.discharge+(p.shortage?" < ":" ≥ ")+p.demand);
         say("[data-equation=store]","S = "+built.charge+" / "+(built.store*5));
-        say("[data-equation=supply]","P = "+built.wind+"×"+d.wind+" + "+built.sun+"×"+d.sun+" = "+p.clean);
+        say("[data-equation=supply]","P = "+built.wind*d.wind+" + "+built.sun*d.sun+" = "+p.clean);
         say("[data-equation=carbon]","ΔE = 2×"+p.gas+" + "+p.leak+" = "+p.pollution);
         say("[data-message]",t("Vorschau · ","Preview · ")+title(choice));
         say("[data-balance]",t("Erneuerbar ","Clean ")+p.clean+t(" + Speicher "," + storage ")+p.discharge+t(" + Gas "," + gas ")+p.gas+t(" bei Bedarf "," for demand ")+p.demand+".");
-        say("[data-impact]",t("Lücke ","Unmet ")+p.shortage+t(" · Ladestand "," · Stored ")+built.charge+t(" · Emissionen +"," · Emissions +")+p.pollution);
+        say("[data-impact]",t("Lücke ","Unmet ")+p.shortage+t(" · Ungenutzt "," · Unused ")+p.spill+t(" · Ladestand "," · Stored ")+built.charge+t(" · Emissionen +"," · Emissions +")+p.pollution);
       }else{
-        say("[data-equation=wind]","n = "+s.wind);
-        say("[data-equation=demand]","Σ ΔD = "+s.unserved);
+        say("[data-equation=wind]","nᵥ = "+s.wind);
+        say("[data-equation=demand]","n☀ = "+s.sun);
         say("[data-equation=store]","S = "+s.charge);
         say("[data-equation=supply]","Σ "+t("Stromlücken","shortfall")+" = "+s.unserved);
         say("[data-equation=carbon]","Σ E = "+s.emissions);

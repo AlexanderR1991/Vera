@@ -1,7 +1,7 @@
 ---
 import "../styles/experiments.css";
 import Layout from "../layouts/SiteLayout.astro";
-import {pathFor} from "../lib/paths.mjs";
+import {base,pathFor} from "../lib/paths.mjs";
 import {research, researchTitle, researchSlug, issueDate} from "../lib/open-research.mjs";
 import project from "../../public/project.json" with {type:"json"};
 import {shifts} from "../lib/research-shifts.mjs";
@@ -27,8 +27,12 @@ const newest=[updated,research[0].date].sort().at(-1);
 <Layout lang={lang} slug={researchSlug} description={intro}>
   <div class="journal vera-experiment container">
     <header id="ausgabe">
-      <h1>{researchTitle[lang]}</h1>
-      <time datetime={newest}>{issueDate(newest,lang)}</time>
+      <img src={base+"images/forschung/ridge.png"} width="2400" height="692" alt="" fetchpriority="high" />
+      <div class="inscription">
+        <h1>{researchTitle[lang]}</h1>
+        <p id="peace" lang="en">Peace between <em>Math and Nature</em></p>
+        <time datetime={newest}>{issueDate(newest,lang)}</time>
+      </div>
     </header>
     <ResearchLab {lang} />
     {research.map((item,i)=>{
@@ -117,11 +121,35 @@ const newest=[updated,research[0].date].sort().at(-1);
 <style>
   .journal{max-width:76rem;margin-inline:auto;--space:clamp(2rem,4.7vw,5.25rem)}
   .question{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0 var(--space)}
-  header{display:flex;align-items:center;gap:.25rem 1.5rem;flex-wrap:wrap;padding:clamp(.75rem,2vw,1.7rem) 0}
   h1,h2,h3,p{margin:0}
-  .journal h1{font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.2;letter-spacing:-.03em}
-  header time{font:400 .8rem/1.5 var(--vera-mono);color:var(--vera-dim)}
-  header time{margin-left:auto}
+  #ausgabe{position:relative;display:grid;align-items:center;isolation:isolate;overflow:hidden;
+    aspect-ratio:1200/346;min-height:15rem;background:#070e10;color:white;margin-block:1rem 0}
+  #ausgabe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%;z-index:-1}
+  .inscription{padding:1.55rem 4.5%}
+  #ausgabe h1,header time{font:400 clamp(.7rem,1vw,.84rem)/1.45 var(--vera-mono);color:#e2eeeb;letter-spacing:.085em;text-transform:uppercase}
+  #peace{font:400 clamp(2.6rem,5.1vw,4.35rem)/1.01 var(--serif);letter-spacing:-.045em;color:white;margin:1.15rem 0 1.4rem}
+  #peace em{display:block;color:#e3f2ed;font-style:italic}
+  header time{display:flex;align-items:center;gap:.8rem;font-size:.73rem}
+  header time::before{content:"";width:2.8rem;border-top:1px solid #90aaa6}
+  @media(max-width:54rem){
+    #ausgabe{aspect-ratio:auto;min-height:0;margin-top:.5rem}
+    #ausgabe img{object-position:76% 50%}
+    .inscription{background:linear-gradient(90deg,#060d10 0%,#060d10ab 38%,transparent 71%)}
+    #peace{font-size:clamp(2rem,5.9vw,2.55rem)}
+  }
+  @media(max-width:38rem){
+    #ausgabe{display:flex;flex-direction:column-reverse;align-items:stretch}
+    #ausgabe img{position:relative;height:auto;aspect-ratio:2.05;object-position:94% 50%}
+    .inscription{padding:1.4rem 1.15rem .75rem;background:none;position:relative}
+    .inscription::after{content:"";position:absolute;inset:100% 0 auto;height:1.75rem;background:linear-gradient(#070e10,transparent)}
+    #peace{font-size:clamp(1.75rem,9vw,3rem);margin-block:.85rem 1rem}
+  }
+  @media print{
+    #ausgabe{display:block;min-height:0;aspect-ratio:auto;background:white}
+    #ausgabe img,.inscription::after{display:none}
+    #ausgabe :is(h1,p,em,time){color:#111}
+    .inscription{padding-inline:0;background:none}
+  }
   .evidence{border-block-start:1px solid var(--vera-line)}
   .evidence summary{padding:1rem 0;line-height:1.4;font-weight:500;min-height:3.5rem}
   .evidence .context{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--space)}
@@ -165,11 +193,9 @@ const newest=[updated,research[0].date].sort().at(-1);
   @media(max-width:54rem){
     .question,.evidence .context{display:block}
     .evidence .context h3{margin-top:1.2rem}
-    header{gap:.15rem .8rem}
     #ausgabe+section{padding-top:0}
     .journal #ausgabe+section .row-title{min-height:44px;margin-bottom:.3rem}
     .journal #ausgabe+section .row-title a{padding:.75rem 0}
-    .journal h1{font-size:clamp(1.13rem,5.1vw,1.35rem)}
     header time{font-size:.69rem}
     .journal{max-width:42rem}
     .trial{margin-block:1.6rem}

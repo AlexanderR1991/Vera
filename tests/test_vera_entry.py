@@ -94,7 +94,10 @@ class ResearchLabTests(unittest.TestCase):
         sectors = "".join(f'<g data-sector="{k}" data-verdict="{"early" if k in early else "within60"}"></g>'
                           for k in range(17))
         rules = "".join(f'<button data-rule="{k}"></button>' for k in range(3))
-        html = (f'<div id="iris" data-iris><svg>{sectors}</svg>{rules}</div>'
+        html = ('<header><p lang="en" id="peace">Peace between <em>Math and Nature</em></p></header>'
+                f'<img src="{SITE}images/forschung/ridge.png"><img src="{SITE}images/forschung/harbour.png">'
+                '<svg><radialGradient id="light-lab-klima"><stop stop-color="#54f4ab"/></radialGradient></svg>'
+                f'<div id="iris" data-iris><svg>{sectors}</svg>{rules}</div>'
                 f'<details data-harbour id="klimaschutz"><summary>City</summary>{actions}'
                 '<svg><path data-trace></path></svg><a href="#iris">Back</a><a href="#run-r19">R19</a></details>'
                 '<details id="lab-klima" data-lab-topic="lab-klima"><summary>Climate</summary>'
@@ -107,7 +110,8 @@ class ResearchLabTests(unittest.TestCase):
             return check_lab(read, [{"id": "R19", "impact": "blue"}])
 
         self.assertEqual(verify(html), [])
-        for token in ('href="#run-r19"', 'data-project="seal"', 'data-grade="blue"', 'data-lab-topic="lab-klima"',
+        for token in ("Peace between", "light-lab-klima", "ridge.png", "harbour.png",
+                      'href="#run-r19"', 'data-project="seal"', 'data-grade="blue"', 'data-lab-topic="lab-klima"',
                       'data-rule="0"', 'data-sector="7"', 'data-verdict="early"', 'data-trace', 'href="#iris"'):
             with self.subTest(token=token):
                 self.assertEqual({e[:2] for e in verify(html.replace(token, ""))}, {"de", "en"})

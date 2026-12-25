@@ -1,6 +1,6 @@
 .v-lab .hc{
-  --sea:#125c6e;--text:#102e3a;--sub:#395968;--line:#b6cfd4;
-  color-scheme:light;background:#eef6f6;color:var(--text);border-radius:5px;
+  --sea:#135b52;--text:#0d312e;--sub:#395754;--line:#b9ceca;
+  color-scheme:light;background:#eef4ef;color:var(--text);border-radius:5px;
   overflow:hidden;margin:0 0 clamp(1.4rem,3vw,2.4rem);scroll-margin-top:5rem;
   font:400 1rem/1.45 var(--sans);font-variant-numeric:tabular-nums
 }
@@ -8,17 +8,23 @@
 .hc .hc-cover:hover{color:var(--text)}
 .hc .hc-cover:focus-visible{outline:3px solid var(--sea);outline-offset:-4px}
 .hc-intro{display:flex;flex-direction:column;justify-content:center;align-items:start;gap:.88rem;padding:clamp(1.3rem,2.4vw,2.3rem);position:relative;color:var(--sub);font-size:clamp(.88rem,1.3vw,1.04rem)}
-.hc-intro::after{content:"";position:absolute;inset:0 -16% 0 100%;background:linear-gradient(to right,#eef6f6,transparent);pointer-events:none}
 .hc-intro strong{font:400 clamp(2rem,4vw,3.8rem)/1.04 var(--serif);letter-spacing:-.05em;color:var(--text)}
 .hc-kicker{color:var(--sea);font:500 .72rem/1.4 var(--vera-mono);text-transform:uppercase;letter-spacing:.07em}
 .hc-link{font:500 .86rem var(--sans);background:var(--text);padding:.84rem 1rem;color:#fff;border-radius:3px;margin-top:.25rem}
 .hc-cover:hover .hc-link{background:var(--sea)}
 .hc:not([open]) .hc-link span:last-child,.hc[open] .hc-link span:first-child{display:none}
-.harbour-map{display:block;width:100%;height:100%;min-height:0;background:#83b8c5}
+.hc-scene{display:flex;flex-direction:column;justify-content:center;min-width:0;background:#c3d6cc}
+.hc-atlas{position:relative;display:block;width:100%;aspect-ratio:900/480;background:#aac6bb}
+.hc-atlas img,.hc-atlas .harbour-map{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.hc-readout{display:grid;grid-template-columns:1fr 1.28fr 1fr;gap:.45rem 1rem;color:#f7fffc;background:#103431;
+  padding:.86rem 1.25rem;font:400 clamp(.73rem,1.08vw,.9rem)/1.4 var(--vera-mono)}
+.hc-readout span{white-space:nowrap}
+.hc-readout span:nth-child(3n){text-align:right}
+.hc:not([open]) .hc-readout{display:none}
 .hc .hc-spin{animation:hc-wind 18s linear infinite;transform-origin:0 0}
 @keyframes hc-wind{to{transform:rotate(360deg)}}
-.hc[open] .hc-absent{opacity:.08}
-.hc[open] .hc-proposed{filter:drop-shadow(0 0 5px white)}
+.hc .hc-absent{opacity:0}
+.hc .hc-proposed{filter:drop-shadow(0 0 5px white)}
 .hc [data-asset]{transition:opacity .32s ease}
 .hc .hc-body{border-top:1px solid var(--line);padding:clamp(.9rem,2.6vw,2rem)}
 .hc .hc-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;font:400 .82rem var(--sans);color:var(--sub)}
@@ -40,8 +46,8 @@
 .hc-plan caption{text-align:left;font:500 .87rem var(--sans);padding-bottom:.5rem}
 .hc-plan :is(th,td){padding:.43rem .2rem;text-align:center;border:0;border-bottom:1px solid var(--line);color:inherit;background:none;font:inherit}
 .hc-plan th:first-child{text-align:left}
-.hc-plan .hc-current{background:#c9e6e9;color:#083e4a;font-weight:600}
-.hc .hc-result{background:#dceced;padding:1rem;margin-top:.9rem;color:var(--text);font-size:.87rem;flex:1}
+.hc-plan .hc-current{background:#c9e7da;color:#083e4a;font-weight:600}
+.hc .hc-result{background:#dcebe3;padding:1rem;margin-top:.9rem;color:var(--text);font-size:.87rem;flex:1}
 .hc .hc-result p{margin-top:.4rem}
 .hc-actions{display:flex;gap:.55rem;flex-wrap:wrap;margin:1.1rem 0}
 .hc button[data-go]{padding-inline:1.3rem;margin-right:auto}
@@ -50,15 +56,13 @@
 .hc .hc-rules p,.hc .hc-log{font:400 .89rem/1.5 var(--sans);color:var(--sub);max-width:76ch;margin:.45rem 0}
 .hc-rules summary::before{content:"+ "}.hc-rules[open] summary::before{content:"− "}
 .hc .hc-real{display:inline-block;text-decoration:underline;text-underline-offset:.2rem;padding-block:.4rem}
-.hc .hc-real:hover{color:#102e3a}
+.hc .hc-real:hover{color:#0d312e}
 @media(max-width:850px){
   .hc .hc-cover{grid-template-columns:1fr}
   .hc .hc-intro{display:grid;grid-template-columns:1fr auto;gap:.5rem 1rem;align-items:center;padding:1.2rem}
-  .hc-intro::after{display:none}
   .hc-intro>span:not(.hc-link){grid-column:1/-1}
   .hc-intro strong{grid-row:2}
   .hc-link{grid-column:2;grid-row:2;margin:0}
-  .harbour-map{height:auto}
   .hc-board{grid-template-columns:1fr}
 }
 @media(max-width:560px){
@@ -69,7 +73,9 @@
   .hc-options button{padding:.52rem;font-size:.83rem}
   .hc-actions button[data-go]{width:100%}
   .hc-actions button{flex-grow:1}
-  .harbour-map text{font-size:21px}
+  .hc-readout{padding:.75rem;gap:.4rem .5rem;grid-template-columns:1fr 1fr;font-size:clamp(.65rem,2.95vw,.8rem)}
+  .hc-readout span:nth-child(3n){text-align:left}
+  .hc-readout span:nth-child(even){text-align:right}
 }
 @media(prefers-reduced-motion:reduce){
   .hc .hc-spin{animation:none}
@@ -78,10 +84,11 @@
 
 .hc-math{display:flex;align-items:center;width:fit-content;gap:.45rem;color:var(--sea);font:500 .84rem var(--sans);cursor:pointer;margin-bottom:.9rem}
 .hc-math input{accent-color:var(--sea);width:1rem;height:1rem}
-.hc-flow{filter:drop-shadow(0 1px 2px #225273)}
-.hc:has(.hc-math input:not(:checked)) :is(.hc-flow,[data-equation]){display:none}
+.hc-flow{filter:drop-shadow(0 1px 2px #102e2a)}
+.hc-pulse.hc-charging{animation-direction:reverse}
+.hc:has(.hc-math input:not(:checked)) :is(.hc-flow,.hc-readout){display:none}
 .hc-pulse{animation:hc-flux 4s linear infinite}
-@keyframes hc-flux{to{stroke-dashoffset:-44}}
+@keyframes hc-flux{to{stroke-dashoffset:-52}}
 @media(prefers-reduced-motion:reduce){.hc-pulse{animation:none}}
 
 /* White mathematics · paths through the actual six-turn game tree. */
