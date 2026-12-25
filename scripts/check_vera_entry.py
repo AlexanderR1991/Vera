@@ -295,6 +295,51 @@ def check_landscapes(live):
     return errors
 
 
+def check_vera_os(live, revision):
+    """Follow all three invitations and verify the actual artefacts, also after deploy."""
+    errors = []
+    chapters = set("einheit vollkommen profil desktop neustart rueckweg mitbauen".split())
+    for path, lang in (("", "de"), ("de/", "de"), ("en/", "en")):
+        try:
+            home = read_page(path, live)
+            expected = urljoin(SITE, lang + "/vera-os/")
+            if "vera-os" not in home.ids or not any(
+                tag == "a" and urljoin(urljoin(SITE, path), ref) == expected
+                for tag, ref in home.refs
+            ):
+                errors.append(f"{path or '/'}: missing Vera OS invitation")
+            if not path:
+                continue
+            page = read_page(lang + "/vera-os/", live)
+            if (page.lang != lang or page.canonical != expected or page.h1_count != 1
+                    or not chapters.issubset(page.ids - page.duplicates)):
+                errors.append(f"{lang}: incomplete Vera OS presentation")
+            if revision and ("a", f"{REPOSITORY}/blob/{revision}/src/lib/vera-os.mjs") not in page.refs:
+                errors.append(f"{lang}: wrong Vera OS source revision")
+            print(f"{expected} checked for {lang}, seven chapters and source revision {revision}")
+        except (OSError, ValueError) as error:
+            errors.append(f"{lang}: Vera OS entry: {error}")
+    for name in ("vera-orbit-36", "vera-orbit-37", "vera-os"):
+        path = f"images/{name}.svg"
+        try:
+            if live:
+                url = urljoin(SITE, path)
+                with urlopen(Request(url, headers={"Cache-Control": "no-cache"}), timeout=12) as res:
+                    if res.status != 200 or res.url != url or res.headers.get_content_type() != "image/svg+xml":
+                        raise ValueError("expected an SVG at its public URL")
+                    svg = res.read(512 * 1024)
+            else:
+                svg = (DIST / path).read_bytes()
+            if b"NaN" in svg or not svg.strip().endswith(b"</svg>"):
+                raise ValueError("incomplete SVG geometry")
+            if "orbit" in name and svg.count(b"Q") != 1200:
+                raise ValueError("expected one projected arc per point")
+            print(f"{path}: {len(svg)} bytes verified")
+        except (OSError, ValueError) as error:
+            errors.append(f"{path}: {error}")
+    return errors
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true", help="Read the public site instead of dist/")
@@ -306,6 +351,7 @@ def main():
     catalogue = json.loads((ROOT / "src/lib/lab-runs.json").read_text(encoding="utf-8"))
     errors.extend(check_lab(lambda path: read_page(path, args.live), catalogue))
     errors.extend(check_landscapes(args.live))
+    errors.extend(check_vera_os(args.live, args.revision))
     for lang, sha in revisions.items():
         print(f"{lang}: source revision {sha}")
     if errors:
