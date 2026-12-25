@@ -171,13 +171,18 @@ const projects=[
         const value=flow[path.dataset.flow! as keyof typeof flow];
         path.setAttribute("stroke-width",String(value ? 1.5+Math.sqrt(Math.abs(value))*1.65 : 0));
         path.classList.toggle("hc-charging",value<0);
+        if(path.dataset.flow==="store"){
+          const arrow=one("[data-battery-arrow]");
+          arrow.setAttribute("visibility",value?"visible":"hidden");
+          arrow.setAttribute("transform","translate(473.5 364.25) rotate("+(value<0?49:229)+")");
+        }
       }
       game!.querySelectorAll("tr").forEach(row=>Array.from(row.cells).forEach((cell,j)=>{
         cell.classList.toggle("hc-current",j===s.turn+1);
       }));
       say("[data-stat=turn]",Math.min(s.turn+1,weather.length)+" / "+weather.length);
       say("[data-stat=credits]",String(s.credits));
-      say("[data-stat=charge]",s.charge+" / "+(s.store*5));
+      say("[data-stat=charge]",s.store?s.charge+" / 5":"—");
       say("[data-stat=unserved]",String(s.unserved));
       say("[data-stat=emissions]",s.emissions+" / "+target);
       say("[data-equation=leak]","CH₄ "+(built.seal?"✓":built.check?"+2":"?"));
@@ -185,16 +190,20 @@ const projects=[
         const d=weather[s.turn];
         say("[data-equation=wind]","Pᵥ = "+built.wind+" × "+d.wind+" = "+built.wind*d.wind);
         say("[data-equation=demand]",p.clean+" + "+p.gas+" + "+p.discharge+(p.shortage?" < ":" ≥ ")+p.demand);
-        say("[data-equation=store]","S = "+built.charge+" / "+(built.store*5));
+        say("[data-equation=store]",built.store?"S = "+built.charge+" / 5":t("Kein Speicher","No battery"));
         say("[data-equation=supply]","P = "+built.wind*d.wind+" + "+built.sun*d.sun+" = "+p.clean);
         say("[data-equation=carbon]","ΔE = 2×"+p.gas+" + "+p.leak+" = "+p.pollution);
         say("[data-message]",t("Vorschau · ","Preview · ")+title(choice));
-        say("[data-balance]",t("Erneuerbar ","Clean ")+p.clean+t(" + Speicher "," + storage ")+p.discharge+t(" + Gas "," + gas ")+p.gas+t(" bei Bedarf "," for demand ")+p.demand+".");
-        say("[data-impact]",t("Lücke ","Unmet ")+p.shortage+t(" · Ungenutzt "," · Unused ")+p.spill+t(" · Ladestand "," · Stored ")+built.charge+t(" · Emissionen +"," · Emissions +")+p.pollution);
+        const battery=flow.store<0?t(" − Laden "," − charging ")+(-flow.store)
+          :flow.store>0?t(" + Entladen "," + discharging ")+flow.store:"";
+        const unused=p.spill?t(" − ungenutzt "," − unused ")+p.spill:"";
+        say("[data-balance]",t("Wind ","Wind ")+built.wind*d.wind+t(" + Sonne "," + solar ")+built.sun*d.sun
+          +t(" + Gas "," + gas ")+p.gas+battery+unused+" = "+(p.demand-p.shortage)+t(" von "," of ")+p.demand+".");
+        say("[data-impact]",t("Lücke ","Unmet ")+p.shortage+(built.store?t(" · Ladestand "," · Stored ")+built.charge:"")+t(" · Emissionen +"," · Emissions +")+p.pollution);
       }else{
         say("[data-equation=wind]","nᵥ = "+s.wind);
         say("[data-equation=demand]","n☀ = "+s.sun);
-        say("[data-equation=store]","S = "+s.charge);
+        say("[data-equation=store]",s.store?"S = "+s.charge:t("Kein Speicher","No battery"));
         say("[data-equation=supply]","Σ "+t("Stromlücken","shortfall")+" = "+s.unserved);
         say("[data-equation=carbon]","Σ E = "+s.emissions);
         say("[data-message]",won(s)?t("Stadt versorgt. Klimaziel erreicht.","City powered. Target achieved."):t("Ziel verfehlt","Target missed"));

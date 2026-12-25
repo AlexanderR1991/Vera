@@ -75,6 +75,7 @@ const routes=[
       </g>)}
       <g class="hc-flow" stroke="white" stroke-linecap="round">
         {routes.map(([key,d])=><path class="hc-pulse" data-flow={key} d={d} stroke-dasharray="3 10" stroke-width="0"/>)}
+        <path data-battery-arrow visibility="hidden" d="M-5 -7L9 0L-5 7Z" fill="white" stroke="#103431" stroke-width="1.5"/>
         <circle cx="465" cy="340" r="9" stroke-width="2"/>
         <circle cx="465" cy="340" r="4" fill="white"/>
       </g>
