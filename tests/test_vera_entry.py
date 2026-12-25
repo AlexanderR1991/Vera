@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from check_vera_entry import ENTRIES, FEEDBACK, SITE, EntryPage, check
+from check_vera_entry import ENTRIES, FEEDBACK, SITE, EntryPage, check, check_lab
 
 
 def entry_pages():
@@ -84,3 +84,25 @@ class EntryPathTests(unittest.TestCase):
                 pages[path] = pages[path].replace(old, new)
                 errors, _ = check(lambda route: EntryPage(pages[route]))
                 self.assertTrue(any(message in error for error in errors), errors)
+
+
+class ResearchLabTests(unittest.TestCase):
+    def test_collapsed_topic_and_game_are_checked_in_both_languages(self):
+        actions = "".join(f'<button data-project="{k}"></button>'
+                          for k in ("wind", "sun", "heat", "store", "check", "seal", "wait"))
+        html = (f'<details data-harbour id="klimaschutz"><summary>City</summary>{actions}'
+                '<a href="#run-r19">R19</a></details>'
+                '<details id="lab-klima" data-lab-topic="lab-klima"><summary>Climate</summary>'
+                '<section id="run-r19" data-grade="blue"></section></details>')
+
+        def verify(body):
+            def read(path):
+                return EntryPage(f'<html lang="{path[:2]}"><head><link rel="canonical" href="{SITE}{path}">'
+                                 f'</head><body>{body}</body></html>')
+            return check_lab(read, [{"id": "R19", "impact": "blue"}])
+
+        self.assertEqual(verify(html), [])
+        for token in ('href="#run-r19"', 'data-project="seal"', 'data-grade="blue"', 'data-lab-topic="lab-klima"'):
+            with self.subTest(token=token):
+                self.assertEqual({e[:2] for e in verify(html.replace(token, ""))}, {"de", "en"})
+        self.assertTrue(verify(html + '<span id="run-r19"></span>'))
