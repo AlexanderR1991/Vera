@@ -1,0 +1,134 @@
+"""Exercise the built desktop with local Chromium, without a test dependency."""
+import os
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import mimetypes
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
+from threading import Thread
+from urllib.parse import unquote, urlsplit
+
+from validate_site import DIST, SITE
+
+PREFIX = urlsplit(SITE).path
+HARNESS = r"""<!doctype html><meta charset="utf-8">
+<body data-result="pending">
+<iframe width="1366" height="850" src="de/vera-os/"></iframe>
+<iframe width="390" height="810" src="en/vera-os/"></iframe>
+<script>
+window.onload=()=>{
+  const results=[];
+  try {
+    for(const frame of document.querySelectorAll("iframe")){
+      const doc=frame.contentDocument, w=frame.contentWindow;
+      const one=q=>doc.querySelector(q), click=q=>one(q).click();
+      const check=(v,name)=>{if(!v) throw Error(frame.width+" "+name)};
+      check(one(".desk-ready"),"mount");
+      check(one(".vdesk-sky").naturalWidth===1920,"wallpaper");
+      const inside=(a,b)=>a.left>=b.left-1 && a.right<=b.right+1 && a.top>=b.top-1 && a.bottom<=b.bottom+1;
+      const bounds=q=>one(q).getBoundingClientRect();
+      const screen=bounds(".vdesk-frame");
+      check(inside(bounds(".vdesk-dock"),screen),"dock bounds");
+      function active(id){
+        const win=one("[data-top][data-window]");
+        check(win && !win.hidden && win.dataset.window===id,id+" active");
+        check(inside(win.getBoundingClientRect(),screen),id+" bounds");
+        const body=win.querySelector(".vdesk-body");
+        check(body.scrollWidth<=body.clientWidth+1,id+" horizontal overflow");
+      }
+      active("vera");
+      click("[data-open=orbit]");
+      active("orbit");
+      click('[data-path="37"]');
+      check(!one('[data-route-view="37"]').hidden,"orbit");
+      click("[data-app=files]");
+      active("files");
+      one("#desk-note").value="Vera";
+      click("[data-file=profile]");
+      check(one("[data-profile]").textContent.includes("plasma"),"profile");
+      click("[data-app=terminal]");
+      active("terminal");
+      one("#desk-command").value="37";
+      one("[data-prompt]").requestSubmit();
+      check(one("[data-output]").textContent.includes("reached=1200 cycles=1"),"terminal");
+      click("[data-top] [data-action=max]");
+      check(one("[data-top]").hasAttribute("data-full"),"maximise");
+      click("[data-top] [data-action=min]");
+      active("files");
+      click("[data-app=settings]");
+      active("settings");
+      click("[data-colour=nova]");
+      check(w.getComputedStyle(one(".vdesk-sky")).filter!=="none","colour");
+      click("[data-light]");
+      if(+frame.width>800){
+        click("[data-side]");
+        check(bounds(".vdesk-dock").height>bounds(".vdesk-dock").width,"side dock");
+      }
+      click("[data-restore]");
+      active("vera");
+      check(one("#desk-note").value==="Vera","preserve note");
+      click("[data-expand]");
+      check(one(".vdesk-shell dialog").open,"large view");
+      click("[data-collapse]");
+      check(!one(".vdesk-shell dialog").open,"exit");
+      click('[data-world="2"] summary');
+      check(w.getComputedStyle(one('[data-piece="2"] use')).opacity==="1" &&
+        Number(w.getComputedStyle(one('[data-piece="1"] use')).opacity)<.3,"thread highlight");
+      results.push(frame.width+"px "+doc.documentElement.lang);
+    }
+    document.body.dataset.result="ok";
+  }catch(e){results.push(String(e));document.body.dataset.result="failed"}
+  document.body.textContent=results.join(" / ");
+};
+</script>"""
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+    def do_GET(self):
+        path = unquote(urlsplit(self.path).path)
+        if not path.startswith(PREFIX):
+            return self.send_error(404)
+        if path == PREFIX:
+            data, kind = HARNESS.encode(), "text/html"
+        else:
+            file = (DIST / path[len(PREFIX):]).resolve()
+            if file.is_dir():
+                file = (file / "index.html").resolve()
+            if not file.is_relative_to(DIST.resolve()) or not file.is_file():
+                return self.send_error(404)
+            data = file.read_bytes()
+            kind = mimetypes.guess_type(file)[0] or "application/octet-stream"
+        self.send_response(200)
+        self.send_header("Content-Type", kind)
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Content-Security-Policy", "default-src 'self' data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'")
+        self.end_headers()
+        self.wfile.write(data)
+
+
+def check_desktop():
+    chrome = shutil.which("google-chrome") or shutil.which("chromium")
+    if not chrome:
+        print("Desktop browser test skipped, Chrome not installed")
+        return
+    with TemporaryDirectory() as profile, ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
+        Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            url = f"http://127.0.0.1:{server.server_port}{PREFIX}"
+            result = subprocess.run([chrome, "--headless", "--no-first-run",
+                "--disable-background-networking", "--disable-extensions",
+                "--user-data-dir="+profile, "--virtual-time-budget=7000", "--dump-dom", url],
+                timeout=45, capture_output=True, text=True,
+                env={k:os.environ[k] for k in ("PATH","HOME","LANG","TMPDIR") if k in os.environ})
+        finally:
+            server.shutdown()
+        if result.returncode or 'data-result="ok"' not in result.stdout:
+            raise RuntimeError("Desktop browser test failed "+result.stdout[:350]+" "+result.stderr[-500:])
+        print("Desktop browser test OK · DE 1366px and EN 390px · dock, windows, orbit, files, console, themes, dialog, thread")
+
+
+if __name__ == "__main__":
+    check_desktop()

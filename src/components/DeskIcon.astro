@@ -1,0 +1,29 @@
+---
+const {name}=Astro.props;
+---
+<svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {name==="vera" && <>
+    <circle cx="24" cy="24" r="16" stroke-dasharray="91 10" transform="rotate(-27 24 24)"/>
+    <circle cx="35.3" cy="12.7" r="2.8" fill="#ffb084" stroke="none"/>
+    <circle cx="24" cy="24" r="6" stroke-width=".9"/>
+  </>}
+  {name==="files" && <>
+    <path d="M7 36V13Q7 10 10 10H20L25 15H38Q41 15 41 18V36Z" fill="#b9e8ff" stroke="none"/>
+    <path d="M10 19H38V31H10Z" fill="white" stroke="none"/>
+    <path d="M5 22Q5 20 8 20H40Q43 20 43 23L41 36Q41 38 38 38H10Q7 38 7 36Z" fill="#65c7ff" stroke="#dcf6ff" stroke-width=".8"/>
+  </>}
+  {name==="orbit" && <>
+    {[0,60,120].map(a=><ellipse cx="24" cy="24" rx="18" ry="7" stroke-width="1.25" transform={"rotate("+a+" 24 24)"}/> )}
+    <circle cx="24" cy="24" r="3" fill="currentColor" stroke="none"/>
+  </>}
+  {name==="terminal" && <path d="m11 15 9 9-9 9m14 0h12" stroke-width="3.3"/>}
+  {name==="settings" && <>
+    <path d="M9 14H39M9 24H39M9 34H39" stroke-width="1.6"/>
+    {[29,17,26].map((x,i)=><circle cx={x} cy={14+10*i} r="3.8" fill="#405369" stroke-width="2"/>)}
+  </>}
+  {name==="expand" && <path d="M7 18V7H18M30 7H41V18M41 30V41H30M18 41H7V30" stroke-width="3"/>}
+  {name==="shrink" && <path d="M18 7V18H7M41 18H30V7M30 41V30H41M7 30H18V41" stroke-width="3"/>}
+  {name==="close" && <path d="M12 12L36 36M12 36L36 12" stroke-width="3"/>}
+  {name==="max" && <rect x="12" y="12" width="24" height="24" rx="3" stroke-width="3"/>}
+  {name==="min" && <path d="M12 28H36" stroke-width="3"/>}
+</svg>

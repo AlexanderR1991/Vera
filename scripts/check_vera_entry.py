@@ -3,6 +3,7 @@
 import argparse
 from datetime import date
 import json
+import os
 import re
 import sys
 from urllib.parse import urljoin
@@ -44,6 +45,8 @@ class EntryPage(Page):
         self.harbour_projects = set()
         self.iris_sectors = []
         self.iris_rules = []
+        self.desk_apps = []
+        self.desk_windows = []
         self.weave_pieces = []
         self.weave_projects = []
         self.weave_segments = 0
@@ -66,6 +69,10 @@ class EntryPage(Page):
             self.ancestors.append((tag, props))
         # Topic lists are native disclosures, so inspect their contents even
         # while collapsed. This checks delivered markup, not browser behaviour.
+        if tag == "button" and "data-app" in props:
+            self.desk_apps.append(props["data-app"])
+        if tag == "section" and "data-window" in props:
+            self.desk_windows.append(props["data-window"])
         if tag == "path" and props.get("id") == "weave-curve":
             self.weave_segments = props.get("d", "").count("C")
         if tag == "g" and "data-piece" in props:
@@ -317,7 +324,7 @@ def check_weave(page, path, errors):
 def check_vera_os(live, revision):
     """Follow all three invitations and verify the actual artefacts, also after deploy."""
     errors = []
-    chapters = set("einheit vollkommen profil desktop neustart rueckweg mitbauen welten".split())
+    chapters = set("schreibtisch einheit vollkommen profil desktop neustart rueckweg mitbauen welten".split())
     for path, lang in (("", "de"), ("de/", "de"), ("en/", "en")):
         try:
             home = read_page(path, live)
@@ -332,12 +339,15 @@ def check_vera_os(live, revision):
                 continue
             page = read_page(lang + "/vera-os/", live)
             check_weave(page, expected, errors)
+            apps = ["vera", "files", "orbit", "terminal", "settings"]
+            if page.desk_apps != apps or page.desk_windows != apps:
+                errors.append(f"{lang}: incomplete desktop or dock")
             if (page.lang != lang or page.canonical != expected or page.h1_count != 1
                     or not chapters.issubset(page.ids - page.duplicates)):
                 errors.append(f"{lang}: incomplete Vera OS presentation")
             if revision and ("a", f"{REPOSITORY}/blob/{revision}/src/lib/vera-os.mjs") not in page.refs:
                 errors.append(f"{lang}: wrong Vera OS source revision")
-            print(f"{expected} checked for {lang}, eight chapters and source revision {revision}")
+            print(f"{expected} checked for {lang}, desktop and eight chapters and source revision {revision}")
         except (OSError, ValueError) as error:
             errors.append(f"{lang}: Vera OS entry: {error}")
     for name in ("vera-orbit-36", "vera-orbit-37", "vera-os"):
@@ -358,6 +368,23 @@ def check_vera_os(live, revision):
             print(f"{path}: {len(svg)} bytes verified")
         except (OSError, ValueError) as error:
             errors.append(f"{path}: {error}")
+    image = "images/vera-universe.png"
+    try:
+        if live:
+            with urlopen(urljoin(SITE, image), timeout=12) as res:
+                if res.headers.get_content_type() != "image/png":
+                    raise ValueError("unexpected image type")
+                data = res.read(8 * 1024 * 1024)
+        else:
+            data = (DIST / image).read_bytes()
+        if (not data.startswith(b"\x89PNG\r\n\x1a\n")
+                or int.from_bytes(data[16:20], "big") != 1920
+                or int.from_bytes(data[20:24], "big") != 1080
+                or data[-8:-4] != b"IEND"):
+            raise ValueError("incomplete wallpaper")
+        print(f"{image}: {len(data)} bytes, 1920 × 1080 verified")
+    except (OSError, ValueError) as error:
+        errors.append(f"Vera OS wallpaper: {error}")
     return errors
 
 
@@ -373,6 +400,9 @@ def main():
     errors.extend(check_lab(lambda path: read_page(path, args.live), catalogue))
     errors.extend(check_landscapes(args.live))
     errors.extend(check_vera_os(args.live, args.revision))
+    if not args.live and os.getenv("GITHUB_ACTIONS") == "true":
+        from check_vera_desktop import check_desktop
+        check_desktop()
     for lang, sha in revisions.items():
         print(f"{lang}: source revision {sha}")
     if errors:

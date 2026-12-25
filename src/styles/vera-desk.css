@@ -1,0 +1,162 @@
+/* A working desktop bounded by its own frame. */
+.vdesk-hero {
+  color:#f6fafb;
+  background:radial-gradient(ellipse at 51% 33%,#102535,transparent 58%),#06080b;
+  padding:clamp(2rem,4vw,4.5rem) 0 0;
+  font-family:var(--sans,sans-serif);
+}
+.vdesk-copy {text-align:center;padding:0 1.15rem}
+.vdesk-name {display:flex;align-items:center;justify-content:center;gap:.45rem;color:#c9eee9;font-size:1.26rem;font-weight:600;letter-spacing:-.03em}
+.vdesk-name svg {width:2rem;height:2rem}
+.vdesk-copy h1,.vdesk-story h2 {font:600 clamp(2.8rem,6.6vw,7.2rem)/1.04 var(--sans,sans-serif);letter-spacing:-.064em;text-wrap:balance;color:#f5fafc;margin:.25em auto}
+.vdesk-copy em {font-style:normal;color:#98f1e0;background:linear-gradient(106deg,#91f0dc,#bddffe 56%,#f2dfb6);background-clip:text;-webkit-text-fill-color:transparent}
+.vdesk-copy p {font-size:clamp(1rem,1.5vw,1.32rem);margin:.9rem auto 0;color:#bdcbd5;max-width:62ch;line-height:1.5;text-wrap:balance}
+.vdesk-shell {
+  width:min(92%,1400px);
+  margin:clamp(1.7rem,3vw,3rem) auto 0;
+  --glass:rgba(13,23,36,.87);
+  --edge:#c4edff40;
+  --text:#f2f7fc;
+  --sub:#c0cfda;
+  --pad:#deefff12;
+  --high:#a2ede1;
+  --button:#a3eee3;
+  color-scheme:dark;
+}
+.vdesk-shell.desk-light {--glass:rgba(247,251,255,.92);--edge:#849cac6b;--text:#142437;--sub:#354759;--pad:#31445c14;--high:#085552}
+.vdesk-shell [hidden] {display:none!important}
+.vdesk-frame {
+  position:relative;isolation:isolate;overflow:hidden;
+  width:100%;height:clamp(530px,52vw,820px);
+  container:screen / inline-size;
+  background:#050b18;border:1px solid #576779;border-radius:22px;
+  box-shadow:0 0 0 5px #0e131a,0 0 0 6px #38434b,0 30px 75px #0009;
+  color:#f2f7fc;font:400 15px/1.45 var(--sans,sans-serif);
+}
+.vdesk-shell dialog {background:#080b10;inset:0;border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden}
+.vdesk-shell dialog::backdrop {background:#03060a}
+html:has(.vdesk-shell dialog[open]) {overflow:hidden}
+.vdesk-shell dialog .vdesk-frame {height:100%;border:0;border-radius:0;box-shadow:none}
+.vdesk-frame .vdesk-sky {position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:67.2% 46%;pointer-events:none}
+.vdesk-shell[data-palette=nova] .vdesk-sky,.vdesk-frame [data-colour=nova] img {filter:hue-rotate(86deg) saturate(1.4)}
+.vdesk-shell[data-palette=luna] .vdesk-sky,.vdesk-frame [data-colour=luna] img {filter:grayscale(1) brightness(1.17)}
+.vdesk-hero button {font:inherit;min-width:0;background:transparent;color:inherit;padding:0;margin:0;border:0;border-radius:0;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;cursor:pointer;line-height:1.25}
+.vdesk-hero :is(button,input,textarea,a):focus-visible {outline:2px solid #ffb585;outline-offset:2px}
+.vdesk-hero .vdesk-bar {display:flex;align-items:center;gap:12px;padding:0 14px;height:40px;font-size:14px;font-weight:500;line-height:1;background:#09121f9e;backdrop-filter:blur(20px);border-bottom:1px solid #d5faff1c}
+.vdesk-bar button {min-width:34px;min-height:34px;border-radius:8px}
+.vdesk-bar button:hover,.vdesk-title button:hover {background:#aecfff35}
+.vdesk-bar .vdesk-brand {padding:0 5px 0 0;font-weight:650;gap:4px}
+.vdesk-bar svg {width:20px;height:20px}
+.vdesk-brand svg {width:28px;height:28px;color:#b1fff1}
+.vdesk-current {color:#b3c6d5}
+.vdesk-badge {margin-left:auto;color:#b9d1da;font-size:12px;letter-spacing:.04em}
+.vdesk-bar time {font-variant-numeric:tabular-nums}
+.vdesk-space {position:absolute;inset:50px 12px 94px}
+.vdesk-window {
+  display:flex;flex-direction:column;position:absolute;top:8%;left:18%;
+  width:min(455px,100%);height:auto;max-height:92%;min-width:0;
+  color:var(--text);background:var(--glass);border-radius:17px;border:1px solid var(--edge);
+  box-shadow:inset 0 1px #ffffff18,0 16px 42px #0006;backdrop-filter:blur(23px) saturate(1.3);
+  overflow:hidden;outline:none;
+}
+.vdesk-window[data-top]{box-shadow:inset 0 1px #ffffff23,0 32px 64px #01061366,0 5px 17px #0005}
+.vdesk-window[data-window=vera]{left:7%;top:12%;width:min(360px,39%);max-height:88%}
+.vdesk-window[data-window=orbit]{left:34%;top:0;width:min(385px,65%);max-height:100%}
+.vdesk-window[data-window=terminal]{left:12%;top:5%;width:min(540px,85%)}
+.vdesk-window[data-window=settings]{left:4%;top:3%;width:min(385px,94%)}
+.vdesk-frame .vdesk-window[data-full]{inset:0!important;width:100%;height:100%;max-height:none}
+.vdesk-title {display:flex;align-items:center;flex:none;height:40px;padding:0 6px 0 16px;border-bottom:1px solid var(--edge);background:var(--pad);cursor:move;user-select:none;touch-action:none}
+.vdesk-title strong {font-weight:550;font-size:14px;margin-right:auto}
+.vdesk-title button {width:32px;height:32px;border-radius:9px}
+.vdesk-title button[data-action=close]:hover {background:#b94a48;color:white}
+.vdesk-title svg {width:18px;height:18px}
+.vdesk-body {padding:clamp(14px,2cqw,26px);min-height:0;overflow:auto;overscroll-behavior:contain}
+.vdesk-body p,.vdesk-body label,.vdesk-body legend {color:var(--sub);font:400 15px/1.48 var(--sans,sans-serif);margin:0}
+.vdesk-body p {text-wrap:pretty}
+.vdesk-body button {background:var(--pad);min-height:38px;border-radius:10px;padding:8px 13px;font-size:14px;font-weight:550;border:1px solid transparent}
+.vdesk-body button:hover {border-color:var(--high)}
+.vdesk-body button[aria-pressed=true] {border-color:var(--high);color:var(--high);box-shadow:inset 0 0 0 1px var(--high)}
+.vdesk-body button.vdesk-primary {background:var(--button);color:#082324}
+.vdesk-actions {display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.vdesk-welcome {max-width:390px;margin:auto;text-align:center;padding:0 0 4px}
+.vdesk-welcome img {width:clamp(56px,6.8cqw,90px);height:auto;display:block;margin:auto;border-radius:50%;mask-image:radial-gradient(closest-side,black 87%,transparent)}
+.vdesk-welcome h2 {font:550 clamp(23px,2.4cqw,30px)/1.12 var(--sans,sans-serif);letter-spacing:-.044em;color:var(--text);margin:.42em 0 .4em}
+.vdesk-welcome p {max-width:31ch;margin:auto;text-wrap:balance}
+.vdesk-welcome .vdesk-actions {justify-content:center;margin-top:1.15rem}
+.vdesk-orbit {text-align:center}
+.vdesk-orbit .vdesk-actions {justify-content:center}
+.vdesk-orbit img {display:block;width:min(100%,32cqw,290px);height:auto;margin:.45rem auto}
+.vdesk-orbit strong {color:var(--high);font-size:17px}
+.vdesk-orbit p {margin:.3rem 0 0;font-size:14px}
+.vdesk-terminal pre,.vdesk-files pre {font:400 14px/1.6 var(--vera-mono,monospace);color:var(--high);padding:0;background:transparent;border:none;white-space:pre-wrap;overflow-wrap:anywhere}
+.vdesk-terminal pre {max-height:10em;overflow:auto;margin:1em 0}
+.vdesk-terminal form {display:flex;align-items:center;gap:4px}
+.vdesk-terminal form button {min-width:38px}
+.vdesk-terminal label,.vdesk-terminal input,.vdesk-files textarea {font:400 15px/1.6 var(--vera-mono,monospace);color:var(--text)}
+.vdesk-terminal input,.vdesk-files textarea {min-width:0;width:100%;background:var(--pad);padding:7px 10px;border:1px solid var(--edge);border-radius:8px}
+.vdesk-files textarea {display:block;margin:7px 0 11px;resize:vertical;min-height:6rem}
+.vdesk-files .vdesk-actions {margin-bottom:1.1rem}
+.vdesk-files .vdesk-actions button {padding:7px;font-size:13px}
+.vdesk-files a {display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;color:var(--high)}
+.vdesk-files img {width:100%;height:auto;border-radius:8px;display:block}
+.vdesk-settings {display:grid;gap:10px;max-width:420px;margin:auto}
+.vdesk-settings fieldset {border:0;padding:0;margin:0 0 9px;min-width:0}
+.vdesk-settings legend {margin-bottom:.55rem}
+.vdesk-settings .vdesk-actions button {flex:1;flex-direction:column;font-size:13px;padding:6px}
+.vdesk-settings img {display:block;border-radius:6px;width:100%;height:auto}
+.vdesk-dock {position:absolute;display:flex;align-items:center;gap:clamp(7px,1.1cqw,14px);bottom:14px;left:50%;transform:translateX(-50%);border-radius:24px;padding:10px 13px 14px;background:#a4bed424;border:1px solid #e8faff42;box-shadow:0 12px 32px #0007,inset 0 1px #fff3;backdrop-filter:blur(24px) saturate(1.3)}
+.vdesk-dock button {width:clamp(44px,4.7cqw,56px);aspect-ratio:1;border-radius:26%;position:relative;box-shadow:inset 0 1px 2px #ffffff91,0 2px 6px #0004}
+.vdesk-dock svg {width:88%;height:88%;pointer-events:none}
+.vdesk-dock [data-app=vera] {background:linear-gradient(145deg,#35bbba,#10556b 60%,#14243b)}
+.vdesk-dock [data-app=files] {background:linear-gradient(145deg,#65baf8,#0b69d6 65%,#0a409f)}
+.vdesk-dock [data-app=orbit] {background:linear-gradient(145deg,#ecb3fe,#8154d2 60%,#4a3293)}
+.vdesk-dock [data-app=terminal] {background:linear-gradient(145deg,#364355,#0d1323 70%);color:#abffe1}
+.vdesk-dock [data-app=settings] {background:linear-gradient(145deg,#b2c7d8,#576c87 68%,#42516a)}
+.vdesk-dock button[aria-pressed=true]::after {content:"";position:absolute;bottom:-9px;left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:#fff}
+.vdesk-dock span {position:absolute;pointer-events:none;bottom:calc(100% + 15px);background:#091421f5;border:1px solid #547089;color:white;padding:6px 10px;border-radius:9px;font-size:13px;opacity:0}
+.vdesk-dock button:is(:hover,:focus-visible) span {opacity:1}
+.vdesk-dock button:hover {box-shadow:inset 0 1px 2px #fff,0 0 0 2px #f4ffff8c}
+.vdesk-foot {display:flex;justify-content:center;align-items:center;gap:1.55rem;flex-wrap:wrap;margin:1.7rem 0 0;position:relative}
+.vdesk-foot button,.vdesk-foot a,.vdesk-story a {display:inline-flex;align-items:center;min-height:44px;color:#b4f1e7;font-size:1rem}
+.vdesk-foot button {border-radius:99px;background:#b4f1e7;color:#09171a;padding:.7rem 1.4rem;font-weight:600}
+.vdesk-foot button:hover {background:#fff}
+.vdesk-foot a:hover,.vdesk-story a:hover {text-decoration:underline;text-underline-offset:.25rem}
+.vdesk-story {display:grid;grid-template-columns:1fr 1fr;gap:5vw;max-width:1180px;width:90%;margin:auto;padding-block:clamp(3.2rem,7vw,7.5rem);align-items:start}
+.vdesk-story h2 {font-size:clamp(2rem,3.8vw,4rem);margin:0;line-height:1.1}
+.vdesk-story p {font-size:clamp(1.04rem,1.38vw,1.25rem);color:#d2dde4;line-height:1.55;max-width:53ch;margin:0 0 1rem}
+.vdesk-story p+p {font-size:.98rem;color:#97abb9}
+.vdesk-shell:not(.desk-ready) .vdesk-frame {pointer-events:none}
+.vdesk-shell:not(.desk-ready) button:is([data-zoom],[data-expand]) {display:none}
+@container screen (min-width:760px) {
+  .desk-side .vdesk-dock {bottom:auto;left:14px;top:52%;transform:translateY(-50%);flex-direction:column;padding:12px}
+  .desk-side .vdesk-dock button[aria-pressed=true]::after {bottom:calc(50% - 2px);left:-8px}
+  .desk-side .vdesk-dock span {bottom:auto;left:calc(100% + 16px)}
+  .desk-side .vdesk-space {inset:50px 12px 12px 105px}
+}
+@container screen (max-width:759px) {
+  .vdesk-frame .vdesk-space {inset:50px 10px 90px}
+  .vdesk-frame .vdesk-window:not([data-full]) {width:min(96%,440px);max-height:100%;top:0!important;left:50%!important;transform:translateX(-50%)}
+  .vdesk-frame .vdesk-window:not([data-top]) {visibility:hidden}
+  .vdesk-frame .vdesk-window[data-window=vera]:not([data-full]) {bottom:0;top:auto!important;width:min(96%,355px)}
+  .vdesk-frame .vdesk-sky {object-position:68% 46%;height:70%;mask-image:linear-gradient(black 68%,transparent)}
+  .vdesk-frame .vdesk-welcome img {width:54px}
+  .vdesk-frame .vdesk-welcome .vdesk-actions {margin-top:12px}
+  .vdesk-frame .vdesk-welcome h2 {font-size:24px}
+  .vdesk-frame .vdesk-title {touch-action:auto;cursor:auto}
+  .vdesk-frame [data-side],.vdesk-frame .vdesk-current {display:none}
+  .vdesk-frame .vdesk-orbit img {width:min(90%,235px)}
+  .vdesk-frame .vdesk-dock {padding-inline:9px;gap:6px}
+  .vdesk-frame .vdesk-dock button {width:clamp(36px,14cqw,48px)}
+  .vdesk-frame .vdesk-dock button:last-child span {right:0}
+  .vdesk-frame .vdesk-bar {padding:0 7px;gap:7px}
+}
+@media(max-width:850px) {
+  .vdesk-story {grid-template-columns:1fr;gap:1.6rem}
+  .vdesk-foot {gap:6px 16px}
+  .vdesk-frame {height:600px}
+  .vdesk-copy h1 {max-width:13ch}
+}
+@media print {
+  .vdesk-foot,.vdesk-shell dialog {display:none}
+  .vdesk-hero {print-color-adjust:exact;break-inside:avoid}
+}
