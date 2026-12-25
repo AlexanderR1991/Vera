@@ -33,6 +33,10 @@ The same puzzle arises in conversation. Two people say “Yes”. One means “I
 
 **Why do people hurt others?** [Adversity and harmful action](../leid-und-schaedigendes-handeln.md#english) examines whether previous suffering is a necessary cause of harm. This R0 research draft separates empirical findings, countermodels and a conditional mathematical theorem. [Start with the accessible explanation](https://alexanderr1991.github.io/Vera/en/warum-liebe-wirkt/#leid-und-handeln).
 
+## What would we pass on to the next generation?
+
+[**Encyclopedia Universalis**](../../encyclopedia-universalis/README.md#english) · Two workshops read the same message and cut different lengths of string. What went missing? The first German edition follows a paper strip from a shared unit of length to a binary message. The booklets on everyday needs, technology and cooperation work offline.
+
 ## What survives the loss of a source?
 
 **How can Germany have two population counts for the same day?** The [knowledge archive](../../data/archive/README.md#english) keeps both sets of figures. Compare them offline, remove a source from the comparison and see what would change Vera’s answer.

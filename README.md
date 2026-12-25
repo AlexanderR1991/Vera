@@ -33,6 +33,10 @@ Dasselbe Problem begegnet uns im Gespräch. Zwei Menschen sagen „Ja“. Einer 
 
 [Zur Forschung](docs/forschungsstart.md) · [Mathematischer Aufbau](docs/vera-mathematisch.md) · [Auf dem Weg zum eigenen Modell](docs/modellentwicklung.md)
 
+## Was würden wir der nächsten Generation hinterlassen?
+
+[**Encyclopedia Universalis**](encyclopedia-universalis/README.md) · Zwei Werkstätten lesen dieselbe Nachricht und schneiden verschieden lange Fäden ab. Was ging verloren? Aus einem Papierstreifen wird ein Maß, aus dem Maß eine Zahl und aus der Zahl eine Nachricht mit Prüfbit. Die Hefte zu Versorgung, Technik und Zusammenleben lassen sich offline lesen und weitergeben.
+
 ## Was bleibt, wenn eine Quelle wegfällt?
 
 **Wie kann Deutschland am selben Tag zwei Einwohnerzahlen haben?** Im [Wissensarchiv](data/archive/README.md) stehen beide Tabellenstände nebeneinander. Du kannst die Zahlen offline vergleichen, eine Quelle ausblenden und nachlesen, was Vera an ihrer eigenen Antwort ändern müsste.
