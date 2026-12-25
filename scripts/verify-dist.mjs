@@ -9,7 +9,7 @@ import {fixedGreetingLanguage} from "../src/lib/home-greetings.mjs";
 import {fields,topics,topicStates,selfReviews} from "../src/lib/tree.mjs";
 import {forumPlacePath,forumSourcePath,getForumPlaces} from "../src/lib/forum-places.mjs";
 import {publicReasonCards} from "../src/lib/public-reason-cards.mjs";
-const out=join(process.cwd(),"dist"),slugs=["index","mathematik-des-ungedachten","weltbeobachtung","weltnews-ki-frieden","einwand","quellenprobe","knowledge-mining","open-source-forschung","mcp","projektobservatorium","die-bruecke","philosophischer-motor","vorausgerichteter-motor","streitfragen","grundfragen","kunst-und-erkenntnis","mission","kollektive-intelligenz","regelkreis","entitaet","ki-und-mensch","kollektive-moral","baum-des-wissens","esoterik-katalog","aussagen","forum","fragen-und-ki-prompt","forschungsstrom","atlas","bibliothek","lesestueck-wahrheit","manifest","pruefstand","methode","mitwirken","erkenntnishorizont","warum-liebe-wirkt","politik-die-dem-menschen-dient","bruecken-zwischen-den-religionen","militaer-und-verantwortung","medizin","ernaehrung-und-verantwortung","angriffsschwarm"],errors=[];
+const out=join(process.cwd(),"dist"),slugs=["index","mathematik-des-ungedachten","weltbeobachtung","weltnews-ki-frieden","einwand","quellenprobe","knowledge-mining","open-source-forschung","mcp","kubernetes","projektobservatorium","die-bruecke","philosophischer-motor","vorausgerichteter-motor","streitfragen","grundfragen","kunst-und-erkenntnis","mission","kollektive-intelligenz","regelkreis","entitaet","ki-und-mensch","kollektive-moral","baum-des-wissens","esoterik-katalog","aussagen","forum","fragen-und-ki-prompt","forschungsstrom","atlas","bibliothek","lesestueck-wahrheit","manifest","pruefstand","methode","mitwirken","erkenntnishorizont","warum-liebe-wirkt","politik-die-dem-menschen-dient","bruecken-zwischen-den-religionen","militaer-und-verantwortung","medizin","ernaehrung-und-verantwortung","angriffsschwarm"],errors=[];
 for(const lang of ["de","en"]){
  const invitation=lang==="de"?"Bitte hilf mir besser zu werden.":"Please help me get better.";
  const feedbackLink=`href="/Vera/${lang}/mitwirken/#rueckmeldung"`;
@@ -84,6 +84,12 @@ for(const lang of ["de","en"]){
       !main.includes("OpenSource Knowledge Mining") || !main.includes('id="gegenprobe"') ||
       !main.includes("node scripts/knowledge-mining.mjs") || !main.includes('id="omit-link"'))
      errors.push("Missing evidence path or mining countercheck in "+lang);
+  }
+  if(slug==="kubernetes"){
+   const runs=[...main.matchAll(/data-case="(\w+)" data-drafts="(\d+)"/g)].map(([,id,n])=>id+n);
+   if(runs.join()!=="normal1,retry1,deadline0" || !main.includes("activeDeadlineSeconds: 60") ||
+      !main.includes('href="/Vera/'+lang+'/quellenprobe/#kopie"') || !main.includes('OriginLoss.lean'))
+     errors.push("Missing Kubernetes scenarios, source check or proof in "+lang);
   }
   if(slug==="mcp"){
    const outcomes=[...main.matchAll(/data-clock-case="(\w+)" data-kept="(\d+)"/g)].map(([,id,n])=>id+n);
