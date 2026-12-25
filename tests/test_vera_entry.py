@@ -94,8 +94,14 @@ class ResearchLabTests(unittest.TestCase):
         sectors = "".join(f'<g data-sector="{k}" data-verdict="{"early" if k in early else "within60"}"></g>'
                           for k in range(17))
         rules = "".join(f'<button data-rule="{k}"></button>' for k in range(3))
-        html = ('<header><p lang="en" id="peace">Peace between <em>Math and Nature</em></p></header>'
-                f'<img src="{SITE}images/forschung/ridge.png"><img src="{SITE}images/forschung/harbour.png">'
+        tips = "M0,0h.01" * 365
+        html = ('<header id="ausgabe" data-year-start="2026-12-25"><p id="ideas">IDEAS</p>'
+                '<button data-lat="-52"></button><button data-lat="0"></button>'
+                '<button data-lat="52"></button><button data-lat="69"></button>'
+                '<input type="range" min="0" max="364" aria-label="Day">'
+                f'<svg data-calendar="365"><path data-tips d="{tips}"/></svg>'
+                '<p lang="en" id="peace">Peace between <em>Math and Nature</em></p></header>'
+                f'<img src="{SITE}images/forschung/iss043-e-86375.jpg"><img src="{SITE}images/forschung/harbour.png">'
                 '<svg><radialGradient id="light-lab-klima"><stop stop-color="#54f4ab"/></radialGradient></svg>'
                 f'<div id="iris" data-iris><svg>{sectors}</svg>{rules}</div>'
                 '<section id="klimaschutz"><div data-earth>'
@@ -110,12 +116,15 @@ class ResearchLabTests(unittest.TestCase):
 
         def verify(body):
             def read(path):
+                title = "Wir bringen Menschen auf Ideen" if path.startswith("de/") else "We give people ideas"
                 return EntryPage(f'<html lang="{path[:2]}"><head><link rel="canonical" href="{SITE}{path}">'
-                                 f'</head><body>{body}</body></html>')
+                                 f'</head><body>{body.replace("IDEAS", title)}</body></html>')
             return check_lab(read, [{"id": "R19", "impact": "blue"}])
 
         self.assertEqual(verify(html), [])
-        for token in ("Peace between", "light-lab-klima", "ridge.png", "harbour.png",
+        for token in ("Peace between", "light-lab-klima", "iss043-e-86375.jpg", "harbour.png",
+                      "IDEAS", 'data-lat="69"', 'data-year-start="2026-12-25"', 'data-calendar="365"',
+                      'data-tips', 'max="364"',
                       'id="klimaschutz"', 'id="hafenstadt"', 'data-view="elbe"', 'aria-label="Profile"',
                       "upsala.jpg", "elbe.jpg", "sandy-cay.jpg",
                       'href="#run-r19"', 'data-project="seal"', 'data-grade="blue"', 'data-lab-topic="lab-klima"',

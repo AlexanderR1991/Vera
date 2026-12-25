@@ -1,0 +1,114 @@
+---
+import {base} from "../lib/paths.mjs";
+import {calendar, latitudes, point, reading, yearRing} from "../lib/daylight.mjs";
+import "../styles/daylight-header.css";
+const {lang, title, stamp, date}=Astro.props;
+const t=(de:string,en:string)=>lang==="de"?de:en;
+const cycle=calendar(date);
+const start=52;
+const first=reading(start,cycle.index,cycle,lang);
+const art=yearRing(start,cycle.days);
+const months=t("Jan Feb Mär Apr Mai Jun Jul Aug Sep Okt Nov Dez","Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec").split(" ");
+const nasa="https://science.nasa.gov/earth/earth-observatory/scandinavia-at-night-85855/";
+---
+<header id="ausgabe" class="sun-year" data-year-start={date} data-lang={lang}>
+  <div class="sy-scene">
+    <img class="sy-photo" src={base+"images/forschung/iss043-e-86375.jpg"} width="2464" height="1640" fetchpriority="high"
+      alt={t("Grünes Polarlicht über dem blauen Erdrand und den Lichtern Skandinaviens, von der ISS aus gesehen.",
+        "Green aurora over Earth's blue limb and the lights of Scandinavia, seen from the ISS.")}/>
+    <div class="sy-title">
+      <div class="sy-issue"><h1>{title}</h1><time datetime={date}>{stamp}</time></div>
+      <p id="ideas">{t("Wir bringen","We give people")} <em>{t("Menschen auf Ideen","ideas")}</em></p>
+    </div>
+    <div class="sy-question">
+      <p>{t("Wie lange bleibt es hell?","How long does daylight last?")}</p>
+      <div class="sy-controls" hidden>
+        <div class="sy-places" role="group" aria-label={t("Breitengrad","Latitude")}>
+          {latitudes.map(lat=><button type="button" data-lat={lat} aria-pressed={lat===start?"true":"false"}>
+            {reading(lat,cycle.index,cycle,lang).location}
+          </button>)}
+        </div>
+        <label class="sy-slider">
+          <span data-date>{first.date}</span>
+          <input type="range" min="0" max={cycle.days-1} value={cycle.index} step="1" autocomplete="off"
+            aria-label={t("Tag im Jahr ","Day of ")+cycle.year} aria-describedby="sy-how"/>
+        </label>
+      </div>
+      <noscript>{first.date} · {first.location}</noscript>
+      <small id="sy-how">{t("Ein Strahl pro Tag. Je länger er ist, desto länger steht die Sonne über dem Horizont.",
+        "One ray per day. The longer the ray, the longer the Sun stays above the horizon.")}</small>
+    </div>
+    <div class="sy-plate">
+      <svg viewBox="-264 -264 528 528" data-calendar={cycle.days} fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="sy-colour" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="220">
+            <stop offset=".45" stop-color="#6acadd" stop-opacity=".36"/>
+            <stop offset=".59" stop-color="#cbffef" stop-opacity=".9"/>
+            <stop offset=".73" stop-color="#fff"/>
+            <stop offset="1" stop-color="#ffce91"/>
+          </radialGradient>
+        </defs>
+        <g stroke="#c3e6ee" stroke-width=".8">
+          <circle r="100" opacity=".8"/>
+          <circle r="130" stroke-dasharray="1 4" opacity=".6"/>
+          <circle r="190" stroke-dasharray="1 4" opacity=".6"/>
+          <circle r="220" opacity=".5"/>
+          <circle r="225" stroke-width="4" stroke-dasharray=".8 3.127" opacity=".55"/>
+        </g>
+        <g stroke="#d7f0f3">
+          {cycle.months.map((begin,i)=>{
+            const mid=(begin+(cycle.months[i+1]??cycle.days)-1)/2;
+            const [x,y]=point(mid,cycle.days,246);
+            return <g>
+              <path d={"M"+point(begin,cycle.days,100)+"L"+point(begin,cycle.days,232)} opacity=".25"/>
+              <path d={"M"+point(begin,cycle.days,220)+"L"+point(begin,cycle.days,232)} stroke-width="2"/>
+              <text x={x} y={y} dy=".34em" text-anchor="middle" fill="#ecf8ff" stroke="none">{months[i]}</text>
+            </g>
+          })}
+        </g>
+        <path id="sy-spokes" d={art.lines} stroke="url(#sy-colour)" stroke-width="1.15"/>
+        <use href="#sy-spokes" stroke-dasharray=".55 4.45" stroke-linecap="round" stroke-width="1.5"/>
+        <circle r="160" stroke="#fff" stroke-dasharray="3 5" stroke-width="1.25" opacity=".9"/>
+        <path data-tips d={art.dots} stroke="#f1fffe" stroke-linecap="round" stroke-width="2"/>
+        <g stroke="#ffce86">
+          <path data-indicator d={first.marker} stroke-width="1.65" stroke-dasharray="3 3"/>
+          <path data-ray d={first.line} stroke-width="3.6"/>
+          <circle data-tip cx={first.tip[0]} cy={first.tip[1]} r="5" stroke="#281b10" stroke-width="1.5" fill="#ffce86"/>
+        </g>
+      </svg>
+      <div class="sy-value" role="status" aria-atomic="true">
+        <span data-phenomenon>{first.name}</span>
+        <strong data-duration>{first.duration}</strong>
+        <span data-place>{first.location}</span>
+      </div>
+    </div>
+  </div>
+  <div class="sy-foot">
+    <a href={nasa}>{t("Skandinavien bei Nacht","Scandinavia at night")} · NASA / ISS · {t("3. April 2015","3 April 2015")} ↗</a>
+    <details>
+      <summary>{t("Wie liest man den Kreis?","How do I read the circle?")}</summary>
+      <div class="sy-notes">
+        <div>
+          <p>{t("Oben beginnt der Januar. Folge dem Jahr im Uhrzeigersinn. Der innere Kreis steht für 0 Stunden, der gestrichelte für 12 und der äußere für 24. Der goldene Punkt markiert den gewählten Tag.",
+            "January starts at the top. Follow the year clockwise. The inner circle marks 0 hours, the dashed one 12 and the outer one 24. The gold dot marks the selected day.")}</p>
+          <p>{t("Probier den 21. Juni bei 69° Nord und wechsle dann in den Dezember. Aus einem ganzen Tag über dem Horizont wird ein Tag ohne Sonnenaufgang.",
+            "Try 21 June at 69° north and then switch to December. A whole day with the Sun above the horizon becomes a day without sunrise.")}</p>
+        </div>
+        <div>
+          <p>{t("Das Modell zählt, wie lange die Sonnenmitte über einem ebenen Horizont steht. Es lässt Berge, Lichtbrechung und die Größe der Sonnenscheibe außer Acht. Die tatsächliche Sonnenscheindauer hängt auch von Wolken ab.",
+            "The model counts time with the centre of the Sun above a level horizon. It ignores terrain, refraction and the size of the solar disc. Actual sunshine also depends on clouds.")}</p>
+          <code>D = (24 h / π) · arccos(clamp(−tan φ · tan δ, −1, 1))</code>
+          <p>{t("φ ist die geografische Breite. Für den Sonnenwinkel zum Himmelsäquator δ nutzen wir die Näherung der NOAA für Mittag. Die Begrenzung auf −1 bis 1 erfasst Polartag und Polarnacht.",
+            "φ is latitude. For solar declination δ we use NOAA’s approximation at noon. Clamping to −1 through 1 handles polar day and polar night.")} <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF">NOAA · PDF ↗</a></p>
+        </div>
+        <small>{t("Das Foto zeigt die Erde von der ISS aus. Der Kreis wird unabhängig vom Foto berechnet.",
+          "The photograph shows Earth from the ISS. The ring is calculated independently.")} <span lang="en">ISS043-E-86375 · Image courtesy of the <a href="https://eol.jsc.nasa.gov/">Earth Science and Remote Sensing Unit, NASA Johnson Space Center</a>.</span></small>
+        <i lang="en" id="peace">Peace between Math and Nature</i>
+      </div>
+    </details>
+  </div>
+</header>
+<script>
+  import {initDaylight} from "../lib/daylight-control.mjs";
+  document.querySelectorAll(".sun-year").forEach(initDaylight);
+</script>
