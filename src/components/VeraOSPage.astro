@@ -167,7 +167,7 @@ const zero=profile("vera","Plasma","none",false);
         {choices.map((label,j)=><Fragment>
           <span>{label}</span>
           {desktops.map((name,i)=>{
-            const yes=Boolean([5,6,3][j] & (1<<i));
+            const yes=Boolean([5,6,3][j] & (2 ** i));
             return <button type="button" data-row={j} data-bit={i} aria-label={label+" · "+name} aria-pressed={yes?"true":"false"} disabled>{yes?t("Ja","Yes"):j===2?t("Offen","Open"):t("Nein","No")}</button>;
           })}
         </Fragment>)}
