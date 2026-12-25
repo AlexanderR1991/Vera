@@ -1,0 +1,212 @@
+---
+import {pathFor} from "../lib/paths.mjs";
+import {parts, threadPath} from "../lib/vera-thread.mjs";
+import project from "../../public/project.json" with {type:"json"};
+
+interface Props { lang:"de"|"en"; presentation?:boolean }
+const {lang, presentation=false}=Astro.props;
+const t=(de:string,en:string)=>lang==="de"?de:en;
+const boot=project.repository+"/blob/5b830cd60df5d7911aa6afbbf8d7ff918889aa2f/vera-os";
+const log=project.repository+"/actions/runs/51863129050";
+const worlds=[
+  {name:"GNU GRUB", role:t("Start","Boot"), link:boot+"/build.sh", label:t("ISO bauen","Build the ISO"),
+    text:t("GRUB lädt den Kernel und das erste Dateisystem von der ISO. In der virtuellen Maschine ist Vera so mit BIOS und mit UEFI gestartet.",
+      "GRUB loads the kernel and initial file system from the ISO. Vera booted this way with both BIOS and UEFI in a virtual machine.")},
+  {name:"Ubuntu", role:"Kernel", link:log, label:t("Startprotokoll","Boot log"),
+    text:t("Der erste Linux-Kernel kommt aus Ubuntu. In der Live-Konsole zeigt dir die Taste i, welche Version gerade läuft und wie viel Arbeitsspeicher die VM hat.",
+      "Our first Linux kernel comes from Ubuntu. Press i in the live console to see the running version and how much memory the VM has.")},
+  {name:"BusyBox", role:t("Konsole","Console"), link:boot+"/init", label:t("Konsole im Quellcode","Console source"),
+    text:t("Die Shell von BusyBox führt Veras erstes Programm aus. Gib 37 ein und es berechnet den Weg durch alle 1.200 Punkte. Mit p liest du das Profil.",
+      "The BusyBox shell runs Vera’s first program. Enter 37 to trace the path through all 1,200 points. Enter p to read the profile.")},
+  {name:"Fedora Atomic", role:t("Rückweg","Rollback"), link:"https://coreos.github.io/rpm-ostree/administrator-handbook/", label:"rpm-ostree",
+    text:t("Nach einem Update bleibt der Bildschirm schwarz. Dann sollst du beim Start den vorigen Systemstand wählen können. Für deine eigenen Dateien brauchst du weiterhin eine Sicherung.",
+      "An update leaves you with a blank screen. We want you to be able to select the previous system at boot. Your personal files still need their own backup.")},
+  {name:"KDE Plasma", role:"Desktop", link:"https://kde.org/plasma-desktop/", label:t("Plasma kennenlernen","Explore Plasma"),
+    text:t("Für den ersten Desktop planen wir Plasma. Du sollst die Leiste dorthin ziehen können, wo deine Hand sie sucht, und die Tastenkürzel festlegen, die du im Schlaf kennst.",
+      "We plan to use Plasma for the first desktop. Put the panel where your hand expects it and choose the shortcuts you know by heart.")},
+  {name:"Toolbx", role:t("Werkzeuge","Tools"), link:"https://containertoolbx.org/doc/", label:t("Wie Toolbx arbeitet","How Toolbx works"),
+    text:t("Du bleibst bei Arch und brauchst für ein Projekt Ubuntu-Werkzeuge. Dafür planen wir eine eigene Umgebung mit Toolbx. Sie teilt dein Heimverzeichnis und eignet sich nur für vertraute Werkzeuge.",
+      "You want to keep Arch and use Ubuntu tools for one project. We plan to offer a Toolbx environment for that. It shares your home directory, so use it only for tools you trust.")}
+];
+const number=(i:number)=>String(i+1).padStart(2,"0");
+const ticks=Array.from({length:120},(_,i)=>{
+  const a=i*Math.PI/60;
+  const xy=(v:number)=>(v*Math.sin(a)).toFixed(2)+" "+(-v*Math.cos(a)).toFixed(2);
+  return "M"+xy(281)+"L"+xy(i%10?278:273);
+}).join("");
+const connectors=worlds.map((_,i)=>({angle:360*i/parts,
+  x:300*Math.sin(i*2*Math.PI/parts), y:-300*Math.cos(i*2*Math.PI/parts)}));
+---
+<section class="os-weave" id="welten" aria-labelledby="welten-title">
+  <div class="container weave-layout">
+    <div class="weave-intro">
+      <span class="weave-mark">Vera OS &nbsp; / &nbsp; {t("Vereintes Linux","United Linux")}</span>
+      <h2 id="welten-title">{t("Das Beste aus allen Welten.","The best of all worlds.")}</h2>
+      <p>{t("Vielleicht ist Vera dein erstes Linux. Vielleicht hast du zwanzig Jahre an deinem gefeilt. Wir wollen, dass du dich in beiden Fällen zu Hause fühlst.",
+        "Vera might be your first Linux. Or you might have spent twenty years fine-tuning your own. We want you to feel at home either way.")}</p>
+    </div>
+    <figure class="weave-figure">
+      <svg viewBox="-320 -320 640 640" fill="none" role="img" aria-labelledby="weave-title" aria-describedby="weave-desc">
+        <title id="weave-title">{t("Sechs Projekte, ein geschlossener Faden","Six projects, one continuous thread")}</title>
+        <desc id="weave-desc">{t("Eine Linie zeichnet eine Blüte mit sechs Blättern. Die Zahlen am Rand markieren, wo jeder Abschnitt beginnt. Die Linie läuft von dort im Uhrzeigersinn weiter.",
+          "A line draws a six-petalled flower. The numbers around the rim mark where each part begins. The line continues clockwise.")}</desc>
+        <defs>
+          <linearGradient id="weave-ice" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-264" y2="264">
+            <stop stop-color="#f0fffc"/><stop offset=".38" stop-color="#94f0d7"/>
+            <stop offset=".75" stop-color="#81bee6"/><stop offset="1" stop-color="#b6d6ff"/>
+          </linearGradient>
+          <path id="weave-curve" d={threadPath()} vector-effect="non-scaling-stroke" stroke-linecap="round"/>
+          <path id="weave-scale" d={ticks}/>
+        </defs>
+        <g stroke="#98c5d3" opacity=".53" stroke-width=".8">
+          <use href="#weave-scale"/>
+          <circle r="270" stroke-dasharray="1 5"/>
+          <path d="M-10 0H10 M0 -10V10"/>
+          <circle r="21" stroke-dasharray="2 4"/>
+        </g>
+        {connectors.map(({angle,x,y},i)=>(
+          <g class="weave-part" data-piece={i}>
+            <use class="weave-line" href="#weave-curve" transform={"rotate("+angle+")"}/>
+            <circle class="weave-origin" cy="-264" r="3" transform={"rotate("+angle+")"}/>
+            <text x={x} y={y+6} text-anchor="middle">{number(i)}</text>
+          </g>
+        ))}
+      </svg>
+      <figcaption>
+        <span class="weave-mark">{t("6 Projekte · 37 Umläufe · 1 Faden","6 projects · 37 turns · 1 thread")}</span>
+        <details class="weave-math">
+          <summary>{t("Wie sich der Faden schließt","How the thread closes")}</summary>
+          <p>{t("Folge der Linie ab 01. Nach sechs ganzen Runden und weiteren 60° bist du bei 02. Dieselbe Kurve setzt sich dort gedreht fort. Sechs solcher Abschnitte ergeben 37 Runden.",
+            "Start at 01. Six full turns and another 60° take you to 02. The same curve continues from there, rotated. Six such sections make 37 turns.")}</p>
+          <div class="weave-eq">
+            <span>r(t) = 150 + 64 cos(228t) + 50 cos(6t)</span>
+            <span>θ(t) = 37t + (cos(6t) − 1) / 2</span>
+            <span>0 ≤ t ≤ 2π</span>
+          </div>
+          <p>{t("r ist der Abstand zur Mitte, θ der Winkel ab zwölf Uhr im Uhrzeigersinn. Erhöhe t um π/3. Beide Kosinuswerte wiederholen sich, der Winkel wächst um 37π/3.",
+            "r measures distance from the centre. θ is the clockwise angle from twelve o’clock. Increase t by π/3. Both cosines repeat and the angle increases by 37π/3.")}</p>
+          <a href={project.repository+"/blob/main/src/lib/vera-thread.mjs"}>{t("Zeichnung nachrechnen","Reproduce the drawing")} ↗</a>
+        </details>
+      </figcaption>
+    </figure>
+    <div class="weave-list">
+      <p class="weave-hint">{t("Öffne ein Projekt, um seinem Faden zu folgen.","Open a project to follow its thread.")}</p>
+      {worlds.map((world,i)=>(
+        <div>
+          {(i===0||i===3) && <h3 class="weave-mark">{i===0?t("Im Starttest mit QEMU","Boot-tested in QEMU"):t("Für den Desktop geplant","Planned for the desktop")}</h3>}
+          <details name="vera-worlds" data-world={i}>
+            <summary><span class="weave-index">{number(i)}</span><strong>{world.name}</strong><span class="weave-role">{world.role}</span></summary>
+            <p>{world.text} <a href={world.link}>{world.label} ↗</a></p>
+          </details>
+        </div>
+      ))}
+      <a class="weave-next" href={presentation?pathFor(lang,"forum/vera-os"):pathFor(lang,"vera-os")}>
+        {presentation?t("Was möchtest du mitbringen?","What would you bring?"):t("Wie aus uns ein Linux wird","How we become one Linux")} <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+<style is:global>
+  .os-weave {
+    --w-line:#30434a;
+    --w-ink:#eff8f6;
+    --w-light:#aae9de;
+    --w-warm:#ffb38d;
+    border-block:1px solid var(--w-line);
+    color:var(--w-ink);
+    background:radial-gradient(ellipse at 29% 45%,#10292e,transparent 58%),#080e12;
+  }
+  .os-weave .weave-layout {
+    display:grid;
+    grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);
+    gap:0 clamp(2rem,4vw,4.5rem);
+    padding-block:clamp(3.2rem,6vw,7.2rem);
+    align-items:start;
+  }
+  .os-weave .weave-intro,.os-weave .weave-list {grid-column:2}
+  .os-weave .weave-mark,.os-weave .weave-index,.os-weave .weave-role {
+    color:var(--w-light);
+    font:500 .78rem/1.5 var(--vera-mono,monospace);
+    text-transform:uppercase;
+    letter-spacing:.105em;
+  }
+  .os-weave h2 {
+    margin:.24em 0 .35em;
+    font:400 clamp(2.6rem,5vw,5.25rem)/1.01 var(--serif,serif);
+    letter-spacing:-.043em;
+    max-width:13ch;
+    color:var(--w-ink);
+    text-wrap:balance;
+  }
+  .os-weave p {margin:0;color:#c4d2d7;line-height:1.55;max-width:52ch}
+  .os-weave .weave-intro p {font-size:clamp(1.05rem,1.3vw,1.22rem);text-wrap:pretty}
+  .os-weave .weave-figure {grid-area:1/1/3/2;align-self:start;margin:0;text-align:center}
+  .os-weave svg {display:block;width:100%;height:auto;max-width:43rem;margin-inline:auto;overflow:visible}
+  .os-weave .weave-line {stroke:var(--piece-ink,url(#weave-ice));stroke-width:var(--piece-width,.56);opacity:var(--piece-opacity,.85);fill:none}
+  .os-weave .weave-part {fill:#b5d8e2;font:500 18px var(--vera-mono,monospace)}
+  .os-weave .weave-origin {fill:var(--piece-ink,var(--w-light));r:var(--piece-radius,3px)}
+  .os-weave:has([data-world][open]) {--piece-opacity:.19}
+  .os-weave:has([data-world="0"][open]) [data-piece="0"],
+  .os-weave:has([data-world="1"][open]) [data-piece="1"],
+  .os-weave:has([data-world="2"][open]) [data-piece="2"],
+  .os-weave:has([data-world="3"][open]) [data-piece="3"],
+  .os-weave:has([data-world="4"][open]) [data-piece="4"],
+  .os-weave:has([data-world="5"][open]) [data-piece="5"] {
+    fill:var(--w-warm);
+    font-weight:700;
+    --piece-ink:var(--w-warm);
+    --piece-width:.86;
+    --piece-opacity:1;
+    --piece-radius:5px;
+  }
+  .os-weave figcaption {margin:1rem auto 0;max-width:30rem}
+  .os-weave details {margin:0;padding:0;border:0;background:transparent}
+  .os-weave summary {
+    display:flex;
+    align-items:center;
+    gap:clamp(.65rem,1.3vw,1.1rem);
+    min-height:3rem;
+    cursor:pointer;
+    list-style:none;
+    color:var(--w-ink);
+    line-height:1.35;
+    padding:.55rem 0;
+  }
+  .os-weave summary::-webkit-details-marker {display:none}
+  .os-weave summary::after {content:"+";font:400 1.25rem/1 var(--vera-mono,monospace);color:var(--w-light)}
+  .os-weave details[open] summary::after {content:"−";color:var(--w-warm)}
+  .os-weave :is(a,summary):focus-visible {outline:2px solid var(--w-warm);outline-offset:3px}
+  .os-weave summary:hover,.os-weave a:hover {color:#fff}
+  .os-weave details[open] summary,.os-weave [open] .weave-index {color:var(--w-warm)}
+  .os-weave a {color:var(--w-light);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+  .os-weave .weave-math summary {justify-content:center;color:#bdd1d9;font-size:.95rem}
+  .os-weave .weave-math p {text-align:left;margin:.6rem auto;max-width:none}
+  .os-weave .weave-eq {display:grid;gap:.2em;margin:1.2em 0;font:400 clamp(.79rem,1.08vw,.98rem)/1.55 var(--vera-mono,monospace);color:var(--w-light)}
+  .os-weave .weave-hint {margin-top:1rem;font-size:.96rem;color:#adc2cb}
+  .os-weave .weave-list h3 {margin:1.5rem 0 .55rem}
+  .os-weave .weave-list details {border-top:1px solid var(--w-line)}
+  .os-weave .weave-list details p {padding:0 0 1.2rem;max-width:50ch}
+  .os-weave .weave-index {font-size:.84rem;letter-spacing:0}
+  .os-weave .weave-role {margin-left:auto;color:#b1c6ce;text-transform:none;letter-spacing:.015em;font-size:.84rem}
+  .os-weave strong {font-size:clamp(1.05rem,1.45vw,1.22rem);font-weight:500}
+  .os-weave a.weave-next {display:inline-flex;align-items:center;gap:1em;min-height:44px;margin-top:1.25rem;color:var(--w-ink);text-decoration:none;border-bottom:1px solid var(--w-light)}
+  .os-weave a.weave-next:hover {color:var(--w-light)}
+  @media(max-width:850px) {
+    .os-weave .weave-layout {grid-template-columns:1fr;width:min(36rem,calc(100% - 36px))}
+    .os-weave .weave-intro,.os-weave .weave-list,.os-weave .weave-figure {grid-area:auto;min-width:0}
+    .os-weave .weave-figure {margin:1.75rem 0 .5rem}
+    .os-weave .weave-figure svg {max-width:min(100%,52svh)}
+    .os-weave figcaption {margin-top:.65rem}
+    .os-weave .weave-list h3 {margin-top:1.15rem}
+    .os-weave .weave-part {font-size:22px}
+    .os-weave .weave-mark {letter-spacing:.065em}
+    .os-weave summary {gap:.6rem}
+  }
+  @media(max-width:360px) {
+    .os-weave .weave-role {font-size:.72rem}
+    .os-weave summary {gap:.45rem}
+  }
+  @media print {
+    .os-weave {break-inside:avoid;print-color-adjust:exact}
+  }
+</style>

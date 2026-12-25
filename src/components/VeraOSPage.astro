@@ -1,4 +1,5 @@
 ---
+import VeraWorlds from "./VeraWorlds.astro";
 import Layout from "../layouts/SiteLayout.astro";
 import {ui} from "../lib/ui.mjs";
 import {base, pathFor} from "../lib/paths.mjs";
@@ -20,7 +21,7 @@ const chapters=[
   ["einheit",t("Einheit","Unity")],["vollkommen",t("Vollkommenheit","Perfection")],
   ["profil",t("Profil","Profile")],["desktop",t("Desktop","Desktop")],
   ["neustart",t("Neustart","Restart")],["rueckweg",t("Rückweg","Rollback")],
-  ["mitbauen",t("Mitbauen","Contribute")]
+  ["mitbauen",t("Mitbauen","Contribute")],["welten",t("Welten","Worlds")]
 ];
 const choices= [t("Deine Wahl","Your choice"),t("Projekt erlaubt","Project allows"),t("Test bestätigt","Tests confirm")];
 const steps=[36,37].map(step=>({step, ...orbit(step,600)}));
@@ -287,6 +288,7 @@ VERA_HALT</pre>
     </div>
   </section>
 </article>
+<VeraWorlds {lang} presentation />
 </Layout>
 <script>
   import {mount} from "../client/vera-os.mjs";
