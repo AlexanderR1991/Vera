@@ -1,4 +1,5 @@
 ---
+import ClimateField from "./ClimateField.astro";
 import HarbourMap from "./HarbourMap.astro";
 import {weather, costs, target} from "../lib/climate-harbour.mjs";
 import "../styles/climate-harbour.css";
@@ -14,11 +15,13 @@ const projects=[
   ["wait",t("Abwarten","Wait"),t("Keine Baukosten","No construction cost")]
 ];
 ---
-<details class="hc" id="klimaschutz" data-harbour data-lang={lang}>
+<section class="climate" id="klimaschutz" aria-labelledby="earth-title">
+<ClimateField {lang} />
+<details class="hc" id="hafenstadt" data-harbour data-lang={lang}>
   <summary class="hc-cover">
     <span class="hc-intro">
-      <span class="hc-kicker">{t("Aufbauspiel · Hafenstadt 2040","City builder · Harbour 2040")}</span>
-      <strong>{t("Klimaschutz","Climate action")}</strong>
+      <span class="hc-kicker">{t("Aufbauspiel · Modell","City builder · Simulation")}</span>
+      <strong>{t("Hafenstadt 2040","Harbour 2040")}</strong>
       <span>{t("Sechs Runden bis zur Winterspitze. Versorge die Stadt und schließe das Methanleck.","Six rounds to peak winter demand. Power the city and fix the methane leak.")}</span>
       <span class="hc-link"><span>{t("Stadt aufbauen","Build the city")} ↗</span><span>{t("Spiel einklappen","Collapse game")} ↑</span></span>
     </span>
@@ -96,6 +99,7 @@ const projects=[
     <a class="hc-real" href="#run-r19">{t("Zum realen Messversuch mit Methan · R19","Explore the real methane measurements · R19")} ↓</a>
   </div>
 </details>
+</section>
 <script>
   import {harbourFlow} from "../lib/harbour-flow.mjs";
   import {allowed,initial,weather,step,target,won,continuations,planLine,projectRow} from "../lib/climate-harbour.mjs";

@@ -177,9 +177,10 @@ const groups=Object.entries(ranks).filter(([key])=>runs.some(r=>r.impact===key))
     function clearFilters(){search.value="";rank.value="";filter();}
     function reveal(){
       const target=document.getElementById(location.hash.slice(1));
-      if(!target||!lab!.contains(target)||!target.matches(".lab-run,.lab-category,[data-harbour]"))return;
+      if(!target||!lab!.contains(target)||!target.matches(".lab-run,.lab-category,[data-harbour],#klimaschutz"))return;
       if(target.hidden)clearFilters();
-      const box=target.closest<HTMLDetailsElement>(".lab-category,[data-harbour]");
+      const box=target.id==="klimaschutz" ? target.querySelector<HTMLDetailsElement>("[data-harbour]") :
+        target.closest<HTMLDetailsElement>(".lab-category,[data-harbour]");
       if(box)box.open=true;
       const info=target.querySelector<HTMLDetailsElement>(".lab-info");
       if(target.matches(".lab-run")&&info)info.open=true;
