@@ -15,6 +15,9 @@ FEEDBACK = REPOSITORY + "/issues/new?template=kritik.yml"
 ENTRIES = {"de": "vera-fragen", "en": "ask-vera"}
 
 
+LANDSCAPES = {"ridge": (2400, 692), "harbour": (1800, 960)}
+
+
 class EntryPage(Page):
     VOID_TAGS = set("area base br col embed hr img input link meta param source track wbr".split())
 
@@ -26,6 +29,8 @@ class EntryPage(Page):
         self.language_links = []
         self.lab_topics = set()
         self.lab_runs = {}
+        self.light_stops = set()
+        self.motto = []
         self.harbour_projects = set()
         self.iris_sectors = []
         self.iris_rules = []
@@ -48,6 +53,8 @@ class EntryPage(Page):
             self.ancestors.append((tag, props))
         # Topic lists are native disclosures, so inspect their contents even
         # while collapsed. This checks delivered markup, not browser behaviour.
+        if tag == "stop" and depth and props.get("stop-color", "").startswith("#"):
+            self.light_stops.add((self.ancestors[-2][1].get("id"), props["stop-color"]))
         if tag == "details" and props.get("data-lab-topic") == props.get("id") and props.get("id"):
             self.lab_topics.add(props["id"])
         if tag == "section" and re.fullmatch(r"run-[ar][0-9]+", props.get("id", "")):
@@ -95,6 +102,10 @@ class EntryPage(Page):
             if marker in ("data-vera-feedback", "data-vera-local-feedback") and "korrektur" not in ids:
                 continue
             self.marked_links.setdefault((marker, props[marker]), []).append(href)
+
+    def handle_data(self, data):
+        if any(p.get("id") == "peace" and p.get("lang") == "en" for _, p in self.ancestors):
+            self.motto.append(data)
 
     def handle_endtag(self, tag):
         for index in range(len(self.ancestors) - 1, -1, -1):
@@ -191,13 +202,45 @@ def check_lab(read, entries):
                 or page.iris_rules != ["0", "1", "2"]
                 or page.iris_sectors != [(str(k), r["outcomes"][0]) for k, r in enumerate(iris)]):
             errors.append(f"{path}: wrong methane iris, default outcomes or comparison rules")
+        if " ".join(" ".join(page.motto).split()) != "Peace between Math and Nature":
+            errors.append(f"{path}: missing lab inscription")
+        lights = {(key, colour) for key, colour in page.light_stops if key in {"light-" + t for t in page.lab_topics}}
+        if len({k for k, _ in lights}) != len(page.lab_topics) or len({c for _, c in lights}) != len(page.lab_topics):
+            errors.append(f"{path}: missing or repeated topic accent")
+        images = {urljoin(page.canonical or SITE, src) for tag, src in page.refs if tag == "img"}
+        for name in LANDSCAPES:
+            if urljoin(SITE, f"images/forschung/{name}.png") not in images:
+                errors.append(f"{path}: missing {name} landscape")
         if not page.game_paths:
             errors.append(f"{path}: missing harbour game paths")
         if not {"wind", "sun", "heat", "store", "check", "seal", "wait"} <= page.harbour_projects:
             errors.append(f"{path}: incomplete climate game")
         if not errors:
             print(f"{path}: {len(page.lab_topics)} topics, {len(page.lab_runs)} graded entries, "
-                  f"{len(page.harbour_projects)} projects, {len(page.iris_sectors)} iris sectors, three rules, game paths and R19 link verified")
+                  f"{len(page.harbour_projects)} projects, {len(page.iris_sectors)} iris sectors, three rules, game paths, R19 link, motto, landscapes and {len(lights)} accents verified")
+    return errors
+
+
+def check_landscapes(live):
+    errors = []
+    for name, dimensions in LANDSCAPES.items():
+        path = f"images/forschung/{name}.png"
+        try:
+            if live:
+                url = urljoin(SITE, path)
+                with urlopen(Request(url, headers={"Cache-Control": "no-cache"}), timeout=15) as response:
+                    if response.status != 200 or response.url != url or response.headers.get_content_type() != "image/png":
+                        raise ValueError("expected HTTP 200 PNG at the asset URL")
+                    data = response.read(3 * 1024 * 1024)
+            else:
+                data = (DIST / path).read_bytes()
+            size = tuple(int.from_bytes(data[i:i+4], "big") for i in (16, 20))
+            if (not data.startswith(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR") or size != dimensions
+                    or not data.endswith(b"\0\0\0\0IEND\xaeB\x60\x82")):
+                raise ValueError("wrong or incomplete PNG")
+            print(f"{path}: {size[0]} x {size[1]}, {len(data)} bytes verified")
+        except (OSError, ValueError) as error:
+            errors.append(f"{path}: {error}")
     return errors
 
 
@@ -211,6 +254,7 @@ def main():
     errors, revisions = check(lambda path: read_page(path, args.live), live=args.live, revision=args.revision)
     catalogue = json.loads((ROOT / "src/lib/lab-runs.json").read_text(encoding="utf-8"))
     errors.extend(check_lab(lambda path: read_page(path, args.live), catalogue))
+    errors.extend(check_landscapes(args.live))
     for lang, sha in revisions.items():
         print(f"{lang}: source revision {sha}")
     if errors:

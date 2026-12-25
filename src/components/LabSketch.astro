@@ -1,6 +1,16 @@
 ---
-/* Monochrome ornaments. No grades, quantities or labels live in them. */
+/* Decorative light on each drawing. Only the separate dots encode grades. */
 const {topic}=Astro.props;
+const light: Record<string,[string,number,number]>={
+  "lab-klima":["#54f4ab",81,29],
+  "lab-energie":["#ffce57",60,40],
+  "lab-mobilitaet":["#58baff",107,43],
+  "lab-sensorik":["#41f1f0",78,52],
+  "lab-logik":["#ba86ff",105,35],
+  "lab-kultur":["#ff779d",58,40]
+};
+const [accent,x,y]=light[topic]??light["lab-kultur"];
+const id="light-"+topic;
 const range=(n:number)=>Array.from({length:n},(_,i)=>i);
 const {sin,cos,exp,PI}=Math;
 const sketches: Record<string,(t:number,s:number)=>number[]> = {
@@ -15,6 +25,19 @@ const curve=sketches[topic]??sketches["lab-kultur"];
 const paths=range(22).map(k=>"M"+range(52).map(j=>curve(j/51,k/21).map(Math.round).join(",")).join(" "));
 ---
 <svg class="lab-sketch" width="145" height="70" viewBox="0 0 180 88" aria-hidden="true" fill="none" stroke="currentColor">
+  <defs>
+    <radialGradient id={id} gradientUnits="userSpaceOnUse" cx={x} cy={y} r="61">
+      <stop stop-color={accent}/><stop offset=".45" stop-color={accent}/>
+      <stop offset="1" stop-color="currentColor"/>
+    </radialGradient>
+    <radialGradient id={id+"-wash"}>
+      <stop stop-color={accent} stop-opacity=".2"/>
+      <stop offset="1" stop-color={accent} stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx={x} cy={y} rx="51" ry="33" stroke="none" fill={"url(#"+id+"-wash)"}/>
   <path d="M5 8h7M8 5v7M168 80h7M172 77v7M4 44h172" stroke-opacity=".46" stroke-dasharray="2 2"/>
-  {paths.map((d,k)=><path d={d} stroke-width={k%6===0?1.1:.7} opacity={.32+.67*k/21}/>)}
+  <g stroke={"url(#"+id+")"}>
+    {paths.map((d,k)=><path d={d} stroke-width={k%6===0?1.1:.7} opacity={.32+.67*k/21}/>)}
+  </g>
 </svg>
