@@ -1,0 +1,20 @@
+---
+/* Monochrome ornaments. No grades, quantities or labels live in them. */
+const {topic}=Astro.props;
+const range=(n:number)=>Array.from({length:n},(_,i)=>i);
+const {sin,cos,exp,PI}=Math;
+const sketches: Record<string,(t:number,s:number)=>number[]> = {
+  "lab-klima": (t,s)=>[9+145*t+21*s, 49+27*s-38*exp(-19*(t-.48)**2-3*(s-.4)**2)*(1+.18*sin(18*t+s*4)+.11*sin(t*34-s*4))-11*exp(-84*(t-.82)**2)],
+  "lab-energie": (t,s)=>[21+t*136+7*sin(s*6.28+t*6),44+30*sin(9*t+s*3)*cos(3*t-s*2)],
+  "lab-mobilitaet": (t,s)=>[9+t*160,12+62*s+(1-2*s)*29*sin(t*PI)**2+15*sin(8*t+s*5)*sin(t*PI)],
+  "lab-sensorik": (t,s)=>[90+73*s*cos(t*PI*2),38+24*s*sin(t*PI*2)+20*exp(-4*s)*cos(s*13)],
+  "lab-logik": (t,s)=>[10+160*t,44+32*(2*s-1)*cos(t*PI*2)+8*sin(t*PI*4+s*4)],
+  "lab-kultur": (t,s)=>[90+(50+19*cos(2*t*PI+5*s))*sin(4*t*PI),44+25*cos(6*t*PI)+8*sin(2*t*PI+5*s)]
+};
+const curve=sketches[topic]??sketches["lab-kultur"];
+const paths=range(22).map(k=>"M"+range(52).map(j=>curve(j/51,k/21).map(Math.round).join(",")).join(" "));
+---
+<svg class="lab-sketch" width="145" height="70" viewBox="0 0 180 88" aria-hidden="true" fill="none" stroke="currentColor">
+  <path d="M5 8h7M8 5v7M168 80h7M172 77v7M4 44h172" stroke-opacity=".46" stroke-dasharray="2 2"/>
+  {paths.map((d,k)=><path d={d} stroke-width={k%6===0?1.1:.7} opacity={.32+.67*k/21}/>)}
+</svg>

@@ -1,0 +1,98 @@
+---
+import {releases, rules, totals, verdicts, sector, point, radius, pad, time, date, gap, tracePath} from "../lib/methane-iris.mjs";
+import "../styles/methane-iris.css";
+const {lang}=Astro.props;
+const i=lang==="de"?0:1;
+const t=(de:string,en:string)=>i?en:de;
+const selected=7, sample=releases[selected];
+const comments=[
+  t("Siebenmal hätte die Regel Entwarnung gegeben, während noch Methan austrat.","Seven times, the rule would have given the all-clear while methane was still escaping."),
+  t("Auch nach einer Stunde kam die Entwarnung dreimal zu früh. Ein Fall blieb offen.","Even after an hour, three calls came too early. One case remained open."),
+  t("Ähnlicher Wind als Zusatzbedingung schnitt schlechter ab als eine Stunde Warten. Neun Fälle blieben offen.","Requiring similar wind did worse than waiting an hour. Nine cases remained open.")
+];
+const label=t("Freisetzung","Release");
+const keys=Object.keys(verdicts);
+const stamp=(k:number)=>pad(k+1)+" · "+date(releases[k].start,i);
+---
+<div id="iris" class="mi" data-iris data-locale={i} role="region" aria-labelledby="mi-title">
+  <div class="mi-prompt">
+    <div class="mi-kicker">R19  /  CH₄  ·  METEC  /  {t("Mai","May")} 2022</div>
+    <h3 id="mi-title">{t("Wann trügt die Stille?","When does silence mislead?")}</h3>
+    <p>{t("Die Warnung verstummt. Wann würdest du Entwarnung geben?","The alert goes quiet. How long would you wait before giving the all-clear?")}</p>
+    <div class="mi-switch" role="group" aria-label={t("Regel für die Entwarnung","All-clear rule")} hidden>
+      {rules.map((r,j)=><button type="button" aria-pressed={j===0?"true":"false"} data-rule={j} data-comment={comments[j]}>{r[i]}</button>)}
+    </div>
+    <div role="status" aria-atomic="true">
+      <noscript>{t("Regel im Bild · 30 Minuten","Rule shown · 30 minutes")}</noscript>
+      <div class="mi-score"><b data-total>{totals[0][0]}</b><span>/ {releases.length}</span> {t("zu früh","too early")}</div>
+      <p data-reading>{comments[0]}</p>
+    </div>
+    <a class="mi-link" href="#run-r19">{t("Prüfziel verfehlt · Zum Befund","Test target missed · See evidence")} ↓</a>
+  </div>
+  <div class="mi-art">
+    <div class="mi-plate" aria-hidden="true">
+      <canvas width="1080" height="1080" hidden></canvas>
+      <svg viewBox="-270 -270 540 540" fill="none" stroke="currentColor">
+        <circle r="104" class="mi-ruler"/><circle r="134" class="mi-ruler" stroke-dasharray="2 4"/><circle r="204" class="mi-ruler"/>
+        <circle r="218" stroke="#adbfcc" stroke-width="4" stroke-dasharray=".6 2.45" opacity=".39"/>
+        <path d="M-9 0H9M0 -9V9M-267 0h19M267 0h-19M0 -267v19M0 267v-19" opacity=".55"/>
+        {releases.map((r,k)=>{
+          const s=sector(k);
+          return <g class="mi-sector" data-sector={k} data-verdict={r.outcomes[0]} data-active={k===selected?"yes":"no"}>
+            <path class="mi-rays" d={s.rays.map(x=>x.line).join("")}/>
+            <path class="mi-tips" d={s.rays.map(({a,n})=>"M"+point(a,radius(n))+"h.01").join("")}/>
+            <path class="mi-rim" d={s.rim}/><path d={s.tick} opacity=".35"/>
+            <text x={s.label[0]} y={s.label[1]} dy=".35em" text-anchor="middle" stroke="none">{pad(k+1)}</text>
+            <path class="mi-pick" d={s.hit} stroke="none" fill="transparent"/>
+          </g>;
+        })}
+      </svg>
+    </div>
+    <div class="mi-legend">
+      <span>{t("17 Freisetzungen · Dicker Bogen = zu früh","17 releases · Thick arc = too early")}</span>
+      <label hidden><input type="checkbox" data-plain />{t("Nur Daten","Data only")}</label>
+    </div>
+  </div>
+  <div class="mi-detail">
+    <div class="mi-select">
+      <label hidden>{label}
+        <select aria-label={label}>{releases.map((r,k)=><option value={k} selected={k===selected}>{stamp(k)}</option>)}</select>
+      </label>
+      <noscript>{label} {stamp(selected)}</noscript>
+      <span role="status" data-outcome>{verdicts[sample.outcomes[0]][i]}</span>
+    </div>
+    <div class="mi-trace" aria-hidden="true">
+      <svg viewBox="0 -6 470 62" preserveAspectRatio="none" fill="none">
+        <path data-columns d={tracePath(sample.peaks)} stroke="#d8e6ed" stroke-width="6"/>
+        <path data-axis d={"M0 50h"+sample.peaks.length*10} stroke="#7b919b"/>
+        <path data-threshold d={"M0 35h"+sample.peaks.length*10} stroke="#60ccff" stroke-width="2" stroke-dasharray="3 2"/>
+      </svg>
+      <div><span data-stamp>{time(sample.start)} – {time(sample.start+10*sample.peaks.length)} UTC</span>
+      <span>{t("Signal ab 3 min","Signal at 3 min")}</span></div>
+    </div>
+    <div class="mi-gap" role="status" aria-atomic="true">
+      <b data-pause>{gap(sample.peaks)} min</b>
+      <span>{t("Längste Warnpause bei laufender Freisetzung nach dem ersten Signal","Longest quiet spell during release after first signal")}</span>
+    </div>
+  </div>
+  <div class="mi-notes">
+    <p>{t("Ein Strahl pro Zehn-Minuten-Block. Die Balken zeigen das gewählte Segment. Ihre Höhe zählt gültige Minuten mit mindestens 3 ppm Methan. Ab drei solchen Minuten zählt der Block als Signal.","One ray per ten-minute block. Bars show the selected sector. Height counts valid minutes at or above 3 ppm methane. Three or more count as a signal.")}</p>
+    <details>
+      <summary>{t("Messung und Gegenprobe","Read the experiment")}</summary>
+      <p>{t("Die Segmente laufen im Uhrzeigersinn ab zwölf Uhr. Jedes steht für eine protokollierte Freisetzung. Alle sind gleich breit, auch bei unterschiedlicher Dauer. Die 488 Strahlen zeigen nur vollständige Zehn-Minuten-Blöcke innerhalb der Freisetzungen. Die Spitzen der weißen Strahlen lassen sich an drei Kreisen ablesen. Von innen nach außen markieren sie 0, 3 und 10 Minuten. Die feinen Fasern sind Gestaltung. Die dicken Bögen stehen für zu frühe Entwarnung, die dünnen für einen Abschluss bis 60 Minuten nach Ende. Gestrichelte Bögen zeigen spätere Abschlüsse, gepunktete offene Fälle.","Starting at twelve o’clock, each clockwise sector represents one logged release. Sectors are equally wide even when durations differ. The 488 rays cover only complete ten-minute blocks inside the releases. Read the white ray tips against the circles at 0, 3 and 10 minutes from the inside out. The fine fibres are decorative. Thick arcs mark early calls, thin arcs mark calls within 60 minutes after the end. Dashed arcs indicate later calls and dotted arcs unresolved cases.")}</p>
+      <p>{t("Am 12. Mai, im achten Versuch, verstummte das Signal für 130 Minuten. In einer dieser Minuten erreichte ein Sensor trotzdem die Schwelle. Die Regeln suchen ab dem ersten Signal nach einer Pause, auch über das Ende der Freisetzung hinaus. Die Windregel entstand erst nach Sichtung der Daten.","In release eight on 12 May, the signal went quiet for 130 minutes. A sensor still reached the threshold during one of them. After the first signal, each rule looks for a quiet stretch, even beyond the end of the release. The wind rule was designed after seeing the data.")}</p>
+      <p data-minutes>{t("Minuten ab 3 ppm je Block · ","Minutes reaching 3 ppm per block · ")+sample.peaks.join(", ")}</p>
+      <table>
+        <caption>{t("Entwarnung relativ zum protokollierten Ende","All-clear relative to the logged end")}</caption>
+        <thead><tr><th scope="col">{t("Regel","Rule")}</th>{rules.map(r=><th scope="col">{r[i]}</th>)}</tr></thead>
+        <tbody>{keys.map((key,j)=><tr><th scope="row">{verdicts[key][i]}</th>{totals.map(row=><td>{row[j]}</td>)}</tr>)}</tbody>
+      </table>
+      <p>{t("Eine Testwoche in Colorado. Keine bestätigte Reparatur oder gemessene Emissionsminderung. Die Regeln eignen sich nicht für Betriebsfreigaben.","One test week in Colorado. No verified repair or measured reduction in emissions. These rules cannot establish operational safety.")} <a href="https://github.com/AlexanderR1991/Vera/blob/main/docs/methane-replay.md">{t("Daten und Rechnung","Data and calculation")} ↗</a></p>
+    </details>
+  </div>
+</div>
+<script>
+  import {mountIris} from "../lib/mount-iris.mjs";
+  const root=document.querySelector<HTMLElement>("[data-iris]");
+  if(root)mountIris(root);
+</script>

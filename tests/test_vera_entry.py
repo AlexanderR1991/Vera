@@ -90,8 +90,13 @@ class ResearchLabTests(unittest.TestCase):
     def test_collapsed_topic_and_game_are_checked_in_both_languages(self):
         actions = "".join(f'<button data-project="{k}"></button>'
                           for k in ("wind", "sun", "heat", "store", "check", "seal", "wait"))
-        html = (f'<details data-harbour id="klimaschutz"><summary>City</summary>{actions}'
-                '<a href="#run-r19">R19</a></details>'
+        early = {1, 2, 3, 7, 9, 10, 15}
+        sectors = "".join(f'<g data-sector="{k}" data-verdict="{"early" if k in early else "within60"}"></g>'
+                          for k in range(17))
+        rules = "".join(f'<button data-rule="{k}"></button>' for k in range(3))
+        html = (f'<div id="iris" data-iris><svg>{sectors}</svg>{rules}</div>'
+                f'<details data-harbour id="klimaschutz"><summary>City</summary>{actions}'
+                '<svg><path data-trace></path></svg><a href="#iris">Back</a><a href="#run-r19">R19</a></details>'
                 '<details id="lab-klima" data-lab-topic="lab-klima"><summary>Climate</summary>'
                 '<section id="run-r19" data-grade="blue"></section></details>')
 
@@ -102,7 +107,8 @@ class ResearchLabTests(unittest.TestCase):
             return check_lab(read, [{"id": "R19", "impact": "blue"}])
 
         self.assertEqual(verify(html), [])
-        for token in ('href="#run-r19"', 'data-project="seal"', 'data-grade="blue"', 'data-lab-topic="lab-klima"'):
+        for token in ('href="#run-r19"', 'data-project="seal"', 'data-grade="blue"', 'data-lab-topic="lab-klima"',
+                      'data-rule="0"', 'data-sector="7"', 'data-verdict="early"', 'data-trace', 'href="#iris"'):
             with self.subTest(token=token):
                 self.assertEqual({e[:2] for e in verify(html.replace(token, ""))}, {"de", "en"})
         self.assertTrue(verify(html + '<span id="run-r19"></span>'))

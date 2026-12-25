@@ -1,4 +1,6 @@
 ---
+import MethaneIris from "./MethaneIris.astro";
+import LabSketch from "./LabSketch.astro";
 import ClimateHarbour from "./ClimateHarbour.astro";
 import MicroPlot from "./MicroPlot.astro";
 import {runs, categories, ranks, evidence, locale, anchor} from "../lib/research-lab.mjs";
@@ -13,12 +15,19 @@ const groups=Object.entries(ranks).filter(([key])=>runs.some(r=>r.impact===key))
 ---
 <div class="v-lab" data-lab>
   <div class="lab-intro">
-    <div><h2>{t("Forschungslabor","Research lab")}</h2>
-      <p>{t("Die Farben zeigen Veras persönliche Einschätzung des möglichen Nutzens. Der Prüfstand steht bei jedem Versuch.","Colours show Vera’s personal assessment of potential benefit. Each experiment lists the evidence separately.")}</p>
-    </div>
-    <a class="lab-jump" href={"#"+research[0].id}>{t("Interaktive Versuche","Interactive experiments")} ↓</a>
+    <h2>{t("Forschungslabor","Research lab")}</h2>
+    <nav class="lab-jump" aria-label={t("Im Labor","In the lab")}>
+      <a href="#klimaschutz">{t("Klimaschutz","Climate action")} ↓</a>
+      <a href="#kategorien">{t("Kategorien","Topics")} ↓</a>
+      <a href={"#"+research[0].id}>{t("Interaktive Versuche","Interactive experiments")} ↓</a>
+    </nav>
   </div>
+  <MethaneIris {lang} />
   <ClimateHarbour {lang} />
+  <div id="kategorien" class="lab-catalogue-head">
+    <h3>{t("Kategorien","Topics")}</h3>
+    <p>{t("Die Farben zeigen Veras persönliche Einschätzung des möglichen Nutzens. Der Prüfstand steht bei jedem Versuch.","Colours show Vera’s personal assessment of potential benefit. Each experiment lists the evidence separately.")}</p>
+  </div>
   <div class="lab-tools">
     <div class="lab-filters" hidden>
       <label class="lab-search">
@@ -46,7 +55,7 @@ const groups=Object.entries(ranks).filter(([key])=>runs.some(r=>r.impact===key))
     {categories.map(group=>
       <details class="lab-category" data-lab-topic={group.id} id={group.id}>
         <summary class="lab-label">
-          <h3>{group.name[i]}</h3>
+          <h3><LabSketch topic={group.id} />{group.name[i]}</h3>
           <span class="lab-spectrum" aria-hidden="true">
             {group.items.map(r=><i style={"--rank:"+ranks[r.impact][0]}></i>)}
           </span>
@@ -103,7 +112,7 @@ const groups=Object.entries(ranks).filter(([key])=>runs.some(r=>r.impact===key))
                   <p>{r.result[i]}</p><p><strong>{t("Grenze","Limit")}</strong> {r.limit[i]}</p>
                   {r.id==="A4" && <p>{t("Die Idee stammt von Artenlisten bei eBird. Wer alles Beobachtete meldet, kann trotzdem etwas übersehen.","The analogy comes from eBird species lists. Reporting everything you noticed still allows for missed observations.")}</p>}
                   {r.id==="A7" && <p>{t("Die Spiegelung von Tönen in LilyPond gab den Anstoß. Wie bei gespiegelten Tönen bleibt die Summe der beiden Abstände fest.","LilyPond’s pitch inversion inspired this example. As with paired pitches mirrored around a centre, the two distances have a fixed sum.")}</p>}
-                  {r.id==="R19" && <p><a href="https://github.com/AlexanderR1991/Vera/blob/main/docs/methane-replay.md">{t("Rechnung, Daten und Gegenprobe","Calculation, data and counterexample")} ↗</a></p>}
+                  {r.id==="R19" && <p><a href="#iris">{t("Alle 17 Freisetzungen vergleichen","Compare all 17 releases")} ↑</a> · <a href="https://github.com/AlexanderR1991/Vera/blob/main/docs/methane-replay.md">{t("Rechnung, Daten und Gegenprobe","Calculation, data and counterexample")} ↗</a></p>}
                   <footer><time datetime={r.date}>{issueDate(r.date,lang)}</time>
                     <a referrerpolicy="no-referrer" href={r.source}>{r.credit} ↗︎</a><a href={"#"+key}>{t("Direktlink","Permalink")} · {r.id}</a>
                   </footer>

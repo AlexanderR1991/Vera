@@ -105,25 +105,37 @@ function evaluate(blocks, event, nextStart, length, checkWind) {
   return 'open';
 }
 
-export function replay(sensorCSV, releaseCSV) {
+// The same pass supplies both the published counts and the visual index.
+// Store only derived block counts and outcomes, never the sensor series.
+export function replay(sensorCSV, releaseCSV, includeIndex = false) {
   const blocks = readBlocks(sensorCSV);
   const events = readReleases(releaseCSV);
   const summary = {};
+  const index = includeIndex ? events.map(event => {
+    const inside = blocks.filter(b => b.from >= event.from && b.to <= event.to);
+    return {
+      start: inside[0]?.from ?? null,
+      peaks: inside.map(b => b.valid ? b.minutes.filter(m => m.peak >= 3).length : null),
+      outcomes: []
+    };
+  }) : null;
   for (const [rule, length, wind] of [['quiet30', 3, false], ['quiet60', 6, false], ['wind30', 3, true]]) {
     const counts = { early: 0, within60: 0, later: 0, open: 0, noSignal: 0 };
     events.forEach((event, i) => {
       const outcome = evaluate(blocks, event, events[i + 1]?.from ?? Infinity, length, wind);
       counts[outcome]++;
+      if (index) index[i].outcomes.push(outcome);
     });
     summary[rule] = counts;
   }
-  return { events: events.length, summary };
+  return { events: events.length, summary, ...(index ? { index } : {}) };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  if (process.argv.length !== 4) {
-    throw new Error('Usage: node scripts/replay-methane.mjs ADED_data_clean_SAMPLE.csv leak_data.csv');
+  const visual = process.argv.length === 5 && process.argv[4] === '--iris';
+  if (!visual && process.argv.length !== 4) {
+    throw new Error('Usage: node scripts/replay-methane.mjs ADED_data_clean_SAMPLE.csv leak_data.csv [--iris]');
   }
-  const result = replay(readFileSync(process.argv[2], 'utf8'), readFileSync(process.argv[3], 'utf8'));
-  console.log(JSON.stringify(result, null, 2));
+  const result = replay(readFileSync(process.argv[2], 'utf8'), readFileSync(process.argv[3], 'utf8'), visual);
+  console.log(visual ? JSON.stringify(result.index) : JSON.stringify(result, null, 2));
 }

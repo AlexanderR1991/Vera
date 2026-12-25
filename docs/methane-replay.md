@@ -22,8 +22,11 @@ Aus den [Eingabedaten der Studie](https://github.com/wsdaniels/DLQ/tree/d289f322
 
 ```sh
 node scripts/replay-methane.mjs ADED_data_clean_SAMPLE.csv leak_data.csv
-node --test tests/replay-methane.test.mjs
+node --test tests/replay-methane.test.mjs tests/methane-iris.test.mjs
+node scripts/replay-methane.mjs ADED_data_clean_SAMPLE.csv leak_data.csv --iris
 ```
+
+Die Option `--iris` erzeugt die Werte für die [17 Segmente](../src/lib/methane-iris.json) in zeitlicher Reihenfolge. `start` zählt Minuten seit dem 9. Mai um 00:00 UTC bis zum Beginn des ersten vollständig enthaltenen Blocks. Jeder Eintrag in `peaks` zählt gültige Minuten ab 3 ppm pro Block. Die drei Entscheidungen in `outcomes` folgen der Tabellenreihenfolge. Für sie zählen auch die Blöcke nach dem Ende. Die angezeigte Warnpause beschränkt sich auf vollständige Innenblöcke nach dem ersten Signal.
 
 1. UTC, nicht überlappende Zehn-Minuten-Blöcke. Der erste enthält 00:01 bis 00:10. Bei doppelten Sensorwerten pro Minute zählt die letzte Zeile. Mindestens vier der acht Sensoren müssen Werte liefern, mindestens acht Minuten pro Block müssen gültig sein. Ein Signal braucht in mindestens drei gültigen Minuten je einen Messwert ab 3 ppm. Fehlende Blöcke unterbrechen die Wartezeit.
 2. Wir starten mit dem ersten Signalblock, der vollständig in der jeweiligen Freisetzung liegt. Von 488 solchen Innenblöcken über alle Freisetzungen gaben 335 ein Signal. In 49 von 488 vollständig außerhalb liegenden Blöcken gab es ebenfalls Signale. Das sind keine 49 unabhängigen Fehlalarme. 32 Randblöcke sind für diesen Vergleich ausgeschlossen. Nach dem Start sieht die jeweilige Regel alle folgenden Blöcke, auch die über das Ende hinaus.
@@ -45,6 +48,8 @@ Bezug zu [Q-002 und Q-006](../public/knowledge/questions.json) und zur Frage aus
 | 30 quiet minutes | 7 | 10 | 0 | 0 |
 | 60 quiet minutes | 3 | 10 | 3 | 1 |
 | 30 quiet minutes with comparable wind | 4 | 4 | 0 | 9 |
+
+Passing `--iris` to the [replay script](../scripts/replay-methane.mjs) produces the [17 sectors](../src/lib/methane-iris.json) in chronological order. `start` is the first fully enclosed block’s start in minutes from 9 May at 00:00 UTC. Each `peaks` entry counts valid minutes at or above 3 ppm per block. The three `outcomes` follow the table rows in order and also consider blocks after the release. The displayed quiet spell only uses complete interior blocks following the first signal.
 
 **The wind check failed its objective.** It gave more premature results and left more unresolved cases than waiting an hour. Neither rule was reliable. Blue expresses possible value for other sensor networks. No climate benefit has been measured.
 
