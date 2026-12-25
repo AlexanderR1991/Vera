@@ -39,7 +39,7 @@ const number=new Intl.NumberFormat(i?"en-GB":"de-DE",{maximumFractionDigits:1});
         <span class="topic">{i?"Vera’s personal assessment":"Veras persönliche Einschätzung"} <span> / </span> {ranks[r.impact][i+1]}</span>
         <strong>{r.title[i]}</strong>
         <span class="metric">
-          {chart && <span>{chart.kind==="bars"?(i?"Model · avg. worst premium":"Modell · Ø max. Aufpreis"):(i?"Resolved":"Geklärt")}</span>}
+          {chart && <span>{chart.kind==="bars"?(i?"Model · avg. worst premium":"Modell · Ø max. Aufpreis"):(chart.caption[i])}</span>}
           <b>{j&&share?label:r.math[i]}</b>
         </span>
       </span>

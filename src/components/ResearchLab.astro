@@ -1,6 +1,7 @@
 ---
+import ClimateHarbour from "./ClimateHarbour.astro";
 import MicroPlot from "./MicroPlot.astro";
-import {runs, highlights, ranks, evidence, locale, anchor} from "../lib/research-lab.mjs";
+import {runs, categories, ranks, evidence, locale, anchor} from "../lib/research-lab.mjs";
 import {research, issueDate} from "../lib/open-research.mjs";
 import "../styles/research-lab.css";
 const {lang}=Astro.props;
@@ -17,11 +18,12 @@ const groups=Object.entries(ranks).filter(([key])=>runs.some(r=>r.impact===key))
     </div>
     <a class="lab-jump" href={"#"+research[0].id}>{t("Interaktive Versuche","Interactive experiments")} ↓</a>
   </div>
+  <ClimateHarbour {lang} />
   <div class="lab-tools">
     <div class="lab-filters" hidden>
       <label class="lab-search">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
-        <input type="search" aria-label={t("Versuche durchsuchen","Search experiments")} placeholder={t("Thema oder Anwendung","Topic or application")}/>
+        <input type="search" aria-label={t("Versuche durchsuchen","Search experiments")} placeholder={t("Kategorie, Versuch oder Anwendung","Category, experiment or use")}/>
       </label>
       <select aria-label={t("Nach Veras Einschätzung filtern","Filter by Vera’s assessment")}>
         <option value="">{t("Alle Farben","All colours")}</option>
@@ -29,7 +31,8 @@ const groups=Object.entries(ranks).filter(([key])=>runs.some(r=>r.impact===key))
       </select>
       <button type="button" class="lab-reset" hidden>{t("Zurücksetzen","Reset")}</button>
     </div>
-    <span class="lab-total" role="status"><span>{runs.length}</span> {t("Versuche","experiments")}</span>
+    <span class="lab-total" role="status">{runs.length} {t("Versuche","experiments")}</span>
+    <button class="lab-expand" type="button" hidden>{t("Alle öffnen","Expand all")}</button>
     <details class="lab-key">
       <summary>{t("Farben erklärt","Colour key")}</summary>
       <div>
@@ -39,93 +42,146 @@ const groups=Object.entries(ranks).filter(([key])=>runs.some(r=>r.impact===key))
     </details>
   </div>
   <p class="lab-empty" hidden>{t("Keine passende Untersuchung. Suche kürzer oder wähle alle Farben.","No matching experiment. Try a shorter search or select all colours.")}</p>
-  <div class="lab-grid">
-    {runs.map(r=>{
-      const key=anchor(r.id), tag=ranks[r.impact], hero=highlights.includes(r);
-      const chart=r.chart;
-      const figure=chart && <div class="lab-chart" role="group" aria-label={chart.caption[i]}>
-          <div class="lab-chart-top"><span>{chart.caption[i]}</span></div>
-          {chart.cases.map((c:any,j:number)=><div class="lab-case">
-            <input id={key+"-case-"+j} type="radio" name={key+"-case"} checked={j===0}/>
-            <label for={key+"-case-"+j}>{c.name[i]}</label>
-            <div class="lab-figure">
-              {chart.kind==="bars" ? <div class="lab-bars">
-                {c.values.map((n:number,k:number)=><div>
-                  <span>{chart.labels[k][i]}</span><span class="lab-track"><span style={"width:"+100*n/Math.max(...chart.cases.flatMap((v:any)=>v.values))+"%"}></span></span>
-                  <b>{ct(n)}</b>
+  <div class="lab-catalogue">
+    {categories.map(group=>
+      <details class="lab-category" data-lab-topic={group.id} id={group.id}>
+        <summary class="lab-label">
+          <h3>{group.name[i]}</h3>
+          <span class="lab-spectrum" aria-hidden="true">
+            {group.items.map(r=><i style={"--rank:"+ranks[r.impact][0]}></i>)}
+          </span>
+          <span class="lab-count">{group.items.length}</span>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg>
+        </summary>
+        <div class="lab-grid">
+          {group.items.map(r=>{
+            const key=anchor(r.id), tag=ranks[r.impact];
+            const chart=r.chart;
+            const figure=chart && <div class="lab-chart" role="group" aria-label={chart.caption[i]}>
+                <div class="lab-chart-top"><span>{chart.caption[i]}</span></div>
+                {chart.cases.map((c:any,j:number)=><div class="lab-case">
+                  <input id={key+"-case-"+j} type="radio" name={key+"-case"} checked={j===0}/>
+                  <label for={key+"-case-"+j}>{c.name[i]}</label>
+                  <div class="lab-figure">
+                    {chart.kind==="bars" ? <div class="lab-bars">
+                      {c.values.map((n:number,k:number)=><div>
+                        <span>{chart.labels[k][i]}</span><span class="lab-track"><span style={"width:"+100*n/Math.max(...chart.cases.flatMap((v:any)=>v.values))+"%"}></span></span>
+                        <b>{ct(n)}</b>
+                      </div>)}
+                    </div> : <div class="lab-share">
+                      <svg viewBox="0 0 100 100" width="92" height="92" fill="none" aria-hidden="true">
+                        <circle cx="50" cy="50" r="39" stroke="#394a59" stroke-width="10"/>
+                        <circle cx="50" cy="50" r="39" stroke="var(--rank)" stroke-width="10" pathLength="100" stroke-dasharray={100*c.values[0]/c.values[1]+" 100"} transform="rotate(-90 50 50)"/>
+                        {Array.from({length:40},(_,k)=><path d="M50 16V6" transform={"rotate("+9*k+" 50 50)"} stroke="#10161d" stroke-width="1.3"/>)}
+                        <circle cx="50" cy="50" r="3" fill="var(--rank)"/>
+                      </svg>
+                      <span>{c.values[0]} / {c.values[1]}</span><b>≈ {pct(c.values[0]/c.values[1])}</b>
+                    </div>}
+                  </div>
                 </div>)}
-              </div> : <div class="lab-share">
-                <svg viewBox="0 0 100 100" width="92" height="92" fill="none" aria-hidden="true">
-                  <circle cx="50" cy="50" r="39" stroke="#394a59" stroke-width="10"/>
-                  <circle cx="50" cy="50" r="39" stroke="var(--rank)" stroke-width="10" pathLength="100" stroke-dasharray={100*c.values[0]/c.values[1]+" 100"} transform="rotate(-90 50 50)"/>
-                  {Array.from({length:40},(_,k)=><path d="M50 16V6" transform={"rotate("+9*k+" 50 50)"} stroke="#10161d" stroke-width="1.3"/>)}
-                  <circle cx="50" cy="50" r="3" fill="var(--rank)"/>
-                </svg>
-                <span>{c.values[0]} / {c.values[1]}</span><b>≈ {pct(c.values[0]/c.values[1])}</b>
-              </div>}
-            </div>
-          </div>)}
-        </div>;
-      return <section id={key} class:list={["lab-run", {featured:hero}]} style={"--rank:"+tag[0]} data-grade={r.impact}
-        aria-labelledby={key+"-title"}>
-        <div class="lab-id">
-          <span class="lab-dot"></span><b>{r.id}</b>
-          <span>{tag[i+1]}</span>
+              </div>;
+            return <section id={key} class="lab-run" style={"--rank:"+tag[0]} data-grade={r.impact}
+              aria-labelledby={key+"-title"}>
+              <div class="lab-id">
+                <span class="lab-dot"></span><b>{r.id}</b>
+                <span>{tag[i+1]}</span>
+              </div>
+              <div class="lab-question">
+                <h4 id={key+"-title"}>{r.title[i]}</h4>
+                <p>{r.use[i]}</p>
+                <div class="lab-evidence">{t("Prüfstand","Evidence")} · {evidence[r.evidence][i]}</div>
+              </div>
+              <span class="lab-field">{r.field[i]}</span>
+              <span class="lab-equation"><span>{r.math[i].split(/([→=<>≈≠±])/).map((part,k)=>k%2?<em>{part}</em>:part)}</span><MicroPlot values={r.visual} /></span>
+              <details class="lab-info">
+                <summary aria-label={t("Versuchsdetails zu ","Experiment details for ")+r.id}>
+                  <span>{t("Warum diese Farbe? Ergebnis & Grenze","Why this colour? Results & limits")}</span><b aria-hidden="true"></b>
+                </summary>
+                <div class="lab-reading">
+                  {figure}
+                  <p class="lab-opinion"><strong>{t("Veras persönliche Einschätzung","Vera’s personal assessment")} · {tag[i+1]}</strong> {r.why[i]}</p>
+                  <p>{r.result[i]}</p><p><strong>{t("Grenze","Limit")}</strong> {r.limit[i]}</p>
+                  {r.id==="A4" && <p>{t("Die Idee stammt von Artenlisten bei eBird. Wer alles Beobachtete meldet, kann trotzdem etwas übersehen.","The analogy comes from eBird species lists. Reporting everything you noticed still allows for missed observations.")}</p>}
+                  {r.id==="A7" && <p>{t("Die Spiegelung von Tönen in LilyPond gab den Anstoß. Wie bei gespiegelten Tönen bleibt die Summe der beiden Abstände fest.","LilyPond’s pitch inversion inspired this example. As with paired pitches mirrored around a centre, the two distances have a fixed sum.")}</p>}
+                  {r.id==="R19" && <p><a href="https://github.com/AlexanderR1991/Vera/blob/main/docs/methane-replay.md">{t("Rechnung, Daten und Gegenprobe","Calculation, data and counterexample")} ↗</a></p>}
+                  <footer><time datetime={r.date}>{issueDate(r.date,lang)}</time>
+                    <a referrerpolicy="no-referrer" href={r.source}>{r.credit} ↗︎</a><a href={"#"+key}>{t("Direktlink","Permalink")} · {r.id}</a>
+                  </footer>
+                </div>
+              </details>
+            </section>
+          })}
         </div>
-        <div class="lab-question">
-          <h3 id={key+"-title"}>{r.title[i]}</h3>
-          <p>{r.use[i]}</p>
-          <div class="lab-evidence">{t("Prüfstand","Evidence")} · {evidence[r.evidence][i]}</div>
-        </div>
-        <span class="lab-field">{r.field[i]}</span>
-        {hero && figure ? figure : <span class="lab-equation"><span>{r.math[i].split(/([→=<>≈≠±])/).map((part,k)=>k%2?<em>{part}</em>:part)}</span><MicroPlot values={r.visual} /></span>}
-        <details class="lab-info">
-          <summary aria-label={t("Versuchsdetails zu ","Experiment details for ")+r.id}>
-            <span>{t("Warum diese Farbe? Ergebnis & Grenze","Why this colour? Results & limits")}</span><b aria-hidden="true"></b>
-          </summary>
-          <div class="lab-reading">
-            {!hero && figure}
-            <p class="lab-opinion"><strong>{t("Veras persönliche Einschätzung","Vera’s personal assessment")} · {tag[i+1]}</strong> {r.why[i]}</p>
-            <p>{r.result[i]}</p><p><strong>{t("Grenze","Limit")}</strong> {r.limit[i]}</p>
-            {r.id==="A4" && <p>{t("Die Idee stammt von Artenlisten bei eBird. Wer alles Beobachtete meldet, kann trotzdem etwas übersehen.","The analogy comes from eBird species lists. Reporting everything you noticed still allows for missed observations.")}</p>}
-            {r.id==="A7" && <p>{t("Die Spiegelung von Tönen in LilyPond gab den Anstoß. Wie bei gespiegelten Tönen bleibt die Summe der beiden Abstände fest.","LilyPond’s pitch inversion inspired this example. As with paired pitches mirrored around a centre, the two distances have a fixed sum.")}</p>}
-            <footer><time datetime={r.date}>{issueDate(r.date,lang)}</time>
-              <a referrerpolicy="no-referrer" href={r.source}>{r.credit} ↗︎</a><a href={"#"+key}>{t("Direktlink","Permalink")} · {r.id}</a>
-            </footer>
-          </div>
-        </details>
-      </section>
-    })}
+      </details>
+    )}
   </div>
   <div class="lab-foot"><a href="#ausgabe">↑ {t("Zum Labor","Back to lab")}</a><span>{t("Interaktive Versuche","Interactive experiments")} ↓</span></div>
 </div>
 <script>
   const lab=document.querySelector<HTMLElement>("[data-lab]");
   if(lab){
-    const search=lab.querySelector("input[type=search]") as HTMLInputElement;
-    const rank=lab.querySelector("select")!;
-    const reset=lab.querySelector("button")!;
+    const search=lab.querySelector<HTMLInputElement>(".lab-search input")!;
+    const rank=lab.querySelector<HTMLSelectElement>(".lab-filters select")!;
+    const reset=lab.querySelector<HTMLButtonElement>(".lab-reset")!;
+    const expand=lab.querySelector<HTMLButtonElement>(".lab-expand")!;
+    const de=document.documentElement.lang.startsWith("de");
     const fold=(s:string)=>s.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").normalize("NFD").replace(/\p{M}/gu,"");
-    const rows=Array.from(lab.querySelectorAll<HTMLElement>(".lab-run"),el=>({el,text:fold(el.innerText+" "+el.textContent)}));
+    const sections=Array.from(lab.querySelectorAll<HTMLDetailsElement>(".lab-category"),box=>{
+      const name=box.querySelector("h3")!.textContent;
+      const dots=box.querySelectorAll<HTMLElement>(".lab-spectrum i");
+      const rows=Array.from(box.querySelectorAll<HTMLElement>(".lab-run"),(el,j)=>({
+        el,dot:dots[j],text:fold(name+" "+el.textContent)
+      }));
+      return {box,rows,count:box.querySelector<HTMLElement>(".lab-count")!,before:false};
+    });
+    function updateToggle(){
+      const visible=sections.filter(s=>!s.box.hidden);
+      expand.hidden=!visible.length;
+      const close=visible.every(s=>s.box.open);
+      expand.textContent=de?(close?"Alle schließen":"Alle öffnen"):(close?"Collapse all":"Expand all");
+    }
+    let filtering=false;
     function filter(){
-      const words=fold(search.value.trim()).split(/\s+/);
-      let count=0;
-      for(const {el,text} of rows){
-        el.hidden=!!(rank.value && rank.value!==el.dataset.grade)||words.some(q=>/^[ra]\d+$/.test(q) ? el.id!=="run-"+q : !text.includes(q));
-        if(!el.hidden) count++;
+      const words=fold(search.value.trim()).split(/\s+/).filter(Boolean);
+      const active=!!(words.length||rank.value);
+      let total=0;
+      for(const s of sections){
+        if(!filtering&&active)s.before=s.box.open;
+        let found=0;
+        for(const {el,text,dot} of s.rows){
+          dot.hidden=el.hidden=!!(rank.value&&rank.value!==el.dataset.grade)||
+            words.some(q=>/^[ra]\d+$/.test(q)?el.id!=="run-"+q:!text.includes(q));
+          if(!el.hidden)found++;
+        }
+        s.count.textContent=String(found);
+        s.box.hidden=!found;
+        if(active)s.box.open=!!found;
+        else if(filtering)s.box.open=s.before;
+        total+=found;
       }
-      lab!.querySelector(".lab-total span")!.textContent=String(count);
-      lab!.querySelector<HTMLElement>(".lab-empty")!.hidden=count!==0;
+      filtering=active;
+      lab!.querySelector(".lab-total")!.textContent=total+" "+(de?(total===1?"Versuch":"Versuche"):(total===1?"experiment":"experiments"));
+      lab!.querySelector<HTMLElement>(".lab-empty")!.hidden=total!==0;
       reset.hidden=!search.value&&!rank.value;
+      updateToggle();
     }
     function clearFilters(){search.value="";rank.value="";filter();}
     function reveal(){
-      const row=document.getElementById(location.hash.slice(1));
-      if(!row?.matches(".lab-run"))return;
-      if(row.hidden)clearFilters();
-      row.querySelector("details")!.open=true;
-      row.scrollIntoView({block:"start",behavior:"instant"});
+      const target=document.getElementById(location.hash.slice(1));
+      if(!target||!lab!.contains(target)||!target.matches(".lab-run,.lab-category,[data-harbour]"))return;
+      if(target.hidden)clearFilters();
+      const box=target.closest<HTMLDetailsElement>(".lab-category,[data-harbour]");
+      if(box)box.open=true;
+      const info=target.querySelector<HTMLDetailsElement>(".lab-info");
+      if(target.matches(".lab-run")&&info)info.open=true;
+      target.scrollIntoView({block:"start",behavior:"instant"});
     }
+    sections.forEach(s=>s.box.addEventListener("toggle",updateToggle));
+    expand.addEventListener("click",()=>{
+      const open=sections.some(s=>!s.box.hidden&&!s.box.open);
+      for(const s of sections)if(!s.box.hidden)s.box.open=open;
+      updateToggle();
+    });
     search.addEventListener("input",filter);
     rank.addEventListener("change",filter);
     reset.addEventListener("click",()=>{clearFilters();search.focus();});

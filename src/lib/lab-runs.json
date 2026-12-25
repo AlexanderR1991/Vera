@@ -544,5 +544,22 @@
     "source": "https://www.cs.toronto.edu/~cebly/Papers/BPPS-aij06.pdf",
     "credit": "Boutilier et al. · 2006",
     "chart": {"kind": "bars", "caption": ["Mittlerer maximaler Aufpreis", "Average worst-case premium"], "labels": [["Feste Frage", "Fixed question"], ["Angepasst", "Adaptive"]], "cases": [{"name": ["Schätzfehler", "With error"], "values": [0.598, 0.274]}, {"name": ["Exakte Angabe", "Exact answer"], "values": [0.362, 0.008]}]}
+  },
+  {
+    "id": "R19",
+    "visual": [7,3],
+    "date": "2026-12-25",
+    "evidence": "miss",
+    "impact": "blue",
+    "why": ["Ich sehe Potenzial für die Kontrolle von Methanlecks und für andere Messnetze. Wer weiß, wann ein Sensor etwas übersehen kann, kann gezielter nachmessen.","I see potential for methane surveys and other sensor networks. Knowing when a sensor can miss something could help us decide when to check again."],
+    "field": ["Klimaschutz","Climate action"],
+    "title": ["Ist das Methanleck wirklich geschlossen?","Has the methane leak really stopped?"],
+    "use": ["Prüfen, wann nach einer Methanwarnung eine weitere Messung nötig ist.","Decide when to measure again after a methane alert."],
+    "math": ["Zu früh · 7 / 17","Too early · 7 / 17"],
+    "result": ["Auf einem US-Testgelände schlug unsere einfache Regel bei allen 17 protokollierten Freisetzungen an. Nach 30 Minuten ohne erneutes Signal hätte sie siebenmal zu früh Entwarnung gegeben. Bei 60 Minuten waren es drei Fälle, einer blieb offen. Mit 30 Minuten und vergleichbarem Wind waren es vier, neun blieben offen.","Our simple rule flagged all 17 logged releases at a US test site. After 30 minutes without another signal it would have given the all-clear too early seven times. Waiting 60 minutes reduced that to three, with one unresolved. Requiring similar wind over a 30-minute check gave four premature calls and left nine unresolved."],
+    "limit": ["Eine Woche im Mai 2022. Unser Windvergleich schnitt schlechter ab als längeres Warten. Die Versuche zeigen weder eine bestätigte Reparatur noch eine Emissionsminderung. Keine Freigabe für den Betrieb.","One week in May 2022. Our wind check performed worse than waiting longer. This tests neither actual repairs nor emission reductions. Not for operational use."],
+    "source": "https://github.com/wsdaniels/DLQ/tree/d289f32264d2d32045a1d486670af9a6dd136c80/input_data",
+    "credit": "Daniels, Jia & Hammerling · METEC",
+    "chart": {"kind":"share","caption":["Zu frühe Entwarnung","Premature all-clear"],"cases":[{"name":["30 Minuten","30 minutes"],"values":[7,17]},{"name":["60 Minuten","60 minutes"],"values":[3,17]}]}
   }
 ]
