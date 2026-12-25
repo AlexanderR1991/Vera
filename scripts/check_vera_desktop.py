@@ -15,6 +15,7 @@ HARNESS = r"""<!doctype html><meta charset="utf-8">
 <body data-result="pending">
 <iframe width="1366" height="850" src="de/vera-os/"></iframe>
 <iframe width="390" height="810" src="en/vera-os/"></iframe>
+<iframe width="320" height="700" src="de/vera-os/"></iframe>
 <script>
 window.onload=()=>{
   const results=[];
@@ -25,6 +26,7 @@ window.onload=()=>{
       const check=(v,name)=>{if(!v) throw Error(frame.width+" "+name)};
       check(one(".desk-ready"),"mount");
       check(one(".vdesk-sky").naturalWidth===1920,"wallpaper");
+      check(one('meta[property="og:image"]').content.endsWith("/images/vera-universe.png"),"link preview");
       const inside=(a,b)=>a.left>=b.left-1 && a.right<=b.right+1 && a.top>=b.top-1 && a.bottom<=b.bottom+1;
       const bounds=q=>one(q).getBoundingClientRect();
       const screen=bounds(".vdesk-frame");
@@ -37,6 +39,9 @@ window.onload=()=>{
         check(body.scrollWidth<=body.clientWidth+1,id+" horizontal overflow");
       }
       active("vera");
+      check(inside(bounds("[data-open=orbit]"),screen),"first action");
+      check(inside(bounds("[data-open=settings]"),screen),"settings action");
+      check(inside(bounds("[data-expand]"),screen),"expand action");
       click("[data-open=orbit]");
       active("orbit");
       click('[data-path="37"]');
@@ -55,6 +60,8 @@ window.onload=()=>{
       check(one("[data-top]").hasAttribute("data-full"),"maximise");
       click("[data-top] [data-action=min]");
       active("files");
+      click("[data-file=note]");
+      check(one("#desk-note").value==="Vera","preserve note after minimising terminal");
       click("[data-app=settings]");
       active("settings");
       click("[data-colour=nova]");
@@ -127,7 +134,7 @@ def check_desktop():
             server.shutdown()
         if result.returncode or 'data-result="ok"' not in result.stdout:
             raise RuntimeError("Desktop browser test failed "+result.stdout[:350]+" "+result.stderr[-500:])
-        print("Desktop browser test OK · DE 1366px and EN 390px · dock, windows, orbit, files, console, themes, dialog, thread")
+        print("Desktop browser test OK · DE 1366px / EN 390px / DE 320px · dock, windows, orbit, files, console, themes, dialog, thread")
 
 
 if __name__ == "__main__":

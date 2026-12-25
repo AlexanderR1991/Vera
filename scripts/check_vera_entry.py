@@ -329,6 +329,9 @@ def check_vera_os(live, revision):
         try:
             home = read_page(path, live)
             check_weave(home, urljoin(SITE, path), errors)
+            if not any(tag == "img" and urljoin(SITE, ref) == urljoin(SITE, "images/vera-universe.png")
+                       for tag, ref in home.refs):
+                errors.append(f"{path or '/'}: missing desktop illustration")
             expected = urljoin(SITE, lang + "/vera-os/")
             if "vera-os" not in home.ids or not any(
                 tag == "a" and urljoin(urljoin(SITE, path), ref) == expected

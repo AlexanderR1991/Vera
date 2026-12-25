@@ -34,7 +34,7 @@ const sky=base+"images/vera-universe.png";
       </div>
       <div class="vdesk-space">
         {tools.map(({id,label})=>(
-          <section class="vdesk-window" data-window={id} hidden={id!=="vera"} aria-labelledby={"desk-"+id} tabindex="-1">
+          <section class="vdesk-window" data-window={id} data-top={id==="vera"?true:undefined} hidden={id!=="vera"} aria-labelledby={"desk-"+id} tabindex="-1">
             <div class="vdesk-title">
               <strong id={"desk-"+id}>{label}</strong>
               {actions.map(([key,caption])=><button type="button" data-action={key} aria-label={label+" · "+caption} title={caption}><Icon name={key}/></button>)}

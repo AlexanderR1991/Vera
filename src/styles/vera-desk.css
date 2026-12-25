@@ -156,6 +156,11 @@ html:has(.vdesk-shell dialog[open]) {overflow:hidden}
   .vdesk-frame {height:600px}
   .vdesk-copy h1 {max-width:13ch}
 }
+@container screen (max-width:330px) {
+  .vdesk-frame .vdesk-badge {font-size:11px;letter-spacing:0}
+  .vdesk-frame .vdesk-welcome button {padding:8px;font-size:13px}
+  .vdesk-frame .vdesk-bar {font-size:13px;gap:4px}
+}
 @media print {
   .vdesk-foot,.vdesk-shell dialog {display:none}
   .vdesk-hero {print-color-adjust:exact;break-inside:avoid}
