@@ -40,7 +40,7 @@ const number=new Intl.NumberFormat(i?"en-GB":"de-DE",{maximumFractionDigits:1});
         <strong>{r.title[i]}</strong>
         <span class="metric">
           {chart && <span>{chart.kind==="bars"?(i?"Model · avg. worst premium":"Modell · Ø max. Aufpreis"):(chart.caption[i])}</span>}
-          <b>{j&&share?label:r.math[i]}</b>
+          <b>{share?(j?label:a+" / "+b):r.math[i]}</b>
         </span>
       </span>
       <svg class="spot-go" width="24" height="16" viewBox="0 0 24 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M1 8H22M15 1L22 8L15 15"/></svg>

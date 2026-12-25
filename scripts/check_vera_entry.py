@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the public path from Vera's homepage to an objection."""
+"""Check Vera's public feedback path and the bilingual research lab."""
 import argparse
 import json
 import re
@@ -24,6 +24,9 @@ class EntryPage(Page):
         self.first_summary = {}  # details depth -> attributes of its first summary child
         self.marked_links = {}
         self.language_links = []
+        self.lab_topics = set()
+        self.lab_runs = {}
+        self.harbour_projects = set()
         self.first_question = None
         self.has_draft_heading = False
         self.feed(html)
@@ -40,6 +43,16 @@ class EntryPage(Page):
                 self.first_summary[depth - 1] = props
         if tag not in self.VOID_TAGS:
             self.ancestors.append((tag, props))
+        # Topic lists are native disclosures, so inspect their contents even
+        # while collapsed. This checks delivered markup, not browser behaviour.
+        if tag == "details" and props.get("data-lab-topic") == props.get("id") and props.get("id"):
+            self.lab_topics.add(props["id"])
+        if tag == "section" and re.fullmatch(r"run-[ar][0-9]+", props.get("id", "")):
+            topic = next((p["data-lab-topic"] for t, p in reversed(self.ancestors) if "data-lab-topic" in p), None)
+            self.lab_runs[props["id"]] = (topic, props.get("data-grade"))
+        if tag == "button" and props.get("data-project") and any(
+                t == "details" and p.get("id") == "klimaschutz" and "data-harbour" in p for t, p in self.ancestors):
+            self.harbour_projects.add(props["data-project"])
         if tag not in ("details", "a", "h2"):
             return
         if any(t == "template" or "hidden" in p or "inert" in p or p.get("aria-hidden") == "true"
@@ -142,6 +155,34 @@ def check(read, *, live=False, revision=None):
     return errors, revisions
 
 
+def check_lab(read, entries):
+    errors = []
+    expected = {"run-" + row["id"].lower(): row["impact"] for row in entries}
+    for lang in ENTRIES:
+        path = lang + "/open-source-forschung/"
+        try:
+            page = read(path)
+        except (OSError, ValueError) as error:
+            errors.append(f"{path}: could not read lab: {error}")
+            continue
+        if page.lang != lang or page.canonical != urljoin(SITE, path):
+            errors.append(f"{path}: wrong lab language or URL")
+        if "lab-klima" not in page.lab_topics or page.duplicates & (page.lab_topics | set(expected) | {"klimaschutz"}):
+            errors.append(f"{path}: missing climate topic or ambiguous lab anchor")
+        if set(page.lab_runs) != set(expected) or any(
+                topic not in page.lab_topics or grade != expected.get(run)
+                for run, (topic, grade) in page.lab_runs.items()):
+            errors.append(f"{path}: lab entries, topics or colours differ from the catalogue")
+        if page.lab_runs.get("run-r19", (None,))[0] != "lab-klima" or ("a", "#run-r19") not in page.refs:
+            errors.append(f"{path}: missing link or climate experiment R19")
+        if not {"wind", "sun", "heat", "store", "check", "seal", "wait"} <= page.harbour_projects:
+            errors.append(f"{path}: incomplete climate game")
+        if not errors:
+            print(f"{path}: {len(page.lab_topics)} topics, {len(page.lab_runs)} graded entries, "
+                  f"{len(page.harbour_projects)} projects and R19 link verified")
+    return errors
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true", help="Read the public site instead of dist/")
@@ -150,6 +191,8 @@ def main():
     if args.revision and not re.fullmatch(r"[a-f0-9]{40}", args.revision):
         parser.error("--revision requires a full Git commit SHA")
     errors, revisions = check(lambda path: read_page(path, args.live), live=args.live, revision=args.revision)
+    catalogue = json.loads((ROOT / "src/lib/lab-runs.json").read_text(encoding="utf-8"))
+    errors.extend(check_lab(lambda path: read_page(path, args.live), catalogue))
     for lang, sha in revisions.items():
         print(f"{lang}: source revision {sha}")
     if errors:
