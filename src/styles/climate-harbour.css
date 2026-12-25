@@ -1,14 +1,14 @@
 .v-lab .hc{
   --sea:#135b52;--text:#0d312e;--sub:#395754;--line:#b9ceca;
-  color-scheme:light;background:#eef4ef;color:var(--text);border-radius:5px;
-  overflow:hidden;margin:0 0 clamp(1.4rem,3vw,2.4rem);scroll-margin-top:5rem;
+  color-scheme:light;background:#eef4ef;color:var(--text);border-radius:0 0 5px 5px;border-top:1px solid var(--line);
+  overflow:hidden;margin:0;scroll-margin-top:5rem;
   font:400 1rem/1.45 var(--sans);font-variant-numeric:tabular-nums
 }
 .hc .hc-cover{display:grid;grid-template-columns:37% 63%;position:relative;align-items:stretch;color:var(--text);isolation:isolate}
 .hc .hc-cover:hover{color:var(--text)}
 .hc .hc-cover:focus-visible{outline:3px solid var(--sea);outline-offset:-4px}
 .hc-intro{display:flex;flex-direction:column;justify-content:center;align-items:start;gap:.88rem;padding:clamp(1.3rem,2.4vw,2.3rem);position:relative;color:var(--sub);font-size:clamp(.88rem,1.3vw,1.04rem)}
-.hc-intro strong{font:400 clamp(2rem,4vw,3.8rem)/1.04 var(--serif);letter-spacing:-.05em;color:var(--text)}
+.hc-intro strong{font:400 clamp(1.75rem,3.05vw,2.8rem)/1.04 var(--serif);letter-spacing:-.05em;color:var(--text)}
 .hc-kicker{color:var(--sea);font:500 .72rem/1.4 var(--vera-mono);text-transform:uppercase;letter-spacing:.07em}
 .hc-link{font:500 .86rem var(--sans);background:var(--text);padding:.84rem 1rem;color:#fff;border-radius:3px;margin-top:.25rem}
 .hc-cover:hover .hc-link{background:var(--sea)}
@@ -48,7 +48,9 @@
 .hc-plan th:first-child{text-align:left}
 .hc-plan .hc-current{background:#c9e7da;color:#083e4a;font-weight:600}
 .hc .hc-result{background:#dcebe3;padding:1rem;margin-top:.9rem;color:var(--text);font-size:.87rem;flex:1}
-.hc .hc-result p{margin-top:.4rem}
+.v-lab .hc .hc-result p{margin-top:.4rem;color:var(--text);font:inherit}
+.v-lab .hc .hc-goal{color:var(--sub)}
+.v-lab .hc .hc-network p{color:white}
 .hc-actions{display:flex;gap:.55rem;flex-wrap:wrap;margin:1.1rem 0}
 .hc button[data-go]{padding-inline:1.3rem;margin-right:auto}
 .hc .hc-real,.hc .hc-rules summary,.hc .hc-rules summary:hover{color:var(--sea);font:500 .9rem/1.5 var(--sans)}
@@ -57,6 +59,12 @@
 .hc-rules summary::before{content:"+ "}.hc-rules[open] summary::before{content:"− "}
 .hc .hc-real{display:inline-block;text-decoration:underline;text-underline-offset:.2rem;padding-block:.4rem}
 .hc .hc-real:hover{color:#0d312e}
+@media(min-width:851px){
+  .hc:not([open]) .hc-cover{grid-template-columns:66% 34%}
+  .hc:not([open]) .hc-intro{display:grid;grid-template-columns:1fr auto;align-content:center;align-items:center;
+    padding:1.35rem clamp(1.15rem,2.5vw,2.25rem);gap:.5rem 1.5rem}
+  .hc:not([open]) .hc-link{grid-column:2;grid-row:1/4;white-space:nowrap;justify-self:end}
+}
 @media(max-width:850px){
   .hc .hc-cover{grid-template-columns:1fr}
   .hc .hc-intro{display:grid;grid-template-columns:1fr auto;gap:.5rem 1rem;align-items:center;padding:1.2rem}

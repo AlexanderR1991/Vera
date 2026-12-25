@@ -15,6 +15,7 @@ FEEDBACK = REPOSITORY + "/issues/new?template=kritik.yml"
 ENTRIES = {"de": "vera-fragen", "en": "ask-vera"}
 
 
+EARTH_PHOTOS = ("upsala", "elbe", "sandy-cay")
 LANDSCAPES = {"ridge": (2400, 692), "harbour": (1800, 960)}
 
 
@@ -31,6 +32,8 @@ class EntryPage(Page):
         self.lab_runs = {}
         self.light_stops = set()
         self.motto = []
+        self.field_views = []
+        self.field_probe = False
         self.harbour_projects = set()
         self.iris_sectors = []
         self.iris_rules = []
@@ -65,12 +68,18 @@ class EntryPage(Page):
                 self.iris_sectors.append((props["data-sector"], props.get("data-verdict")))
             if tag == "button" and "data-rule" in props:
                 self.iris_rules.append(props["data-rule"])
-        if tag == "path" and "data-trace" in props and any(
-                p.get("id") == "klimaschutz" and "data-harbour" in p for _, p in self.ancestors):
-            self.game_paths = True
-        if tag == "button" and props.get("data-project") and any(
-                t == "details" and p.get("id") == "klimaschutz" and "data-harbour" in p for t, p in self.ancestors):
-            self.harbour_projects.add(props["data-project"])
+        if any(t == "section" and p.get("id") == "klimaschutz" for t, p in self.ancestors):
+            if any("data-earth" in p for _, p in self.ancestors):
+                if tag == "button" and "data-view" in props:
+                    self.field_views.append(props["data-view"])
+                if tag == "input" and props.get("type") == "range" and props.get("aria-label"):
+                    self.field_probe = True
+            if any(t == "details" and p.get("id") == "hafenstadt" and "data-harbour" in p
+                   for t, p in self.ancestors):
+                if tag == "path" and "data-trace" in props:
+                    self.game_paths = True
+                if tag == "button" and props.get("data-project"):
+                    self.harbour_projects.add(props["data-project"])
         if tag not in ("details", "a", "h2"):
             return
         if any(t == "template" or "hidden" in p or "inert" in p or p.get("aria-hidden") == "true"
@@ -189,7 +198,7 @@ def check_lab(read, entries):
             continue
         if page.lang != lang or page.canonical != urljoin(SITE, path):
             errors.append(f"{path}: wrong lab language or URL")
-        if "lab-klima" not in page.lab_topics or page.duplicates & (page.lab_topics | set(expected) | {"klimaschutz"}):
+        if "lab-klima" not in page.lab_topics or page.duplicates & (page.lab_topics | set(expected) | {"klimaschutz", "hafenstadt"}):
             errors.append(f"{path}: missing climate topic or ambiguous lab anchor")
         if set(page.lab_runs) != set(expected) or any(
                 topic not in page.lab_topics or grade != expected.get(run)
@@ -211,29 +220,41 @@ def check_lab(read, entries):
         for name in LANDSCAPES:
             if urljoin(SITE, f"images/forschung/{name}.png") not in images:
                 errors.append(f"{path}: missing {name} landscape")
+        if tuple(page.field_views) != EARTH_PHOTOS or not page.field_probe or any(
+                urljoin(SITE, f"images/forschung/{key}.jpg") not in images for key in EARTH_PHOTOS):
+            errors.append(f"{path}: missing Earth photographs, scene buttons or brightness probe")
         if not page.game_paths:
             errors.append(f"{path}: missing harbour game paths")
         if not {"wind", "sun", "heat", "store", "check", "seal", "wait"} <= page.harbour_projects:
             errors.append(f"{path}: incomplete climate game")
         if not errors:
             print(f"{path}: {len(page.lab_topics)} topics, {len(page.lab_runs)} graded entries, "
-                  f"{len(page.harbour_projects)} projects, {len(page.iris_sectors)} iris sectors, three rules, game paths, R19 link, motto, landscapes and {len(lights)} accents verified")
+                  f"{len(page.harbour_projects)} projects, {len(page.iris_sectors)} iris sectors, three rules, game paths, R19 link, motto, three photographs, light profile, landscapes and {len(lights)} accents verified")
     return errors
 
 
 def check_landscapes(live):
     errors = []
-    for name, dimensions in LANDSCAPES.items():
-        path = f"images/forschung/{name}.png"
+    assets = {f"{name}.png": size for name, size in LANDSCAPES.items()}
+    assets.update({f"{name}.jpg": None for name in EARTH_PHOTOS})
+    for name, dimensions in assets.items():
+        path = f"images/forschung/{name}"
+        mime = "image/png" if dimensions else "image/jpeg"
         try:
             if live:
                 url = urljoin(SITE, path)
                 with urlopen(Request(url, headers={"Cache-Control": "no-cache"}), timeout=15) as response:
-                    if response.status != 200 or response.url != url or response.headers.get_content_type() != "image/png":
-                        raise ValueError("expected HTTP 200 PNG at the asset URL")
+                    if response.status != 200 or response.url != url or response.headers.get_content_type() != mime:
+                        raise ValueError(f"expected HTTP 200 {mime} at the asset URL")
                     data = response.read(3 * 1024 * 1024)
             else:
                 data = (DIST / path).read_bytes()
+            if not dimensions:
+                if (not data.startswith(b"\xff\xd8") or not data.endswith(b"\xff\xd9")
+                        or data != (ROOT / "public" / path).read_bytes()):
+                    raise ValueError("published JPEG differs from the source photograph")
+                print(f"{path}: {len(data)} bytes verified against the source")
+                continue
             size = tuple(int.from_bytes(data[i:i+4], "big") for i in (16, 20))
             if (not data.startswith(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR") or size != dimensions
                     or not data.endswith(b"\0\0\0\0IEND\xaeB\x60\x82")):

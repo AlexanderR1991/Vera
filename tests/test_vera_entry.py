@@ -98,8 +98,13 @@ class ResearchLabTests(unittest.TestCase):
                 f'<img src="{SITE}images/forschung/ridge.png"><img src="{SITE}images/forschung/harbour.png">'
                 '<svg><radialGradient id="light-lab-klima"><stop stop-color="#54f4ab"/></radialGradient></svg>'
                 f'<div id="iris" data-iris><svg>{sectors}</svg>{rules}</div>'
-                f'<details data-harbour id="klimaschutz"><summary>City</summary>{actions}'
-                '<svg><path data-trace></path></svg><a href="#iris">Back</a><a href="#run-r19">R19</a></details>'
+                '<section id="klimaschutz"><div data-earth>'
+                f'<img src="{SITE}images/forschung/upsala.jpg"><img src="{SITE}images/forschung/elbe.jpg">'
+                f'<img src="{SITE}images/forschung/sandy-cay.jpg"><button data-view="upsala"></button>'
+                '<button data-view="elbe"></button><button data-view="sandy-cay"></button>'
+                '<input type="range" aria-label="Profile"></div>'
+                f'<details data-harbour id="hafenstadt"><summary>City</summary>{actions}'
+                '<svg><path data-trace></path></svg><a href="#iris">Back</a><a href="#run-r19">R19</a></details></section>'
                 '<details id="lab-klima" data-lab-topic="lab-klima"><summary>Climate</summary>'
                 '<section id="run-r19" data-grade="blue"></section></details>')
 
@@ -111,6 +116,8 @@ class ResearchLabTests(unittest.TestCase):
 
         self.assertEqual(verify(html), [])
         for token in ("Peace between", "light-lab-klima", "ridge.png", "harbour.png",
+                      'id="klimaschutz"', 'id="hafenstadt"', 'data-view="elbe"', 'aria-label="Profile"',
+                      "upsala.jpg", "elbe.jpg", "sandy-cay.jpg",
                       'href="#run-r19"', 'data-project="seal"', 'data-grade="blue"', 'data-lab-topic="lab-klima"',
                       'data-rule="0"', 'data-sector="7"', 'data-verdict="early"', 'data-trace', 'href="#iris"'):
             with self.subTest(token=token):
