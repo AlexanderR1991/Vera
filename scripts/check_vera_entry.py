@@ -27,6 +27,9 @@ class EntryPage(Page):
         self.lab_topics = set()
         self.lab_runs = {}
         self.harbour_projects = set()
+        self.iris_sectors = []
+        self.iris_rules = []
+        self.game_paths = False
         self.first_question = None
         self.has_draft_heading = False
         self.feed(html)
@@ -50,6 +53,14 @@ class EntryPage(Page):
         if tag == "section" and re.fullmatch(r"run-[ar][0-9]+", props.get("id", "")):
             topic = next((p["data-lab-topic"] for t, p in reversed(self.ancestors) if "data-lab-topic" in p), None)
             self.lab_runs[props["id"]] = (topic, props.get("data-grade"))
+        if any(p.get("id") == "iris" and "data-iris" in p for _, p in self.ancestors):
+            if tag == "g" and "data-sector" in props:
+                self.iris_sectors.append((props["data-sector"], props.get("data-verdict")))
+            if tag == "button" and "data-rule" in props:
+                self.iris_rules.append(props["data-rule"])
+        if tag == "path" and "data-trace" in props and any(
+                p.get("id") == "klimaschutz" and "data-harbour" in p for _, p in self.ancestors):
+            self.game_paths = True
         if tag == "button" and props.get("data-project") and any(
                 t == "details" and p.get("id") == "klimaschutz" and "data-harbour" in p for t, p in self.ancestors):
             self.harbour_projects.add(props["data-project"])
@@ -175,11 +186,18 @@ def check_lab(read, entries):
             errors.append(f"{path}: lab entries, topics or colours differ from the catalogue")
         if page.lab_runs.get("run-r19", (None,))[0] != "lab-klima" or ("a", "#run-r19") not in page.refs:
             errors.append(f"{path}: missing link or climate experiment R19")
+        iris = json.loads((ROOT / "src/lib/methane-iris.json").read_text(encoding="utf-8"))
+        if ("iris" in page.duplicates or ("a", "#iris") not in page.refs
+                or page.iris_rules != ["0", "1", "2"]
+                or page.iris_sectors != [(str(k), r["outcomes"][0]) for k, r in enumerate(iris)]):
+            errors.append(f"{path}: wrong methane iris, default outcomes or comparison rules")
+        if not page.game_paths:
+            errors.append(f"{path}: missing harbour game paths")
         if not {"wind", "sun", "heat", "store", "check", "seal", "wait"} <= page.harbour_projects:
             errors.append(f"{path}: incomplete climate game")
         if not errors:
             print(f"{path}: {len(page.lab_topics)} topics, {len(page.lab_runs)} graded entries, "
-                  f"{len(page.harbour_projects)} projects and R19 link verified")
+                  f"{len(page.harbour_projects)} projects, {len(page.iris_sectors)} iris sectors, three rules, game paths and R19 link verified")
     return errors
 
 

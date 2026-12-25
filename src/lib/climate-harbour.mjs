@@ -37,3 +37,34 @@ export function step(state,key){
 export function won(s){
   return s.turn===weather.length&&s.emissions<=target&&!s.unserved&&!!s.seal;
 }
+
+// Finite game tree. A path is one ordered plan, not a probability.
+export function continuations(prefix){
+  const s=prefix.reduce((state,key)=>step(state,key).next, initial());
+  let total=0;
+  const plans=[];
+  function walk(state,path){
+    if(state.turn===weather.length){
+      total++;
+      if(won(state))plans.push(path);
+      return;
+    }
+    for(const key of Object.keys(costs)){
+      if(allowed(state,key))walk(step(state,key).next,[...path,key]);
+    }
+  }
+  walk(s,prefix);
+  return {total,plans};
+}
+
+export const projectRow=key=>Object.keys(costs).indexOf(key);
+export function planLine(plan,index){
+  // Separate coincident traces by at most 18% of the row pitch.
+  const y=k=>projectRow(plan[k])*100+(index<0?0:((index*17+k*23)%37)-18);
+  let d="M0 "+y(0);
+  for(let k=1;k<plan.length;k++){
+    const mid=100*k-50;
+    d+="C"+mid+" "+y(k-1)+" "+mid+" "+y(k)+" "+k*100+" "+y(k);
+  }
+  return d;
+}

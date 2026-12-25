@@ -83,3 +83,28 @@
 .hc-pulse{animation:hc-flux 4s linear infinite}
 @keyframes hc-flux{to{stroke-dashoffset:-44}}
 @media(prefers-reduced-motion:reduce){.hc-pulse{animation:none}}
+
+/* White mathematics · paths through the actual six-turn game tree. */
+.hc .hc-ways{margin:1rem 0}
+.hc .hc-ways summary{display:flex;align-items:center;font:500 .92rem/1.35 var(--sans);min-height:44px;color:#143c4b;border-block:1px solid var(--line);cursor:pointer}
+.hc .hc-ways summary:hover{color:#061e30}
+.hc-ways summary::before{content:"+";font:400 1.25rem var(--vera-mono);margin-right:.75rem}
+.hc-ways[open] summary::before{content:"−"}
+.hc-network{background:radial-gradient(ellipse at 60% 51%,#182533,#080c12 71%);color:white;padding:clamp(.9rem,2.1vw,1.8rem);font:400 .9rem/1.4 var(--sans);color-scheme:dark}
+.hc-ways-head,.hc-network label,.hc-ticks{display:flex;justify-content:space-between;align-items:center;gap:.45rem 1rem;flex-wrap:wrap}
+.hc-ways-head b{font:400 clamp(1.25rem,2.25vw,1.8rem)/1.2 var(--serif)}
+.hc-ways-head span,.hc-network small{color:#bfced9;font:400 .82rem/1.5 var(--sans)}
+.hc-matrix{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.33rem 1.25rem;margin:1.55rem .5rem .85rem 0;color:#d4e4ee;font:400 .82rem/1.2 var(--vera-mono)}
+.hc-matrix svg{width:100%;height:13.6rem;overflow:visible}
+.hc-rows{display:grid;grid-template-rows:repeat(7,1fr);align-items:center}
+.hc-ticks{margin-inline:-.3ch;gap:0;flex-wrap:nowrap}
+.hc-network label{justify-content:start;font:400 .82rem var(--vera-mono)}
+.hc-network input{accent-color:white;flex:1;min-width:5rem;min-height:42px;width:100%;cursor:pointer}
+.hc-network input:focus-visible{outline:2px solid white;outline-offset:3px}
+.hc-network p{color:white;font:400 .96rem/1.5 var(--sans);margin:.65rem 0}
+.hc-network small{display:block;margin-top:.7rem}
+@media(max-width:560px){
+  .hc-matrix{font-size:.68rem;gap:.25rem .74rem}
+  .hc-rows{max-width:5.25rem}
+  .hc-network label{gap:.44rem}
+}
