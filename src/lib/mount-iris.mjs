@@ -1,4 +1,4 @@
-import {releases, verdicts, totals, time, gap, tracePath} from "./methane-iris.mjs";
+import {releases, verdicts, totals, interval, gap, tracePath} from "./methane-iris.mjs";
 import {fibres} from "./iris-fibres.mjs";
 
 export function mountIris(root){
@@ -23,7 +23,7 @@ export function mountIris(root){
     one("[data-columns]").setAttribute("d",tracePath(peaks));
     one("[data-axis]").setAttribute("d","M0 50h"+length);
     one("[data-threshold]").setAttribute("d","M0 35h"+length);
-    one("[data-stamp]").textContent=time(start)+" – "+time(start+length)+" UTC";
+    one("[data-stamp]").textContent=interval(start,start+length,i);
     one("[data-pause]").textContent=gap(peaks)+" min";
     one("[data-minutes]").textContent=(i?"Minutes reaching 3 ppm per block · ":"Minuten ab 3 ppm je Block · ")+peaks.join(", ");
   }

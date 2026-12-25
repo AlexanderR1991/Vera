@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {releases, sector, totals, gap, time, date, radius, tracePath} from "../src/lib/methane-iris.mjs";
+import {releases, sector, totals, gap, time, date, interval, radius, tracePath} from "../src/lib/methane-iris.mjs";
 import {runs} from "../src/lib/research-lab.mjs";
 import {replay} from "../scripts/replay-methane.mjs";
 import {fibres} from "../src/lib/iris-fibres.mjs";
@@ -27,6 +27,9 @@ test("R19 preserves every trial and the different consequences of each rule",()=
 test("The longest in-release gap excludes pre-alert silence and is interrupted by missing data",()=>{
   assert.equal(gap([0,0,0,3,1,null,1,1]),20);
   assert.equal(gap(releases[0].peaks),0);
+  const third=releases[2];
+  assert.equal(interval(third.start,third.start+third.peaks.length*10,0),"21:50 – 10. Mai · 05:40 UTC");
+  assert.equal(interval(1310,1780,1),"21:50 – 10 May · 05:40 UTC");
   const event=releases[7];
   assert.equal(time(event.start+30),"12:40");
   assert.equal(date(event.start,0),"12. Mai");

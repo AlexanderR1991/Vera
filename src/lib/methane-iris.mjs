@@ -14,6 +14,10 @@ export const totals = rules.map((_,j)=>Object.keys(verdicts).map(key=>
 export const pad = n=>String(n).padStart(2,"0");
 export const time = t=>pad(Math.floor(t/60)%24)+":"+pad(t%60);
 export const date = (t,i)=>i ? (9+Math.floor(t/1440))+" May" : (9+Math.floor(t/1440))+". Mai";
+export function interval(start,end,i){
+  const nextDay=Math.floor(start/1440)!==Math.floor(end/1440);
+  return time(start)+" – "+(nextDay?date(end,i)+" · ":"")+time(end)+" UTC";
+}
 export const gap = peaks=>{
   let seen=false, n=0, best=0;
   for (const p of peaks) {

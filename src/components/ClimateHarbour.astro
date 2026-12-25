@@ -81,7 +81,7 @@ const projects=[
             <label>{t("Plan","Plan")} <b data-plan-index></b> <input type="range" min="1" max="1" value="1" step="1"/></label>
             <p data-sequence aria-live="polite"></p>
           </div>
-          <p data-no-ways>{t("Mit dieser Wahl ist das Ziel außer Reichweite. Ändere das Projekt oder gehe eine Runde zurück.","This choice puts the goal out of reach. Change your project or undo a turn.")}</p>
+          <p data-no-ways></p>
           <small>{t("Jede Linie verbindet sechs Projekte zu einem erfolgreichen Spielverlauf. Weiß zeigt den gewählten Plan. Die Anzahl ist keine Erfolgswahrscheinlichkeit.","Each line connects six projects in one winning game. White shows the selected plan. Counts are not probabilities.")}</small>
         </div>
       </details>
@@ -129,6 +129,9 @@ const projects=[
       say("[data-ways-count]",plans.length+" / "+total+t(" Pläne erreichen das Ziel"," plans meet the target"));
       one("[data-ways-chart]").hidden=!plans.length;
       one("[data-no-ways]").hidden=!!plans.length;
+      if(!plans.length)say("[data-no-ways]",history.length===weather.length
+        ?t("Gehe eine Runde zurück oder starte von vorn.","Undo a turn or restart the game.")
+        :t("Mit dieser Wahl ist das Ziel außer Reichweite. Ändere das Projekt oder gehe eine Runde zurück.","This choice puts the goal out of reach. Change your project or undo a turn."));
       slider.max=String(Math.max(1,paths.length));
       slider.value="1";
       slider.disabled=paths.length<2;
