@@ -1,0 +1,86 @@
+---
+const {lang} = Astro.props;
+const t = (de:string, en:string) => lang === "de" ? de : en;
+const slots=Array.from({length:18},(_,i)=>i);
+---
+<figure>
+  <svg viewBox="0 0 510 384" role="img" aria-label={t(
+    "Explosionszeichnung eines Versuchs. Ein Rechenknoten trägt einen Pod. Darin läuft ein Container mit Veras Quellenprobe.",
+    "Exploded view of one attempt. A worker node hosts a Pod containing a single container that runs Vera’s source check.")} fill="none">
+    <defs>
+      <pattern id="grid" width="32" height="16" patternUnits="userSpaceOnUse">
+        <path d="M0 0L32 16M32 0L0 16" stroke="currentColor" opacity=".16" stroke-width=".6"/>
+      </pattern>
+      <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+        <path d="M0 0V5" stroke="currentColor" stroke-width=".85"/>
+      </pattern>
+      <radialGradient id="halo">
+        <stop stop-color="var(--tool-accent)" stop-opacity=".14"/>
+        <stop offset="1" stop-color="var(--tool-accent)" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="shell" x2="0" y2="1">
+        <stop stop-color="var(--tool-cool)" stop-opacity=".17"/>
+        <stop offset="1" stop-color="var(--tool-cool)" stop-opacity=".03"/>
+      </linearGradient>
+      <linearGradient id="core" x2=".82" y2="1">
+        <stop stop-color="#ffe2c6"/>
+        <stop offset=".66" stop-color="#ff9e74"/>
+        <stop offset="1" stop-color="#e37148"/>
+      </linearGradient>
+    </defs>
+    <g stroke="currentColor" stroke-width="1" stroke-linejoin="round">
+      <path d="M6 17h12m-6-6v12m480-6h12m-6-6v12M6 368h12m-6-6v12m480-6h12m-6-6v12" opacity=".6"/>
+      <g transform="translate(178 271)">
+        <path d="M-173 0L0-86.5 173 0 0 86.5Z" fill="url(#grid)" stroke="none"/>
+        <path d="M0-257V96M-163-81.5L163 81.5M-163 81.5L163-81.5" stroke-dasharray="2 5" opacity=".56"/>
+        <!-- Worker node and its circuit board. -->
+        <path fill="var(--tool-cool-wash)" d="M-146 0V22L0 95 146 22V0"/>
+        <path fill="var(--vera-ink)" d="M-146 0L0-73 146 0 0 73Z"/>
+        <path d="M-146 6L0 79 146 6M0 73V95M-126 0L0-63 126 0 0 63Z" opacity=".8"/>
+        {slots.map(i=><path d={`M${18+i*5} ${78-i*2.5}v6`} stroke-width="1.7"/>)}
+        {[0,1,2].map(i=><circle cx={-127+i*9} cy={23+i*4.5} r="1.9" fill="currentColor"/>)}
+        <path d="M-112 0L0-56 112 0 0 56Z" fill="url(#grid)" stroke-dasharray="4 4"/>
+        <path d="M-83 0L0-41.5 83 0 0 41.5Z" fill="url(#hatch)" opacity=".32"/>
+        <path d="M-112 0V-67M112 0V-67M0 56V-11" stroke-dasharray="3 5" opacity=".65"/>
+        <!-- Pod boundary, shown open to expose the workload. -->
+        <path d="M-112-67L0-123 112-67 0-11Z" fill="var(--tool-cool-wash)"/>
+        <path d="M-96-67L0-115 96-67 0-19Z" fill="url(#grid)" opacity=".62"/>
+        <path d="M-112-67V-172L0-228 112-172V-67M0-228V-123" stroke-dasharray="4 4" opacity=".82"/>
+        <path d="M-112-172V-67L0-11 112-67V-172L0-116Z" fill="url(#shell)"/>
+        <path d="M-112-172L0-116 112-172M0-116V-11"/>
+        <path d="M-112-151v-21l17 8.5M95-163.5l17-8.5v21M-17-124.5L0-116 17-124.5M0-116v15" stroke-width="2.4"/>
+        <!-- Container image. -->
+        <circle cy="-156" r="115" stroke="none" fill="url(#halo)"/>
+        <g stroke="var(--tool-accent)">
+          <path d="M-64-133V-67M64-133V-67M0-101V-35" stroke-dasharray="2 5" opacity=".65"/>
+          <path d="M-64-133L0-101 64-133V-199L0-231-64-199Z" fill="#6d3223"/>
+          <path d="M-64-133L0-101V-167L-64-199Z" fill="#bc5734"/>
+          <path d="M-64-199L0-231 64-199 0-167Z" fill="url(#core)" stroke="#ffceac"/>
+          {Array.from({length:11},(_,i)=>i+1).map(i=>
+            <path d={`M${-i*5.25} ${-160-i*2.625}v52M${i*5.25} ${-160-i*2.625}v52`} opacity=".72" stroke-width="1.7"/>
+          )}
+          <path d="M-21-201l18 13 27-16" stroke-width="4" stroke="#712f17"/>
+        </g>
+      </g>
+      <g stroke="var(--tool-accent)">
+        <path d="M247 91H308L336 63H494"/><circle cx="247" cy="91" r="3" fill="var(--tool-accent)"/>
+      </g>
+      <path d="M291 168H316L336 148H494M325 280H339L358 261H494"/>
+      <circle cx="291" cy="168" r="3" fill="currentColor"/><circle cx="325" cy="280" r="3" fill="currentColor"/>
+    </g>
+    <g fill="currentColor" font-size="21">
+      <text x="346" y="52" fill="var(--tool-accent)">Container</text>
+      <text x="346" y="137">Pod</text>
+      <text x="365" y="250">Node</text>
+      <g font-size="16.5" fill="var(--vera-dim)">
+        <text x="346" y="87">{t("Quellenprobe","Source check")}</text>
+        <text x="346" y="172">{t("Ein Versuch","One attempt")}</text>
+        <text x="365" y="285">{t("Rechner","Worker")}</text>
+      </g>
+    </g>
+  </svg>
+</figure>
+<style>
+  figure {margin:0;color:var(--tool-cool)}
+  svg {width:100%;display:block;font:500 1rem var(--vera-mono)}
+</style>

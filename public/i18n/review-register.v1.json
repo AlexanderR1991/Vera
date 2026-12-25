@@ -426,6 +426,13 @@
         "source_commit": null,
         "review_url": null
       },
+      "kubernetes": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed_at": null,
+        "source_commit": null,
+        "review_url": null
+      },
       "mcp": {
         "status": "draft",
         "reviewer": null,

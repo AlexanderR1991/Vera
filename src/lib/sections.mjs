@@ -22,7 +22,7 @@ export const shelves = [
     "atlas","baum-des-wissens","erkenntnisnavigator","grundfragen","knowledge-mining","aussagen","weltbeobachtung","forschungsstrom","angriffsschwarm",
   ]},
   { id: "entwicklung", de:"Wie Vera entsteht", en:"Building Vera", routes:[
-    "kollektive-intelligenz","entitaet","kollektive-moral","projektstatus","projektobservatorium","repository","forum","mitwirken",
+    "kollektive-intelligenz","entitaet","kollektive-moral","projektstatus","projektobservatorium","kubernetes","repository","forum","mitwirken",
   ]},
 ];
 
