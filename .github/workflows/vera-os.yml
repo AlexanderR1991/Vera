@@ -1,0 +1,35 @@
+name: Vera OS live boot
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/vera-os-live-kernel]
+    paths: ['vera-os/**', '.github/workflows/vera-os.yml']
+permissions:
+  contents: read
+jobs:
+  boot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: vera-os
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends grub-pc-bin grub-efi-amd64-bin grub-common grub2-common xorriso mtools cpio fakeroot qemu-system-x86 seabios ovmf
+      - name: Assemble live ISO in scratch space
+        run: bash vera-os/build.sh
+      - name: Exercise BIOS and UEFI boots with serial input
+        run: python3 vera-os/smoke.py
+      - name: Keep build information and VM output only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: vera-os-boot-report
+          retention-days: 7
+          path: |
+            vera-os/out/*.txt
+            vera-os/out/*.log
+            vera-os/out/SHA256SUMS

@@ -1,0 +1,8 @@
+schema = 1
+mode = "ram"
+host = "vera"
+desktop = "console"
+workspace = "none"
+assistant = "off"
+telemetry = false
+auto_reboot = false

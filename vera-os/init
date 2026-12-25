@@ -1,0 +1,47 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# PID 1. No disk mounts, network setup or installed system needed.
+export PATH=/bin
+bb=/bin/busybox
+$bb mount -t devtmpfs devtmpfs /dev || exit 1
+exec </dev/console >/dev/console 2>&1
+$bb mount -t proc proc /proc || exit 1
+$bb mount -t sysfs sysfs /sys || exit 1
+firmware=bios
+[ ! -d /sys/firmware/efi ] || firmware=uefi
+kernel=$($bb uname -r)
+$bb hostname vera
+orbit() {
+  local step="$1" i=600 length=0
+  while :; do
+    i=$(( (i + step) % 1200 ))
+    length=$((length + 1))
+    [ "$i" != 600 ] || break
+  done
+  echo "VERA_ORBIT step=$step reached=$length cycles=$((1200 / length))"
+}
+session() {
+  local task
+  printf '\n   V E R A   /   O S     0.1  +  L I V E\n'
+  echo '   Wie aus uns ein Linux wird'
+  echo '   RAM only | No installer | No persistence'
+  echo "VERA_READY $firmware $kernel"
+  while :; do
+    printf '\n[36/37] Orbit  [p] Profil  [i] System  [0] Power off\nvera> '
+    IFS= read -r task || return
+    case "$task" in
+      36|37) orbit "$task" ;;
+      p) $bb cat /etc/vera.toml ;;
+      i) $bb uname -a; $bb head -n 3 /proc/meminfo ;;
+      0) echo VERA_HALT; $bb poweroff -f ;;
+      *) echo '36 / 37 / p / i / 0' ;;
+    esac
+  done
+}
+if [ -c /dev/ttyS0 ]; then
+  session </dev/ttyS0 >/dev/ttyS0 2>&1 &
+fi
+while :; do
+  session </dev/tty1 >/dev/tty1 2>&1
+  $bb sleep 1
+done
