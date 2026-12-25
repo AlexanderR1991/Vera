@@ -59,3 +59,23 @@ export const highlights=selectHighlights(runs);
 export const updated=runs.map(r=>r.date).sort().at(-1);
 export const anchor=id=>"run-"+id.toLowerCase();
 export const locale=lang=>lang==="de"?0:1;
+
+// Categories change where a run appears, never its colour, evidence or ID.
+export const topics = [
+  ["klima", ["Klima & Umwelt","Climate & environment"], ["Klimaschutz","Umwelt","Vogelzählung","Regenmessung"]],
+  ["energie", ["Energie & Fertigung","Energy & manufacturing"], ["Energie","Fertigung"]],
+  ["mobilitaet", ["Mobilität & Zugang","Mobility & access"], ["Nahverkehr","Mobilität","Barrierefreiheit"]],
+  ["sensorik", ["Zeit & Sensorik","Time & sensing"], ["Messzeit","Zeitmessung","Zeitumstellung","Signalübertragung","Kartografie","Raumakustik"]],
+  ["logik", ["Logik & Entscheidungen","Logic & decisions"], ["Logik","Mathematik","Alltag","Zusammenarbeit","Entscheidungstheorie","Lernen","Formulargestaltung"]],
+  ["kultur", ["Sprache & Kultur","Language & culture"], ["Musikinformatik","Kunst und Sprache","Textkritik","Museum","Digitale Werkzeuge"]],
+  ["weitere", ["Weitere Themen","Other topics"], []]
+];
+const byField=new Map(topics.flatMap(group=>group[2].map(field=>[field,group])));
+export const topicOf=run=>byField.get(run.field[0]) ?? topics.at(-1);
+export function groupRuns(rows){
+  const ranked=rankRuns(rows);
+  return topics.map(topic=>({
+    id:"lab-"+topic[0], name:topic[1], items:ranked.filter(r=>topicOf(r)===topic)
+  })).filter(group=>group.items.length);
+}
+export const categories=groupRuns(entries);

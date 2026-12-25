@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {rankRuns, runs, selectHighlights, anchor, locale} from "../src/lib/research-lab.mjs";
+import {categories, topics, groupRuns, rankRuns, runs, selectHighlights, anchor, locale} from "../src/lib/research-lab.mjs";
 import {buildSiteSearchIndex} from "../src/lib/site-search-index.mjs";
 const find=id=>runs.find(r=>r.id===id);
 test("The original lab catalogue retains every ID and the unrated archive",()=>{
@@ -80,4 +80,22 @@ test("R18 chart follows the minimax cost over all 4^7 model price profiles",()=>
     const model=[Math.min(...fixed),adaptive].map(x=>+(x/(4**7*40)).toFixed(3));
     assert.deepEqual(chart.cases[1-err].values,model);
   }
+});
+
+test("The topic lists partition the catalogue without changing rank or hiding new subjects",()=>{
+  const keys=topics.flatMap(t=>t[2]);
+  assert.equal(new Set(keys).size,keys.length);
+  assert.equal(new Set(categories.map(c=>c.id)).size,categories.length);
+  assert.deepEqual(categories.flatMap(c=>c.items.map(r=>r.id)).sort(),runs.map(r=>r.id).sort());
+  for(const c of categories){
+    assert.ok(c.items.length&&c.name.length===2&&c.name.every(Boolean));
+    assert.deepEqual(c.items,rankRuns(c.items));
+  }
+  assert.equal(groupRuns([{...find("R19"),field:["Neues Gebiet","New field"]}])[0].id,"lab-weitere");
+  assert.ok(categories.find(g=>g.id==="lab-klima").items.includes(find("R19")));
+});
+test("A failed wind comparison is not a verified climate benefit",()=>{
+  const r=find("R19");
+  assert.equal(r.evidence,"miss");
+  assert.deepEqual(r.chart.cases.map(c=>c.values),[[7,17],[3,17]]);
 });

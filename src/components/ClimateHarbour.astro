@@ -1,0 +1,146 @@
+---
+import HarbourMap from "./HarbourMap.astro";
+import {weather, costs, target} from "../lib/climate-harbour.mjs";
+import "../styles/climate-harbour.css";
+const {lang}=Astro.props;
+const t=(de:string,en:string)=>lang==="de"?de:en;
+const projects=[
+  ["wind",t("Windpark","Wind farm"),t("+1 Park · Ertrag nach Wind","+1 farm · follows wind")],
+  ["sun",t("Solarfeld","Solar field"),t("+1 Feld · Ertrag nach Sonne","+1 field · follows sun")],
+  ["store",t("Speicher","Battery"),t("Bis zu 5 Strompunkte speichern","Save up to 5 power points")],
+  ["heat",t("Abwärme","Waste heat"),t("Bedarf dauerhaft −2","Cut demand by 2 each turn")],
+  ["check",t("Methansuche","Methane survey"),t("Leck finden, Reparatur freischalten","Find leak and unlock repair")],
+  ["seal",t("Reparatur","Repair"),t("Methanpunkte ab jetzt 0","Methane points drop to zero")],
+  ["wait",t("Abwarten","Wait"),t("Keine Baukosten","No construction cost")]
+];
+---
+<details class="hc" id="klimaschutz" data-harbour data-lang={lang}>
+  <summary class="hc-cover">
+    <span class="hc-intro">
+      <span class="hc-kicker">{t("Aufbauspiel · Hafenstadt 2040","City builder · Harbour 2040")}</span>
+      <strong>{t("Klimaschutz","Climate action")}</strong>
+      <span>{t("Sechs Runden bis zur Winterspitze. Versorge die Stadt und schließe das Methanleck.","Six rounds to peak winter demand. Power the city and fix the methane leak.")}</span>
+      <span class="hc-link"><span>{t("Stadt aufbauen","Build the city")} ↗</span><span>{t("Spiel einklappen","Collapse game")} ↑</span></span>
+    </span>
+    <HarbourMap />
+  </summary>
+  <div class="hc-body">
+    <noscript>{t("Das Spiel braucht JavaScript. Alle Forschungslisten darunter lassen sich auch ohne öffnen.","The game requires JavaScript. All the research lists below work without it.")}</noscript>
+    <div class="hc-play" hidden>
+      <label class="hc-math"><input type="checkbox" checked />{t("Weiße Mathematik","White mathematics")}</label>
+      <div class="hc-stats">
+        {[[t("Runde","Round"),"turn"],[t("Budget","Credits"),"credits"],[t("Speicher","Stored"),"charge"],[t("Fehlmenge","Unmet"),"unserved"],[t("Emissionen","Emissions"),"emissions"]].map(([label,key])=>
+          <div><span>{label}</span><b data-stat={key}></b></div>)}
+      </div>
+      <p class="hc-goal">{t("Pro Runde ein Projekt. Halte die Versorgung stabil, repariere das Leck und bleibe bei höchstens "+target+" Emissionspunkten insgesamt.","One project per round. Supply all demand, repair the leak and keep total emissions at or below "+target+" points.")}</p>
+      <div class="hc-board">
+        <div class="hc-options">
+          {projects.map(([key,title,desc])=><button type="button" data-project={key} aria-pressed="false">
+            <span>{title}</span><b>{costs[key]?"−"+costs[key]:"0"}</b><small>{desc}</small>
+          </button>)}
+        </div>
+        <div class="hc-plan">
+          <table>
+            <caption>{t("Vorschau je Anlage","Forecast per unit")}</caption>
+            <thead><tr><th scope="col">{t("Runde","Round")}</th>{weather.map((d,k)=><th scope="col">{k+1}</th>)}</tr></thead>
+            <tbody>{[["wind",t("Wind","Wind")],["sun",t("Sonne","Sun")],["load",t("Bedarf¹","Demand¹")]].map(([key,title])=>
+              <tr><th scope="row">{title}</th>{weather.map(d=><td>{d[key]}</td>)}</tr>)}</tbody>
+          </table>
+          <small>{t("¹ Vor Wärmenutzung","¹ Before heat recovery")}</small>
+          <div class="hc-result" role="status" aria-atomic="true">
+            <b data-message></b><p data-balance></p><p data-impact></p>
+          </div>
+        </div>
+      </div>
+      <div class="hc-actions">
+        <button type="button" data-go>{t("Runde spielen","Play round")} →</button>
+        <button type="button" data-undo>↶ {t("Zurück","Undo")}</button>
+        <button type="button" data-reset>{t("Neustart","Restart")}</button>
+      </div>
+      <p class="hc-log"></p>
+      <details class="hc-rules">
+        <summary>{t("Wie rechnet die Stadt?","How does the city work?")}</summary>
+        <p>{t("Die Stadt startet mit einem Windpark und einem Solarfeld. Je drei sind möglich. Jedes Projekt wirkt sofort. Strom aus Wind und Sonne deckt zuerst den Bedarf. Ein Speicher nimmt bis zu fünf Punkte Überschuss auf und gibt sie bei Flaute ab. Das Gaskraftwerk liefert danach höchstens vier Punkte pro Runde. Jeder fehlende Punkt zählt als Versorgungslücke.","Start with one wind farm and one solar field. You can own up to three of each. Projects take effect immediately. Renewables meet demand first. A battery stores up to five surplus points for later. Gas then supplies at most four points per round. Any remaining demand counts as unmet.")}</p>
+        <p>{t("Jeder Gaspunkt kostet zwei Emissionspunkte. Das Leck verursacht zwei weitere pro Runde bis zur Reparatur. Im Spiel findet die Suche das Leck sicher. Alle Zahlen sind erfundene Spielwerte. In Wirklichkeit muss eine Reparatur geprüft werden.","Each gas point adds two emission points. The leak adds two per round until fixed. The game assumes a survey always finds it. All quantities are fictional. Real repairs require verification.")}</p>
+      </details>
+    </div>
+    <a class="hc-real" href="#run-r19">{t("Zum realen Messversuch mit Methan · R19","Explore the real methane measurements · R19")} ↓</a>
+  </div>
+</details>
+<script>
+  import {allowed,initial,weather,step,target,won} from "../lib/climate-harbour.mjs";
+  const game=document.querySelector<HTMLElement>("[data-harbour]");
+  if(game){
+    const t=(de:string,en:string)=>game!.dataset.lang==="de"?de:en;
+    const one=(sel:string)=>game!.querySelector<HTMLElement>(sel)!;
+    const say=(sel:string,msg:string)=>{one(sel).textContent=msg;};
+    const buttons=Array.from(game.querySelectorAll<HTMLButtonElement>("[data-project]"));
+    const title=(key:string)=>buttons.find(b=>b.dataset.project===key)!.querySelector("span")!.textContent;
+    const go=one("[data-go]") as HTMLButtonElement;
+    const undo=one("[data-undo]") as HTMLButtonElement;
+    const history:string[]=[];
+    let choice="wind";
+    function draw(){
+      const s=history.reduce((prev,key)=>step(prev,key).next,initial());
+      const done=s.turn===weather.length;
+      if(!allowed(s,choice))choice="wait";
+      const p=done?null:step(s,choice);
+      const built=p?.next??s;
+      for(const b of buttons){
+        const key=b.dataset.project!;
+        b.disabled=!allowed(s,key);
+        b.setAttribute("aria-pressed",String(!done&&key===choice));
+      }
+      for(const asset of game!.querySelectorAll<SVGElement>("[data-asset]")){
+        const key=asset.dataset.asset! as keyof typeof s, min=Number(asset.dataset.n);
+        asset.classList.toggle("hc-absent",built[key]<min);
+        asset.classList.toggle("hc-proposed",s[key]<min&&built[key]>=min);
+      }
+      game!.querySelectorAll("tr").forEach(row=>Array.from(row.cells).forEach((cell,j)=>{
+        cell.classList.toggle("hc-current",j===s.turn+1);
+      }));
+      say("[data-stat=turn]",Math.min(s.turn+1,weather.length)+" / "+weather.length);
+      say("[data-stat=credits]",String(s.credits));
+      say("[data-stat=charge]",s.charge+" / "+(s.store*5));
+      say("[data-stat=unserved]",String(s.unserved));
+      say("[data-stat=emissions]",s.emissions+" / "+target);
+      say("[data-equation=leak]","CH₄ "+(built.seal?"✓":built.check?"+2":"?"));
+      if(p){
+        const d=weather[s.turn];
+        say("[data-equation=wind]","Pᵥ = "+built.wind+" × "+d.wind);
+        say("[data-equation=demand]",p.clean+" + "+p.gas+" + "+p.discharge+(p.shortage?" < ":" ≥ ")+p.demand);
+        say("[data-equation=store]","S = "+built.charge+" / "+(built.store*5));
+        say("[data-equation=supply]","P = "+built.wind+"×"+d.wind+" + "+built.sun+"×"+d.sun+" = "+p.clean);
+        say("[data-equation=carbon]","ΔE = 2×"+p.gas+" + "+p.leak+" = "+p.pollution);
+        say("[data-message]",t("Vorschau · ","Preview · ")+title(choice));
+        say("[data-balance]",t("Erneuerbar ","Clean ")+p.clean+t(" + Speicher "," + storage ")+p.discharge+t(" + Gas "," + gas ")+p.gas+t(" bei Bedarf "," for demand ")+p.demand+".");
+        say("[data-impact]",t("Lücke ","Unmet ")+p.shortage+t(" · Ladestand "," · Stored ")+built.charge+t(" · Emissionen +"," · Emissions +")+p.pollution);
+      }else{
+        say("[data-equation=wind]","n = "+s.wind);
+        say("[data-equation=demand]","Σ ΔD = "+s.unserved);
+        say("[data-equation=store]","S = "+s.charge);
+        say("[data-equation=supply]","Σ "+t("Stromlücken","shortfall")+" = "+s.unserved);
+        say("[data-equation=carbon]","Σ E = "+s.emissions);
+        say("[data-message]",won(s)?t("Stadt versorgt. Klimaziel erreicht.","City powered. Target achieved."):t("Ziel verfehlt","Target missed"));
+        say("[data-balance]",[s.unserved?t("Strom fehlte.","Demand went unmet."):"",
+          !s.seal?t("Das Leck ist offen.","The leak is still open."):"",
+          s.emissions>target?t("Zu viele Emissionen.","Emissions exceeded the limit."):"",
+          won(s)?t("Leck repariert. Keine Stromlücke.","Leak fixed. No shortages."):""].filter(Boolean).join(" "));
+        say("[data-impact]",t("Emissionspunkte insgesamt · ","Total emission points · ")+s.emissions);
+      }
+      go.textContent=done?t("Noch einmal spielen","Play again"):t("Runde spielen →","Play round →");
+      undo.disabled=!history.length;
+      say(".hc-log",history.map((k,i)=>(i+1)+" "+title(k)).join("  ·  "));
+    }
+    function reset(){history.length=0;choice="wind";draw();}
+    for(const b of buttons)b.addEventListener("click",()=>{choice=b.dataset.project!;draw();});
+    go.addEventListener("click",()=>{
+      if(history.length===weather.length){reset();return;}
+      history.push(choice);choice="wait";draw();
+    });
+    undo.addEventListener("click",()=>{choice=history.pop()??"wind";draw();});
+    one("[data-reset]").addEventListener("click",reset);
+    draw();
+    one(".hc-play").hidden=false;
+  }
+</script>
