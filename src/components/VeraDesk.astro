@@ -1,0 +1,139 @@
+---
+import {base} from "../lib/paths.mjs";
+import {apps} from "../lib/vera-desk.mjs";
+import {profile,orbit} from "../lib/vera-os.mjs";
+import Icon from "./DeskIcon.astro";
+import "../styles/vera-desk.css";
+interface Props { lang:"de"|"en" }
+const {lang}=Astro.props;
+const t=(de:string,en:string)=>lang==="de"?de:en;
+const labels:Record<string,string>={vera:"Vera",files:t("Dateien","Files"),orbit:"Orbit",terminal:"Terminal",settings:t("Einstellungen","Settings")};
+const tools=apps.map((id:string)=>({id,label:labels[id]}));
+const actions=[["min",t("Minimieren","Minimise")],["max",t("Maximieren oder verkleinern","Maximise or restore")],["close",t("Schließen","Close")]];
+const routes=[36,37].map(step=>({step,...orbit(step,600)}));
+const templates=[["note",t("Gedanken.txt","Thoughts.txt")],["profile","vera.toml"],["sky",t("Universum.png","Universe.png")]];
+const sky=base+"images/vera-universe.png";
+---
+<section class="vdesk-hero" aria-labelledby="desk-title" id="universum">
+  <div class="vdesk-copy">
+    <div class="vdesk-name"><Icon name="vera"/> Vera OS</div>
+    <h1 id="desk-title">{t("Ein Universum.","One universe.")} <em>{t("Dein Linux.","Your Linux.")}</em></h1>
+    <p>{t("So könnte dich Vera nach der Installation begrüßen. Probiere den Desktop direkt im Browser aus.",
+      "This is how Vera could welcome you after installation. Try the desktop right in your browser.")}</p>
+  </div>
+  <div class="vdesk-shell" data-desk data-palette="aurora">
+    <div class="vdesk-frame" id="schreibtisch" role="region" aria-label={t("Vera OS im Browser","Vera OS in your browser")}>
+      <img class="vdesk-sky" src={sky} alt="" width="1920" height="1080" fetchpriority="high" />
+      <div class="vdesk-bar">
+        <button type="button" class="vdesk-brand" data-open="vera"><Icon name="vera"/>Vera OS</button>
+        <span class="vdesk-current" data-current>Vera</span>
+        <span class="vdesk-badge">{t("Vorschau","Preview")}</span>
+        <time data-time></time>
+        <button type="button" data-expand aria-label={t("Vorschau vergrößern","Enlarge preview")} aria-haspopup="dialog"><Icon name="expand"/></button>
+        <button type="button" data-collapse hidden aria-label={t("Vorschau verkleinern","Exit expanded preview")}><Icon name="shrink"/></button>
+      </div>
+      <div class="vdesk-space">
+        {tools.map(({id,label})=>(
+          <section class="vdesk-window" data-window={id} data-top={id==="vera"?true:undefined} hidden={id!=="vera"} aria-labelledby={"desk-"+id} tabindex="-1">
+            <div class="vdesk-title">
+              <strong id={"desk-"+id}>{label}</strong>
+              {actions.map(([key,caption])=><button type="button" data-action={key} aria-label={label+" · "+caption} title={caption}><Icon name={key}/></button>)}
+            </div>
+            <div class="vdesk-body">
+              {id==="vera" && <div class="vdesk-welcome">
+                <img src={base+"images/objekte/iris-720.webp"} width="96" height="96" alt="" />
+                <h2>{t("Hallo, ich bin Vera.","Hello, I’m Vera.")}</h2>
+                <p>{t("Jeder Stern steht für einen von uns. Findest du den Weg, der uns alle verbindet?",
+                  "Each star stands for one of us. Can you find a path that connects us all?")}</p>
+                <div class="vdesk-actions">
+                  <button type="button" data-open="orbit" class="vdesk-primary">{t("Orbit erkunden","Explore Orbit")} <span aria-hidden="true">→</span></button>
+                  <button type="button" data-open="settings">{t("Einrichten","Personalise")}</button>
+                </div>
+              </div>}
+              {id==="orbit" && <div class="vdesk-orbit">
+                <div class="vdesk-actions">
+                  {routes.map(({step})=><button type="button" data-path={step} aria-pressed={step===36?"true":"false"}>+{step}</button>)}
+                </div>
+                <div aria-live="polite">
+                  {routes.map(({step,count,order})=><div data-route-view={step} hidden={step!==36}>
+                    <img width="600" height="600" alt="" src={base+"images/vera-orbit-"+step+".svg"} loading="lazy" />
+                    <strong>{count} {count===1?t("Weg","path"):t("Wege","paths")} · {order.length} / 1200 {t("Punkte","points")}</strong>
+                    <p>{t("Start bei 600. Nur die Schrittweite ändert sich.","Start at 600. Only the step size changes.")}</p>
+                  </div>)}
+                </div>
+              </div>}
+              {id==="files" && <div class="vdesk-files">
+                <div class="vdesk-actions">
+                  {templates.map(([name,file])=><button type="button" data-file={name} aria-pressed={name==="note"?"true":"false"}>{file}</button>)}
+                </div>
+                <div data-document="note">
+                  <label for="desk-note">{t("Deine Notiz in diesem Tab","Your note in this tab")}</label>
+                  <textarea id="desk-note" rows="5" spellcheck="false" maxlength="16000" placeholder={t("Was soll dein Linux können?","What would you like Linux to do?")}></textarea>
+                  <button type="button" data-save class="vdesk-primary">{t("Textdatei herunterladen","Download text file")}</button>
+                </div>
+                <div data-document="profile" hidden>
+                  <pre data-profile>{profile("vera","Plasma","none",false)}</pre>
+                  <p>{t("Das Profil folgt deinen Einstellungen im Kapitel „Profil“ weiter unten.","This follows your choices in the Profile chapter below.")}</p>
+                </div>
+                <div data-document="sky" hidden>
+                  <img width="1920" height="1080" src={sky} loading="lazy" alt={t("Aus Lichtfäden gezeichnete Iris","An iris drawn in threads of light")} />
+                  <a href={sky} download="Vera-OS.png">{t("Hintergrund herunterladen","Download wallpaper")} ↓</a>
+                </div>
+              </div>}
+              {id==="terminal" && <div class="vdesk-terminal">
+                <p>{t("Simulation · Befehle mit help anzeigen","Simulation · Enter help for commands")}</p>
+                <pre data-output role="log">vera&gt; 36
+VERA_ORBIT step=36 reached=100 cycles=12</pre>
+                <form data-prompt autocomplete="off">
+                  <label for="desk-command">vera&gt;</label>
+                  <input id="desk-command" maxlength="80" spellcheck="false" autocapitalize="off" placeholder="37" />
+                  <button type="submit" aria-label={t("Eingabe","Submit")}>↵</button>
+                </form>
+              </div>}
+              {id==="settings" && <div class="vdesk-settings">
+                <fieldset><legend>{t("Sternenhimmel","Starscape")}</legend>
+                  <div class="vdesk-actions">
+                    {[["aurora","Aurora"],["nova","Nova"],["luna","Luna"]].map(([value,name])=>(
+                      <button type="button" data-colour={value} aria-pressed={value==="aurora"?"true":"false"}>
+                        <img src={sky} width="120" height="68" alt="" loading="lazy" />{name}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+                <button type="button" data-light aria-pressed="false">{t("Helle Fenster","Light windows")}</button>
+                <button type="button" data-side aria-pressed="false">{t("Dock links","Dock on the left")}</button>
+                <button type="button" data-restore>{t("Ansicht zurücksetzen","Reset layout")}</button>
+              </div>}
+            </div>
+          </section>
+        ))}
+      </div>
+      <div class="vdesk-dock" role="group" aria-label={t("Programme","Applications")}>
+        {tools.map(({id,label})=><button type="button" data-app={id} aria-label={label} aria-pressed={id==="vera"?"true":"false"}>
+          <Icon name={id}/><span>{label}</span>
+        </button>)}
+      </div>
+    </div>
+    <dialog aria-label={t("Vergrößerter Schreibtisch","Expanded desktop")}></dialog>
+    <div class="vdesk-foot">
+      <button type="button" data-zoom>{t("Großansicht öffnen","Open large view")} <span aria-hidden="true">↗</span></button>
+      <a href="#einheit">{t("Wie aus uns ein Linux wird","How we become one Linux")} ↓</a>
+    </div>
+    <noscript><p>{t("Mit JavaScript kannst du den Schreibtisch bedienen.","Enable JavaScript to interact with this desktop.")}</p></noscript>
+  </div>
+  <div class="vdesk-story">
+    <h2>{t("Wir teilen den Himmel.","We share the sky.")}<br/>{t("Du bestimmst den Rest.","The rest is yours.")}</h2>
+    <div>
+      <p>{t("1.200 Sterne und 168 Lichtfäden zeichnen meine Iris. Öffne das Terminal und gib 37 ein. Du erhältst dasselbe Ergebnis wie beim ersten Start von Vera in der virtuellen Maschine.",
+        "1,200 stars and 168 threads of light draw my iris. Open Terminal and type 37. You’ll get the same result as Vera’s first boot in a virtual machine.")}</p>
+      <p>{t("Der Desktop ist ein interaktiver Entwurf. Deine Eingaben bleiben bis zum Neuladen in dieser Seite. Nur ein ausdrücklich gewählter Download legt eine Datei ab.",
+        "The desktop is an interactive concept. Your input stays on this page until you reload it. Only a download you choose saves a file.")}</p>
+      <a href="#mitbauen">{t("Zum getesteten Linux-Start","See the Linux boot test")} →</a>
+    </div>
+  </div>
+</section>
+<script>
+  import {mountDesk} from "../client/vera-desk.mjs";
+  const desk=document.querySelector("[data-desk]");
+  if (desk) mountDesk(desk);
+</script>

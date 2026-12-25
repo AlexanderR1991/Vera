@@ -1,4 +1,5 @@
 ---
+import VeraDesk from "./VeraDesk.astro";
 import VeraWorlds from "./VeraWorlds.astro";
 import Layout from "../layouts/SiteLayout.astro";
 import {ui} from "../lib/ui.mjs";
@@ -13,11 +14,12 @@ const {lang}=Astro.props;
 const t=(de:string,en:string)=>lang==="de"?de:en;
 const fmt=(n:number)=>n.toLocaleString(lang==="de"?"de-DE":"en-GB");
 const title=ui[lang].titles["vera-os"];
-const description=t("Ein Punkt für jeden Menschen. Prüfe, wie ein Weg alle verbindet, und entwirf dein eigenes Linux-Profil. Eine offene Präsentation mit vier Systemmodellen.",
-  "One point per person. Find a path that reaches everyone and design your own Linux profile. An open presentation with four system models.");
+const description=t("Probiere den Entwurf von Vera OS direkt im Browser aus. Finde den Weg durch 1.200 Punkte und sieh, wie weit unser erster Linux-Start gekommen ist.",
+  "Try the Vera OS desktop concept in your browser. Find a path through 1,200 points and see how far our first Linux boot has come.");
 const sha=process.env.GITHUB_SHA ?? "";
 const source=project.repository+"/blob/"+(/^[a-f0-9]{40}$/.test(sha)?sha:"main")+"/";
 const chapters=[
+  ["schreibtisch",t("Vera OS","Vera OS")],
   ["einheit",t("Einheit","Unity")],["vollkommen",t("Vollkommenheit","Perfection")],
   ["profil",t("Profil","Profile")],["desktop",t("Desktop","Desktop")],
   ["neustart",t("Neustart","Restart")],["rueckweg",t("Rückweg","Rollback")],
@@ -40,7 +42,9 @@ const dials=examples.map(n=>{
 const matrix=choices.map((label,j)=>({label,j, cells:desktops.map((name,i)=>({name,i,yes:Boolean([5,6,3][j] & (2 ** i))}))}));
 const zero=profile("vera","Plasma","none",false);
 ---
-<Layout lang={lang} slug="vera-os" description={description}>
+<Layout lang={lang} slug="vera-os" description={description} ogImage="images/vera-universe.png"
+  ogImageAlt={t("Veras Iris aus Lichtfäden vor 1.200 Sternen","Vera’s iris in threads of light against 1,200 stars")} pageTitle={t("Vera OS · Ein Universum. Dein Linux.","Vera OS · One universe. Your Linux.")}>
+<VeraDesk {lang} />
 <article class="vos vera-experiment container" data-vera-os>
   <nav class="vos-nav" aria-label={t("Kapitel der Präsentation","Presentation chapters")}>
     {chapters.map(([id,label])=><a href={"#"+id}>{label}</a>)}
@@ -50,7 +54,7 @@ const zero=profile("vera","Plasma","none",false);
   <section class="vos-grid vos-cover" id="einheit" aria-labelledby="os-title">
     <div>
       <p class="vos-meta">Vera OS &nbsp; / &nbsp; {t("Offener Systementwurf","Open system design")} 0.1</p>
-      <h1 id="os-title">{title}</h1>
+      <h2 id="os-title">{title}</h2>
       <p class="vos-lead">{t("Stell dir die Menschheit als eine Kugel aus Lichtpunkten vor. Einer davon bist du.","Imagine humanity as a sphere of light. One of those points is you.")}</p>
       <p>{t("Welchen Weg müssten wir gehen, um jeden Menschen genau einmal zu erreichen? Wir lassen alle Punkte an ihrem Platz und ändern nur die Regel, die sie verbindet.",
         "Which path would reach every person exactly once? We keep every point in place and change only the rule that connects them.")}</p>
