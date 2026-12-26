@@ -1,0 +1,147 @@
+---
+import {base,pathFor} from "../lib/paths.mjs";
+import {examples} from "../lib/vera-space.mjs";
+import "../styles/vera-space.css";
+const {lang}=Astro.props;
+const t=(de:string,en:string)=>lang==="de"?de:en;
+const demo=examples(lang);
+const material={earth:base+"images/forschung/elbe.jpg",night:base+"images/forschung/iss043-e-86375.jpg",dialogue:base+"images/pinnwand/dialogue-320.webp",still:base+"images/vera-eclipse-73.png"};
+const palette=Object.entries(material).map(([k,url])=>"--"+k+":url("+url+")").join(";");
+const boards=[[0,1,4],[2,3,5]];
+const index=(i:number)=>String(i+1).padStart(2,"0");
+const lines=Array.from({length:34},(_,i)=>
+  "M-2 "+(16+i*2.7)+" C72 "+(24+i*1.6)+",67 "+(-34+i*4.9)+",113 "+(51+17*Math.sin(i/8))+
+  " S164 "+(102-i*2.2)+",232 "+(23+2*i));
+const plate=Array.from({length:15},(_,j)=>"M"+(j*10)+" 0v100M0 "+(j*100/14)+"h140").join("");
+---
+<section class="vs" id="raum" data-space style={palette} data-material={JSON.stringify(material)} aria-labelledby="space-heading">
+  <header class="vs-head">
+    <h1 id="space-heading">Vera OS <i>/</i> {t("Freiraum","Open space")}</h1>
+    <div class="vs-meta"><span>{t("Browserentwurf","Browser concept")}</span><b data-board>{t("Beispiel","Example")}</b></div>
+    <div class="vs-tools">
+      <button type="button" data-new>{t("＋ Notiz","＋ Note")}</button>
+      <button type="button" data-switch>{t("Eigener Raum","My space")}</button>
+      <button type="button" data-import>{t("Öffnen","Open")}</button>
+      <input type="file" accept=".txt,.md,.json" hidden data-input />
+      <button type="button" data-export>{t("Sichern","Save")}</button>
+      <button type="button" data-immersive aria-pressed="false" aria-label={t("Vollbild","Full view")} title={t("Vollbild","Full view")}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <div class="vs-stage">
+    <svg class="vs-links" aria-hidden="true" fill="none">{boards.flat().map(i=><path data-wire={i}/>)}</svg>
+    <div class="vs-centre">
+      <p class="vs-question">{t("Wie viel Zeit hast du?","How much time do you have?")}</p>
+      <div class="vs-disc">
+        <canvas aria-hidden="true" data-iris width="600" height="600"></canvas>
+        <div class="vs-count" aria-hidden="true"><strong data-budget>25</strong><span>MIN</span></div>
+        <input type="range" min="1" max="180" step="1" value="25" data-scrub
+          aria-label={t("Verfügbare Minuten","Available minutes")} aria-describedby="space-gesture"/>
+      </div>
+      <div class="vs-scrub">
+        <button type="button" data-delta="-5" aria-label={t("Fünf Minuten weniger","Five minutes less")}>−5</button>
+        <span id="space-gesture">{t("↔ Ziehen für Zeit","↔ Drag to set time")}</span>
+        <button type="button" data-delta="5" aria-label={t("Fünf Minuten mehr","Five minutes more")}>+5</button>
+      </div>
+      <div class="vs-plan">
+        <output data-result aria-live="polite"></output>
+        <button type="button" class="vs-go" data-begin>{t("Fokus starten","Start focus")} <span aria-hidden="true">→</span></button>
+        <button type="button" class="vs-under" data-reason>{t("Warum diese Auswahl?","Why this selection?")}</button>
+      </div>
+    </div>
+    {boards.map((side,j)=>(
+      <div class:list={["vs-side",j===0?"vs-left":"vs-right"]}>
+        {side.map(i=>(
+          <article data-slot={i} class="vs-pin" hidden={!demo[i]}>
+            <button type="button" data-edit>
+              <span class="vs-art" data-motif={demo[i]?.art}>
+                <span class="vs-photo vs-earth"></span><span class="vs-photo vs-night"></span><span class="vs-photo vs-dialogue"></span>
+                <svg class="vs-signal" viewBox="0 0 230 115" fill="none" aria-hidden="true" preserveAspectRatio="none">
+                  {lines.map((d,k)=><path d={d} stroke={k%7===0?"#ff9259":"#c2d7d2"} stroke-width={k%7===0?.85:.45}/>)}
+                </svg>
+                <svg class="vs-layers" viewBox="0 0 220 145" fill="none" aria-hidden="true">
+                  <path d="M15 42v58M205 42v58M94 12v64M126 68v64" stroke="#66726e" stroke-width=".6" stroke-dasharray="2 3"/>
+                  {[0,1,2].map(k=><g transform={"matrix(.8 .24 -.78 .34 93 "+(73-k*29)+")"}>
+                    <rect width="140" height="100" fill={k===0?"#212627":"#f2f1e9"} fill-opacity=".92" stroke="#1b2326"/>
+                    <path d={plate} stroke={k===0?"#e1e9e9":"#20272a"} stroke-width=".48"/>
+                    <rect x={16+k*15} y={22+k*5} width="36" height="28" fill={k===2?"#cb532b":"#535b5c"}/>
+                  </g>)}
+                </svg>
+                <span class="vs-type" data-letter></span>
+                <span class="vs-reg" aria-hidden="true">{index(i)}</span>
+              </span>
+              <span class="vs-name">{demo[i]?.title}</span>
+              <span class="vs-time" data-min></span>
+            </button>
+            <button type="button" data-pin aria-pressed="false"><span aria-hidden="true">＋</span></button>
+          </article>
+        ))}
+      </div>
+    ))}
+    <p class="vs-empty" hidden>{t("Platz für deine erste Notiz. Öffne eine Datei oder fang mit einer Zeile an.","Room for your first note. Open a file or start with a line.")}</p>
+  </div>
+  <div class="vs-bottom">
+    <button type="button" data-add>＋ {t("Neue Notiz","New note")}</button>
+    <span class="vs-guide">{t("Bild öffnen zum Schreiben · ＋ am Bild reserviert Zeit","Open an image to write · ＋ on an image reserves time")}</span>
+    <div class="vs-pages" hidden><button type="button" data-back aria-label={t("Vorige Seite","Previous page")}>←</button><span data-index></span><button type="button" data-next aria-label={t("Nächste Seite","Next page")}>→</button></div>
+    <button type="button" data-move aria-pressed="true">{t("Bewegung aus","Motion off")}</button>
+    <a href="#schreibtisch">{t("Fensteransicht","Window view")} ↘</a>
+  </div>
+  <p class="vs-status" data-status role="status">{t("Nur in diesem Tab. Vor dem Schließen sichern. Öffnet TXT, MD und gespeicherte Räume.","Only in this tab. Save before closing. Opens TXT, MD and saved spaces.")}</p>
+  <noscript><p>{t("Mit JavaScript kannst du den Raum bewegen. Ohne JavaScript kannst du den Bauplan lesen.","Enable JavaScript to move through the space. The blueprint is also available without it.")} <a href="#bauplan">{t("Zum Bauplan","Blueprint")}</a></p></noscript>
+  <dialog class="vs-read" aria-labelledby="read-title">
+    <form method="dialog" class="vs-exit"><button>{t("Zurück in den Raum","Back to space")} ↗</button></form>
+    <div class="vs-reader">
+      <small>{t("Rechenweg","Method")}</small>
+      <h2 id="read-title">{t("Was passt in deine Zeit?","What fits your time?")}</h2>
+      <p data-proof></p>
+      <ol data-list></ol>
+      <p>{t("Mit ＋ reservierst du Zeit. Für den Rest sucht Vera die Kombination mit der höchsten Summe deiner Gewichte. Bei gleicher Summe bleibt möglichst viel Zeit frei. Du kannst Zeit, Gewicht und Auswahl ändern.",
+        "Use ＋ to reserve time. For the rest Vera finds the combination with the highest sum of your weights. Ties leave as much time free as possible. You can change the time, weights and selection.")}</p>
+      <p>{t("Ein Strich am inneren Ring ist eine Minute. Die Bögen zeigen die Dauer der gewählten Notizen. Bei Zeitmangel zeigt Rot den gesamten Bedarf. Die äußeren Fäden reagieren auf deine Bewegung und veranschaulichen die Perspektive.",
+        "Each tick on the inner ring is a minute. Arcs show the duration of selected notes. If time runs short, red shows the total required. Outer threads respond to movement to show perspective.")}</p>
+    </div>
+  </dialog>
+  <dialog class="vs-paper" aria-labelledby="paper-title">
+    <div class="vs-sheet">
+      <div class="vs-label">
+        <h2 id="paper-title">{t("Notiz","Note")}</h2>
+        <div class="vs-clock" hidden>
+          <time data-left></time><button type="button" data-pause></button>
+        </div>
+        <button type="button" data-close>{t("Zurück","Back")} ↗</button>
+      </div>
+      <form class="vs-form">
+        <div class="vs-writing">
+          <input required maxlength="90" data-title aria-label={t("Titel","Title")} placeholder={t("Gib deinem Gedanken einen Namen","Give your thought a name")} />
+          <img class="vs-picture" data-picture hidden alt="" />
+          <textarea data-body maxlength="48000" aria-label={t("Text","Text")} placeholder={t("Schreib hier weiter …","Keep writing here …")} spellcheck="true"></textarea>
+        </div>
+        <aside>
+          <label>{t("Minuten","Minutes")}<input type="number" step="1" min="1" max="180" required data-duration /></label>
+          <label>{t("Gewicht","Weight")}<select data-weight>
+            <option value="1">1 · {t("Später","Later")}</option><option value="2">2 · {t("Wichtig","Important")}</option><option value="3">3 · {t("Sehr wichtig","Very important")}</option>
+          </select></label>
+          <label><input type="checkbox" data-lock /> {t("Zeit fest reservieren","Reserve time")}</label>
+          <label>{t("Motiv","Artwork")}<select data-art>
+          {["earth","layers","dialogue","night","signal","type"].map((art,i)=><option value={art}>{[t("Elbe","Elbe"),t("Bauplan","Blueprint"),t("Gespräch","Dialogue"),t("Erde","Earth"),t("Welle","Wave"),t("Schrift","Type")][i]}</option>)}
+          </select></label>
+          <a data-source hidden href={pathFor(lang,"open-source-forschung")} target="_blank" rel="noopener noreferrer">{t("Bildquellen im Labor","Image sources in the lab")} ↗</a>
+          <button type="button" data-text>{t("Als Text sichern","Save as text")} ↓</button>
+          <button type="button" data-done></button>
+          <button type="submit" class="vs-confirm">{t("Übernehmen","Apply")} ↵</button>
+        </aside>
+      </form>
+      <p data-hint role="status"></p>
+    </div>
+  </dialog>
+</section>
+<dialog class="vs-theatre" aria-label={t("Freiraum in Großansicht","Expanded space")}></dialog>
+<script>
+  import {mountSpace} from "../client/vera-space.mjs";
+  const room=document.querySelector("[data-space]");
+  if(room) mountSpace(room);
+</script>

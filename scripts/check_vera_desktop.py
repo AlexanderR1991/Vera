@@ -24,6 +24,47 @@ window.onload=()=>{
       const doc=frame.contentDocument, w=frame.contentWindow;
       const one=q=>doc.querySelector(q), click=q=>one(q).click();
       const check=(v,name)=>{if(!v) throw Error(frame.width+" "+name)};
+      check(one(".vs-ready"),"workspace mounted");
+      const room=one("[data-space]");
+      const get=q=>room.querySelector(q);
+      const touch=q=>get(q).click();
+      const notes=()=>room.querySelectorAll("[data-slot]:not([hidden])").length;
+      check(notes()===5 && room.querySelectorAll("[data-chosen]").length===2,"example");
+      check(get("[data-result]").textContent.includes("25 min"),"time allocation");
+      for(const q of [".vs-head",".vs-bottom",".vs-stage",".vs-centre",".vs-tools"]){
+        const el=get(q);
+        check(el.scrollWidth<=el.clientWidth+2,q+" overflow");
+      }
+      check(get(".vs-earth").getBoundingClientRect().width>55,"visual pin");
+      touch('[data-slot="1"] [data-pin]');
+      check(room.hasAttribute("data-short")&&get("[data-begin]").disabled,"required 30 minutes");
+      touch('[data-delta="5"]');
+      check(!room.hasAttribute("data-short")&&get("[data-budget]").textContent==="30","update plan");
+      touch("[data-begin]");
+      check(get(".vs-paper").open && get("[data-left]").textContent==="30:00","focus starts");
+      touch("[data-pause]");
+      touch("[data-close]");
+      touch("[data-reason]");
+      check(get(".vs-read").open && get("[data-list]").children.length===5,"explanation");
+      get(".vs-read").close();
+      touch("[data-switch]");
+      check(!notes(),"separate personal space");
+      touch("[data-new]");
+      get("[data-title]").value="Test <em>note</em>";
+      get("[data-body]").value="Stored as text";
+      get("[data-duration]").value=12;
+      touch("[data-close]");
+      check(notes()===1 && !get(".vs-name em") && get(".vs-name").textContent.includes("<em>"),"new plain note");
+      touch("[data-immersive]");
+      check(one(".vs-theatre").open,"large space");
+      touch('[data-slot="0"] [data-edit]');
+      check(get("[data-body]").value==="Stored as text","reopen");
+      touch("[data-done]");
+      check(get("[data-begin]").disabled,"completion");
+      touch("[data-immersive]");
+      touch("[data-switch]");
+      check(notes()===5 && !one(".vs-theatre").open,"back to example");
+      click(".window-edition > summary");
       check(one(".desk-ready"),"mount");
       check(one(".vdesk-sky").naturalWidth===1920,"wallpaper");
       check(one('meta[property="og:image"]').content.endsWith("/images/vera-humanity.png"),"link preview");
@@ -155,7 +196,7 @@ def check_desktop():
             server.shutdown()
         if result.returncode or 'data-result="ok"' not in result.stdout:
             raise RuntimeError("Desktop browser test failed "+result.stdout[:350]+" "+result.stderr[-500:])
-        print("Desktop browser test OK · DE 1366px / EN 390px / DE 320px · Humanity, blueprint, angles, downloads, dock, windows, orbit, files, console, themes, dialog, thread")
+        print("Desktop browser test OK · DE 1366px / EN 390px / DE 320px · spatial room, required time, focus, editable notes, Humanity, blueprint, angles, downloads, dock, windows, orbit, files, console, themes, dialog, thread")
 
 
 if __name__ == "__main__":
