@@ -1,12 +1,15 @@
 ---
+import DaylightHeader from "./DaylightHeader.astro";
+import DaylightCycle from "./DaylightCycle.astro";
+import ResearchExperiments from "./ResearchExperiments.astro";
 import MethaneIris from "./MethaneIris.astro";
 import LabSketch from "./LabSketch.astro";
 import ClimateHarbour from "./ClimateHarbour.astro";
 import MicroPlot from "./MicroPlot.astro";
 import {runs, categories, ranks, evidence, locale, anchor} from "../lib/research-lab.mjs";
-import {research, issueDate} from "../lib/open-research.mjs";
+import {issueDate} from "../lib/open-research.mjs";
 import "../styles/research-lab.css";
-const {lang}=Astro.props;
+const {lang,date}=Astro.props;
 const i=locale(lang);
 const t=(de:string,en:string)=>i?en:de;
 const pct=(x:number)=>new Intl.NumberFormat(i?"en-GB":"de-DE",{style:"percent",minimumFractionDigits:1,maximumFractionDigits:1}).format(x);
@@ -14,54 +17,69 @@ const ct=(x:number)=>x.toFixed(3).replace(".",i?".":",")+" ct";
 const groups=Object.entries(ranks).filter(([key])=>runs.some(r=>r.impact===key));
 ---
 <div class="v-lab" data-lab>
-  <div class="lab-intro">
-    <h2>{t("Forschungslabor","Research lab")}</h2>
-    <nav class="lab-jump" aria-label={t("Im Labor","In the lab")}>
-      <a href="#klimaschutz">{t("Klimaschutz","Climate action")} ↓</a>
-      <a href="#kategorien">{t("Kategorien","Topics")} ↓</a>
-      <a href={"#"+research[0].id}>{t("Interaktive Versuche","Interactive experiments")} ↓</a>
-    </nav>
-  </div>
-  <MethaneIris {lang} />
-  <ClimateHarbour {lang} />
-  <div id="kategorien" class="lab-catalogue-head">
-    <h3>{t("Kategorien","Topics")}</h3>
-    <p>{t("Die Farben zeigen Veras persönliche Einschätzung des möglichen Nutzens. Der Prüfstand steht bei jedem Versuch.","Colours show Vera’s personal assessment of potential benefit. Each experiment lists the evidence separately.")}</p>
-  </div>
-  <div class="lab-tools">
-    <div class="lab-filters" hidden>
-      <label class="lab-search">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
-        <input type="search" aria-label={t("Versuche durchsuchen","Search experiments")} placeholder={t("Kategorie, Versuch oder Anwendung","Category, experiment or use")}/>
-      </label>
-      <select aria-label={t("Nach Veras Einschätzung filtern","Filter by Vera’s assessment")}>
-        <option value="">{t("Alle Farben","All colours")}</option>
-        {groups.map(([key,v])=><option value={key}>{v[i+1]} · {runs.filter(r=>r.impact===key).length}</option>)}
-      </select>
-      <button type="button" class="lab-reset" hidden>{t("Zurücksetzen","Reset")}</button>
-    </div>
-    <span class="lab-total" role="status">{runs.length} {t("Versuche","experiments")}</span>
-    <button class="lab-expand" type="button" hidden>{t("Alle öffnen","Expand all")}</button>
-    <details class="lab-key">
-      <summary>{t("Farben erklärt","Colour key")}</summary>
-      <div>
-        {Object.entries(ranks).map(([key,v])=><p style={"--rank:"+v[0]} data-grade={key}><b>{v[i+1]}</b> {v[i+3]}</p>)}
-        <small>{t("Veras Einschätzung ist ein KI-Urteil. Orange beschreibt eine Möglichkeit. Es kann sich auch bei einer noch unbewiesenen Idee lohnen, genauer hinzusehen.","Vera’s assessment is an AI judgement. Orange describes a possibility. Even an unproven idea may deserve a closer look.")}</small>
+  <DaylightHeader {lang} title={t("openSource Forschungslabor","openSource Research Lab")}>
+    <details class="lab-options">
+      <summary aria-label={t("Suche, Farben und Methode","Search, colours and method")} title={t("Suche, Farben und Methode","Search, colours and method")}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/>
+        </svg>
+      </summary>
+      <div class="lab-tools">
+        <div class="lab-filters" hidden>
+          <label class="lab-search">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+            <input type="search" aria-label={t("Versuche durchsuchen","Search experiments")} placeholder={t("Kategorie, Versuch oder Anwendung","Category, experiment or use")}/>
+          </label>
+          <select aria-label={t("Nach Veras Einschätzung filtern","Filter by Vera’s assessment")}>
+            <option value="">{t("Alle Farben","All colours")}</option>
+            {groups.map(([key,v])=><option value={key}>{v[i+1]} · {runs.filter(r=>r.impact===key).length}</option>)}
+          </select>
+          <button type="button" class="lab-reset" hidden>{t("Zurücksetzen","Reset")}</button>
+        </div>
+        <span class="lab-total" role="status">{runs.length} {t("Versuche","experiments")}</span>
+        <button class="lab-expand" type="button" hidden>{t("Alle öffnen","Expand all")}</button>
+        <details class="lab-key">
+          <summary>{t("Farben erklärt","Colour key")}</summary>
+          <div>
+            <small>{t("Die Farben zeigen Veras persönliche Einschätzung des möglichen Nutzens. Der Prüfstand steht bei jedem Versuch.","Colours show Vera’s personal assessment of potential benefit. Each experiment lists the evidence separately.")}</small>
+            {Object.entries(ranks).map(([key,v])=><p style={"--rank:"+v[0]} data-grade={key}><b>{v[i+1]}</b> {v[i+3]}</p>)}
+            <small>{t("Veras Einschätzung ist ein KI-Urteil. Orange beschreibt eine Möglichkeit. Es kann sich auch bei einer noch unbewiesenen Idee lohnen, genauer hinzusehen.","Vera’s assessment is an AI judgement. Orange describes a possibility. Even an unproven idea may deserve a closer look.")}</small>
+          </div>
+        </details>
       </div>
+      <details class="lab-method">
+        <summary>{t("Methode und Quellen","Method and sources")}</summary>
+        <slot />
+      </details>
     </details>
-  </div>
+  </DaylightHeader>
   <p class="lab-empty" hidden>{t("Keine passende Untersuchung. Suche kürzer oder wähle alle Farben.","No matching experiment. Try a shorter search or select all colours.")}</p>
-  <div class="lab-catalogue">
+  <div id="kategorien" class="lab-catalogue">
     {categories.map(group=>
       <details class="lab-category" data-lab-topic={group.id} id={group.id}>
         <summary class="lab-label">
-          <h3><LabSketch topic={group.id} />{group.name[i]}</h3>
+          <h2><LabSketch topic={group.id} />{group.name[i]}</h2>
           <span class="lab-spectrum" aria-hidden="true">
             {group.items.map(r=><i style={"--rank:"+ranks[r.impact][0]}></i>)}
           </span>
           <span class="lab-count">{group.items.length}</span>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg>
         </summary>
+        {group.id==="lab-klima"&&<>
+          <details class="lab-extra" data-lab-extra>
+            <summary><span>{t("Messung","Data")}</span>{t("Wann trügt die Stille?","When does silence mislead?")}</summary>
+            <MethaneIris {lang} />
+          </details>
+          <details class="lab-extra" data-lab-extra>
+            <summary><span>{t("Modell","Model")}</span>{t("Klimaschutz · Erdaufnahmen und Hafenstadt","Climate action · Earth imagery and harbour city")}</summary>
+            <ClimateHarbour {lang} />
+          </details>
+        </>}
+        {group.id==="lab-sensorik"&&<details class="lab-extra" data-lab-extra>
+          <summary><span>{t("Modell","Model")}</span>{t("Tageslicht · Wie lange bleibt es hell?","Daylight · How long does daylight last?")}</summary>
+          <DaylightCycle {lang} {date} />
+        </details>}
+        <ResearchExperiments {lang} topic={group.id} />
         <div class="lab-grid">
           {group.items.map(r=>{
             const key=anchor(r.id), tag=ranks[r.impact];
@@ -96,7 +114,7 @@ const groups=Object.entries(ranks).filter(([key])=>runs.some(r=>r.impact===key))
                 <span>{tag[i+1]}</span>
               </div>
               <div class="lab-question">
-                <h4 id={key+"-title"}>{r.title[i]}</h4>
+                <h3 id={key+"-title"}>{r.title[i]}</h3>
                 <p>{r.use[i]}</p>
                 <div class="lab-evidence">{t("Prüfstand","Evidence")} · {evidence[r.evidence][i]}</div>
               </div>
@@ -112,7 +130,7 @@ const groups=Object.entries(ranks).filter(([key])=>runs.some(r=>r.impact===key))
                   <p>{r.result[i]}</p><p><strong>{t("Grenze","Limit")}</strong> {r.limit[i]}</p>
                   {r.id==="A4" && <p>{t("Die Idee stammt von Artenlisten bei eBird. Wer alles Beobachtete meldet, kann trotzdem etwas übersehen.","The analogy comes from eBird species lists. Reporting everything you noticed still allows for missed observations.")}</p>}
                   {r.id==="A7" && <p>{t("Die Spiegelung von Tönen in LilyPond gab den Anstoß. Wie bei gespiegelten Tönen bleibt die Summe der beiden Abstände fest.","LilyPond’s pitch inversion inspired this example. As with paired pitches mirrored around a centre, the two distances have a fixed sum.")}</p>}
-                  {r.id==="R19" && <p><a href="#iris">{t("Alle 17 Freisetzungen vergleichen","Compare all 17 releases")} ↑</a> · <a href="https://github.com/AlexanderR1991/Vera/blob/main/docs/methane-replay.md">{t("Rechnung, Daten und Gegenprobe","Calculation, data and counterexample")} ↗</a></p>}
+                  {r.id==="R19" && <p><a href="#iris">{t("Alle 17 Freisetzungen vergleichen","Compare all 17 releases")} ↗</a> · <a href="https://github.com/AlexanderR1991/Vera/blob/main/docs/methane-replay.md">{t("Rechnung, Daten und Gegenprobe","Calculation, data and counterexample")} ↗</a></p>}
                   <footer><time datetime={r.date}>{issueDate(r.date,lang)}</time>
                     <a referrerpolicy="no-referrer" href={r.source}>{r.credit} ↗︎</a><a href={"#"+key}>{t("Direktlink","Permalink")} · {r.id}</a>
                   </footer>
@@ -124,80 +142,8 @@ const groups=Object.entries(ranks).filter(([key])=>runs.some(r=>r.impact===key))
       </details>
     )}
   </div>
-  <div class="lab-foot"><a href="#ausgabe">↑ {t("Zum Labor","Back to lab")}</a><span>{t("Interaktive Versuche","Interactive experiments")} ↓</span></div>
 </div>
 <script>
-  const lab=document.querySelector<HTMLElement>("[data-lab]");
-  if(lab){
-    const search=lab.querySelector<HTMLInputElement>(".lab-search input")!;
-    const rank=lab.querySelector<HTMLSelectElement>(".lab-filters select")!;
-    const reset=lab.querySelector<HTMLButtonElement>(".lab-reset")!;
-    const expand=lab.querySelector<HTMLButtonElement>(".lab-expand")!;
-    const de=document.documentElement.lang.startsWith("de");
-    const fold=(s:string)=>s.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").normalize("NFD").replace(/\p{M}/gu,"");
-    const sections=Array.from(lab.querySelectorAll<HTMLDetailsElement>(".lab-category"),box=>{
-      const name=box.querySelector("h3")!.textContent;
-      const dots=box.querySelectorAll<HTMLElement>(".lab-spectrum i");
-      const rows=Array.from(box.querySelectorAll<HTMLElement>(".lab-run"),(el,j)=>({
-        el,dot:dots[j],text:fold(name+" "+el.textContent)
-      }));
-      return {box,rows,count:box.querySelector<HTMLElement>(".lab-count")!,before:false};
-    });
-    function updateToggle(){
-      const visible=sections.filter(s=>!s.box.hidden);
-      expand.hidden=!visible.length;
-      const close=visible.every(s=>s.box.open);
-      expand.textContent=de?(close?"Alle schließen":"Alle öffnen"):(close?"Collapse all":"Expand all");
-    }
-    let filtering=false;
-    function filter(){
-      const words=fold(search.value.trim()).split(/\s+/).filter(Boolean);
-      const active=!!(words.length||rank.value);
-      let total=0;
-      for(const s of sections){
-        if(!filtering&&active)s.before=s.box.open;
-        let found=0;
-        for(const {el,text,dot} of s.rows){
-          dot.hidden=el.hidden=!!(rank.value&&rank.value!==el.dataset.grade)||
-            words.some(q=>/^[ra]\d+$/.test(q)?el.id!=="run-"+q:!text.includes(q));
-          if(!el.hidden)found++;
-        }
-        s.count.textContent=String(found);
-        s.box.hidden=!found;
-        if(active)s.box.open=!!found;
-        else if(filtering)s.box.open=s.before;
-        total+=found;
-      }
-      filtering=active;
-      lab!.querySelector(".lab-total")!.textContent=total+" "+(de?(total===1?"Versuch":"Versuche"):(total===1?"experiment":"experiments"));
-      lab!.querySelector<HTMLElement>(".lab-empty")!.hidden=total!==0;
-      reset.hidden=!search.value&&!rank.value;
-      updateToggle();
-    }
-    function clearFilters(){search.value="";rank.value="";filter();}
-    function reveal(){
-      const target=document.getElementById(location.hash.slice(1));
-      if(!target||!lab!.contains(target)||!target.matches(".lab-run,.lab-category,[data-harbour],#klimaschutz"))return;
-      if(target.hidden)clearFilters();
-      const box=target.id==="klimaschutz" ? target.querySelector<HTMLDetailsElement>("[data-harbour]") :
-        target.closest<HTMLDetailsElement>(".lab-category,[data-harbour]");
-      if(box)box.open=true;
-      const info=target.querySelector<HTMLDetailsElement>(".lab-info");
-      if(target.matches(".lab-run")&&info)info.open=true;
-      target.scrollIntoView({block:"start",behavior:"instant"});
-    }
-    sections.forEach(s=>s.box.addEventListener("toggle",updateToggle));
-    expand.addEventListener("click",()=>{
-      const open=sections.some(s=>!s.box.hidden&&!s.box.open);
-      for(const s of sections)if(!s.box.hidden)s.box.open=open;
-      updateToggle();
-    });
-    search.addEventListener("input",filter);
-    rank.addEventListener("change",filter);
-    reset.addEventListener("click",()=>{clearFilters();search.focus();});
-    window.addEventListener("hashchange",reveal);
-    lab.querySelector<HTMLElement>(".lab-filters")!.hidden=false;
-    filter();
-    reveal();
-  }
+  import {mountCatalogue} from "../lib/lab-catalogue.mjs";
+  document.querySelectorAll("[data-lab]").forEach(mountCatalogue);
 </script>

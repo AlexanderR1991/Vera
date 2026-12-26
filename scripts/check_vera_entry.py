@@ -33,6 +33,9 @@ class EntryPage(Page):
         self.marked_links = {}
         self.language_links = []
         self.lab_topics = set()
+        self.lab_surface = []
+        self.lab_open = []
+        self.lab_demos = {}
         self.lab_runs = {}
         self.light_stops = set()
         self.motto = []
@@ -96,9 +99,19 @@ class EntryPage(Page):
             self.weave_pieces.append(props["data-piece"])
         if tag == "details" and props.get("name") == "vera-worlds":
             self.weave_projects.append(props.get("data-world"))
-        if tag == "header" and props.get("id") == "ausgabe":
+        if (depth and "data-lab" in self.ancestors[depth - 1][1]
+                and tag not in ("script", "style") and "hidden" not in props):
+            self.lab_surface.append((tag, props.get("id")))
+        if tag == "details" and "open" in props and ("data-lab-topic" in props or "data-lab-extra" in props):
+            self.lab_open.append(props.get("id", "experiment"))
+        if props.get("id") in ("iris", "klimaschutz", "tageslicht", "pruefpause", "uebergabe", "wege",
+                                "buecher", "collatz", "zusage") and any(
+                t == "details" and "data-lab-extra" in p for t, p in self.ancestors):
+            self.lab_demos[props["id"]] = next((p["data-lab-topic"] for t, p in reversed(self.ancestors)
+                                               if "data-lab-topic" in p), None)
+        if props.get("id") == "tageslicht":
             self.year_start = props.get("data-year-start", "")
-        if any(t == "header" and p.get("id") == "ausgabe" for t, p in self.ancestors):
+        if any(p.get("id") == "tageslicht" for _, p in self.ancestors):
             if tag == "button" and "data-lat" in props:
                 self.latitudes.append(props["data-lat"])
             if tag == "svg":
@@ -251,6 +264,13 @@ def check_lab(read, entries):
             continue
         if page.lang != lang or page.canonical != urljoin(SITE, path):
             errors.append(f"{path}: wrong lab language or URL")
+        if page.lab_surface != [("header", "ausgabe"), ("div", "kategorien")] or page.lab_open:
+            errors.append(f"{path}: expected only a header and collapsed topics")
+        demos = {"iris": "lab-klima", "klimaschutz": "lab-klima", "tageslicht": "lab-sensorik",
+                 "pruefpause": "lab-sensorik", "uebergabe": "lab-logik", "wege": "lab-mobilitaet",
+                 "buecher": "lab-kultur", "collatz": "lab-logik", "zusage": "lab-logik"}
+        if page.lab_demos != demos or page.duplicates.intersection(demos):
+            errors.append(f"{path}: missing, duplicate or misplaced interactive experiment")
         if "lab-klima" not in page.lab_topics or page.duplicates & (page.lab_topics | set(expected) | {"klimaschutz", "hafenstadt"}):
             errors.append(f"{path}: missing climate topic or ambiguous lab anchor")
         if set(page.lab_runs) != set(expected) or any(
@@ -291,7 +311,7 @@ def check_lab(read, entries):
         if not {"wind", "sun", "heat", "store", "check", "seal", "wait"} <= page.harbour_projects:
             errors.append(f"{path}: incomplete climate game")
         if not errors:
-            print(f"{path}: {len(page.lab_topics)} topics, {len(page.lab_runs)} graded entries, "
+            print(f"{path}: {len(page.lab_topics)} collapsed topics, {len(page.lab_demos)} demos, {len(page.lab_runs)} graded entries, "
                   f"{len(page.harbour_projects)} projects, {len(page.iris_sectors)} iris sectors, three rules, game paths, R19 link, motto, {days} days, four photographs, light profile, harbour and {len(lights)} accents verified")
     return errors
 
