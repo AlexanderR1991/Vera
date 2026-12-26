@@ -1,3 +1,4 @@
+import {mountFlow} from "./vera-flow.mjs";
 import {examples,costOf,limit,horizon,pageSize,plan,readSpace,snapshot,remaining} from "../lib/vera-space.mjs";
 import {minutesForDrag} from "../lib/vera-filaments.mjs";
 import {instrument,tint} from "./vera-iris.mjs";
@@ -19,7 +20,7 @@ export function mountSpace(root) {
   let hover=-1, drag=null, queued=0, targetX=0,targetY=0,x=0,y=0;
   const reduce=matchMedia("(prefers-reduced-motion: reduce)");
   let moving=!reduce.matches;
-  const paint=instrument($("[data-iris]"));
+  const paint=instrument($("[data-vs-iris]"));
   const initial=$("[data-status]").textContent;
   const tell=(text=initial)=>{$("[data-status]").textContent=text;};
   const itemIndex=i=>space.page*pageSize+i;
@@ -38,6 +39,7 @@ export function mountSpace(root) {
   }
   function draw() {
     queued=0;
+    if(stage.hidden)return;
     x+=(targetX-x)*.24;
     y+=(targetY-y)*.24;
     const rect=stage.getBoundingClientRect(), core=disc.getBoundingClientRect();
@@ -81,7 +83,7 @@ export function mountSpace(root) {
     $("[data-index]").textContent=(space.page+1)+" / "+pages;
     $("[data-back]").disabled=!space.page;
     $("[data-next]").disabled=space.page===pages-1;
-    $("[data-new]").disabled=$("[data-add]").disabled=items.length>=limit;
+    $("[data-new]").disabled=items.length>=limit;
     $(".vs-empty").hidden=items.length!==0;
     $("[data-begin]").disabled=!ids.length||shortfall>0;
     const next=shortfall?null:items[ids[0]];
@@ -118,6 +120,7 @@ export function mountSpace(root) {
       lock.setAttribute("aria-label",lock.title);
       lock.querySelector("span").textContent=note.done?"✓":note.pinned?"−":"＋";
     }
+    flow.update(space);
     request();
   }
 
@@ -293,7 +296,6 @@ export function mountSpace(root) {
   click("[data-close]",back);
   click("[data-finish]",()=>commit(true));
   click("[data-done]",()=>commit(true));
-  click("[data-add]",()=>openNote(null));
   click("[data-new]",()=>openNote(null));
   click("[data-begin]",()=>{
     if(result.ids.length && !result.shortfall) openNote(result.ids[0],true);
@@ -312,11 +314,15 @@ export function mountSpace(root) {
   file.onchange=async()=>{
     const chosen=file.files[0];file.value="";
     if(!chosen) return;
+    const table=/\.(csv|tsv)$/i.test(chosen.name);
     try {
-      if(chosen.size>12000000) throw Error();
+      if(chosen.size>(table?1048576:12000000)) throw Error();
       const raw=await chosen.text();
       if(paper.open || proof.open) return tell(t("Bitte öffne die Datei noch einmal.","Please open the file again."));
-      if(/\.json$/i.test(chosen.name)) {
+      if(table) {
+        flow.load(raw,chosen.name);
+        tell(t("Tabelle lokal geöffnet. „Sichern“ speichert nur den Notizraum.","Table opened locally. Save only includes the note space."));
+      } else if(/\.json$/i.test(chosen.name)) {
         const restored=readSpace(raw);
         if(own.items.length+restored.items.length>limit)
           return tell(t("Zusammen wären das mehr als 36 Notizen. Der Raum bleibt unverändert.","That would exceed 36 notes. The space is unchanged."));
@@ -330,7 +336,10 @@ export function mountSpace(root) {
         space=own;refresh();
         openNote(null,false,{title:chosen.name.slice(0,90),note:raw});
       }
-    } catch {tell(t("Datei nicht lesbar. Wähle eine Vera-Raumdatei oder eine TXT- oder MD-Datei bis 48.000 Zeichen.",
+    } catch {
+      if(table) return tell(t("CSV nicht lesbar. Prüfe Kopfzeile und Zahlenspalten. Maximal 1 MiB, 5.000 Zeilen und 32 Spalten.",
+        "Cannot read CSV. Check headers and numeric columns. Up to 1 MiB, 5,000 rows and 32 columns."));
+      tell(t("Datei nicht lesbar. Wähle eine Vera-Raumdatei oder eine TXT- oder MD-Datei bis 48.000 Zeichen.",
       "Could not read the file. Choose a Vera space or a TXT or MD file up to 48,000 characters."));}
   };
 
@@ -350,7 +359,7 @@ export function mountSpace(root) {
     request();
   });
   theatre.addEventListener("cancel",e=>{e.preventDefault();exitView();});
-  $(".vs-bottom a").onclick=()=>{if(theatre.open) exitView();};
+  $(".vf-dock a").onclick=()=>{if(theatre.open) exitView();};
   root.addEventListener("dragover",e=>{if(e.dataTransfer?.types.includes("Files")) e.preventDefault();});
   root.addEventListener("drop",e=>{
     if(!e.dataTransfer?.files.length) return;
@@ -359,7 +368,19 @@ export function mountSpace(root) {
     file.files=e.dataTransfer.files;
     file.dispatchEvent(new Event("change"));
   });
+  const transfer=document.querySelector("[data-transfer]");
+  if(transfer) transfer.onclick=()=>{
+    const draftText=document.querySelector("#desk-note").value;
+    if(!draftText.trim()) {document.querySelector("#desk-note").focus();return;}
+    document.querySelector(".vdesk-shell dialog[open]")?.close();
+    space=own;refresh();
+    root.scrollIntoView({block:"start",behavior:"instant"});
+    if(space.items.length>=limit) return tell(t("Dieser Raum hat bereits 36 Notizen.","This space already has 36 notes."));
+    openNote(null,false,{title:draftText.trim().split("\n")[0].slice(0,90),note:draftText});
+  };
+  const flow=mountFlow(root,{t,budget,openNote,refresh,isMoving:()=>moving});
   refresh();
+  flow.init();
   setMotion(moving);
   root.classList.add("vs-ready");
 }

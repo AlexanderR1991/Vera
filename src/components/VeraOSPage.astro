@@ -17,12 +17,12 @@ const {lang}=Astro.props;
 const t=(de:string,en:string)=>lang==="de"?de:en;
 const fmt=(n:number)=>n.toLocaleString(lang==="de"?"de-DE":"en-GB");
 const title=ui[lang].titles["vera-os"];
-const description=t("Bewege die Zeit auf einer räumlichen Pinnwand. Schreibe, plane und arbeite mit Vera OS direkt im Browser.",
-  "Move through time on a spatial pinboard. Write, plan and work with the Vera OS concept in your browser.");
+const description=t("Deine Zeit als Licht, deine Daten als Kurve. Plane mit eigenen Notizen und öffne Tabellen direkt im Browser.",
+  "See your time in threads of light. Plan with your own notes and explore tables in your browser.");
 const sha=process.env.GITHUB_SHA ?? "";
 const source=project.repository+"/blob/"+(/^[a-f0-9]{40}$/.test(sha)?sha:"main")+"/";
 const chapters=[
-  ["raum",t("Freiraum","Open space")],["schreibtisch",t("Fensteransicht","Window view")],["bauplan",t("Bauplan","Blueprint")],
+  ["raum",t("Schreibtisch","Workspace")],["rechenweg",t("Rechenweg","How it works")],["schreibtisch",t("Fensteransicht","Window view")],["bauplan",t("Bauplan","Blueprint")],
   ["einheit",t("Einheit","Unity")],["vollkommen",t("Vollkommenheit","Perfection")],
   ["profil",t("Profil","Profile")],["desktop",t("Desktop","Desktop")],
   ["neustart",t("Neustart","Restart")],["rueckweg",t("Rückweg","Rollback")],
@@ -293,6 +293,8 @@ VERA_HALT</pre>
         <div class="vos-controls">
           <a href={source+"src/components/VeraOSPage.astro"}>{t("Präsentation","Presentation")}</a>
           <a href={source+"src/lib/vera-os.mjs"}>{t("Rechenregeln","Model rules")}</a>
+          <a href={source+"src/lib/vera-insights.mjs"}>{t("Zeitplanung","Planning")}</a>
+          <a href={source+"src/lib/vera-series.mjs"}>{t("Datenanalyse","Data analysis")}</a>
           <a href={source+"tests/vera-os.test.mjs"}>Tests</a>
           <a href={source+"LICENSING.md"}>{t("Lizenzen","Licences")}</a>
         </div>
