@@ -1,44 +1,74 @@
 ---
-import {base, pathFor} from "../lib/paths.mjs";
-import Icon from "./DeskIcon.astro";
-import {apps} from "../lib/vera-desk.mjs";
+import {base,pathFor} from "../lib/paths.mjs";
 const {lang}=Astro.props;
-const de=lang==="de";
+const t=(de:string,en:string)=>lang==="de"?de:en;
 ---
 <section class="os-invite" id="vera-os" aria-labelledby="os-heading">
-  <a class="container os-invite__link" href={pathFor(lang,"vera-os")}>
+  <a class="container os-scene" href={pathFor(lang,"vera-os")} data-preview-room>
     <div>
-      <span class="os-invite__mark">Vera OS &nbsp; / &nbsp; {de?"Interaktive Vorschau":"Interactive preview"}</span>
-      <h2 id="os-heading" lang="en">OS for <em>Humanity.</em></h2>
-      <p>{de?"Wie aus uns ein Linux wird. Öffne den Desktop, wähle deinen Blick auf 1.200 Sterne und sieh, was beim ersten Start schon funktioniert.":"How we become one Linux. Try the desktop, choose your view of 1,200 stars and see what worked on the first boot."}</p>
-      <span class="os-invite__cta">{de?"Vera OS im Browser ausprobieren":"Try Vera OS in your browser"} <span aria-hidden="true">↗</span></span>
+      <span class="os-kicker" lang="en">Vera OS &nbsp; / &nbsp; OS for Humanity</span>
+      <h2 id="os-heading">{t("Wie viel Zeit hast du?","How much time do you have?")}</h2>
+      <p>{t("Zieh an den Lichtfäden. Aus deinen Notizen entsteht ein Vorschlag für die nächsten 25 Minuten. Was wichtig ist, entscheidest du.",
+        "Pull the threads of light. Your notes become a proposal for the next 25 minutes. You decide what matters.")}</p>
+      <span class="os-open">{t("Freiraum im Browser öffnen","Try the space in your browser")} <span aria-hidden="true">↗</span></span>
+      <span class="os-caption">{t("Wie aus uns ein Linux wird","How we become one Linux")}</span>
     </div>
     <figure aria-hidden="true">
-      <img src={base+"images/vera-eclipse-73.png"} alt="" width="1920" height="1080" loading="lazy" decoding="async" />
-      <span class="os-mini-title"><Icon name="vera" />Vera OS</span>
-      <span class="os-mini-dock">{apps.map((id:string)=><Icon name={id} />)}</span>
+      <img class="os-base" src={base+"images/vera-eclipse-73.png"} alt="" width="1920" height="1080" loading="lazy" decoding="async" />
+      <canvas width="420" height="420"></canvas>
+      <img class="os-river" src={base+"images/forschung/elbe.jpg"} alt="" width="720" height="480" loading="lazy" />
+      <img class="os-study" src={base+"images/pinnwand/dialogue-320.webp"} alt="" width="320" height="320" loading="lazy" />
+      <span>25<small>MIN</small></span>
     </figure>
   </a>
 </section>
 <style>
-  .os-invite{border-block:1px solid #293638;background:#060707;color:#f2f7f5}
-  .os-invite .os-invite__link{display:grid;align-items:center;grid-template-columns:1fr 1.35fr;gap:3vw;padding-block:clamp(1.7rem,4vw,4rem);text-decoration:none;color:inherit}
-  .os-invite__mark,.os-invite figcaption{font:500 .8rem/1.5 var(--vera-mono,monospace);text-transform:uppercase;letter-spacing:.11em;color:#e7c1a0}
-  .os-invite h2{color:inherit;font:400 clamp(2.15rem,4.4vw,4.6rem)/1.04 var(--sans,sans-serif);text-wrap:balance;letter-spacing:-.043em;margin:.36em 0;max-width:11ch}
-  .os-invite h2 em{font-family:var(--serif,serif);font-size:1.07em}
-  .os-invite p{max-width:48ch;color:#bacace;line-height:1.55;font-size:clamp(1rem,1.3vw,1.14rem);margin:0 0 1.15rem}
-  .os-invite__cta{display:inline-flex;gap:1em;align-items:center;min-height:44px;color:#edece6;border-bottom:1px solid #9b9d98}
-  .os-invite__link:is(:hover,:focus-visible) .os-invite__cta{color:#f4bd8c;border-color:currentColor}
-  .os-invite figure{margin:0;position:relative;justify-self:center;width:100%;border:1px solid #535655;border-radius:12px;overflow:hidden;box-shadow:0 12px 35px #0207088c}
-  .os-invite img{display:block;width:100%;height:auto}
-  .os-mini-title,.os-mini-dock{display:flex;align-items:center;gap:6px;position:absolute;color:#eef8fe}
-  .os-mini-title{top:3%;left:3%;font:600 clamp(10px,1vw,14px)/1 var(--sans,sans-serif)}
-  .os-mini-dock{bottom:4%;left:50%;transform:translateX(-50%);border-radius:12px;border:1px solid #dae1e24d;background:#202121be;padding:5px}
-  .os-invite :global(svg){width:clamp(18px,2.4vw,36px);height:auto}
-  .os-mini-dock :global(svg){background:#262a2b;border-radius:25%}
-  @media(max-width:640px){
-    .os-invite .os-invite__link{grid-template-columns:1fr;gap:1rem}
-    .os-invite figure{grid-row:1;width:100%}
-    .os-invite h2{max-width:18ch}
+  .os-invite {border-block:1px solid #363737;background:#050606;color:#f5f3ed}
+  .os-scene {display:grid;align-items:center;grid-template-columns:1fr 1.38fr;gap:5vw;padding-block:clamp(2rem,4vw,4.6rem);color:inherit;text-decoration:none}
+  .os-kicker,.os-caption {display:block;font:500 .78rem/1.5 var(--vera-mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:#b8c5c6}
+  .os-scene h2 {color:inherit;font:400 clamp(2.5rem,5vw,5.6rem)/1.01 var(--serif,serif);letter-spacing:-.05em;max-width:12ch;margin:.28em 0;text-wrap:balance}
+  .os-scene p {max-width:43ch;color:#b6c0c2;line-height:1.55;font-size:clamp(1rem,1.3vw,1.17rem);margin:0 0 1.2rem}
+  .os-open {min-height:44px;display:inline-flex;align-items:center;gap:1em;border-bottom:1px solid #cf9669}
+  .os-scene:is(:focus-visible,:hover) .os-open {color:#ffd2af}
+  .os-caption {font:400 .94rem/1.4 var(--sans,sans-serif);text-transform:none;margin-top:1rem;letter-spacing:0}
+  .os-scene figure {position:relative;margin:0;aspect-ratio:1.58;display:grid;place-items:center}
+  .os-scene img,.os-scene canvas {display:block;position:absolute;object-fit:cover;height:auto}
+  .os-base {width:100%}
+  .os-scene canvas {width:66%}
+  .os-scene figure span {position:relative;text-align:center;font:300 clamp(1.3rem,3.8vw,3.7rem)/1 var(--sans,sans-serif);letter-spacing:-.06em}
+  .os-scene small {display:block;font:500 .57rem/1.5 var(--vera-mono,monospace);letter-spacing:.12em}
+  .os-river {width:24%;top:6%;left:0}
+  .os-study {width:20%;bottom:9%;right:0}
+  .os-scene:not([data-live]) figure :not(.os-base) {display:none}
+  .os-scene[data-live] .os-base {display:none}
+  @media(max-width:720px) {
+    .os-scene {grid-template-columns:1fr;gap:1.65rem}
+    .os-scene figure {grid-row:1}
+    .os-scene figure span {font-size:6.5vw}
   }
 </style>
+<script>
+  import {instrument} from "../client/vera-iris.mjs";
+  const entry=document.querySelector<HTMLElement>("[data-preview-room]");
+  const panel=entry?.querySelector("canvas");
+  if(entry && panel){
+    const paint=instrument(panel);
+    const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+    let visible=false,x=0,y=0,frame=0;
+    const redraw=()=>{
+      if(frame||!visible) return;
+      frame=requestAnimationFrame(()=>{
+        frame=0;entry.dataset.live="";
+        paint({budget:25,x,y,segments:[{id:0,minutes:10},{id:2,minutes:15}]});
+      });
+    };
+    new IntersectionObserver(([record])=>{visible=record.isIntersecting;redraw();}).observe(entry);
+    new ResizeObserver(redraw).observe(entry);
+    entry.onpointermove=e=>{
+      if(reduced.matches||e.pointerType==="touch") return;
+      const r=entry.getBoundingClientRect();
+      x=2*(e.clientX-r.left)/r.width-1;y=2*(e.clientY-r.top)/r.height-1;redraw();
+    };
+    entry.onpointerleave=()=>{x=y=0;redraw();};
+  }
+</script>

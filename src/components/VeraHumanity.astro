@@ -6,7 +6,7 @@ const t=(de:string,en:string)=>lang==="de"?de:en;
 <section id="universum" class="humanity" aria-labelledby="humanity-title">
   <div class="humanity-type">
     <div class="humanity-sign"><i aria-hidden="true"></i>Vera OS</div>
-    <h1 lang="en" id="humanity-title">OS for <em>Humanity.</em></h1>
+    <h2 lang="en" id="humanity-title">OS for <em>Humanity.</em></h2>
   </div>
   <div class="humanity-sky">
     <img width="1983" height="793" src={base+"images/vera-humanity.png"} fetchpriority="high"
@@ -23,7 +23,7 @@ const t=(de:string,en:string)=>lang==="de"?de:en;
     <p>{t("Für alle, die heute ihren ersten Linux-Befehl eingeben.","For everyone typing their first Linux command today.")}<br/>
     {t("Und für die Menschen, die ihn geschrieben haben.","And for the people who wrote it.")}</p>
     <nav aria-label={t("Vera OS entdecken","Discover Vera OS")}>
-      <a href="#schreibtisch">{t("Desktop ausprobieren","Try the desktop")} <span aria-hidden="true">↓</span></a>
+      <a href="#raum">{t("Freiraum öffnen","Open the space")} <span aria-hidden="true">↑</span></a>
       <a href="#bauplan">{t("System erkunden","Explore the system")} <span aria-hidden="true">↓</span></a>
     </nav>
   </div>
@@ -32,8 +32,8 @@ const t=(de:string,en:string)=>lang==="de"?de:en;
   .humanity {background:#000;color:#f5f4ed;text-align:center;padding:clamp(2rem,6svh,5rem) 0 clamp(3rem,7svh,6rem);overflow:hidden}
   .humanity-sign {display:inline-flex;align-items:center;gap:.88em;font:500 .84rem/1.3 var(--vera-mono,monospace);text-transform:uppercase;letter-spacing:.23em}
   .humanity-sign i {display:block;width:.54rem;height:.54rem;background:#efac76;border-radius:50%;box-shadow:0 0 11px #ed9e6080}
-  .humanity .humanity-type h1 {margin:.17em 0 0;font:400 clamp(3.2rem,min(7.7vw,12svh),9.2rem)/1.07 var(--sans,sans-serif);color:inherit;letter-spacing:-.069em}
-  .humanity h1 em {font:italic 400 1.07em/1.05 var(--serif,serif);letter-spacing:-.059em}
+  .humanity .humanity-type h2 {margin:.17em 0 0;font:400 clamp(3.2rem,min(7.7vw,12svh),9.2rem)/1.07 var(--sans,sans-serif);color:inherit;letter-spacing:-.069em}
+  .humanity h2 em {font:italic 400 1.07em/1.05 var(--serif,serif);letter-spacing:-.059em}
   .humanity-sky {position:relative;width:min(100%,2100px);margin:-.2rem auto 0;height:clamp(250px,min(31vw,42svh),640px)}
   .humanity-sky img {display:block;width:100%;height:100%;object-fit:cover;object-position:50% 48.8%;mask-image:linear-gradient(transparent,#000 13%,#000 85%,transparent)}
   .humanity-star {position:absolute;top:48.8%;left:49.96%;width:clamp(44px,6.6vw,134px);aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center;color:#e3ddcfad}
@@ -48,7 +48,7 @@ const t=(de:string,en:string)=>lang==="de"?de:en;
   .humanity-action a+a:hover {text-decoration:underline;text-underline-offset:.35em}
   .humanity a:focus-visible {outline:2px solid #ffc598;outline-offset:5px}
   @media(max-width:670px) {
-    .humanity .humanity-type h1 {font-size:clamp(2.5rem,10.6vw,4.35rem);margin:.35em 0 0}
+    .humanity .humanity-type h2 {font-size:clamp(2.5rem,10.6vw,4.35rem);margin:.35em 0 0}
     .humanity-sky {height:clamp(205px,55vw,288px);margin-block:.6rem}
     .humanity-action nav {gap:.4rem 1.1rem}
     .humanity-sign {font-size:.77rem}

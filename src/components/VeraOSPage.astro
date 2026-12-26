@@ -1,4 +1,5 @@
 ---
+import VeraSpace from "./VeraSpace.astro";
 import VeraHumanity from "./VeraHumanity.astro";
 import VeraAssembly from "./VeraAssembly.astro";
 import VeraDesk from "./VeraDesk.astro";
@@ -16,12 +17,12 @@ const {lang}=Astro.props;
 const t=(de:string,en:string)=>lang==="de"?de:en;
 const fmt=(n:number)=>n.toLocaleString(lang==="de"?"de-DE":"en-GB");
 const title=ui[lang].titles["vera-os"];
-const description=t("Probiere den Entwurf von Vera OS direkt im Browser aus. Finde den Weg durch 1.200 Punkte und sieh, wie weit unser erster Linux-Start gekommen ist.",
-  "Try the Vera OS desktop concept in your browser. Find a path through 1,200 points and see how far our first Linux boot has come.");
+const description=t("Bewege die Zeit auf einer räumlichen Pinnwand. Schreibe, plane und arbeite mit Vera OS direkt im Browser.",
+  "Move through time on a spatial pinboard. Write, plan and work with the Vera OS concept in your browser.");
 const sha=process.env.GITHUB_SHA ?? "";
 const source=project.repository+"/blob/"+(/^[a-f0-9]{40}$/.test(sha)?sha:"main")+"/";
 const chapters=[
-  ["schreibtisch",t("Desktop testen","Try desktop")],["bauplan",t("Bauplan","Blueprint")],
+  ["raum",t("Freiraum","Open space")],["schreibtisch",t("Fensteransicht","Window view")],["bauplan",t("Bauplan","Blueprint")],
   ["einheit",t("Einheit","Unity")],["vollkommen",t("Vollkommenheit","Perfection")],
   ["profil",t("Profil","Profile")],["desktop",t("Desktop","Desktop")],
   ["neustart",t("Neustart","Restart")],["rueckweg",t("Rückweg","Rollback")],
@@ -46,8 +47,12 @@ const zero=profile("vera","Plasma","none",false);
 ---
 <Layout lang={lang} slug="vera-os" description={description} ogImage="images/vera-humanity.png"
   ogImageAlt={t("Zwei Hände aus Sternenstaub und ein gemeinsamer Lichtpunkt","Two hands of stardust and a shared point of light")} pageTitle="Vera OS · OS for Humanity">
+<VeraSpace {lang} />
 <VeraHumanity {lang} />
-<VeraDesk {lang} />
+<details id="schreibtisch" class="window-edition">
+  <summary>{t("Mit Fenstern und Dock arbeiten","Work with windows and a dock")}</summary>
+  <VeraDesk {lang} />
+</details>
 <VeraAssembly {lang} />
 <article class="vos vera-experiment container" data-vera-os>
   <nav class="vos-nav" aria-label={t("Kapitel der Präsentation","Presentation chapters")}>
@@ -300,6 +305,15 @@ VERA_HALT</pre>
 </Layout>
 <script>
   import {mount} from "../client/vera-os.mjs";
+  const edition=document.querySelector<HTMLDetailsElement>(".window-edition");
+  function revealEdition(){
+    if(edition && location.hash==="#schreibtisch") edition.open=true;
+  }
+  revealEdition();
+  window.addEventListener("hashchange",revealEdition);
+  document.querySelectorAll('a[href="#schreibtisch"]').forEach(link=>link.addEventListener("click",()=>{
+    if(edition) edition.open=true;
+  }));
   const article=document.querySelector("[data-vera-os]");
   if (article) mount(article);
 </script>
