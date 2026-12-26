@@ -27,7 +27,7 @@ const bloom=Array.from({length:105},(_,i)=>{
       <div class="vu-choice" role="group" aria-labelledby="vu-ask">
         <p id="vu-ask">{t("Welche Oberfläche möchtest du behalten?","Which desktop do you want to keep?")}</p>
         <div>
-          {options.map((name,i)=><button type="button" data-vu-pick={i} aria-pressed={i===1?"true":"false"}>{name}</button>)}
+          {options.map((name,i)=><button type="button" disabled data-vu-pick={i} aria-pressed={i===1?"true":"false"}>{name}</button>)}
         </div>
       </div>
     </div>
@@ -63,8 +63,8 @@ const bloom=Array.from({length:105},(_,i)=>{
     <div class="vu-decision">
       <div class="vu-rules" role="group" aria-label={t("Zwei Regeln vergleichen","Compare two rules")}>
         {(["one","many"] as const).map(rule=>(
-          <button type="button" data-vu-rule={rule} aria-pressed={rule==="many"?"true":"false"}>
-            {ruleLabels[rule]} <strong>{format(start[rule].count)}</strong>
+          <button type="button" disabled data-vu-rule={rule} aria-pressed={rule==="many"?"true":"false"}>
+            <span>{ruleLabels[rule]}</span> <strong>{format(start[rule].count)}</strong>
           </button>
         ))}
       </div>
@@ -82,14 +82,16 @@ const bloom=Array.from({length:105},(_,i)=>{
         <div>
           <p>{t("Mina möchte Plasma behalten. Jan nutzt nur Sway. Beide können dieselbe Linux-Basis verwenden, wenn die Oberfläche pro Person wählbar ist.",
             "Mina wants to keep Plasma. Jan only uses Sway. They can share a Linux base if each person can choose a desktop.")}</p>
-          <p>{t("Wir vergleichen alle sieben nichtleeren Kombinationen. Ein Profil zählt einmal, wenn mindestens eine seiner Möglichkeiten enthalten ist. Zuerst suchen wir die größte Abdeckung. Bei Gleichstand nehmen wir die kleinere Auswahl, danach die erste passende Zeile.",
-            "We compare all seven non-empty combinations. Each profile counts once if at least one of its options is included. We maximise coverage, then use the fewest desktops and break remaining ties by table order.")}</p>
-          <p class="vu-equation" aria-label={t("Ein Profil passt, wenn die Schnittmenge aus Wunsch und Angebot nicht leer ist.","A profile matches if its preferences and the offered set intersect.")}>Wᵢ ∩ A ≠ ∅</p>
+          <p>{t("Bei „Eine für alle“ vergleichen wir die drei einzelnen Oberflächen. Bei „Freie Wahl“ kommen die vier Kombinationen dazu. Jede Person zählt einmal, sobald eine ihrer Möglichkeiten dabei ist.",
+            "“One for all” compares the three single desktops. “Free choice” adds the four combinations. Each person counts once if at least one of their options is available.")}</p>
+          <p>{t("Der Pfeil zeigt das Angebot, das unter der gewählten Regel die meisten Menschen erreicht. Bei Gleichstand gewinnt die kleinere Auswahl, dann die erste passende Zeile.",
+            "The arrow marks the offer that includes the most people under the selected rule. Ties go to the smaller set, then the first matching row.")}</p>
+          <p class="vu-equation"><span class="vu-access">{t("Ein Profil passt, wenn die Schnittmenge aus Wunsch und Angebot nicht leer ist.","A profile matches if its preferences and the offered set intersect.")}</span><span aria-hidden="true">Wᵢ ∩ A ≠ ∅</span></p>
           <p>{t("Wᵢ sind die akzeptierten Oberflächen einer Person, A ist das Angebot. „Andere“ bleibt offen, bis wir die gewünschte Oberfläche einbeziehen.",
             "Wᵢ is the set one person accepts and A is the set on offer. Other stays open until we include that desktop.")}</p>
         </div>
         <table>
-          <caption>{t("Alle Kombinationen in diesem Versuch","All combinations in this trial")}</caption>
+          <caption>{t("Sieben Angebote","Seven offers")} · <span data-vu-current>{ruleLabels.many}</span></caption>
           <thead><tr><th scope="col">{t("Angebot","Offer")}</th><th scope="col">{t("Passt für","Matches")}</th></tr></thead>
           <tbody>{start.trials.map(trial=>(
             <tr data-vu-option={trial.mask} aria-current={trial.mask===result.mask?"true":"false"}>
@@ -99,7 +101,7 @@ const bloom=Array.from({length:105},(_,i)=>{
           ))}</tbody>
         </table>
       </div>
-      <p>{t("Der Versuch berechnet Wünsche. Er installiert nichts und prüft weder Hardware noch Treiber. Deine Auswahl bleibt bis zum Neuladen im Browser.",
+      <p>{t("Der Versuch vergleicht Wünsche. Er installiert nichts und prüft weder Hardware noch Treiber. Deine Auswahl bleibt bis zum Neuladen im Browser.",
         "The trial compares preferences in this browser until you reload. It installs nothing and does not check hardware or drivers.")}</p>
       <div class="vu-links">
         <a href={source+"src/lib/vera-unity.mjs"}>{t("Rechnung im Quellcode","Calculation in code")} ↗</a>

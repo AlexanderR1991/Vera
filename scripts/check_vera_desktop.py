@@ -42,6 +42,7 @@ window.onload=()=>{
       check(total()==="5 / 5" && chosen()==="7" && !missing(),"first match");
       click('[data-vu-rule="one"]');
       check(total()==="3 / 5" && chosen()==="2" && missing()===2,"one interface");
+      check(one("[data-vu-current]").textContent===one('[data-vu-rule="one"] span').textContent,"table rule");
       check(one('[data-vu-line="4"][data-missing]') && one('[data-vu-arc="0"][data-missing]'),"broken paths");
       click('[data-vu-rule="many"]');
       click('[data-vu-pick="3"]');
@@ -54,6 +55,16 @@ window.onload=()=>{
       for(const i of [0,2]){
         click('[data-vu-pick="'+i+'"]');
         check(total()==="5 / 5" && chosen()==="5" && !missing(),"fewest desktops");
+      }
+      if(frame.width==="320"){
+        click('[data-vu-rule="one"]');
+        doc.documentElement.style.fontSize="20px";
+        for(const row of doc.querySelectorAll("[data-vu-row]")){
+          check(row.scrollHeight<=row.clientHeight+1,"profile height at larger font");
+        }
+        check(one(".vu-wrap").scrollWidth<=one(".vu-wrap").clientWidth+2,"trial at larger font");
+        doc.documentElement.style.removeProperty("font-size");
+        click('[data-vu-rule="many"]');
       }
       click('[data-vu-pick="1"]');
       click(".vu-math > summary");
@@ -274,7 +285,7 @@ def check_desktop():
             server.shutdown()
         if result.returncode or 'data-result="ok"' not in result.stdout:
             raise RuntimeError("Desktop browser test failed "+result.stdout[:350]+" "+result.stderr[-500:])
-        print("Desktop browser test OK · DE 1366px / EN 390px / DE 320px · narrow home strip, unity, missing profile, coverage table, desktop timeline, data analysis, undo, spatial room, required time, focus, editable notes, Humanity, blueprint, angles, downloads, dock, windows, orbit, files, console, themes, dialog, thread")
+        print("Desktop browser test OK · DE 1366px / EN 390px / DE 320px · narrow home strip, unity, enlarged type, missing profile, coverage table, desktop timeline, data analysis, undo, spatial room, required time, focus, editable notes, Humanity, blueprint, angles, downloads, dock, windows, orbit, files, console, themes, dialog, thread")
 
 
 if __name__ == "__main__":

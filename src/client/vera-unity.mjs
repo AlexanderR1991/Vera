@@ -19,6 +19,7 @@ export function mountUnity(root){
     for(const button of rules){
       const id=button.dataset.vuRule;
       press(button,id===mode);
+      if(id===mode) one("[data-vu-current]").textContent=button.querySelector("span").textContent;
       button.querySelector("strong").textContent=format(model[id].count);
     }
     for(const [i,row] of rows.entries()){
@@ -44,6 +45,7 @@ export function mountUnity(root){
   }
   picks.forEach((button,i)=>button.onclick=()=>{own=i;paint();});
   for(const button of rules)button.onclick=()=>{mode=button.dataset.vuRule;paint();};
-  root.setAttribute("data-vu-ready","");
   paint();
+  for(const button of [...rules,...picks]) button.disabled=false;
+  root.setAttribute("data-vu-ready","");
 }
