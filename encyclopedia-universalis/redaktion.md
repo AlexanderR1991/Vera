@@ -10,7 +10,7 @@ Die Auswahl ist vorläufig. Verschiedene Orte, Lebensweisen und Fähigkeiten kö
 
 | Ziel | Schon greifbar | Fehlende Verbindungen | Woran eine neue Karte sich bewähren soll |
 | --- | --- | --- | --- |
-| Ein Ersatzteil passt in beiden Werkstätten | [Messen](anfang.md#messen) | Messunsicherheit und Toleranz | Zwei Personen erkennen, wann sie genauer messen müssen. |
+| Ein Ersatzteil passt in beiden Werkstätten | [Toleranz](anfang.md#toleranz) | Messunsicherheit abschätzen | Zwei Personen können begründen, wie stark Ablesung und Fadenspannung ihr Ergebnis beeinflussen. |
 | Ein Plan passt auf ein Blatt | [Maß und Einheit](anfang.md#messen) | Geometrie, Verhältnisse, Karten, Orientierung | Ein gezeichneter Raum lässt sich nach einer Verkleinerung wieder bemaßen. |
 | Ein Ort kommt durch das Jahr | [Ernte](versorgung.md#ernte) | Boden, Wasserhaushalt, Jahreszeiten, Artenvielfalt, nachhaltiger Anbau | Ein örtlicher Kalender trennt Vorrat, Ertrag und Schätzung. |
 | Eine Siedlung bleibt bewohnbar | [Wasser](versorgung.md#wasser) und [Wärme](versorgung.md#wärme) | Wetter, Kreisläufe, Abfall, Baugrund, Lüftung, sichere Infrastruktur | Ein Lageplan macht Folgen für Menschen flussabwärts sichtbar. |
@@ -25,7 +25,7 @@ Die Auswahl ist vorläufig. Verschiedene Orte, Lebensweisen und Fähigkeiten kö
 
 ## Täglich verdichten
 
-**Erstes offenes Beispiel.** Die Werkstätten legen die Fäden aneinander. Ihre Enden liegen knapp auseinander. Wann ist die Abweichung ein Fehler des Teils, wann reicht die Genauigkeit der Messung für eine Entscheidung nicht aus? Zeige beide Fälle mit Papierstreifen, einer Skala und einem vorher vereinbarten Bereich.
+**Offene Anschlussfrage.** In der [Fadenprobe](anfang.md#toleranz) ist die Unsicherheit vorgegeben. Wie lässt sie sich abschätzen? Unterscheide die Streuung beim wiederholten Anlegen von einem gemeinsamen Fehler im Maßstab.
 
 1. Wähle eine echte Lücke, eine missverständliche Karte oder einen begründeten Einwand. Eine falsche oder riskante Verkürzung hat Vorrang. Prüfe, ob eine vorhandene Karte verbessert werden kann.
 2. Lies die einschlägigen Originalquellen. Halte die genaue Fundstelle fest. Trenne Beobachtung, erfundene Daten, Rechenregel und Wertentscheidung. Formuliere selbst. Mache kenntlich, wenn die Belege für eine Antwort fehlen.

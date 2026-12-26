@@ -55,6 +55,26 @@
 
 **Quelle** [JCGM · Internationales Wörterbuch der Metrologie, VIM 1.9, Maßeinheit](https://jcgm.bipm.org/vim/en/1.9.html)
 
+## Toleranz
+
+**Wann passt der Faden?** Die Toleranz sagt, wie weit die Länge vom Ziel abweichen darf. Die Messunsicherheit zeigt, wie genau ihr die Länge kennt.
+
+**Probe.** Teilt im Papiermodell 1 K in zehn gleiche Schritte. Für den Faden von 13 K vereinbart ihr vorab 130 Schritte mit höchstens zwei Schritten Abweichung. Färbt auf einer Skala von 125 bis 138 den erlaubten Abschnitt von 128 bis 132 ein. Legt einen Papierstreifen an die Skala. Für 131 ± 2 markiert ihr von der 131 aus je zwei Schritte nach links und rechts. Probiert auch die anderen Zeilen.
+
+| Messwert ± angenommene Unsicherheit (Schritte) | Markierter Bereich (Schritte) | Urteil im Modell |
+| --- | --- | --- |
+| 131 ± 2 | 129 bis 133 | offen |
+| 131 ± 1 | 130 bis 132 | passt |
+| 135 ± 2 | 133 bis 137 | zu lang |
+
+**Gegenprobe.** Wer nur auf die 131 schaut, sagt zweimal „passt“. Doch 133 wäre zu lang. Prüft die ganze Markierung. Ganz innen bedeutet „passt“, ganz außen „zu kurz“ oder „zu lang“. In allen anderen Fällen bleibt das Urteil offen.
+
+**Grenze.** Die Zahlen und die Entscheidungsregel sind für die Übung gewählt. Eine kleinere Unsicherheit müsst ihr durch das Messverfahren begründen. Auch ein Bereich mit 95 % Überdeckungswahrscheinlichkeit kann die tatsächliche Länge verfehlen.
+
+**Davor** [Messen](anfang.md#messen)
+
+**Quelle** [JCGM · VIM 2.26, Messunsicherheit](https://jcgm.bipm.org/vim/en/2.26.html) · [JCGM 106:2012 · § 7.5, Abb. 6 und § 8.1, Überdeckungsbereiche und Entscheidungsregeln](https://www.bipm.org/documents/20126/2071204/JCGM_106_2012_E.pdf#page=25)
+
 ## Zeit
 
 **Wie hältst du einen Zeitpunkt fest, wenn niemand eine Uhr hat?** Halte ein wiederkehrendes Ereignis und seinen Beobachtungsort zusammen fest.

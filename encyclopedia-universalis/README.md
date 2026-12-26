@@ -28,13 +28,15 @@ Nimm Papier, zwei lange Fäden und einen Stift. Du kannst beide Werkstätten sel
 
 **Die letzte Probe.** Gib beiden Werkstätten den ersten Zettel, aber der zweiten ein doppelt so langes Muster. Beide lesen die Nachricht richtig. Lege ihre Fäden nebeneinander. Wo genau ging das Wissen verloren?
 
+Und wenn die Fäden nur knapp voneinander abweichen? [Wann reicht die Messung für ein Urteil?](anfang.md#toleranz)
+
 Wenn du nur eine Seite retten kannst, zeichne das Maß darauf, erkläre die Stellen und lege eine Aufgabe mit bekannter Lösung bei. [Dann spiele den Verlust dieser Seite durch.](gemeinschaft.md#bewahren)
 
 ## Die fünf Hefte
 
 | Heft | Was du damit tun kannst | Direkt zu den Karten |
 | --- | --- | --- |
-| [I · Anfang](anfang.md) | Beobachtungen vergleichbar machen | [Zeichen](anfang.md#zeichen) · [Zählen](anfang.md#zählen) · [Messen](anfang.md#messen) · [Zeit](anfang.md#zeit) · [Vergleichen](anfang.md#vergleichen) |
+| [I · Anfang](anfang.md) | Beobachtungen vergleichbar machen | [Zeichen](anfang.md#zeichen) · [Zählen](anfang.md#zählen) · [Messen](anfang.md#messen) · [Toleranz](anfang.md#toleranz) · [Zeit](anfang.md#zeit) · [Vergleichen](anfang.md#vergleichen) |
 | [II · Versorgung](versorgung.md) | Wege und Lücken in einer Siedlung finden | [Wasser](versorgung.md#wasser) · [Hygiene](versorgung.md#hygiene) · [Ernte](versorgung.md#ernte) · [Vorrat](versorgung.md#vorrat) · [Wärme](versorgung.md#wärme) |
 | [III · Werkstatt](werkstatt.md) | Vom Papierträger zum Schalter gelangen | [Stoffe](werkstatt.md#stoffe) · [Falten](werkstatt.md#falten) · [Hebel](werkstatt.md#hebel) · [Induktion](werkstatt.md#induktion) · [Schalten](werkstatt.md#schalten) |
 | [IV · Rechner](rechner.md) | Information darstellen, übertragen und verarbeiten | [Binärzahlen](rechner.md#binärzahlen) · [Addition](rechner.md#addition) · [Nachricht](rechner.md#nachricht) · [Sortieren](rechner.md#sortieren) · [Lernen](rechner.md#lernen) |
