@@ -180,3 +180,11 @@ html:has(.vdesk-shell dialog[open]) {overflow:hidden}
   .vdesk-angle,.vdesk-foot,.vdesk-shell dialog {display:none}
   .vdesk-hero {print-color-adjust:exact;break-inside:avoid}
 }
+
+.vdesk-hero {background:#060a14;padding-top:1rem}
+.vdesk-hero .vdesk-copy {padding-block:3.5rem 1rem}
+.vdesk-hero .vdesk-copy h2,.vdesk-hero .vdesk-story h2 {font-family:var(--sans);letter-spacing:-.055em}
+.vdesk-shell:not(.desk-light) {--glass:#101933c4;--edge:#bfdaff55;--high:#a9ebff;--text:#f4f8ff;--sub:#ccd8eb}
+.vdesk-frame .vdesk-welcome h2 {font-family:var(--sans)}
+.vdesk-shell [data-transfer] {border-bottom:1px solid var(--edge);margin:0 1em .7rem 0;min-height:42px}
+

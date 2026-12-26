@@ -46,6 +46,7 @@ class EntryPage(Page):
         self.iris_sectors = []
         self.iris_rules = []
         self.desk_space = set()
+        self.workspace_parts = []
         self.desk_apps = []
         self.desk_windows = []
         self.weave_pieces = []
@@ -72,6 +73,9 @@ class EntryPage(Page):
         # while collapsed. This checks delivered markup, not browser behaviour.
         self.desk_space.update({"data-iris", "data-scrub", "data-begin", "data-new",
                                 "data-export", "data-import"}.intersection(props))
+        for name in ("data-lightfield", "data-flow", "data-lens", "data-plot", "data-propose", "data-formula"):
+            if name in props:
+                self.workspace_parts.append(name)
         if tag == "button" and "data-app" in props:
             self.desk_apps.append(props["data-app"])
         if tag == "section" and "data-window" in props:
@@ -327,10 +331,13 @@ def check_weave(page, path, errors):
 def check_vera_os(live, revision):
     """Follow all three invitations and verify the actual artefacts, also after deploy."""
     errors = []
-    chapters = set("raum space-heading universum bauplan schreibtisch einheit vollkommen profil desktop neustart rueckweg mitbauen welten".split())
+    product = ["data-lightfield", "data-flow", "data-propose", "data-lens", "data-plot", "data-formula"]
+    chapters = set("raum rechenweg space-heading universum bauplan schreibtisch einheit vollkommen profil desktop neustart rueckweg mitbauen welten".split())
     for path, lang in (("", "de"), ("de/", "de"), ("en/", "en")):
         try:
             home = read_page(path, live)
+            if home.workspace_parts != product:
+                errors.append(f"{path or '/'}: time and data views must precede the explanation")
             check_weave(home, urljoin(SITE, path), errors)
             if not any(tag == "img" and urljoin(SITE, ref) == urljoin(SITE, "images/vera-eclipse-73.png")
                        for tag, ref in home.refs):
@@ -345,6 +352,8 @@ def check_vera_os(live, revision):
                 continue
             page = read_page(lang + "/vera-os/", live)
             check_weave(page, expected, errors)
+            if page.workspace_parts != product:
+                errors.append(f"{lang}: incomplete or misplaced time and data views")
             if page.desk_space != {"data-iris", "data-scrub", "data-begin", "data-new", "data-export", "data-import"}:
                 errors.append(f"{lang}: incomplete spatial workspace")
             if not any(tag == "img" and urljoin(SITE, ref) == urljoin(SITE, "images/vera-humanity.png")
@@ -358,7 +367,7 @@ def check_vera_os(live, revision):
                 errors.append(f"{lang}: incomplete Vera OS presentation")
             if revision and ("a", f"{REPOSITORY}/blob/{revision}/src/lib/vera-os.mjs") not in page.refs:
                 errors.append(f"{lang}: wrong Vera OS source revision")
-            print(f"{expected} checked for {lang}, spatial workspace, Humanity, desktop, blueprint, eight chapters and source revision {revision}")
+            print(f"{expected} checked for {lang}, time and data views before explanation, spatial workspace, Humanity, desktop, blueprint, chapters and source revision {revision}")
         except (OSError, ValueError) as error:
             errors.append(f"{lang}: Vera OS entry: {error}")
     for name in ("vera-orbit-36", "vera-orbit-37", "vera-os"):

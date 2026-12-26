@@ -2,7 +2,10 @@
 import {base,pathFor} from "../lib/paths.mjs";
 import {examples} from "../lib/vera-space.mjs";
 import "../styles/vera-space.css";
-const {lang}=Astro.props;
+import "../styles/vera-flow.css";
+import VeraFlow from "./VeraFlow.astro";
+const {lang,home=false}=Astro.props;
+const Heading=home?"h2":"h1";
 const t=(de:string,en:string)=>lang==="de"?de:en;
 const demo=examples(lang);
 const material={earth:base+"images/forschung/elbe.jpg",night:base+"images/forschung/iss043-e-86375.jpg",dialogue:base+"images/pinnwand/dialogue-320.webp",still:base+"images/vera-eclipse-73.png"};
@@ -15,15 +18,19 @@ const lines=Array.from({length:34},(_,i)=>
 const plate=Array.from({length:15},(_,j)=>"M"+(j*10)+" 0v100M0 "+(j*100/14)+"h140").join("");
 ---
 <section class="vs" id="raum" data-space style={palette} data-material={JSON.stringify(material)} aria-labelledby="space-heading">
+  <div class="vf-screen">
+  <img class="vf-fallback" src={material.still} alt="" width="1920" height="1080" loading="lazy" decoding="async" />
+  <div class="vf-backdrop"><canvas data-lightfield class="vf-sky" aria-hidden="true"></canvas></div>
   <header class="vs-head">
-    <h1 id="space-heading">Vera OS <i>/</i> {t("Freiraum","Open space")}</h1>
-    <div class="vs-meta"><span>{t("Browserentwurf","Browser concept")}</span><b data-board>{t("Beispiel","Example")}</b></div>
-    <div class="vs-tools">
-      <button type="button" data-new>{t("＋ Notiz","＋ Note")}</button>
+    <Heading id="space-heading">Vera OS</Heading>
+    <div class="vs-meta"><b data-board>{t("Beispiel","Example")}</b>
       <button type="button" data-switch>{t("Eigener Raum","My space")}</button>
+    </div>
+    <div class="vs-tools">
       <button type="button" data-import>{t("Öffnen","Open")}</button>
-      <input type="file" accept=".txt,.md,.json" hidden data-input />
+      <input type="file" accept=".txt,.md,.json,.csv,.tsv" hidden data-input />
       <button type="button" data-export>{t("Sichern","Save")}</button>
+      <time data-local></time>
       <button type="button" data-immersive aria-pressed="false" aria-label={t("Vollbild","Full view")} title={t("Vollbild","Full view")}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
           <path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/>
@@ -31,12 +38,13 @@ const plate=Array.from({length:15},(_,j)=>"M"+(j*10)+" 0v100M0 "+(j*100/14)+"h14
       </button>
     </div>
   </header>
+  <VeraFlow {lang} />
   <div class="vs-stage">
     <svg class="vs-links" aria-hidden="true" fill="none">{boards.flat().map(i=><path data-wire={i}/>)}</svg>
     <div class="vs-centre">
       <p class="vs-question">{t("Wie viel Zeit hast du?","How much time do you have?")}</p>
       <div class="vs-disc">
-        <canvas aria-hidden="true" data-iris width="600" height="600"></canvas>
+        <canvas aria-hidden="true" data-iris={home?undefined:""} data-vs-iris width="600" height="600"></canvas>
         <div class="vs-count" aria-hidden="true"><strong data-budget>25</strong><span>MIN</span></div>
         <input type="range" min="1" max="180" step="1" value="25" data-scrub
           aria-label={t("Verfügbare Minuten","Available minutes")} aria-describedby="space-gesture"/>
@@ -84,14 +92,75 @@ const plate=Array.from({length:15},(_,j)=>"M"+(j*10)+" 0v100M0 "+(j*100/14)+"h14
     <p class="vs-empty" hidden>{t("Platz für deine erste Notiz. Öffne eine Datei oder fang mit einer Zeile an.","Room for your first note. Open a file or start with a line.")}</p>
   </div>
   <div class="vs-bottom">
-    <button type="button" data-add>＋ {t("Neue Notiz","New note")}</button>
     <span class="vs-guide">{t("Bild öffnen zum Schreiben · ＋ am Bild reserviert Zeit","Open an image to write · ＋ on an image reserves time")}</span>
     <div class="vs-pages" hidden><button type="button" data-back aria-label={t("Vorige Seite","Previous page")}>←</button><span data-index></span><button type="button" data-next aria-label={t("Nächste Seite","Next page")}>→</button></div>
-    <button type="button" data-move aria-pressed="true">{t("Bewegung aus","Motion off")}</button>
-    <a href="#schreibtisch">{t("Fensteransicht","Window view")} ↘</a>
   </div>
-  <p class="vs-status" data-status role="status">{t("Nur in diesem Tab. Vor dem Schließen sichern. Öffnet TXT, MD und gespeicherte Räume.","Only in this tab. Save before closing. Opens TXT, MD and saved spaces.")}</p>
-  <noscript><p>{t("Mit JavaScript kannst du den Raum bewegen. Ohne JavaScript kannst du den Bauplan lesen.","Enable JavaScript to move through the space. The blueprint is also available without it.")} <a href="#bauplan">{t("Zum Bauplan","Blueprint")}</a></p></noscript>
+  <div class="vf-base">
+    <span class="vf-device">{t("Browservorschau","Browser preview")}</span>
+    <nav class="vf-dock" aria-label={t("Arbeitsflächen","Workspace views")}>
+      <button type="button" data-view="time" aria-pressed="true">
+        <svg viewBox="0 0 32 32" aria-hidden="true">{Array.from({length:10},(_,i)=><ellipse cx="16" cy="16" rx="8" ry="14" transform={"rotate("+i*18+" 16 16)"}/>)}</svg>
+        {t("Zeit","Time")}
+      </button>
+      <button type="button" data-view="lens" aria-pressed="false">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 25V17 M8 25V8 M13 25V14 M18 25V4 M23 25V9 M28 25V18" stroke-width="2.4" stroke-linecap="round"/></svg>
+        {t("Daten","Data")}
+      </button>
+      <button type="button" data-new>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4H21L26 9V28H6Z M21 4V9H26 M10 18H22 M16 12V24" stroke-width="1.55"/></svg>
+        {t("Notiz","Note")}
+      </button>
+      <button type="button" data-view="pins" aria-pressed="false">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 5H14V18H4Z M18 5H28V12H18Z M4 22H14V27H4Z M18 16H28V27H18Z" stroke-width="1.5"/></svg>
+        {t("Pinnwand","Board")}
+      </button>
+      <a href={home?pathFor(lang,"vera-os","schreibtisch"):"#schreibtisch"} target={home?"_blank":undefined} rel={home?"noopener":undefined}>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 5H22V19H4Z M11 22V27H28V13H25 M4 9H22" stroke-width="1.5"/></svg>
+        {t("Fenster","Windows")}
+      </a>
+    </nav>
+    <button type="button" data-move aria-pressed="true">{t("Bewegung aus","Motion off")}</button>
+  </div>
+</div>
+  <p class="vs-status" data-status role="status">{t("Nur in diesem Tab. „Sichern“ speichert deine Notizen und die Zeit als Datei. CSV bleibt separat.","Only in this tab. Save downloads a copy of your notes and time. CSV stays separate.")}</p>
+  <noscript><p>{t("Mit JavaScript kannst du den Raum bewegen. Ohne JavaScript kannst du den Bauplan lesen.","Enable JavaScript to move through the space. The blueprint is also available without it.")} <a href={home?pathFor(lang,"vera-os","bauplan"):"#bauplan"}>{t("Zum Bauplan","Blueprint")}</a></p></noscript>
+  <section class="vf-method" aria-label={t("Wie es funktioniert","How it works")} id="rechenweg">
+    <div>
+      <span class="vf-over">{t("Wie es funktioniert","How it works")}</span>
+      <h2 id="vf-how">{t("Deine Zeit in Zahlen.","Your time in numbers.")}</h2>
+      <p data-story>{t("Im Beispiel haben wir 25 Minuten Zeit. Zehn Minuten für die Elbe und fünfzehn für das Gespräch füllen sie aus. Ihre Gewichte addieren sich zu fünf. Bei 30 Minuten passt die kurze Idee zusätzlich hinein.",
+        "The example has 25 minutes. Ten for the Elbe and fifteen for the conversation fill that time. Their weights add up to five. At 30 minutes the short idea fits too.")}</p>
+      <button type="button" data-math>{t("Rechenweg öffnen","View calculation")} ↗</button>
+    </div>
+    <div class="vf-calculation">
+      <div class="vf-sum" data-formula>25 + 55 = 80 min</div>
+      <div class="vf-band" data-band aria-hidden="true"><i style="flex-grow:25;background:#80eaff"></i><i style="flex-grow:55;background:#73829c"></i></div>
+      <p data-under>{t("25 Minuten eingeplant, 55 Minuten für später.","25 minutes planned, 55 minutes for later.")}</p>
+      <p>{t("Ein heller Faden steht für eine eingeplante Minute bis zum Zeitlimit. Auf der Skala zeigt die Länge jeder Farbe die Dauer einer Notiz. Zieh über das Licht, um deine Zeit zu ändern.",
+        "One bright thread represents one planned minute up to the time limit. Each coloured segment on the scale spans the length of one note. Drag across the light to adjust your time.")}</p>
+    </div>
+    <div class="vf-about-data">
+      <span class="vf-over">{t("Wie es funktioniert","How it works")}</span>
+      <h2>{t("Wo liegt dein Wert?","Where does this value fall?")}</h2>
+      <p data-row-story></p>
+      <p>{t("Die Punkte folgen der Reihenfolge der Zeilen. Der Abstand auf der waagerechten Achse ist immer eine Zeile. Die Höhe zeigt den Wert der ausgewählten Spalte.",
+        "Points follow row order. One step along the horizontal axis is one row. Height represents the value of the selected column.")}</p>
+    </div>
+    <div class="vf-about-data vf-calculation">
+      <div class="vf-sum" data-comparison></div>
+      <div class="vf-distance" aria-hidden="true"><i data-average></i><i data-observed></i></div>
+      <p data-explain-value></p>
+      <p>{t("Der Mittelwert ist die Summe aller gültigen Werte geteilt durch ihre Anzahl. Für den Median sortiert Vera die Werte und nimmt die Mitte. Bei gerader Anzahl mittelt sie die beiden mittleren Werte. Lücken zählen bei beiden Rechnungen nicht mit.",
+        "The mean is the sum of valid values divided by their count. The median is the middle value after sorting, or the average of the middle two. Both calculations skip missing values.")}</p>
+    </div>
+    <details>
+      <summary>{t("Eigene Dateien und Daten","Your files and data")}</summary>
+      <p>{t("Öffne eine TXT- oder MD-Datei als Notiz, einen gesicherten Vera-Raum oder eine Tabelle mit Spaltennamen. Du kannst die Datei auch auf den Schreibtisch ziehen. Ein Raum fasst 36 Notizen. Seine Datei enthält die Texte, Einstellungen und Restzeiten im Klartext. Beim Öffnen werden Notizen ergänzt und die gespeicherte Zeit übernommen.",
+        "Open a TXT or MD file as a note, a saved Vera space or a table with column headers. You can also drag a file onto the desktop. Each space holds 36 notes. Its file includes plain text, settings and remaining time. Opening it adds notes and applies the saved budget.")}</p>
+      <p>{t("Tabellen bis 1 MiB mit bis zu 5.000 Datenzeilen und 32 Spalten bleiben im Browser. Komma als Trennzeichen bedeutet Dezimalpunkt. Bei Semikolon oder Tab gelten auch Dezimalkomma und deutsche Tausenderpunkte. Leere Messwerte hinterlassen Lücken. Die Auswertung nutzt die Dateireihenfolge, ohne Zeitabstände abzuleiten.",
+        "Tables up to 1 MiB, 5,000 data rows and 32 columns stay in your browser. Comma-separated files use a decimal point. Semicolon and tab files also accept decimal commas and German thousands separators. Missing readings leave gaps. Rows use file order without inferring time intervals.")}</p>
+    </details>
+  </section>
   <dialog class="vs-read" aria-labelledby="read-title">
     <form method="dialog" class="vs-exit"><button>{t("Zurück in den Raum","Back to space")} ↗</button></form>
     <div class="vs-reader">
@@ -99,10 +168,10 @@ const plate=Array.from({length:15},(_,j)=>"M"+(j*10)+" 0v100M0 "+(j*100/14)+"h14
       <h2 id="read-title">{t("Was passt in deine Zeit?","What fits your time?")}</h2>
       <p data-proof></p>
       <ol data-list></ol>
-      <p>{t("Mit ＋ reservierst du Zeit. Für den Rest sucht Vera die Kombination mit der höchsten Summe deiner Gewichte. Bei gleicher Summe bleibt möglichst viel Zeit frei. Für pausierte Notizen zählen die verbleibenden Minuten, aufgerundet. Du kannst Zeit, Gewicht und Auswahl ändern.",
-        "Use ＋ to reserve time. For the rest Vera finds the combination with the highest sum of your weights. Ties leave as much time free as possible. Paused notes use their remaining time rounded up to whole minutes. You can change the time, weights and selection.")}</p>
-      <p>{t("Ein Strich am inneren Ring ist eine Minute. Die Bögen zeigen die Dauer der gewählten Notizen. Bei Zeitmangel zeigt Rot den gesamten Bedarf. Die äußeren Fäden reagieren auf deine Bewegung und veranschaulichen die Perspektive.",
-        "Each tick on the inner ring is a minute. Arcs show the duration of selected notes. If time runs short, red shows the total required. Outer threads respond to movement to show perspective.")}</p>
+      <p>{t("Die Stecknadel reserviert Zeit. Auf der Pinnwand übernimmt das ＋ diese Aufgabe. Für den Rest sucht Vera die Kombination mit der höchsten Summe deiner Gewichte. Bei gleicher Summe bleibt möglichst viel Zeit frei. Für pausierte Notizen zählen die verbleibenden Minuten, aufgerundet. Du kannst Zeit, Gewicht und Auswahl ändern.",
+        "Pin a note to reserve time. On the board, use ＋. For the rest Vera finds the combination with the highest sum of your weights. Ties leave as much time free as possible. Paused notes use their remaining time rounded up to whole minutes. You can change the time, weights and selection.")}</p>
+      <p>{t("Auf der Pinnwand steht jeder Strich am inneren Ring für eine Minute. Die Bögen zeigen die Dauer der gewählten Notizen. Bei Zeitmangel zeigt Rot den gesamten Bedarf. Die äußeren Fäden reagieren auf deine Bewegung und veranschaulichen die Perspektive.",
+        "On the board, each tick on the inner ring is a minute. Arcs show the duration of selected notes. If time runs short, red shows the total required. Outer threads respond to movement to show perspective.")}</p>
     </div>
   </dialog>
   <dialog class="vs-paper" aria-labelledby="paper-title">

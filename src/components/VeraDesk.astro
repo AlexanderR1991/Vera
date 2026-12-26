@@ -16,11 +16,6 @@ const sky=base+"images/vera-universe.png";
 const eclipse=(angle:number)=>base+"images/vera-eclipse-"+angle+".png";
 ---
 <section class="vdesk-hero" aria-labelledby="desk-title">
-  <div class="vdesk-copy">
-    <h2 id="desk-title">{t("Ein Universum. Dein Linux.","One universe. Your Linux.")}</h2>
-    <p>{t("Erkunde den Desktop im Browser. Du brauchst dafür nichts zu installieren.",
-      "Explore the desktop in your browser. No installation needed.")}</p>
-  </div>
   <div class="vdesk-shell" data-desk data-palette="eclipse">
     <div class="vdesk-frame" role="region" aria-label={t("Vera OS im Browser","Vera OS in your browser")}>
       <img class="vdesk-sky" src={eclipse(73)} alt="" width="1920" height="1080" decoding="async" />
@@ -42,9 +37,8 @@ const eclipse=(angle:number)=>base+"images/vera-eclipse-"+angle+".png";
             <div class="vdesk-body">
               {id==="vera" && <div class="vdesk-welcome">
                 <img src={base+"images/objekte/iris-720.webp"} width="96" height="96" alt="" />
-                <h2>{t("Hallo, ich bin Vera.","Hello, I’m Vera.")}</h2>
-                <p>{t("Jeder Stern steht für einen von uns. Findest du den Weg, der uns alle verbindet?",
-                  "Each star stands for one of us. Can you find a path that connects us all?")}</p>
+                <h2>{t("Deine Zeit.","Your time.")}</h2>
+                <p data-desk-budget>{t("Deine Zeitplanung im Browser.","Your time plan in this browser.")}</p>
                 <div class="vdesk-actions">
                   <button type="button" data-open="orbit" class="vdesk-primary">{t("Orbit erkunden","Explore Orbit")} <span aria-hidden="true">→</span></button>
                   <button type="button" data-open="settings">{t("Einrichten","Personalise")}</button>
@@ -69,6 +63,7 @@ const eclipse=(angle:number)=>base+"images/vera-eclipse-"+angle+".png";
                 <div data-document="note">
                   <label for="desk-note">{t("Deine Notiz in diesem Tab","Your note in this tab")}</label>
                   <textarea id="desk-note" rows="5" spellcheck="false" maxlength="16000" placeholder={t("Was soll dein Linux können?","What would you like Linux to do?")}></textarea>
+                  <button type="button" data-transfer>{t("Als eigenes Vorhaben öffnen","Open as my task")} ↗</button>
                   <button type="button" data-save class="vdesk-primary">{t("Textdatei herunterladen","Download text file")}</button>
                 </div>
                 <div data-document="profile" hidden>
@@ -130,6 +125,11 @@ VERA_ORBIT step=36 reached=100 cycles=12</pre>
       <a href="#einheit">{t("Wie aus uns ein Linux wird","How we become one Linux")} ↓</a>
     </div>
     <noscript><p>{t("Mit JavaScript kannst du den Schreibtisch bedienen.","Enable JavaScript to interact with this desktop.")}</p></noscript>
+  </div>
+  <div class="vdesk-copy">
+    <h2 id="desk-title">{t("Ein Universum. Dein Linux.","One universe. Your Linux.")}</h2>
+    <p>{t("Erkunde den Desktop im Browser. Du brauchst dafür nichts zu installieren.",
+      "Explore the desktop in your browser. No installation needed.")}</p>
   </div>
   <div class="vdesk-story">
     <h2>{t("Wir teilen den Himmel.","We share the sky.")}<br/>{t("Du bestimmst den Rest.","The rest is yours.")}</h2>

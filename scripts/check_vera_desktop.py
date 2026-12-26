@@ -29,6 +29,26 @@ window.onload=()=>{
       const get=q=>room.querySelector(q);
       const touch=q=>get(q).click();
       const notes=()=>room.querySelectorAll("[data-slot]:not([hidden])").length;
+      check(room.dataset.mode==="time" && !get("[data-flow]").hidden,"product first");
+      check(get("[data-formula]").textContent==="25 + 55 = 80 min","live calculation");
+      check(get("[data-tasks]").children.length===5&&get("[data-strip]").children.length===2,"timeline");
+      const fits=q=>get(q).scrollWidth<=get(q).clientWidth+2;
+      for(const q of [".vf-screen",".vf-main",".vf-card",".vf-dock",".vf-method"])check(fits(q),q+" overflow");
+      touch("[data-propose]");
+      check(get("[data-amount]").textContent==="30"&&get("[data-strip]").children.length===3,"next meaningful change");
+      touch("[data-revert]");
+      check(get("[data-amount]").textContent==="25","undo time");
+      touch('[data-view="lens"]');
+      check(get("[data-mean]").textContent==="16"&&get("[data-median]").textContent==="15","note statistics");
+      touch("[data-low]");
+      check(get("[data-value]").textContent==="5","inspect minimum");
+      check(get("[data-comparison]").textContent==="5 − 16 ≈ -11","live distance to mean");
+      check(get(".vf-about-data").offsetWidth>0&&!get("[data-formula]").offsetWidth,"data explanation");
+      touch("[data-high]");
+      check(get("[data-value]").textContent==="30","inspect maximum");
+      for(const q of [".vf-data",".vf-chart",".vf-stats"])check(fits(q),q+" overflow");
+      touch('[data-view="pins"]');
+      check(!get(".vs-stage").hidden,"alternate pinboard");
       check(notes()===5 && room.querySelectorAll("[data-chosen]").length===2,"example");
       check(get("[data-result]").textContent.includes("25 min"),"time allocation");
       for(const q of [".vs-head",".vs-bottom",".vs-stage",".vs-centre",".vs-tools"]){
@@ -72,6 +92,10 @@ window.onload=()=>{
       get("[data-duration]").value=12;
       touch("[data-close]");
       check(notes()===1 && !get(".vs-name em") && get(".vs-name").textContent.includes("<em>"),"new plain note");
+      check(get("[data-formula]").textContent==="12 + 0 = 12 min","personal calculation");
+      touch('[data-view="lens"]');
+      check(get("[data-mean]").textContent==="12","personal data isolated");
+      touch('[data-view="pins"]');
       touch("[data-immersive]");
       check(one(".vs-theatre").open,"large space");
       touch('[data-slot="0"] [data-edit]');
@@ -215,7 +239,7 @@ def check_desktop():
             server.shutdown()
         if result.returncode or 'data-result="ok"' not in result.stdout:
             raise RuntimeError("Desktop browser test failed "+result.stdout[:350]+" "+result.stderr[-500:])
-        print("Desktop browser test OK · DE 1366px / EN 390px / DE 320px · spatial room, required time, focus, editable notes, Humanity, blueprint, angles, downloads, dock, windows, orbit, files, console, themes, dialog, thread")
+        print("Desktop browser test OK · DE 1366px / EN 390px / DE 320px · desktop timeline, data analysis, undo, spatial room, required time, focus, editable notes, Humanity, blueprint, angles, downloads, dock, windows, orbit, files, console, themes, dialog, thread")
 
 
 if __name__ == "__main__":
