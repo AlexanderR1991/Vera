@@ -1,23 +1,43 @@
 ---
 import {pathFor} from "../lib/paths.mjs";
-import VeraSpace from "./VeraSpace.astro";
 const {lang}=Astro.props;
 const t=(de:string,en:string)=>lang==="de"?de:en;
+const threads=Array.from({length:5},(_,i)=>({
+  tone:["#96dcff","#97f0d7","#ffcca0","#d3b6ff","#8eb3ff"][i],
+  path:Array.from({length:11},(_,k)=>{
+    const y=8+14*i, s=k-5;
+    return "M1 "+y+"C108 "+(y+s*1.6)+" 112 "+(60-y*.55+s*2.7)+" 199 "+(36+(i-2)*3)+
+      "S325 "+(y+s*3)+" 401 36";
+  }).join("")
+}));
 ---
-<section id="vera-os" class="os-invite" aria-label="Vera OS">
-  <VeraSpace {lang} home />
-  <div class="os-continue">
+<section class="os-ribbon" id="vera-os" aria-labelledby="os-heading" data-unity-strip>
+  <a href={pathFor(lang,"vera-os")} class="os-ribbon-link">
     <div>
-      <span lang="en">Vera OS · OS for Humanity</span>
-      <h2>{t("Wie aus uns ein Linux wird","How we become one Linux")}</h2>
+      <span class="os-ribbon-label">Vera OS</span>
+      <h2 id="os-heading">{t("Ein vereintes Linux","A united Linux")}</h2>
     </div>
-    <a target="_blank" rel="noopener" href={pathFor(lang,"vera-os")}>{t("Vera OS entdecken","Explore Vera OS")} ↗</a>
-  </div>
+    <svg id="welten" viewBox="0 0 408 72" fill="none" aria-hidden="true">
+      {threads.map(({tone,path})=><path d={path} stroke={tone} stroke-width=".48" opacity=".58"/>)}
+      <circle cx="401" cy="36" r="3" fill="#fff"/>
+    </svg>
+    <span class="os-ribbon-cta">{t("Testumgebung","Test environment")} <span aria-hidden="true">→</span></span>
+  </a>
 </section>
 <style>
-  .os-invite {background:#05070d;color:#eef6ff;border-block:1px solid #cfe7ff21}
-  .os-continue {display:flex;align-items:center;justify-content:space-between;gap:1.75rem;flex-wrap:wrap;width:min(88%,1300px);padding-bottom:clamp(3rem,7vw,7rem);margin:auto}
-  .os-continue span {font:500 .78rem var(--vera-mono,monospace);letter-spacing:.1em;text-transform:uppercase;color:#b9daf7}
-  .os-continue h2 {font:400 clamp(2.1rem,4.2vw,4.6rem)/1.07 var(--sans);letter-spacing:-.06em;margin:.2em 0;color:inherit}
-  .os-continue a {color:#b4edff;display:inline-flex;align-items:center;border-bottom:1px solid #83a5bc;min-height:44px}
+  .os-ribbon {background:#080b10;color:#edf4fc;border-block:1px solid #bdcfe32c;scroll-margin-top:8rem}
+  .os-ribbon .os-ribbon-link {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;width:min(90%,1250px);min-height:80px;margin:auto;gap:4vw;text-decoration:none;color:inherit}
+  .os-ribbon .os-ribbon-label {font:500 .67rem/1.3 var(--vera-mono,monospace);letter-spacing:.17em;text-transform:uppercase;color:#b5c6db}
+  .os-ribbon h2 {margin:.12em 0 0;color:inherit;font:400 clamp(1.25rem,2vw,1.8rem)/1.1 var(--serif,serif);letter-spacing:-.03em}
+  .os-ribbon svg {display:block;width:100%;height:66px;scroll-margin-top:8rem}
+  .os-ribbon .os-ribbon-cta {display:inline-flex;align-items:center;gap:1em;font-size:.95rem;color:#d9e8f6;line-height:1.25}
+  .os-ribbon-cta span {color:#ffd2ae;font-size:1.35rem}
+  .os-ribbon-link:is(:hover,:focus-visible) .os-ribbon-cta {color:#ffd2ae}
+  .os-ribbon-link:focus-visible {outline:1px solid #c4eeff;outline-offset:3px}
+  @media(max-width:680px){
+    .os-ribbon .os-ribbon-link {position:relative;grid-template-columns:1fr auto;min-height:74px;gap:.45rem;isolation:isolate}
+    .os-ribbon svg {position:absolute;width:60%;left:30%;opacity:.33;z-index:-1}
+    .os-ribbon h2 {font-size:clamp(1rem,4.6vw,1.3rem)}
+    .os-ribbon .os-ribbon-cta {font-size:clamp(.72rem,2.9vw,.87rem);gap:.45em}
+  }
 </style>

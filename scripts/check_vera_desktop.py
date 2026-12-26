@@ -13,6 +13,9 @@ from validate_site import DIST, SITE
 PREFIX = urlsplit(SITE).path
 HARNESS = r"""<!doctype html><meta charset="utf-8">
 <body data-result="pending">
+<iframe data-home width="1366" height="850" src="de/"></iframe>
+<iframe data-home width="320" height="700" src="de/"></iframe>
+<iframe data-home width="390" height="810" src="en/"></iframe>
 <iframe width="1366" height="850" src="de/vera-os/"></iframe>
 <iframe width="390" height="810" src="en/vera-os/"></iframe>
 <iframe width="320" height="700" src="de/vera-os/"></iframe>
@@ -24,6 +27,49 @@ window.onload=()=>{
       const doc=frame.contentDocument, w=frame.contentWindow;
       const one=q=>doc.querySelector(q), click=q=>one(q).click();
       const check=(v,name)=>{if(!v) throw Error(frame.width+" "+name)};
+      if(frame.hasAttribute("data-home")){
+        const strip=one("[data-unity-strip]");
+        check(strip.offsetHeight>=44 && strip.offsetHeight<=94,"narrow homepage strip");
+        check(strip.scrollWidth<=strip.clientWidth+2 && !one("[data-space]"),"strip fits");
+        check(one("[data-unity-strip] a").href===new URL("vera-os/",doc.URL).href,"trial destination");
+        continue;
+      }
+      check(one("[data-unity][data-vu-ready]"),"unity mounted");
+      check(!one("#vorschau").open && !one("#entwicklung").open,"short first view");
+      const total=()=>one("[data-vu-total]").textContent;
+      const chosen=()=>one('[data-vu-option][aria-current="true"]').dataset.vuOption;
+      const missing=()=>doc.querySelectorAll("[data-vu-row][data-missing]").length;
+      check(total()==="5 / 5" && chosen()==="7" && !missing(),"first match");
+      click('[data-vu-rule="one"]');
+      check(total()==="3 / 5" && chosen()==="2" && missing()===2,"one interface");
+      check(one("[data-vu-current]").textContent===one('[data-vu-rule="one"] span').textContent,"table rule");
+      check(one('[data-vu-line="4"][data-missing]') && one('[data-vu-arc="0"][data-missing]'),"broken paths");
+      click('[data-vu-rule="many"]');
+      click('[data-vu-pick="3"]');
+      check(total()==="4 / 5" && missing()===1 && one('[data-vu-row="2"][data-missing]'),"other stays open");
+      click(".vu-math > summary");
+      check(one(".vu-math").open && chosen()==="5" && one('[data-vu-option="7"] td').textContent==="4 / 5","live proof");
+      for(const q of [".vu-wrap",".vu-choice",".vu-decision",".vu-math",".vu-network"]){
+        check(one(q).scrollWidth<=one(q).clientWidth+2,q+" overflow");
+      }
+      for(const i of [0,2]){
+        click('[data-vu-pick="'+i+'"]');
+        check(total()==="5 / 5" && chosen()==="5" && !missing(),"fewest desktops");
+      }
+      if(frame.width==="320"){
+        click('[data-vu-rule="one"]');
+        doc.documentElement.style.fontSize="20px";
+        for(const row of doc.querySelectorAll("[data-vu-row]")){
+          check(row.scrollHeight<=row.clientHeight+1,"profile height at larger font");
+        }
+        check(one(".vu-wrap").scrollWidth<=one(".vu-wrap").clientWidth+2,"trial at larger font");
+        doc.documentElement.style.removeProperty("font-size");
+        click('[data-vu-rule="many"]');
+      }
+      click('[data-vu-pick="1"]');
+      click(".vu-math > summary");
+      click("#vorschau > summary");
+      click("#entwicklung > summary");
       check(one(".vs-ready"),"workspace mounted");
       const room=one("[data-space]");
       const get=q=>room.querySelector(q);
@@ -239,7 +285,7 @@ def check_desktop():
             server.shutdown()
         if result.returncode or 'data-result="ok"' not in result.stdout:
             raise RuntimeError("Desktop browser test failed "+result.stdout[:350]+" "+result.stderr[-500:])
-        print("Desktop browser test OK · DE 1366px / EN 390px / DE 320px · desktop timeline, data analysis, undo, spatial room, required time, focus, editable notes, Humanity, blueprint, angles, downloads, dock, windows, orbit, files, console, themes, dialog, thread")
+        print("Desktop browser test OK · DE 1366px / EN 390px / DE 320px · narrow home strip, unity, enlarged type, missing profile, coverage table, desktop timeline, data analysis, undo, spatial room, required time, focus, editable notes, Humanity, blueprint, angles, downloads, dock, windows, orbit, files, console, themes, dialog, thread")
 
 
 if __name__ == "__main__":
