@@ -62,6 +62,23 @@ export function plotView(root,t,openNote) {
     $("[data-value]").title=value===null?"":String(value);
     $("[data-row-name]").title=label;
     cursor.setAttribute("aria-valuetext",label+" · "+val);
+    text("row-story",stats?source.columns[+column.value].name+" · "+t("Zeile ","Row ")+(row+1)+" · "+label:
+      t("Öffne eine Notiz oder eine CSV-Datei.","Open a note or a CSV file."));
+    const track=$(".vf-distance");
+    track.hidden=!stats || value===null;
+    if(track.hidden) {
+      text("comparison","—");
+      text("explain-value",stats?t("Hier fehlt ein Wert. Die Kurve bleibt offen.","The value here is missing. The curve has a gap."):"");
+    } else {
+      const offset=value-stats.mean;
+      const pos=n=>stats.min===stats.max?"50%":100*(n-stats.min)/(stats.max-stats.min)+"%";
+      $("[data-average]").style.left=pos(stats.mean);
+      $("[data-observed]").style.left=pos(value);
+      const signed=v=>v<0?"("+number.format(v)+")":number.format(v);
+      text("comparison",signed(value)+" − "+signed(stats.mean)+" ≈ "+number.format(offset));
+      text("explain-value",t("Wert minus Mittelwert. Auf der Strecke vom Minimum zum Maximum markiert der helle Punkt deine Auswahl, der goldene Strich das Mittel.",
+        "Value minus mean. On the span from minimum to maximum, the bright dot marks your selection and the gold line marks the mean."));
+    }
     request();
   }
   function refresh(start=true){

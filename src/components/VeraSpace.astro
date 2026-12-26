@@ -124,19 +124,34 @@ const plate=Array.from({length:15},(_,j)=>"M"+(j*10)+" 0v100M0 "+(j*100/14)+"h14
 </div>
   <p class="vs-status" data-status role="status">{t("Nur in diesem Tab. „Sichern“ speichert deine Notizen und die Zeit als Datei. CSV bleibt separat.","Only in this tab. Save downloads a copy of your notes and time. CSV stays separate.")}</p>
   <noscript><p>{t("Mit JavaScript kannst du den Raum bewegen. Ohne JavaScript kannst du den Bauplan lesen.","Enable JavaScript to move through the space. The blueprint is also available without it.")} <a href={home?pathFor(lang,"vera-os","bauplan"):"#bauplan"}>{t("Zum Bauplan","Blueprint")}</a></p></noscript>
-  <section class="vf-method" aria-labelledby="vf-how" id="rechenweg">
+  <section class="vf-method" aria-label={t("Wie es funktioniert","How it works")} id="rechenweg">
     <div>
       <span class="vf-over">{t("Wie es funktioniert","How it works")}</span>
       <h2 id="vf-how">{t("Deine Zeit in Zahlen.","Your time in numbers.")}</h2>
-      <p data-story></p>
+      <p data-story>{t("Im Beispiel haben wir 25 Minuten Zeit. Zehn Minuten für die Elbe und fünfzehn für das Gespräch füllen sie aus. Ihre Gewichte addieren sich zu fünf. Bei 30 Minuten passt die kurze Idee zusätzlich hinein.",
+        "The example has 25 minutes. Ten for the Elbe and fifteen for the conversation fill that time. Their weights add up to five. At 30 minutes the short idea fits too.")}</p>
       <button type="button" data-math>{t("Rechenweg öffnen","View calculation")} ↗</button>
     </div>
     <div class="vf-calculation">
-      <div class="vf-sum" data-formula></div>
-      <div class="vf-band" data-band aria-hidden="true"></div>
-      <p data-under></p>
+      <div class="vf-sum" data-formula>25 + 55 = 80 min</div>
+      <div class="vf-band" data-band aria-hidden="true"><i style="flex-grow:25;background:#80eaff"></i><i style="flex-grow:55;background:#73829c"></i></div>
+      <p data-under>{t("25 Minuten eingeplant, 55 Minuten für später.","25 minutes planned, 55 minutes for later.")}</p>
       <p>{t("Ein heller Faden steht für eine eingeplante Minute bis zum Zeitlimit. Auf der Skala zeigt die Länge jeder Farbe die Dauer einer Notiz. Zieh über das Licht, um deine Zeit zu ändern.",
         "One bright thread represents one planned minute up to the time limit. Each coloured segment on the scale spans the length of one note. Drag across the light to adjust your time.")}</p>
+    </div>
+    <div class="vf-about-data">
+      <span class="vf-over">{t("Wie es funktioniert","How it works")}</span>
+      <h2>{t("Wo liegt dein Wert?","Where does this value fall?")}</h2>
+      <p data-row-story></p>
+      <p>{t("Die Punkte folgen der Reihenfolge der Zeilen. Der Abstand auf der waagerechten Achse ist immer eine Zeile. Die Höhe zeigt den Wert der ausgewählten Spalte.",
+        "Points follow row order. One step along the horizontal axis is one row. Height represents the value of the selected column.")}</p>
+    </div>
+    <div class="vf-about-data vf-calculation">
+      <div class="vf-sum" data-comparison></div>
+      <div class="vf-distance" aria-hidden="true"><i data-average></i><i data-observed></i></div>
+      <p data-explain-value></p>
+      <p>{t("Der Mittelwert ist die Summe aller gültigen Werte geteilt durch ihre Anzahl. Für den Median sortiert Vera die Werte und nimmt die Mitte. Bei gerader Anzahl mittelt sie die beiden mittleren Werte. Lücken zählen bei beiden Rechnungen nicht mit.",
+        "The mean is the sum of valid values divided by their count. The median is the middle value after sorting, or the average of the middle two. Both calculations skip missing values.")}</p>
     </div>
     <details>
       <summary>{t("Eigene Dateien und Daten","Your files and data")}</summary>

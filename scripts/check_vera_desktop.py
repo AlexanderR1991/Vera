@@ -42,6 +42,8 @@ window.onload=()=>{
       check(get("[data-mean]").textContent==="16"&&get("[data-median]").textContent==="15","note statistics");
       touch("[data-low]");
       check(get("[data-value]").textContent==="5","inspect minimum");
+      check(get("[data-comparison]").textContent==="5 − 16 ≈ -11","live distance to mean");
+      check(get(".vf-about-data").offsetWidth>0&&!get("[data-formula]").offsetWidth,"data explanation");
       touch("[data-high]");
       check(get("[data-value]").textContent==="30","inspect maximum");
       for(const q of [".vf-data",".vf-chart",".vf-stats"])check(fits(q),q+" overflow");

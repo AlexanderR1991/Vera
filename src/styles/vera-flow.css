@@ -103,7 +103,7 @@
 .vs [data-immersive][aria-pressed=true] {color:#a4ecff}
 .vs-theatre .vf-screen {min-height:100dvh}
 .vs-theatre .vf-method {display:none}
-.vs:not(.vs-ready) :is(.vf-sky,.vf-main,.vf-base,.vf-method,.vs-meta){display:none}
+.vs:not(.vs-ready) :is(.vf-sky,.vf-main,.vf-base,[data-math],.vs-meta){display:none}
 
 /* Measurements. */
 .vf-data {gap:clamp(1.25rem,3vw,4rem);align-items:stretch;padding-block:clamp(1.5rem,7svh,8rem)}
@@ -274,3 +274,8 @@
 .vf-decimal select {background:#16233d;border:1px solid #cbdbff44;color:white;padding:.3rem .5rem;border-radius:.6rem;min-height:36px}
 .vf-reading strong {font-variant-numeric:tabular-nums;overflow-wrap:anywhere;max-width:100%}
 .vf-backdrop {position:absolute;inset:0;pointer-events:none;z-index:-3;overflow:hidden}
+.vs:not([data-mode=lens]) .vf-about-data,.vs[data-mode=lens] .vf-method>div:not(.vf-about-data) {display:none}
+.vf-distance {position:relative;margin:2.2rem .55rem 1.8rem;height:2px;background:#a0c9e790}
+.vf-distance i {height:28px;width:2px;position:absolute;top:50%;transform:translate(-50%,-50%);background:#ffc48b}
+.vf-distance i+i {width:13px;height:13px;border-radius:50%;background:#c9f3ff;box-shadow:0 0 16px #94ebff77}
+.vf-about-data .vf-sum {font-size:clamp(1.35rem,2.1vw,2.5rem);text-wrap:balance}
