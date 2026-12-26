@@ -9,35 +9,33 @@ const de=lang==="de";
   <a class="container os-invite__link" href={pathFor(lang,"vera-os")}>
     <div>
       <span class="os-invite__mark">Vera OS &nbsp; / &nbsp; {de?"Interaktive Vorschau":"Interactive preview"}</span>
-      <h2 id="os-heading">{de?"Ein Universum. Dein Linux.":"One universe. Your Linux."}</h2>
-      <p>{de?"Wie aus uns ein Linux wird. Öffne den Schreibtisch, erkunde die 1.200 Sterne und finde den Weg, der uns alle verbindet.":"How we become one Linux. Open the desktop, explore 1,200 stars and find the path that connects us all."}</p>
+      <h2 id="os-heading" lang="en">OS for <em>Humanity.</em></h2>
+      <p>{de?"Wie aus uns ein Linux wird. Öffne den Desktop, wähle deinen Blick auf 1.200 Sterne und sieh, was beim ersten Start schon funktioniert.":"How we become one Linux. Try the desktop, choose your view of 1,200 stars and see what worked on the first boot."}</p>
       <span class="os-invite__cta">{de?"Vera OS im Browser ausprobieren":"Try Vera OS in your browser"} <span aria-hidden="true">↗</span></span>
     </div>
     <figure aria-hidden="true">
-      <img src={base+"images/vera-universe.png"} alt="" width="1920" height="1080" loading="lazy" decoding="async" />
+      <img src={base+"images/vera-eclipse-73.png"} alt="" width="1920" height="1080" loading="lazy" decoding="async" />
       <span class="os-mini-title"><Icon name="vera" />Vera OS</span>
       <span class="os-mini-dock">{apps.map((id:string)=><Icon name={id} />)}</span>
     </figure>
   </a>
 </section>
 <style>
-  .os-invite{border-block:1px solid #293638;background:radial-gradient(ellipse at 74% 44%,#0e2429,transparent 55%),#080d10;color:#f2f7f5}
+  .os-invite{border-block:1px solid #293638;background:#060707;color:#f2f7f5}
   .os-invite .os-invite__link{display:grid;align-items:center;grid-template-columns:1fr 1.35fr;gap:3vw;padding-block:clamp(1.7rem,4vw,4rem);text-decoration:none;color:inherit}
-  .os-invite__mark,.os-invite figcaption{font:500 .8rem/1.5 var(--vera-mono,monospace);text-transform:uppercase;letter-spacing:.11em;color:var(--vera-ice,#9eded3)}
-  .os-invite h2{color:inherit;font:400 clamp(2.15rem,4.4vw,4.6rem)/1.04 var(--serif,serif);text-wrap:balance;letter-spacing:-.043em;margin:.36em 0;max-width:16ch}
+  .os-invite__mark,.os-invite figcaption{font:500 .8rem/1.5 var(--vera-mono,monospace);text-transform:uppercase;letter-spacing:.11em;color:#e7c1a0}
+  .os-invite h2{color:inherit;font:400 clamp(2.15rem,4.4vw,4.6rem)/1.04 var(--sans,sans-serif);text-wrap:balance;letter-spacing:-.043em;margin:.36em 0;max-width:11ch}
+  .os-invite h2 em{font-family:var(--serif,serif);font-size:1.07em}
   .os-invite p{max-width:48ch;color:#bacace;line-height:1.55;font-size:clamp(1rem,1.3vw,1.14rem);margin:0 0 1.15rem}
-  .os-invite__cta{display:inline-flex;gap:1em;align-items:center;min-height:44px;color:#dcfff8;border-bottom:1px solid #5b867e}
-  .os-invite__link:is(:hover,:focus-visible) .os-invite__cta{color:#78ffde;border-color:currentColor}
-  .os-invite figure{margin:0;position:relative;justify-self:center;width:100%;border:1px solid #536872;border-radius:12px;overflow:hidden;box-shadow:0 12px 35px #0207088c}
+  .os-invite__cta{display:inline-flex;gap:1em;align-items:center;min-height:44px;color:#edece6;border-bottom:1px solid #9b9d98}
+  .os-invite__link:is(:hover,:focus-visible) .os-invite__cta{color:#f4bd8c;border-color:currentColor}
+  .os-invite figure{margin:0;position:relative;justify-self:center;width:100%;border:1px solid #535655;border-radius:12px;overflow:hidden;box-shadow:0 12px 35px #0207088c}
   .os-invite img{display:block;width:100%;height:auto}
   .os-mini-title,.os-mini-dock{display:flex;align-items:center;gap:6px;position:absolute;color:#eef8fe}
   .os-mini-title{top:3%;left:3%;font:600 clamp(10px,1vw,14px)/1 var(--sans,sans-serif)}
-  .os-mini-dock{bottom:4%;left:50%;transform:translateX(-50%);border-radius:12px;border:1px solid #a7d7f44d;background:#182839be;padding:5px}
+  .os-mini-dock{bottom:4%;left:50%;transform:translateX(-50%);border-radius:12px;border:1px solid #dae1e24d;background:#202121be;padding:5px}
   .os-invite :global(svg){width:clamp(18px,2.4vw,36px);height:auto}
-  .os-mini-dock :global(svg){background:#2c6076;border-radius:25%}
-  .os-mini-dock :global(svg:nth-child(3)){background:#7854b9}
-  .os-mini-dock :global(svg:nth-child(4)){background:#101622}
-  .os-mini-dock :global(svg:nth-child(5)){background:#516278}
+  .os-mini-dock :global(svg){background:#262a2b;border-radius:25%}
   @media(max-width:640px){
     .os-invite .os-invite__link{grid-template-columns:1fr;gap:1rem}
     .os-invite figure{grid-row:1;width:100%}

@@ -324,12 +324,12 @@ def check_weave(page, path, errors):
 def check_vera_os(live, revision):
     """Follow all three invitations and verify the actual artefacts, also after deploy."""
     errors = []
-    chapters = set("schreibtisch einheit vollkommen profil desktop neustart rueckweg mitbauen welten".split())
+    chapters = set("universum bauplan schreibtisch einheit vollkommen profil desktop neustart rueckweg mitbauen welten".split())
     for path, lang in (("", "de"), ("de/", "de"), ("en/", "en")):
         try:
             home = read_page(path, live)
             check_weave(home, urljoin(SITE, path), errors)
-            if not any(tag == "img" and urljoin(SITE, ref) == urljoin(SITE, "images/vera-universe.png")
+            if not any(tag == "img" and urljoin(SITE, ref) == urljoin(SITE, "images/vera-eclipse-73.png")
                        for tag, ref in home.refs):
                 errors.append(f"{path or '/'}: missing desktop illustration")
             expected = urljoin(SITE, lang + "/vera-os/")
@@ -342,6 +342,9 @@ def check_vera_os(live, revision):
                 continue
             page = read_page(lang + "/vera-os/", live)
             check_weave(page, expected, errors)
+            if not any(tag == "img" and urljoin(SITE, ref) == urljoin(SITE, "images/vera-humanity.png")
+                       for tag, ref in page.refs):
+                errors.append(f"{lang}: missing OS for Humanity opening")
             apps = ["vera", "files", "orbit", "terminal", "settings"]
             if page.desk_apps != apps or page.desk_windows != apps:
                 errors.append(f"{lang}: incomplete desktop or dock")
@@ -350,7 +353,7 @@ def check_vera_os(live, revision):
                 errors.append(f"{lang}: incomplete Vera OS presentation")
             if revision and ("a", f"{REPOSITORY}/blob/{revision}/src/lib/vera-os.mjs") not in page.refs:
                 errors.append(f"{lang}: wrong Vera OS source revision")
-            print(f"{expected} checked for {lang}, desktop and eight chapters and source revision {revision}")
+            print(f"{expected} checked for {lang}, Humanity, desktop, blueprint, eight chapters and source revision {revision}")
         except (OSError, ValueError) as error:
             errors.append(f"{lang}: Vera OS entry: {error}")
     for name in ("vera-orbit-36", "vera-orbit-37", "vera-os"):
@@ -371,7 +374,13 @@ def check_vera_os(live, revision):
             print(f"{path}: {len(svg)} bytes verified")
         except (OSError, ValueError) as error:
             errors.append(f"{path}: {error}")
-    image = "images/vera-universe.png"
+    for image in ("vera-universe", "vera-eclipse-0", "vera-eclipse-37", "vera-eclipse-73"):
+        check_os_image(f"images/{image}.png", 1920, 1080, live, errors)
+    check_os_image("images/vera-humanity.png", 1983, 793, live, errors)
+    return errors
+
+
+def check_os_image(image, width, height, live, errors):
     try:
         if live:
             with urlopen(urljoin(SITE, image), timeout=12) as res:
@@ -381,14 +390,13 @@ def check_vera_os(live, revision):
         else:
             data = (DIST / image).read_bytes()
         if (not data.startswith(b"\x89PNG\r\n\x1a\n")
-                or int.from_bytes(data[16:20], "big") != 1920
-                or int.from_bytes(data[20:24], "big") != 1080
+                or int.from_bytes(data[16:20], "big") != width
+                or int.from_bytes(data[20:24], "big") != height
                 or data[-8:-4] != b"IEND"):
             raise ValueError("incomplete wallpaper")
-        print(f"{image}: {len(data)} bytes, 1920 × 1080 verified")
+        print(f"{image}: {len(data)} bytes, {width} × {height} verified")
     except (OSError, ValueError) as error:
-        errors.append(f"Vera OS wallpaper: {error}")
-    return errors
+        errors.append(f"{image}: {error}")
 
 
 def main():

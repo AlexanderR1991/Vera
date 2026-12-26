@@ -8,9 +8,7 @@ const {name}=Astro.props;
     <circle cx="24" cy="24" r="6" stroke-width=".9"/>
   </>}
   {name==="files" && <>
-    <path d="M7 36V13Q7 10 10 10H20L25 15H38Q41 15 41 18V36Z" fill="#b9e8ff" stroke="none"/>
-    <path d="M10 19H38V31H10Z" fill="white" stroke="none"/>
-    <path d="M5 22Q5 20 8 20H40Q43 20 43 23L41 36Q41 38 38 38H10Q7 38 7 36Z" fill="#65c7ff" stroke="#dcf6ff" stroke-width=".8"/>
+    <path d="M7 32V13Q7 10 10 10H20L25 15H38Q41 15 41 18V23M6 22H42L39 37H9Z"/>
   </>}
   {name==="orbit" && <>
     {[0,60,120].map(a=><ellipse cx="24" cy="24" rx="18" ry="7" stroke-width="1.25" transform={"rotate("+a+" 24 24)"}/> )}
@@ -19,7 +17,7 @@ const {name}=Astro.props;
   {name==="terminal" && <path d="m11 15 9 9-9 9m14 0h12" stroke-width="3.3"/>}
   {name==="settings" && <>
     <path d="M9 14H39M9 24H39M9 34H39" stroke-width="1.6"/>
-    {[29,17,26].map((x,i)=><circle cx={x} cy={14+10*i} r="3.8" fill="#405369" stroke-width="2"/>)}
+    {[29,17,26].map((x,i)=><circle cx={x} cy={14+10*i} r="3.8" fill="#222527" stroke-width="2"/>)}
   </>}
   {name==="expand" && <path d="M7 18V7H18M30 7H41V18M41 30V41H30M18 41H7V30" stroke-width="3"/>}
   {name==="shrink" && <path d="M18 7V18H7M41 18H30V7M30 41V30H41M7 30H18V41" stroke-width="3"/>}

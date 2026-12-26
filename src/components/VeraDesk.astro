@@ -13,17 +13,17 @@ const actions=[["min",t("Minimieren","Minimise")],["max",t("Maximieren oder verk
 const routes=[36,37].map(step=>({step,...orbit(step,600)}));
 const templates=[["note",t("Gedanken.txt","Thoughts.txt")],["profile","vera.toml"],["sky",t("Universum.png","Universe.png")]];
 const sky=base+"images/vera-universe.png";
+const eclipse=(angle:number)=>base+"images/vera-eclipse-"+angle+".png";
 ---
-<section class="vdesk-hero" aria-labelledby="desk-title" id="universum">
+<section class="vdesk-hero" aria-labelledby="desk-title">
   <div class="vdesk-copy">
-    <div class="vdesk-name"><Icon name="vera"/> Vera OS</div>
-    <h1 id="desk-title">{t("Ein Universum.","One universe.")} <em>{t("Dein Linux.","Your Linux.")}</em></h1>
-    <p>{t("So könnte dich Vera nach der Installation begrüßen. Probiere den Desktop direkt im Browser aus.",
-      "This is how Vera could welcome you after installation. Try the desktop right in your browser.")}</p>
+    <h2 id="desk-title">{t("Ein Universum. Dein Linux.","One universe. Your Linux.")}</h2>
+    <p>{t("Erkunde den Desktop im Browser. Du brauchst dafür nichts zu installieren.",
+      "Explore the desktop in your browser. No installation needed.")}</p>
   </div>
-  <div class="vdesk-shell" data-desk data-palette="aurora">
+  <div class="vdesk-shell" data-desk data-palette="eclipse">
     <div class="vdesk-frame" id="schreibtisch" role="region" aria-label={t("Vera OS im Browser","Vera OS in your browser")}>
-      <img class="vdesk-sky" src={sky} alt="" width="1920" height="1080" fetchpriority="high" />
+      <img class="vdesk-sky" src={eclipse(73)} alt="" width="1920" height="1080" decoding="async" />
       <div class="vdesk-bar">
         <button type="button" class="vdesk-brand" data-open="vera"><Icon name="vera"/>Vera OS</button>
         <span class="vdesk-current" data-current>Vera</span>
@@ -76,8 +76,8 @@ const sky=base+"images/vera-universe.png";
                   <p>{t("Das Profil folgt deinen Einstellungen im Kapitel „Profil“ weiter unten.","This follows your choices in the Profile chapter below.")}</p>
                 </div>
                 <div data-document="sky" hidden>
-                  <img width="1920" height="1080" src={sky} loading="lazy" alt={t("Aus Lichtfäden gezeichnete Iris","An iris drawn in threads of light")} />
-                  <a href={sky} download="Vera-OS.png">{t("Hintergrund herunterladen","Download wallpaper")} ↓</a>
+                  <img data-preview width="1920" height="1080" src={eclipse(73)} loading="lazy" alt={t("Aus Lichtfäden gezeichnete Iris","An iris drawn in threads of light")} />
+                  <a data-wallpaper href={eclipse(73)} download="Vera-OS.png">{t("Originalbild herunterladen","Download original image")} ↓</a>
                 </div>
               </div>}
               {id==="terminal" && <div class="vdesk-terminal">
@@ -93,13 +93,16 @@ VERA_ORBIT step=36 reached=100 cycles=12</pre>
               {id==="settings" && <div class="vdesk-settings">
                 <fieldset><legend>{t("Sternenhimmel","Starscape")}</legend>
                   <div class="vdesk-actions">
-                    {[["aurora","Aurora"],["nova","Nova"],["luna","Luna"]].map(([value,name])=>(
-                      <button type="button" data-colour={value} aria-pressed={value==="aurora"?"true":"false"}>
-                        <img src={sky} width="120" height="68" alt="" loading="lazy" />{name}
+                    {[["eclipse","Eclipse"],["aurora","Aurora"],["nova","Nova"],["luna","Luna"]].map(([value,name])=>(
+                      <button type="button" data-colour={value} data-image={value==="eclipse"?eclipse(73):sky} aria-pressed={value==="eclipse"?"true":"false"}>
+                        <img src={value==="eclipse"?eclipse(73):sky} width="120" height="68" alt="" loading="lazy" />{name}
                       </button>
                     ))}
                   </div>
                 </fieldset>
+                <div class="vdesk-actions" role="group" aria-label={t("Eclipse · Blickwinkel","Eclipse · Viewing angle")}>
+                  {[0,37,73].map(deg=><button type="button" data-tilt={deg} data-image={eclipse(deg)} aria-pressed={deg===73?"true":"false"}>{deg}°</button>)}
+                </div>
                 <button type="button" data-light aria-pressed="false">{t("Helle Fenster","Light windows")}</button>
                 <button type="button" data-side aria-pressed="false">{t("Dock links","Dock on the left")}</button>
                 <button type="button" data-restore>{t("Ansicht zurücksetzen","Reset layout")}</button>
@@ -115,6 +118,13 @@ VERA_ORBIT step=36 reached=100 cycles=12</pre>
       </div>
     </div>
     <dialog aria-label={t("Vergrößerter Schreibtisch","Expanded desktop")}></dialog>
+    <div class="vdesk-angle">
+      <span>{t("Blickwinkel","Viewing angle")}</span>
+      <div role="group" aria-label={t("Eclipse · Winkel der Fäden","Eclipse · Thread angle")}>
+        {[0,37,73].map(deg=><button type="button" data-tilt={deg} data-image={eclipse(deg)} aria-pressed={deg===73?"true":"false"}>{deg}°</button>)}
+      </div>
+      <a data-plate-download href={eclipse(73)} download="Vera-Eclipse-73.png">{t("Original speichern","Save original")} ↓</a>
+    </div>
     <div class="vdesk-foot">
       <button type="button" data-zoom>{t("Großansicht öffnen","Open large view")} <span aria-hidden="true">↗</span></button>
       <a href="#einheit">{t("Wie aus uns ein Linux wird","How we become one Linux")} ↓</a>
@@ -124,8 +134,16 @@ VERA_ORBIT step=36 reached=100 cycles=12</pre>
   <div class="vdesk-story">
     <h2>{t("Wir teilen den Himmel.","We share the sky.")}<br/>{t("Du bestimmst den Rest.","The rest is yours.")}</h2>
     <div>
-      <p>{t("1.200 Sterne und 168 Lichtfäden zeichnen meine Iris. Öffne das Terminal und gib 37 ein. Du erhältst dasselbe Ergebnis wie beim ersten Start von Vera in der virtuellen Maschine.",
-        "1,200 stars and 168 threads of light draw my iris. Open Terminal and type 37. You’ll get the same result as Vera’s first boot in a virtual machine.")}</p>
+      <p>{t("Die 1.200 Sterne stehen für uns Menschen. Wechsle den Blickwinkel. Alle bleiben an ihrem Platz, während sich das Geflecht um sie dreht.",
+        "The 1,200 stars stand for people. Change the viewing angle. The stars stay in place while the threads turn around them.")}</p>
+      <details class="vdesk-math">
+        <summary>{t("Wie die Perspektive entsteht","How perspective works")}</summary>
+        <p>{t("515 räumliche Kurven bilden die Iris. Wir drehen jeden Punkt (x, y, z) um die x-Achse. Der Winkel α bestimmt, wie viel Tiefe du im Bild siehst.",
+          "515 curves in space form the iris. We rotate each point (x, y, z) about the x-axis. The angle α determines how much depth you see in the image.")}</p>
+        <p><code>y′ = y cos α − z sin α</code></p>
+        <p>{t("Bei 0° bleibt die Höhe y gleich. Bei 73° trägt die Tiefe z stark zur Höhe bei. Danach drehen wir das Bild um einen festen Winkel von −0,28 Radiant. Der Sternenhimmel bleibt als eigene Ebene stehen.",
+          "At 0° the height y stays the same. At 73° the depth z contributes strongly to the height. We then rotate the image by a fixed −0.28 radians. The star field stays on a separate plane.")}</p>
+      </details>
       <p>{t("Der Desktop ist ein interaktiver Entwurf. Deine Eingaben bleiben bis zum Neuladen in dieser Seite. Nur ein ausdrücklich gewählter Download legt eine Datei ab.",
         "The desktop is an interactive concept. Your input stays on this page until you reload it. Only a download you choose saves a file.")}</p>
       <a href="#mitbauen">{t("Zum getesteten Linux-Start","See the Linux boot test")} →</a>

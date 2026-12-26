@@ -95,14 +95,34 @@ export function mountDesk(root) {
   choose("[data-path]","data-path",step=>{
     for(const el of all("[data-route-view]")) el.hidden=el.dataset.routeView!==step;
   });
-  choose("[data-colour]","data-colour",name=>{root.dataset.palette=name;});
+  let angle="73";
+  function wallpaper(palette) {
+    const isEclipse=palette==="eclipse";
+    const source=isEclipse ? $('[data-tilt="'+angle+'"]') : $('[data-colour="aurora"]');
+    root.dataset.palette=palette;
+    const url=source.dataset.image;
+    for(const el of all(".vdesk-sky,[data-preview]")) el.src=url;
+    for(const link of all("[data-wallpaper],[data-plate-download]")) {
+      link.href=url;
+      link.download=isEclipse?"Vera-Eclipse-"+angle+".png":"Vera-Aurora.png";
+    }
+    for(const el of all("[data-tilt]")) press(el,isEclipse && el.dataset.tilt===angle);
+    for(const el of all("[data-colour]")) press(el,el.dataset.colour===palette);
+    $('[data-colour="eclipse"] img').src=$('[data-tilt="'+angle+'"]').dataset.image;
+  }
+  for(const el of all("[data-tilt]")) el.onclick=()=>{
+    angle=el.dataset.tilt;
+    wallpaper("eclipse");
+  };
+  for(const el of all("[data-colour]")) el.onclick=()=>wallpaper(el.dataset.colour);
   for(const key of ["light","side"]) {
     const btn=$("[data-"+key+"]");
     btn.onclick=()=>press(btn,root.classList.toggle("desk-"+key));
   }
   $("[data-restore]").onclick=()=>{
     for(const btn of all("[data-side],[data-light]")) if(btn.getAttribute("aria-pressed")==="true") btn.click();
-    $('[data-colour="aurora"]').click();
+    angle="73";
+    wallpaper("eclipse");
     for(const win of Object.values(windows)) {
       win.removeAttribute("data-full");
       win.style.left=win.style.top="";
