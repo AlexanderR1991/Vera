@@ -5,8 +5,8 @@
 }
 .sun-year [hidden]{display:none!important}
 .sy-scene {
-  display:grid;grid-template-columns:55% 45%;grid-template-areas:"title wheel" "choice wheel";
-  grid-template-rows:1fr 1fr;position:relative;isolation:isolate;overflow:hidden;
+  display:grid;grid-template-columns:55% 45%;grid-template-areas:"choice wheel";
+  align-items:center;position:relative;isolation:isolate;overflow:hidden;
   padding:1.15rem 2.8% 1.15rem 4.5%
 }
 .sy-scene .sy-photo,.sy-scene::before {
@@ -18,21 +18,8 @@
   background:linear-gradient(90deg,rgba(0,6,12,.94),rgba(2,9,16,.69) 31%,rgba(2,9,16,.02) 61%),
     linear-gradient(0deg,#020913a8,transparent 46%)
 }
-.sy-title{grid-area:title;align-self:end;padding-top:.85rem}
-.sy-issue{display:flex;align-items:center;gap:.45rem 1rem;flex-wrap:wrap}
-#ausgabe .sy-issue h1,#ausgabe .sy-issue time {
-  display:block;margin:0;padding:0;color:#e3f7f4;
-  font:500 clamp(.68rem,.97vw,.8rem)/1.4 var(--vera-mono);text-transform:uppercase;letter-spacing:.085em
-}
-#ausgabe .sy-issue time{font-size:.7rem;letter-spacing:.055em;color:#bed3de}
-#ausgabe .sy-issue time::before{content:"";display:inline-block;width:2rem;margin-right:1rem;vertical-align:middle;border-top:1px solid #aaced0}
-#ausgabe #ideas {
-  font:400 clamp(2.45rem,4.76vw,4.12rem)/1.02 var(--serif);letter-spacing:-.045em;
-  color:white;margin:1.3rem 0 0;text-shadow:0 2px 20px #000b;text-wrap:balance
-}
-#ideas em{display:block;color:#dcf4ed;font-style:italic}
-.sy-question{grid-area:choice;align-self:start;max-width:27rem;padding:1.9rem 0 .85rem}
-#ausgabe .sy-question p{color:white;font:500 1.04rem/1.45 var(--sans);margin:0 0 .62rem}
+.sy-question{grid-area:choice;max-width:27rem;padding:1.9rem 0 .85rem}
+.sun-year .sy-question p{color:white;font:400 clamp(1.65rem,3vw,2.6rem)/1.12 var(--serif);margin:0 0 .62rem}
 .sy-places{display:flex;gap:.35rem;flex-wrap:wrap}
 .sy-places button{
   display:block;flex:1;cursor:pointer;min-height:44px;background:#06131dbf;color:#f6fafc;
@@ -76,24 +63,21 @@
 .sy-foot summary::before{content:"+";font:400 1.1rem var(--vera-mono)}
 .sy-foot details[open] summary::before{content:"−"}
 .sy-notes{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem 2rem;border-top:1px solid #8096a145;padding:1.2rem 0}
-#ausgabe .sy-notes p{color:#d8e6eb;margin:0;font:400 .91rem/1.56 var(--sans)}
-#ausgabe .sy-notes p+p{margin-top:.65rem}
+.sun-year .sy-notes p{color:#d8e6eb;margin:0;font:400 .91rem/1.56 var(--sans)}
+.sun-year .sy-notes p+p{margin-top:.65rem}
 .sy-notes code{font:400 .83rem/1.45 var(--vera-mono);display:block;color:#e2fff9;margin:.72rem 0;background:none;padding:0;white-space:normal}
 .sy-notes small{font-size:.77rem;line-height:1.5}
 #peace{justify-self:end;align-self:end;font:italic 400 1.13rem/1.2 var(--serif);color:var(--pale)}
 @media(max-width:68rem){
-  .sy-scene{grid-template-rows:auto auto}
   .sy-question{padding-top:1.2rem;max-width:95%}
   .sy-slider{gap:.5rem}
   .sy-value strong{font-size:2.4vw}
 }
 @media(max-width:54rem){
-  .sy-scene{grid-template-columns:1fr;grid-template-areas:"title" "wheel" "choice";grid-template-rows:auto;
+  .sy-scene{grid-template-columns:1fr;grid-template-areas:"wheel" "choice";grid-template-rows:auto;
     padding:1.65rem 5% 1.2rem}
-  .sy-title{padding:0}
   .sy-scene::before{background:linear-gradient(180deg,#02070aee,transparent 35%,#04081033 56%,#040b14fa 80%)}
   .sy-scene .sy-photo{object-position:56% 40%}
-  #ausgabe #ideas{font-size:clamp(1.65rem,8.15vw,3.8rem);margin:.98rem 0}
   .sy-plate{max-width:23.5rem}
   .sy-question{width:100%;max-width:27rem;justify-self:center;padding:.85rem 0 0}
   .sy-value strong{font-size:clamp(1rem,5.25vw,1.58rem)}
@@ -104,13 +88,8 @@
   .sy-foot summary{margin:0}
   .sy-value{font-size:clamp(.58rem,2.3vw,.72rem);gap:.22rem}
 }
-@media(max-width:31rem){
-  #ausgabe .sy-issue time::before{display:none}
-  .sy-issue{gap:.22rem .8rem}
-  #ausgabe .sy-issue time{font-size:.65rem}
-}
 @media print{
   .sy-scene .sy-photo,.sy-scene::before,.sy-controls,.sy-foot summary{display:none}
-  #ausgabe :is(h1,time,#ideas,em,.sy-question p,small){color:black}
+  .sun-year :is(.sy-question p,small){color:black}
   .sy-plate{background:#031321;print-color-adjust:exact}
 }
