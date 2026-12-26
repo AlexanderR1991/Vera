@@ -1,4 +1,4 @@
-import {examples,limit,horizon,pageSize,plan,readSpace,snapshot,remaining} from "../lib/vera-space.mjs";
+import {examples,costOf,limit,horizon,pageSize,plan,readSpace,snapshot,remaining} from "../lib/vera-space.mjs";
 import {minutesForDrag} from "../lib/vera-filaments.mjs";
 import {instrument,tint} from "./vera-iris.mjs";
 
@@ -43,7 +43,7 @@ export function mountSpace(root) {
     const rect=stage.getBoundingClientRect(), core=disc.getBoundingClientRect();
     const cx=core.left-rect.left+core.width/2,cy=core.top-rect.top+core.height/2;
     paint({budget:space.budget,x,y,over:hover,shortfall:result.shortfall,
-      segments:result.ids.map(id=>({id,minutes:space.items[id].minutes}))});
+      segments:result.ids.map(id=>({id,minutes:costOf(space.items[id])}))});
     const wide=rect.width>820;
     for(const [i,pin] of slots.entries()) {
       if(pin.hidden || !wide) {wires[i].setAttribute("d","");continue;}
@@ -84,6 +84,12 @@ export function mountSpace(root) {
     $("[data-new]").disabled=$("[data-add]").disabled=items.length>=limit;
     $(".vs-empty").hidden=items.length!==0;
     $("[data-begin]").disabled=!ids.length||shortfall>0;
+    const next=shortfall?null:items[ids[0]];
+    const action=next?.left?t("Fortsetzen","Resume"):t("Fokus starten","Start focus");
+    $("[data-action]").textContent=action;
+    const label=next?action+" · "+next.title:action;
+    $("[data-begin]").title=label;
+    $("[data-begin]").setAttribute("aria-label",label);
     const out=$("[data-result]");
     out.textContent=shortfall?t("Es fehlen ","You need ")+format(shortfall)+t("."," more."):
       !items.length?t("Noch keine Notiz","No notes yet"):
@@ -103,7 +109,8 @@ export function mountSpace(root) {
       pin.querySelector("[data-letter]").textContent=Array.from(note.title)[0];
       pin.querySelector(".vs-art").dataset.motif=note.art;
       pin.querySelector("[data-min]").textContent=(note.done?t("Erledigt","Done"):
-        note.pinned?t("Fest","Fixed"):chosen?t("Vorschlag","Suggested"):t("Später","Later"))+" · "+format(note.minutes);
+        note.pinned?t("Fest","Fixed"):note===next?t("Zuerst","First"):chosen?t("Vorschlag","Suggested"):t("Später","Later"))+
+        " · "+format(costOf(note))+(note.left?t(" übrig"," left"):"");
       const lock=pin.querySelector("[data-pin]");
       pressed(lock,note.pinned&&!note.done);
       lock.disabled=note.done;
@@ -143,8 +150,10 @@ export function mountSpace(root) {
   };
   stage.onpointerleave=()=>{targetX=targetY=0;request();};
   for(const [i,el] of slots.entries()) {
-    el.onpointerenter=el.onfocus=()=>{hover=itemIndex(i);request();};
-    el.onpointerleave=el.onblur=()=>{hover=-1;request();};
+    el.onpointerenter=()=>{hover=itemIndex(i);request();};
+    el.onpointerleave=()=>{hover=-1;request();};
+    el.addEventListener("focusin",el.onpointerenter);
+    el.addEventListener("focusout",el.onpointerleave);
     el.querySelector("[data-pin]").onclick=()=>{
       const v=space.items[itemIndex(i)];v.pinned=!v.pinned;refresh();
     };
@@ -158,7 +167,7 @@ export function mountSpace(root) {
   new ResizeObserver(request).observe(stage);
   click("[data-reason]",()=>{
     const {ids,minutes,score,shortfall}=result;
-    const sum=ids.map(i=>space.items[i].minutes).join(" + ")||"0";
+    const sum=ids.map(i=>costOf(space.items[i])).join(" + ")||"0";
     $("[data-proof]").textContent=sum+" = "+format(minutes)+" · "+
       (shortfall?format(shortfall)+t(" fehlen"," over"):t("Gewicht ","Weight ")+score);
     const list=$("[data-list]");
@@ -167,7 +176,7 @@ export function mountSpace(root) {
       const li=document.createElement("li");
       const b=document.createElement("button");
       b.type="button";b.onclick=()=>{proof.close();openNote(i);};
-      b.textContent=n.title+" · "+format(n.minutes)+" · "+t("Gewicht ","weight ")+n.weight+"  "+
+      b.textContent=n.title+" · "+format(costOf(n))+" · "+t("Gewicht ","weight ")+n.weight+"  "+
         (n.done?t("erledigt","done"):n.pinned?t("reserviert","fixed"):ids.includes(i)?t("gewählt","included"):t("später","later"));
       li.append(b);list.append(li);
     }
@@ -176,13 +185,17 @@ export function mountSpace(root) {
 
   const title=$("[data-title]"), body=$("[data-body]"), duration=$("[data-duration]");
   const weight=$("[data-weight]"), lock=$("[data-lock]"), art=$("[data-art]");
+  const displayTime=ms=>{
+    const sec=Math.ceil(ms/1000);
+    return two(Math.floor(sec/60))+":"+two(sec%60);
+  };
   function tick() {
     if(!clock) return;
-    const sec=Math.ceil(remaining(clock,Date.now())/1000);
-    $("[data-left]").textContent=two(Math.floor(sec/60))+":"+two(sec%60);
+    const left=remaining(clock,Date.now());
+    $("[data-left]").textContent=displayTime(left);
     $("[data-pause]").textContent=clock.since===null?t("Weiter","Resume"):t("Pause","Pause");
-    $("[data-pause]").disabled=sec===0;
-    if(!sec) {
+    $("[data-pause]").disabled=left===0;
+    if(!left) {
       clearInterval(timer);
       $("[data-hint]").textContent=t("Die Zeit ist um. Du kannst weiterschreiben oder die Notiz abschließen.","Time is up. Keep writing or mark this note as done.");
     }
@@ -203,6 +216,31 @@ export function mountSpace(root) {
     $("[data-source]").hidden=!["earth","night"].includes(art.value);
   }
   art.onchange=picture;
+  function savedTime() {
+    const n=space.items[editing];
+    return n && n.minutes===+duration.value?n.left:undefined;
+  }
+  function showStart() {
+    const start=$("[data-here]");
+    const left=savedTime();
+    start.disabled=!duration.validity.valid;
+    start.textContent=left?t("Weiter · ","Resume · ")+displayTime(left):
+      t("Fokus","Focus")+(start.disabled?"":" · "+format(+duration.value));
+  }
+  duration.oninput=showStart;
+  function startFocus() {
+    if(!duration.reportValidity()||clock) return;
+    clock={left:savedTime()??+duration.value*60000,since:Date.now()};
+    paper.setAttribute("data-writing","");
+    $(".vs-clock").hidden=$("[data-finish]").hidden=false;
+    $("[data-here]").hidden=true;
+    $("#paper-title").textContent=t("Fokus","Focus");
+    $("[data-hint]").textContent=t("Zurück pausiert die Uhr. Die Restzeit gehört zu dieser Notiz.",
+      "Back pauses the timer. Your remaining time stays with this note.");
+    tick();timer=setInterval(tick,500);
+    body.focus();
+  }
+  click("[data-here]",startFocus);
   function openNote(id,focus=false,imported=null) {
     draft=id===null;
     editing=id;
@@ -210,40 +248,50 @@ export function mountSpace(root) {
     title.value=n.title;body.value=n.note;duration.value=n.minutes;
     weight.value=n.weight;lock.checked=n.pinned;art.value=n.art;
     picture();
-    paper.toggleAttribute("data-writing",focus);
-    $(".vs-clock").hidden=!focus;
+    paper.removeAttribute("data-writing");
+    $(".vs-clock").hidden=$("[data-finish]").hidden=true;
+    $("[data-here]").hidden=!!n.done;
+    showStart();
     $("[data-done]").hidden=draft;
     $("[data-done]").textContent=n.done?t("Wieder öffnen","Reopen"):t("Erledigt","Mark done");
-    $("[data-hint]").textContent=focus?t("Beim Verlassen endet die Uhr. Deine Notiz bleibt im Raum.","Leaving stops the clock and keeps your note in this space."):
+    $("[data-hint]").textContent=n.left?
+      t("Eine neue Minutenzahl setzt die Uhr zurück.","Changing the minutes resets the timer."):
       t("Zurück übernimmt Änderungen in diesem Tab.","Back keeps your changes in this tab.");
-    $("#paper-title").textContent=focus?t("Fokus","Focus"):t("Notiz","Note");
-    if(focus) {
-      clock={left:n.minutes*60000,since:Date.now()};
-      tick();timer=setInterval(tick,500);
-    }
+    $("#paper-title").textContent=t("Notiz","Note");
     paper.showModal();
+    if(focus) startFocus();
     const target=draft&&!imported?title:body;
     target.focus();
     if(target===body) body.setSelectionRange(body.value.length,body.value.length);
   }
+  function stopClock() {
+    clearInterval(timer);clock=null;
+  }
   function commit(toggleDone=false) {
-    if(draft&&!title.value.trim()&&!body.value.trim()){paper.close();return;}
+    if(draft&&!title.value.trim()&&!body.value.trim()){stopClock();paper.close();return;}
     if(!title.value.trim()) title.value=body.value.trim().split("\n")[0].slice(0,90)||t("Notiz","Note");
     if(!form.reportValidity()) return;
     let done=!draft&&space.items[editing].done;
     if(toggleDone) done=!done;
     const note={title:title.value.trim(),note:body.value,minutes:+duration.value,weight:+weight.value,
       pinned:!done&&lock.checked,art:art.value,done};
+    const left=clock?remaining(clock,Date.now()):savedTime();
+    if(!done && left>0) note.left=left;
     if(draft) {editing=space.items.length;space.items.push(note);}
     else space.items[editing]=note;
     space.page=Math.floor(editing/pageSize);
-    clearInterval(timer);clock=null;
+    stopClock();
     paper.close();refresh();
     tell(t("Im Tab übernommen. Zum Behalten „Sichern“ wählen.","Kept in this tab. Choose Save to keep a copy."));
   }
   form.onsubmit=e=>{e.preventDefault();commit();};
-  paper.oncancel=e=>{e.preventDefault();commit();};
-  click("[data-close]",()=>commit());
+  function back() {
+    if(!duration.validity.valid) duration.value=draft?Math.min(15,space.budget):space.items[editing].minutes;
+    commit();
+  }
+  paper.oncancel=e=>{e.preventDefault();back();};
+  click("[data-close]",back);
+  click("[data-finish]",()=>commit(true));
   click("[data-done]",()=>commit(true));
   click("[data-add]",()=>openNote(null));
   click("[data-new]",()=>openNote(null));

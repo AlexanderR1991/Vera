@@ -69,3 +69,16 @@ test("time gesture clamps at both bounds and all 132 space curves close under ro
     assert.ok(Math.abs(Math.hypot(...view(p))-Math.hypot(...p))<1e-12);
   }
 });
+
+test("an interrupted focus session travels with the note and only reserves the remaining minutes",()=>{
+  const n={...examples("de")[1],pinned:true,left:60001};
+  const {items}=readSpace(snapshot([n],2));
+  assert.deepEqual(items,[n]);
+  assert.deepEqual(plan(items,2),{ids:[0],minutes:2,score:3,shortfall:0});
+  assert.equal(plan(items,1).shortfall,1);
+  assert.equal(plan([{...n,left:60000,pinned:false}],1).minutes,1);
+  for(const left of [0,null,0.5,-1,"9000",1800001]) {
+    assert.throws(()=>readSpace(snapshot([{...n,left}],10)));
+  }
+  assert.throws(()=>readSpace(snapshot([{...n,done:true}],10)));
+});

@@ -43,7 +43,7 @@
 .vs-plan output {grid-column:1/-1;font-size:1rem;font-variant-numeric:tabular-nums;color:#dce1dc;line-height:1.55}
 .vs[data-short] .vs-plan output {color:#ffa082}
 .vs-plan button.vs-go {color:var(--paper);border-bottom:1px solid var(--live);justify-self:end;font-size:1.02rem}
-.vs-plan .vs-go span {color:var(--live)}
+.vs-plan .vs-go [aria-hidden] {color:var(--live)}
 .vs-plan .vs-under {font-size:.88rem;justify-self:start;color:#b9c3c0}
 .vs-side {display:flex;flex-direction:column;gap:clamp(.85rem,2svh,2rem);justify-content:center;padding-block:1.25rem}
 .vs-left {grid-area:left;align-items:flex-start;padding-left:var(--margin)}
@@ -115,6 +115,10 @@ html:has(:is(.vs-theatre,.vs dialog)[open]) {overflow:hidden}
 .vs-clock {display:flex;gap:1.2rem;align-items:center}
 .vs-clock time {font-size:clamp(1.15rem,2.1vw,1.9rem);color:#77320e;letter-spacing:.025em}
 .vs-form {display:grid;grid-template-columns:minmax(0,1fr) 16rem;gap:clamp(2rem,7vw,10rem);padding:clamp(1.5rem,5vh,5rem) 0}
+.vs-label [data-here],.vs-label [data-finish] {color:#783613;border-bottom:1px solid currentColor}
+.vs-paper[data-writing] .vs-form {display:block;max-width:52rem;margin:auto}
+.vs-paper[data-writing] aside {display:none}
+.vs-paper[data-writing] textarea {height:45dvh}
 .vs-form :is(input,textarea,select) {border:none;border-radius:0;padding:0;background:transparent;color:inherit;font:inherit;width:100%}
 .vs-form input[data-title] {font:400 clamp(2rem,3.8vw,4rem)/1.14 var(--serif,serif);letter-spacing:-.045em;margin-bottom:1.25rem}
 .vs-writing {display:flex;flex-direction:column;align-items:stretch}
@@ -177,6 +181,10 @@ html:has(:is(.vs-theatre,.vs dialog)[open]) {overflow:hidden}
   .vs-label h2 {font-size:1.24rem}
   .vs-label button {font-size:.85rem}
   .vs-clock {gap:.4rem}
+  .vs-paper[data-writing] .vs-label h2 {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .vs-paper[data-writing] .vs-label {flex-wrap:wrap}
+  .vs-paper[data-writing] .vs-clock time {font-size:1rem}
+  .vs-paper[data-writing] .vs-label button {font-size:.8rem}
   .vs-form {grid-template-columns:minmax(0,1fr);gap:1rem;padding:1.35rem 0}
   .vs-form textarea {height:32svh;min-height:12rem}
   .vs-form aside {max-width:none}

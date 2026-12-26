@@ -48,7 +48,7 @@ const plate=Array.from({length:15},(_,j)=>"M"+(j*10)+" 0v100M0 "+(j*100/14)+"h14
       </div>
       <div class="vs-plan">
         <output data-result aria-live="polite"></output>
-        <button type="button" class="vs-go" data-begin>{t("Fokus starten","Start focus")} <span aria-hidden="true">→</span></button>
+        <button type="button" class="vs-go" data-begin><span data-action>{t("Fokus starten","Start focus")}</span> <span aria-hidden="true">→</span></button>
         <button type="button" class="vs-under" data-reason>{t("Warum diese Auswahl?","Why this selection?")}</button>
       </div>
     </div>
@@ -57,7 +57,7 @@ const plate=Array.from({length:15},(_,j)=>"M"+(j*10)+" 0v100M0 "+(j*100/14)+"h14
         {side.map(i=>(
           <article data-slot={i} class="vs-pin" hidden={!demo[i]}>
             <button type="button" data-edit>
-              <span class="vs-art" data-motif={demo[i]?.art}>
+              <span class="vs-art" aria-hidden="true" data-motif={demo[i]?.art}>
                 <span class="vs-photo vs-earth"></span><span class="vs-photo vs-night"></span><span class="vs-photo vs-dialogue"></span>
                 <svg class="vs-signal" viewBox="0 0 230 115" fill="none" aria-hidden="true" preserveAspectRatio="none">
                   {lines.map((d,k)=><path d={d} stroke={k%7===0?"#ff9259":"#c2d7d2"} stroke-width={k%7===0?.85:.45}/>)}
@@ -99,8 +99,8 @@ const plate=Array.from({length:15},(_,j)=>"M"+(j*10)+" 0v100M0 "+(j*100/14)+"h14
       <h2 id="read-title">{t("Was passt in deine Zeit?","What fits your time?")}</h2>
       <p data-proof></p>
       <ol data-list></ol>
-      <p>{t("Mit ＋ reservierst du Zeit. Für den Rest sucht Vera die Kombination mit der höchsten Summe deiner Gewichte. Bei gleicher Summe bleibt möglichst viel Zeit frei. Du kannst Zeit, Gewicht und Auswahl ändern.",
-        "Use ＋ to reserve time. For the rest Vera finds the combination with the highest sum of your weights. Ties leave as much time free as possible. You can change the time, weights and selection.")}</p>
+      <p>{t("Mit ＋ reservierst du Zeit. Für den Rest sucht Vera die Kombination mit der höchsten Summe deiner Gewichte. Bei gleicher Summe bleibt möglichst viel Zeit frei. Für pausierte Notizen zählen die verbleibenden Minuten, aufgerundet. Du kannst Zeit, Gewicht und Auswahl ändern.",
+        "Use ＋ to reserve time. For the rest Vera finds the combination with the highest sum of your weights. Ties leave as much time free as possible. Paused notes use their remaining time rounded up to whole minutes. You can change the time, weights and selection.")}</p>
       <p>{t("Ein Strich am inneren Ring ist eine Minute. Die Bögen zeigen die Dauer der gewählten Notizen. Bei Zeitmangel zeigt Rot den gesamten Bedarf. Die äußeren Fäden reagieren auf deine Bewegung und veranschaulichen die Perspektive.",
         "Each tick on the inner ring is a minute. Arcs show the duration of selected notes. If time runs short, red shows the total required. Outer threads respond to movement to show perspective.")}</p>
     </div>
@@ -109,14 +109,16 @@ const plate=Array.from({length:15},(_,j)=>"M"+(j*10)+" 0v100M0 "+(j*100/14)+"h14
     <div class="vs-sheet">
       <div class="vs-label">
         <h2 id="paper-title">{t("Notiz","Note")}</h2>
+        <button type="button" data-here></button>
         <div class="vs-clock" hidden>
           <time data-left></time><button type="button" data-pause></button>
         </div>
+        <button type="button" data-finish hidden>{t("Erledigt","Done")} ✓</button>
         <button type="button" data-close>{t("Zurück","Back")} ↗</button>
       </div>
       <form class="vs-form">
         <div class="vs-writing">
-          <input required maxlength="90" data-title aria-label={t("Titel","Title")} placeholder={t("Gib deinem Gedanken einen Namen","Give your thought a name")} />
+          <input maxlength="90" data-title aria-label={t("Titel","Title")} placeholder={t("Gib deinem Gedanken einen Namen","Give your thought a name")} />
           <img class="vs-picture" data-picture hidden alt="" />
           <textarea data-body maxlength="48000" aria-label={t("Text","Text")} placeholder={t("Schreib hier weiter …","Keep writing here …")} spellcheck="true"></textarea>
         </div>

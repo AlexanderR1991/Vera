@@ -24,6 +24,9 @@ export function examples(lang) {
   }));
 }
 
+// A paused note reserves only the minutes still needed, rounded up.
+export const costOf=n=>n.left===undefined?n.minutes:Math.ceil(n.left/60000);
+
 // Exact 0/1 knapsack. Reserve required work first. Downward iteration means
 // even the shortest item can be selected at most once. Leave ties in input order.
 export function plan(items,budget) {
@@ -31,7 +34,7 @@ export function plan(items,budget) {
   let used=0, score=0;
   items.forEach((v,i)=>{
     if(v.done) return;
-    if(v.pinned) {pinned.push(i); used+=v.minutes; score+=v.weight;}
+    if(v.pinned) {pinned.push(i); used+=costOf(v); score+=v.weight;}
     else choices.push(i);
   });
   const room=budget-used;
@@ -39,7 +42,7 @@ export function plan(items,budget) {
   const best=Array(room+1).fill(null);
   best[0]={score:0,ids:[]};
   for(const id of choices) {
-    const {minutes,weight}=items[id];
+    const minutes=costOf(items[id]), weight=items[id].weight;
     for(let b=room;b>=minutes;b--) {
       const prev=best[b-minutes];
       if(prev && (!best[b] || best[b].score<prev.score+weight))
@@ -57,12 +60,12 @@ export function readSpace(text) {
   const {format,items,budget}=JSON.parse(text);
   if(format!=="vera-space-1" || !within(budget,horizon) || !Array.isArray(items) || items.length>limit)
     throw new TypeError("Invalid workspace");
-  return {budget,items:items.map(({title,note,art,minutes,weight,pinned,done})=>{
+  return {budget,items:items.map(({title,note,art,minutes,weight,pinned,done,left})=>{
     if(typeof title!=="string" || !title.trim() || title.length>90 || typeof note!=="string" ||
       note.length>48000 || !motifs.includes(art) || !within(minutes,horizon) ||
-      !within(weight,3) || typeof pinned!=="boolean" || typeof done!=="boolean")
+      !within(weight,3) || (left!==undefined && (done || !within(left,minutes*60000))) || typeof pinned!=="boolean" || typeof done!=="boolean")
       throw new TypeError("Invalid page");
-    return {title,note,art,minutes,weight,pinned,done};
+    return {title,note,art,minutes,weight,pinned,done,...(left===undefined?{}:{left})};
   })};
 }
 
