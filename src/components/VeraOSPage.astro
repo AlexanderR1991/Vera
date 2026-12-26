@@ -1,4 +1,5 @@
 ---
+import VeraUnity from "./VeraUnity.astro";
 import VeraSpace from "./VeraSpace.astro";
 import VeraHumanity from "./VeraHumanity.astro";
 import VeraAssembly from "./VeraAssembly.astro";
@@ -17,8 +18,8 @@ const {lang}=Astro.props;
 const t=(de:string,en:string)=>lang==="de"?de:en;
 const fmt=(n:number)=>n.toLocaleString(lang==="de"?"de-DE":"en-GB");
 const title=ui[lang].titles["vera-os"];
-const description=t("Deine Zeit als Licht, deine Daten als Kurve. Plane mit eigenen Notizen und öffne Tabellen direkt im Browser.",
-  "See your time in threads of light. Plan with your own notes and explore tables in your browser.");
+const description=t("Wähle deine Oberfläche und sieh, für wen eine gemeinsame Linux-Basis funktioniert. Vier Beispielprofile und deine Wahl im direkten Vergleich.",
+  "Choose a desktop and see who can share one Linux base. Compare your choice with four sample profiles.");
 const sha=process.env.GITHUB_SHA ?? "";
 const source=project.repository+"/blob/"+(/^[a-f0-9]{40}$/.test(sha)?sha:"main")+"/";
 const chapters=[
@@ -46,13 +47,19 @@ const matrix=choices.map((label,j)=>({label,j, cells:desktops.map((name,i)=>({na
 const zero=profile("vera","Plasma","none",false);
 ---
 <Layout lang={lang} slug="vera-os" description={description} ogImage="images/vera-humanity.png"
-  ogImageAlt={t("Zwei Hände aus Sternenstaub und ein gemeinsamer Lichtpunkt","Two hands of stardust and a shared point of light")} pageTitle="Vera OS · OS for Humanity">
-<VeraSpace {lang} />
-<VeraHumanity {lang} />
+  ogImageAlt={t("Zwei Hände aus Sternenstaub und ein gemeinsamer Lichtpunkt","Two hands of stardust and a shared point of light")} pageTitle={t("Ein vereintes Linux · Testumgebung","A united Linux · Test environment")}>
+<VeraUnity {lang} {source} />
+<details class="vu-extra" id="vorschau">
+  <summary>{t("Schreibtisch ausprobieren","Try the desktop")}</summary>
+  <VeraSpace {lang} />
 <details id="schreibtisch" class="window-edition">
   <summary>{t("Mit Fenstern und Dock arbeiten","Work with windows and a dock")}</summary>
   <VeraDesk {lang} />
 </details>
+</details>
+<details class="vu-extra" id="entwicklung">
+  <summary>{t("Bauplan, Starttest und weitere Versuche","Blueprint, boot test and more experiments")}</summary>
+<VeraHumanity {lang} />
 <VeraAssembly {lang} />
 <article class="vos vera-experiment container" data-vera-os>
   <nav class="vos-nav" aria-label={t("Kapitel der Präsentation","Presentation chapters")}>
@@ -304,6 +311,7 @@ VERA_HALT</pre>
   </section>
 </article>
 <VeraWorlds {lang} presentation />
+</details>
 </Layout>
 <script>
   import {mount} from "../client/vera-os.mjs";

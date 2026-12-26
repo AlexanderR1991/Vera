@@ -47,6 +47,9 @@ class EntryPage(Page):
         self.iris_rules = []
         self.desk_space = set()
         self.workspace_parts = []
+        self.unity = []
+        self.unity_strip = 0
+        self.unity_hrefs = []
         self.desk_apps = []
         self.desk_windows = []
         self.weave_pieces = []
@@ -71,6 +74,13 @@ class EntryPage(Page):
             self.ancestors.append((tag, props))
         # Topic lists are native disclosures, so inspect their contents even
         # while collapsed. This checks delivered markup, not browser behaviour.
+        if "data-unity-strip" in props:
+            self.unity_strip += 1
+        if tag == "a" and any("data-unity-strip" in parent for _, parent in self.ancestors):
+            self.unity_hrefs.append(urljoin(SITE, props.get("href", "")))
+        for key in ("data-unity", "data-vu-pick", "data-vu-rule", "data-vu-line", "data-vu-option", "data-lightfield"):
+            if key in props:
+                self.unity.append(key)
         self.desk_space.update({"data-iris", "data-scrub", "data-begin", "data-new",
                                 "data-export", "data-import"}.intersection(props))
         for name in ("data-lightfield", "data-flow", "data-lens", "data-plot", "data-propose", "data-formula"):
@@ -332,26 +342,27 @@ def check_vera_os(live, revision):
     """Follow all three invitations and verify the actual artefacts, also after deploy."""
     errors = []
     product = ["data-lightfield", "data-flow", "data-propose", "data-lens", "data-plot", "data-formula"]
-    chapters = set("raum rechenweg space-heading universum bauplan schreibtisch einheit vollkommen profil desktop neustart rueckweg mitbauen welten".split())
+    chapters = set("test vu-title vorschau entwicklung raum rechenweg space-heading universum bauplan schreibtisch einheit vollkommen profil desktop neustart rueckweg mitbauen welten".split())
     for path, lang in (("", "de"), ("de/", "de"), ("en/", "en")):
         try:
             home = read_page(path, live)
-            if home.workspace_parts != product:
-                errors.append(f"{path or '/'}: time and data views must precede the explanation")
-            check_weave(home, urljoin(SITE, path), errors)
-            if not any(tag == "img" and urljoin(SITE, ref) == urljoin(SITE, "images/vera-eclipse-73.png")
-                       for tag, ref in home.refs):
-                errors.append(f"{path or '/'}: missing desktop illustration")
             expected = urljoin(SITE, lang + "/vera-os/")
-            if "vera-os" not in home.ids or not any(
-                tag == "a" and urljoin(urljoin(SITE, path), ref) == expected
-                for tag, ref in home.refs
-            ):
-                errors.append(f"{path or '/'}: missing Vera OS invitation")
+            if home.unity_strip != 1 or home.unity_hrefs != [expected] or "vera-os" not in home.ids - home.duplicates:
+                errors.append(f"{path or '/'}: expected one direct link in a single Vera OS strip")
+            if (home.unity or home.workspace_parts or home.desk_apps or home.weave_pieces or home.weave_projects
+                    or any(tag == "img" and urljoin(SITE, ref) == urljoin(SITE, "images/vera-eclipse-73.png")
+                           for tag, ref in home.refs)):
+                errors.append(f"{path or '/'}: heavy OS content should be on the test page")
             if not path:
                 continue
             page = read_page(lang + "/vera-os/", live)
             check_weave(page, expected, errors)
+            trial = (["data-unity"] + ["data-vu-pick"] * 4 + ["data-vu-line"] * 5 + ["data-vu-rule"] * 2
+                     + ["data-vu-option"] * 7 + ["data-lightfield"])
+            if page.unity != trial:
+                errors.append(f"{lang}: expected five profiles and seven offers before the workspace")
+            if revision and ("a", f"{REPOSITORY}/blob/{revision}/src/lib/vera-unity.mjs") not in page.refs:
+                errors.append(f"{lang}: wrong unity source revision")
             if page.workspace_parts != product:
                 errors.append(f"{lang}: incomplete or misplaced time and data views")
             if page.desk_space != {"data-iris", "data-scrub", "data-begin", "data-new", "data-export", "data-import"}:
@@ -367,7 +378,7 @@ def check_vera_os(live, revision):
                 errors.append(f"{lang}: incomplete Vera OS presentation")
             if revision and ("a", f"{REPOSITORY}/blob/{revision}/src/lib/vera-os.mjs") not in page.refs:
                 errors.append(f"{lang}: wrong Vera OS source revision")
-            print(f"{expected} checked for {lang}, time and data views before explanation, spatial workspace, Humanity, desktop, blueprint, chapters and source revision {revision}")
+            print(f"{expected} checked for {lang}, slim strip, five profiles, seven offers, time and data views before explanation, spatial workspace, Humanity, desktop, blueprint, chapters and source revision {revision}")
         except (OSError, ValueError) as error:
             errors.append(f"{lang}: Vera OS entry: {error}")
     for name in ("vera-orbit-36", "vera-orbit-37", "vera-os"):

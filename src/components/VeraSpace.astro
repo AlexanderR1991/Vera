@@ -4,8 +4,7 @@ import {examples} from "../lib/vera-space.mjs";
 import "../styles/vera-space.css";
 import "../styles/vera-flow.css";
 import VeraFlow from "./VeraFlow.astro";
-const {lang,home=false}=Astro.props;
-const Heading=home?"h2":"h1";
+const {lang}=Astro.props;
 const t=(de:string,en:string)=>lang==="de"?de:en;
 const demo=examples(lang);
 const material={earth:base+"images/forschung/elbe.jpg",night:base+"images/forschung/iss043-e-86375.jpg",dialogue:base+"images/pinnwand/dialogue-320.webp",still:base+"images/vera-eclipse-73.png"};
@@ -22,7 +21,7 @@ const plate=Array.from({length:15},(_,j)=>"M"+(j*10)+" 0v100M0 "+(j*100/14)+"h14
   <img class="vf-fallback" src={material.still} alt="" width="1920" height="1080" loading="lazy" decoding="async" />
   <div class="vf-backdrop"><canvas data-lightfield class="vf-sky" aria-hidden="true"></canvas></div>
   <header class="vs-head">
-    <Heading id="space-heading">Vera OS</Heading>
+    <h2 id="space-heading">Vera OS</h2>
     <div class="vs-meta"><b data-board>{t("Beispiel","Example")}</b>
       <button type="button" data-switch>{t("Eigener Raum","My space")}</button>
     </div>
@@ -44,7 +43,7 @@ const plate=Array.from({length:15},(_,j)=>"M"+(j*10)+" 0v100M0 "+(j*100/14)+"h14
     <div class="vs-centre">
       <p class="vs-question">{t("Wie viel Zeit hast du?","How much time do you have?")}</p>
       <div class="vs-disc">
-        <canvas aria-hidden="true" data-iris={home?undefined:""} data-vs-iris width="600" height="600"></canvas>
+        <canvas aria-hidden="true" data-iris data-vs-iris width="600" height="600"></canvas>
         <div class="vs-count" aria-hidden="true"><strong data-budget>25</strong><span>MIN</span></div>
         <input type="range" min="1" max="180" step="1" value="25" data-scrub
           aria-label={t("Verfügbare Minuten","Available minutes")} aria-describedby="space-gesture"/>
@@ -114,7 +113,7 @@ const plate=Array.from({length:15},(_,j)=>"M"+(j*10)+" 0v100M0 "+(j*100/14)+"h14
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 5H14V18H4Z M18 5H28V12H18Z M4 22H14V27H4Z M18 16H28V27H18Z" stroke-width="1.5"/></svg>
         {t("Pinnwand","Board")}
       </button>
-      <a href={home?pathFor(lang,"vera-os","schreibtisch"):"#schreibtisch"} target={home?"_blank":undefined} rel={home?"noopener":undefined}>
+      <a href="#schreibtisch">
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 5H22V19H4Z M11 22V27H28V13H25 M4 9H22" stroke-width="1.5"/></svg>
         {t("Fenster","Windows")}
       </a>
@@ -123,7 +122,7 @@ const plate=Array.from({length:15},(_,j)=>"M"+(j*10)+" 0v100M0 "+(j*100/14)+"h14
   </div>
 </div>
   <p class="vs-status" data-status role="status">{t("Nur in diesem Tab. „Sichern“ speichert deine Notizen und die Zeit als Datei. CSV bleibt separat.","Only in this tab. Save downloads a copy of your notes and time. CSV stays separate.")}</p>
-  <noscript><p>{t("Mit JavaScript kannst du den Raum bewegen. Ohne JavaScript kannst du den Bauplan lesen.","Enable JavaScript to move through the space. The blueprint is also available without it.")} <a href={home?pathFor(lang,"vera-os","bauplan"):"#bauplan"}>{t("Zum Bauplan","Blueprint")}</a></p></noscript>
+  <noscript><p>{t("Mit JavaScript kannst du den Raum bewegen. Ohne JavaScript kannst du den Bauplan lesen.","Enable JavaScript to move through the space. The blueprint is also available without it.")} <a href="#bauplan">{t("Zum Bauplan","Blueprint")}</a></p></noscript>
   <section class="vf-method" aria-label={t("Wie es funktioniert","How it works")} id="rechenweg">
     <div>
       <span class="vf-over">{t("Wie es funktioniert","How it works")}</span>
