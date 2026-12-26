@@ -1,4 +1,6 @@
 ---
+import VeraHumanity from "./VeraHumanity.astro";
+import VeraAssembly from "./VeraAssembly.astro";
 import VeraDesk from "./VeraDesk.astro";
 import VeraWorlds from "./VeraWorlds.astro";
 import Layout from "../layouts/SiteLayout.astro";
@@ -19,7 +21,7 @@ const description=t("Probiere den Entwurf von Vera OS direkt im Browser aus. Fin
 const sha=process.env.GITHUB_SHA ?? "";
 const source=project.repository+"/blob/"+(/^[a-f0-9]{40}$/.test(sha)?sha:"main")+"/";
 const chapters=[
-  ["schreibtisch",t("Vera OS","Vera OS")],
+  ["schreibtisch",t("Desktop testen","Try desktop")],["bauplan",t("Bauplan","Blueprint")],
   ["einheit",t("Einheit","Unity")],["vollkommen",t("Vollkommenheit","Perfection")],
   ["profil",t("Profil","Profile")],["desktop",t("Desktop","Desktop")],
   ["neustart",t("Neustart","Restart")],["rueckweg",t("Rückweg","Rollback")],
@@ -42,9 +44,11 @@ const dials=examples.map(n=>{
 const matrix=choices.map((label,j)=>({label,j, cells:desktops.map((name,i)=>({name,i,yes:Boolean([5,6,3][j] & (2 ** i))}))}));
 const zero=profile("vera","Plasma","none",false);
 ---
-<Layout lang={lang} slug="vera-os" description={description} ogImage="images/vera-universe.png"
-  ogImageAlt={t("Veras Iris aus Lichtfäden vor 1.200 Sternen","Vera’s iris in threads of light against 1,200 stars")} pageTitle={t("Vera OS · Ein Universum. Dein Linux.","Vera OS · One universe. Your Linux.")}>
+<Layout lang={lang} slug="vera-os" description={description} ogImage="images/vera-humanity.png"
+  ogImageAlt={t("Zwei Hände aus Sternenstaub und ein gemeinsamer Lichtpunkt","Two hands of stardust and a shared point of light")} pageTitle="Vera OS · OS for Humanity">
+<VeraHumanity {lang} />
 <VeraDesk {lang} />
+<VeraAssembly {lang} />
 <article class="vos vera-experiment container" data-vera-os>
   <nav class="vos-nav" aria-label={t("Kapitel der Präsentation","Presentation chapters")}>
     {chapters.map(([id,label])=><a href={"#"+id}>{label}</a>)}

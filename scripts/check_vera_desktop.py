@@ -26,9 +26,27 @@ window.onload=()=>{
       const check=(v,name)=>{if(!v) throw Error(frame.width+" "+name)};
       check(one(".desk-ready"),"mount");
       check(one(".vdesk-sky").naturalWidth===1920,"wallpaper");
-      check(one('meta[property="og:image"]').content.endsWith("/images/vera-universe.png"),"link preview");
+      check(one('meta[property="og:image"]').content.endsWith("/images/vera-humanity.png"),"link preview");
       const inside=(a,b)=>a.left>=b.left-1 && a.right<=b.right+1 && a.top>=b.top-1 && a.bottom<=b.bottom+1;
       const bounds=q=>one(q).getBoundingClientRect();
+      check(one(".humanity-sky img").naturalWidth===1983,"opening image");
+      check(inside(bounds(".humanity-star"),bounds(".humanity-sky")),"central star");
+      for(const q of [".humanity-type",".humanity-action",".vdesk-angle",".assembly-grid"]) {
+        const el=one(q);
+        check(el.scrollWidth<=el.clientWidth+1,q+" horizontal overflow");
+      }
+      for(const id of ["01","02","03","04"]){
+        const selector='[data-stage="'+id+'"]';
+        click(selector+" summary");
+        check(one(selector).open && w.getComputedStyle(one('[data-plate="'+id+'"]')).color!==
+          w.getComputedStyle(one(".assembly svg")).color,"blueprint "+id);
+      }
+      for(const angle of [0,37,73]){
+        click('.vdesk-angle [data-tilt="'+angle+'"]');
+        const src=one(".vdesk-sky").src;
+        check(src.endsWith("vera-eclipse-"+angle+".png") && one("[data-wallpaper]").href===src &&
+          one("[data-plate-download]").href===src,"camera angle and download "+angle);
+      }
       const screen=bounds(".vdesk-frame");
       check(inside(bounds(".vdesk-dock"),screen),"dock bounds");
       function active(id){
@@ -66,12 +84,15 @@ window.onload=()=>{
       active("settings");
       click("[data-colour=nova]");
       check(w.getComputedStyle(one(".vdesk-sky")).filter!=="none","colour");
+      click('.vdesk-settings [data-tilt="37"]');
+      check(one(".vdesk-sky").src.endsWith("vera-eclipse-37.png"),"settings angle");
       click("[data-light]");
       if(+frame.width>800){
         click("[data-side]");
         check(bounds(".vdesk-dock").height>bounds(".vdesk-dock").width,"side dock");
       }
       click("[data-restore]");
+      check(one(".vdesk-sky").src.endsWith("vera-eclipse-73.png"),"default angle");
       active("vera");
       check(one("#desk-note").value==="Vera","preserve note");
       click("[data-expand]");
@@ -134,7 +155,7 @@ def check_desktop():
             server.shutdown()
         if result.returncode or 'data-result="ok"' not in result.stdout:
             raise RuntimeError("Desktop browser test failed "+result.stdout[:350]+" "+result.stderr[-500:])
-        print("Desktop browser test OK · DE 1366px / EN 390px / DE 320px · dock, windows, orbit, files, console, themes, dialog, thread")
+        print("Desktop browser test OK · DE 1366px / EN 390px / DE 320px · Humanity, blueprint, angles, downloads, dock, windows, orbit, files, console, themes, dialog, thread")
 
 
 if __name__ == "__main__":

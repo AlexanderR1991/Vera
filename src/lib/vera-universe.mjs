@@ -6,11 +6,11 @@ export function stars() {
   return Array.from({length:1200}, () => [next(),next(),next()]);
 }
 
-export function paint(width, height) {
+// Shared radiance buffer. The image plane uses a height of 900 units.
+export function lightField(width,height) {
   const scale = height / 900, cx = width*.672, cy = height*.46;
   const {sin,cos,hypot,exp,PI,max,min,abs} = Math;
   const sky = new Float32Array(width*height*3);
-  const cyan=[.28,.82,1], jade=[.27,1,.84], gold=[1,.52,.21], ice=[.76,.94,1];
   function add(k,a,c) {
     sky[k] += a*c[0]; sky[k+1] += a*c[1]; sky[k+2] += a*c[2];
   }
@@ -30,16 +30,6 @@ export function paint(width, height) {
       }
   }
   const tau = 2*PI;
-  glow(cx+60*scale,cy-100*scale,404*scale,.14,cyan);
-  glow(cx-210*scale,cy+120*scale,194*scale,.16,jade);
-  glow(cx+188*scale,cy-150*scale,117*scale,.18,gold);
-  glow(0,height,500*scale,.13,[.4,.36,1]);
-  for(const [x,y,a] of stars()) {
-    const u=x*width,v=y*height, b=a**5;
-    dot(u,v,(.2+1.6*b)*scale*scale*1.35,ice);
-    if(b>.5) glow(u,v,(.36+b*.43)*scale,b*.7,ice);
-    if(b>.93) glow(u,v,(b*7)*scale,b*.095,cyan);
-  }
   // Integrate light along each projected curve, with subpixel coverage.
   function trace(n,fn,colour,strength) {
     let [x,y]=fn(0);
@@ -50,6 +40,29 @@ export function paint(width, height) {
         dot(cx+scale*(x+(u-x)*k/steps),cy+scale*(y+(v-y)*k/steps),strength*z*len/steps * (scale/.84),colour);
       x=u; y=v;
     }
+  }
+
+  function resolve(base) {
+    const rgb=new Uint8Array(sky.length);
+    for(let i=0;i<sky.length;i++) rgb[i]=Math.round(255-base[i%3]*exp(-sky[i]));
+    return rgb;
+  }
+  return {scale,cx,cy,sky,add,dot,glow,trace,resolve};
+}
+
+export function paint(width, height) {
+  const {scale,cx,cy,glow,dot,trace,resolve}=lightField(width,height);
+  const {sin,cos,exp,PI,abs}=Math, tau=2*PI;
+  const cyan=[.28,.82,1], jade=[.27,1,.84], gold=[1,.52,.21], ice=[.76,.94,1];
+  glow(cx+60*scale,cy-100*scale,404*scale,.14,cyan);
+  glow(cx-210*scale,cy+120*scale,194*scale,.16,jade);
+  glow(cx+188*scale,cy-150*scale,117*scale,.18,gold);
+  glow(0,height,500*scale,.13,[.4,.36,1]);
+  for(const [x,y,a] of stars()) {
+    const u=x*width,v=y*height, b=a**5;
+    dot(u,v,(.2+1.6*b)*scale*scale*1.35,ice);
+    if(b>.5) glow(u,v,(.36+b*.43)*scale,b*.7,ice);
+    if(b>.93) glow(u,v,(b*7)*scale,b*.095,cyan);
   }
   // Ellipses cross the whole field at a shallow inclination.
   for(let i=0;i<136;i++) {
@@ -91,9 +104,5 @@ export function paint(width, height) {
   }
   for(let i=-197;i<=197;i++) dot(cx+i*scale,cy-.207*i*scale,.8*exp(-abs(i)/65),cyan);
   glow(cx+23*scale,cy-23*scale,4*scale,3,gold);
-  const rgb=new Uint8Array(sky.length);
-  const base=[251,247,237];
-  for(let i=0;i<sky.length;i++)
-    rgb[i]=Math.round(255-base[i%3]*exp(-sky[i]));
-  return rgb;
+  return resolve([251,247,237]);
 }
