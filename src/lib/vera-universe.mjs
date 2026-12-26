@@ -1,9 +1,9 @@
 // A symbolic orbital drawing, not an astronomical catalogue.
 // Seeded coordinates keep all 1,200 stars fixed across palettes and devices.
-export function stars() {
+export function stars(count=1200) {
   let seed = 137;
   const next = () => ((seed = (Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
-  return Array.from({length:1200}, () => [next(),next(),next()]);
+  return Array.from({length:count}, () => [next(),next(),next()]);
 }
 
 // Shared radiance buffer. The image plane uses a height of 900 units.

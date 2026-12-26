@@ -14,15 +14,31 @@ export function camera(tilt) {
   };
 }
 
+// The catalogue is sampled once in the 1920×1080 composition. Reject stars
+// under the aperture, in the margin or at an already occupied pixel.
+export function eclipseStars() {
+  const catalogue=[], used=new Set();
+  for(const [x,y,a] of stars(1800)) {
+    if(x<.005 || x>.995 || y<.008 || y>.992) continue;
+    if(hypot((x-.672)*1600,(y-.46)*900) <= 144) continue;
+    const pixel=Math.round(x*1920)+1920*Math.round(y*1080);
+    if(used.has(pixel)) continue;
+    used.add(pixel);
+    catalogue.push([x,y,a]);
+    if(catalogue.length===1200) return catalogue;
+  }
+  throw new Error("Incomplete star field");
+}
+
 export function eclipse(width,height,tilt) {
   const {scale,cx,cy,sky,add,dot,glow,trace,resolve}=lightField(width,height);
   const pearl=[.92,.93,.97], amber=[1,.63,.36], smoke=[.45,.54,.66];
   const project=camera(tilt);
   glow(cx,cy,420*scale,.087,smoke);
   glow(cx-210*scale,cy+45*scale,96*scale,.12,amber);
-  for(const [x,y,a] of stars()) {
+  for(const [x,y,a] of eclipseStars()) {
     const u=x*width,v=y*height,b=a**4;
-    dot(u,v,(.32+3.1*b)*scale*scale,pearl);
+    dot(u,v,(.43+3.1*b)*scale*scale,pearl);
     if(b>.5) glow(u,v,(.4+b*.5)*scale,b*.8,pearl);
     if(b>.92) glow(u,v,(b*7)*scale,b*.1,smoke);
   }
@@ -31,7 +47,7 @@ export function eclipse(width,height,tilt) {
     const f=i/148,p=tau*f;
     trace(720,t=>{
       const r=218+320*f*f+48*sin(3*t+3*p);
-      const [x,y,z]=project(r*cos(t),r*sin(t),65*sin(2*t+p)*cos(p)+45*sin(5*t+p));
+      const [x,y]=project(r*cos(t),r*sin(t),65*sin(2*t+p)*cos(p)+45*sin(5*t+p));
       return [x,y,(.65+.35*sin(t-p))*(1-f)];
     },i%5===0?amber:pearl,.44);
   }
@@ -39,7 +55,7 @@ export function eclipse(width,height,tilt) {
     const f=i/87;
     trace(720,t=>{
       const r=260+1000*f*f;
-      const [x,y,z]=project(r*cos(t),r*sin(t),62*sin(t+f*9));
+      const [x,y]=project(r*cos(t),r*sin(t),62*sin(t+f*9));
       return [x,y,(.5+.45*cos(t+1))*min(1,2.4-2.4*f)];
     },smoke,.26);
   }

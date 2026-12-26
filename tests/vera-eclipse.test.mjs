@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {angles,camera,eclipse} from "../src/lib/vera-eclipse.mjs";
+import {angles,camera,eclipse,eclipseStars} from "../src/lib/vera-eclipse.mjs";
 
 test("the camera preserves length and the depth follows the x-axis rotation",()=>{
   assert.deepEqual(angles,[0,37,73]);
@@ -29,4 +29,18 @@ test("changing the viewing angle changes the filaments and keeps the central lig
     }
     prev=data;
   }
+});
+
+test("each of the 1,200 stars has its own output pixel outside the aperture",()=>{
+  const catalogue=eclipseStars();
+  assert.equal(catalogue.length,1200);
+  assert.deepEqual(eclipseStars(),catalogue);
+  const pixels=new Set();
+  for(const [u,v] of catalogue) {
+    const x=Math.round(u*1920), y=Math.round(v*1080);
+    assert.ok(x>0 && x<1919 && y>0 && y<1079);
+    assert.ok(Math.hypot(x-1920*.672,y-1080*.46)>137*1.2+1);
+    pixels.add(y*1920+x);
+  }
+  assert.equal(pixels.size,1200);
 });
