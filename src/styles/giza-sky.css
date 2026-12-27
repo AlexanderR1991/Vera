@@ -44,3 +44,4 @@
  .sky-reading small,.sky-tools label{font-size:.72rem}
 }
 @media print{.sky-lab [data-sky-js]{display:none!important}}
+.v-lab .sky-list button[data-sky-axis="4"]{margin-top:.7rem;border-top:1px dashed #527587;color:var(--teal)}

@@ -88,6 +88,10 @@ window.onload=()=>{
           click('[data-sky-axis="2"]');
           setGiza("#sky-limit","4");
           check(one("#sky-pick").options.length===517,"larger catalogue");
+          setGiza("#sky-year","2500");
+          click('[data-sky-axis="4"]');
+          check(one("#sky-pick").value==="14328" && skyText("[data-sky-disc]").includes("89.99°"),"zenith star");
+          click('[data-sky-axis="2"]');
           setGiza("#sky-pick","32349");
           click("#sky-alt");
           check(skyText("[data-sky-result]").includes("Sirius"),"keep Sirius");

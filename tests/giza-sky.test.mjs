@@ -47,6 +47,9 @@ test("An independent time sweep checks simultaneous passage for the larger sampl
   }
   assert.equal(best,2);
   assert.equal(rich.together.score,best);
+  assert.equal(rich.zenith.nearest.hip,14328);
+  near(rich.zenith.nearest.peak,89.9894,.0001);
+  assert.equal(rich.axes.length,4);
   assert.equal(rich.axes[1].nearest.label,"Thuban");
   assert.equal(rich.axes[0].nearest.label,"Gam Psc");
 });

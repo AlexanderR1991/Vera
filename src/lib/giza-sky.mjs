@@ -146,13 +146,14 @@ export function evidence(options={}){
   const stars=catalogue(bce,limit);
   const orion=belt.map(hip=>stars.find(s=>s.hip===hip));
   const heights=alternate?[upper,31.2,38+28/60,37+28/60]:[upper,32.6,39.6078,39.12];
-  const axes=heights.map((h,n)=>{
-    const az=n%2?0:180, dec=direction(h,az);
+  function target(h,az){
+    const dec=direction(h,az);
     const sorted=stars.slice().sort((a,b)=>Math.abs(a.dec-dec)-Math.abs(b.dec-dec));
     return {h,az,dec,nearest:sorted[0],hits:sorted.filter(s=>Math.abs(s.dec-dec)<=epsilon)};
-  });
+  }
+  const axes=heights.map((h,n)=>target(h,n%2?0:180));
   const score=distinct(axes.map(a=>a.hits.map(s=>s.hip)));
-  return {params,stars,orion,axes,score,together:simultaneous(axes,epsilon),
+  return {params,stars,orion,axes,zenith:target(90,0),score,together:simultaneous(axes,epsilon),
     comparisons:controls(stars,heights,epsilon,score),zenithKm:6371*rad*angle(orion[0].v,orion[2].v)};
 }
 

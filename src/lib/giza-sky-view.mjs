@@ -4,8 +4,9 @@ import source from "../../public/research/giza-stars.v1.json" with {type:"json"}
 const label=i=>(de,en)=>i?en:de;
 const num=(i,x,d=2)=>x.toFixed(d).replace(".",i?".":",").replace("-","−");
 const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
-const axisNames=i=>i?["King · South","King · North","Queen · South","Queen · North"]:
-  ["König · Süd","König · Nord","Königin · Süd","Königin · Nord"];
+const axisNames=i=>i?["King · South","King · North","Queen · South","Queen · North","Zenith · 90°"]:
+  ["König · Süd","König · Nord","Königin · Süd","Königin · Nord","Lot · 90°"];
+const aim=(m,k)=>k===4?m.zenith:m.axes[k];
 const marker=(h,az)=>{
   const r=(90-h)*1.96,a=az*Math.PI/180;
   return [202-r*Math.sin(a),202-r*Math.cos(a)].map(x=>+x.toFixed(2));
@@ -14,7 +15,7 @@ const paintStar=({label,hip})=>`${esc(label)}${label.startsWith("HIP ")?"":" · 
 
 function skyDisc(i,model,focus,star,clock){
   const t=label(i),{axes,stars,params}=model;
-  const axis=axes[focus], position=horizontal(star,clock);
+  const axis=aim(model,focus), position=horizontal(star,clock);
   const distance=separation(star,axis.dec,clock);
   const active=distinct(axes.map(a=>a.hits.filter(s=>separation(s,a.dec,clock)<=params.epsilon+1e-8).map(s=>s.hip)));
   const points=stars.map(s=>{
@@ -60,20 +61,20 @@ function skyDisc(i,model,focus,star,clock){
   <div class="sky-key"><span>◇ ${target}</span><span>○ ${esc(star.label)} · ${position.h<0?t("unter Horizont","below horizon"):num(i,position.h)+"°"}</span></div>
   <div class="sky-reading"><div><small>${t("Abstand jetzt","Gap now")}</small><strong>${num(i,distance)}°</strong></div>
   <div><small>${t("Minimum","Minimum")}</small><strong>${num(i,Math.abs(star.dec-axis.dec))}°</strong></div>
-  <div><small>${t("Treffer jetzt","Hits now")}</small><strong>${active} / 4</strong></div></div>`;
+  <div><small>${t("Schächte jetzt","Shafts now")}</small><strong>${active} / 4</strong></div></div>`;
 }
 
 function choices(i,m){
   const t=label(i);
-  return m.axes.map((a,j)=>`<button type="button" data-sky-axis="${j}" aria-pressed="${j===0}">
-    <span>${axisNames(i)[j]}<small>${num(i,a.h)}° · ${a.hits.length} ${t("im Fenster","in range")}</small></span>
+  return [...m.axes,m.zenith].map((a,j)=>`<button type="button" data-sky-axis="${j}" aria-pressed="${j===0}">
+    <span>${axisNames(i)[j]}<small>${j===4?t("Extra","Separate"):num(i,a.h)+"°"} · ${a.hits.length} ${t("im Fenster","in range")}</small></span>
     <span>${esc(a.nearest.label)}<small>Δ ${num(i,Math.abs(a.dec-a.nearest.dec))}°</small></span></button>`).join("");
 }
 
 function candidates(i,m,focus){
-  const a=m.axes[focus], t=label(i);
+  const a=aim(m,focus), t=label(i);
   const list=a.hits.length?a.hits:[a.nearest];
-  return `<p><small>${a.hits.length?t("Alle Treffer am gewählten Schacht","All matches for this shaft"):t("Außerhalb des Fensters · nächster Stern","Outside tolerance · nearest star")}</small></p>
+  return `<p><small>${a.hits.length?t("Alle Treffer für die Richtung","All matches for this direction"):t("Außerhalb des Fensters · nächster Stern","Outside tolerance · nearest star")}</small></p>
   <div class="ak-choices">${list.map(s=>`<button type="button" data-sky-star="${s.hip}">${esc(s.label)} · ${num(i,Math.abs(a.dec-s.dec))}°</button>`).join("")}</div>`;
 }
 
@@ -184,7 +185,7 @@ export function renderSky(i,base="/"){
         <small>${t("Blick nach oben. Der Rand ist der Horizont, die Mitte liegt senkrecht über dir. Die Linie zeigt die Tagesbahn des gewählten Sterns. Tageslicht ist ausgeblendet. Die Rauten markieren die vier Modellrichtungen.","Look up. The rim is the horizon, the centre is directly overhead. The line traces the chosen star’s daily track, ignoring daylight. Diamonds mark the four model directions.")}</small>
       </div>
       <div>
-        <small>${t("Cheopspyramide · Schacht auswählen","Khufu’s pyramid · choose a shaft")}</small>
+        <small>${t("Cheopspyramide · Richtung auswählen","Khufu’s pyramid · select a direction")}</small>
         <div class="sky-list" data-sky-list>${choices(i,m)}</div>
         <div data-sky-candidates>${candidates(i,m,0)}</div>
         <div data-sky-js hidden>
@@ -201,6 +202,7 @@ export function renderSky(i,base="/"){
     </div>
     <noscript><p>${t("Feste Ansicht für 2500 v. Chr., 92 Sterne und 0,5° Toleranz. Zum Verstellen wird JavaScript benötigt.","Static view for 2500 BCE, 92 stars and 0.5° tolerance. JavaScript enables the controls.")}</p></noscript>
   </div>
+  <p>${t("Das Lot prüft den Punkt senkrecht über dem Plateau. Wähle 517 Sterne und dann „Lot“. Für 2500 v. Chr. kommt Gamma Persei (Gam Per) dem Zenit bei 29,98° Nord bis auf etwa 0,01° nahe. Zehn Jahre früher sind es rund 0,04°. Schon der genaue Standort spielt bei solchen Abständen eine Rolle. Das Lot zählt in der Schachtbilanz nicht mit.","The zenith is directly above the plateau. Choose 517 stars, then Zenith. In 2500 BCE Gamma Persei (Gam Per) comes within about 0.01° of the zenith at 29.98° north. Ten years earlier the gap is about 0.04°. At such small separations even the exact location matters. The zenith is excluded from all shaft counts.")}</p>
   <div data-sky-comparison>${comparison(i,m)}</div>
   <details><summary>${t("Was vergleichen die beiden Versuche?","What do the two comparisons test?")}</summary>
   <p>${t("Links drehen wir alle vier Schachtrichtungen als Einheit in 0,1°-Schritten einmal rundum. Ihre Neigungen und die Winkel zueinander bleiben erhalten. Die Ausrichtung nach den Himmelsrichtungen geht dabei meist verloren.","Left, we rotate all four directions together in steps of 0.1° over a full circle. Slopes and relative angles stay fixed. Most rotations lose the cardinal alignment.")}</p>
@@ -224,7 +226,7 @@ export function mountSky(root,i){
   const one=q=>root.querySelector(q), all=q=>[...root.querySelectorAll(q)], t=label(i);
   if(!one("[data-sky]"))return;
   const get=id=>one("#sky-"+id);
-  let m=evidence(),focus=0,star=m.orion[0],clock=0;
+  let m,focus=0,star={hip:belt[0]},clock=0;
   function showClock(value){
     clock=value;
     get("time").value=String(clock/15);
@@ -234,7 +236,7 @@ export function mountSky(root,i){
   function selectStar(s){
     star=s;
     get("pick").value=String(s.hip);
-    const gap=Math.abs(m.axes[focus].dec-star.dec);
+    const gap=Math.abs(aim(m,focus).dec-star.dec);
     for(const b of all("[data-sky-star]"))b.setAttribute("aria-pressed",String(+b.dataset.skyStar===star.hip));
     one("[data-sky-result]").textContent=axisNames(i)[focus]+" · "+star.label+" · "+
       num(i,m.params.bce,0)+t(" v. Chr."," BCE")+" · Δ "+num(i,gap,3)+"° · "+
@@ -246,19 +248,17 @@ export function mountSky(root,i){
     for(const b of all("[data-sky-axis]"))b.setAttribute("aria-pressed",String(+b.dataset.skyAxis===j));
     one("[data-sky-candidates]").innerHTML=candidates(i,m,j);
     for(const b of all("[data-sky-star]"))b.onclick=()=>selectStar(m.stars.find(s=>s.hip===+b.dataset.skyStar));
-    selectStar((preserve&&m.stars.find(s=>s.hip===star.hip))||m.axes[j].nearest);
+    selectStar((preserve&&m.stars.find(s=>s.hip===star.hip))||aim(m,j).nearest);
   }
   function plan(){
     one("[data-sky-plan]").innerHTML=ground(i,m,+get("extent").value);
   }
-  function refresh(initial=false){
-    if(!initial)m=evidence({bce:+get("year").value,upper:+get("angle").value,
+  function refresh(){
+    m=evidence({bce:+get("year").value,upper:+get("angle").value,
       epsilon:+get("epsilon").value,limit:+get("limit").value,alternate:get("alt").checked});
-    if(!initial){
-      one("[data-sky-list]").innerHTML=choices(i,m);
-      one("[data-sky-comparison]").innerHTML=comparison(i,m);
-      plan();
-    }
+    one("[data-sky-list]").innerHTML=choices(i,m);
+    one("[data-sky-comparison]").innerHTML=comparison(i,m);
+    plan();
     get("pick").innerHTML=m.stars.slice().sort((a,b)=>a.label.localeCompare(b.label)).map(s=>
       `<option value="${s.hip}">${paintStar(s)}</option>`).join("");
     for(const b of all("[data-sky-axis]"))b.onclick=()=>choose(+b.dataset.skyAxis);
@@ -278,6 +278,6 @@ export function mountSky(root,i){
     star=m.orion[0];
     refresh();
   };
-  refresh(true);
+  refresh();
   for(const el of all("[data-sky-js]"))el.hidden=false;
 }
