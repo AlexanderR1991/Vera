@@ -68,6 +68,7 @@ export const topics = [
   ["sensorik", ["Zeit & Sensorik","Time & sensing"], ["Messzeit","Zeitmessung","Zeitumstellung","Signalübertragung","Kartografie","Raumakustik"]],
   ["logik", ["Logik & Entscheidungen","Logic & decisions"], ["Logik","Mathematik","Alltag","Zusammenarbeit","Entscheidungstheorie","Lernen","Formulargestaltung"]],
   ["kultur", ["Sprache & Kultur","Language & culture"], ["Musikinformatik","Kunst und Sprache","Textkritik","Museum","Digitale Werkzeuge"]],
+  ["archaeologie", ["Archäologie","Archaeology"], ["Archäologie"]],
   ["weitere", ["Weitere Themen","Other topics"], []]
 ];
 const byField=new Map(topics.flatMap(group=>group[2].map(field=>[field,group])));

@@ -1,10 +1,12 @@
 ---
 import {base} from "../lib/paths.mjs";
-const {lang,title}=Astro.props;
+const {lang,title,current,back}=Astro.props;
 const t=(de:string,en:string)=>lang==="de"?de:en;
 ---
 <header id="ausgabe" class="lab-mast">
-  <div class="lab-panorama">
+  {current ? <div class="lab-return"><a href={back}>← {title}</a>
+    <h1>{current}</h1>
+  </div> : <div class="lab-panorama">
     <img class="sy-photo" src={base+"images/forschung/iss043-e-86375.jpg"} width="2464" height="1640" fetchpriority="high"
       alt={t("Grünes Polarlicht über dem blauen Erdrand und den Lichtern Skandinaviens, von der ISS aus gesehen.",
         "Green aurora over Earth's blue limb and the lights of Scandinavia, seen from the ISS.")}/>
@@ -14,10 +16,13 @@ const t=(de:string,en:string)=>lang==="de"?de:en;
     </div>
     <a class="lab-origin" href="https://science.nasa.gov/earth/earth-observatory/scandinavia-at-night-85855/"
       aria-label={t("Bildquelle · NASA, Skandinavien bei Nacht, 3. April 2015","Image source · NASA, Scandinavia at night, 3 April 2015")}>NASA / ISS ↗</a>
-  </div>
+  </div>}
   <slot />
 </header>
 <style>
+  .lab-return{padding:1.75rem 4rem 1.5rem 0}
+  .lab-return a{font:400 .84rem var(--vera-mono)}
+  #ausgabe .lab-return h1{font:400 clamp(1.9rem,4vw,3.8rem)/1.1 var(--serif);margin:1rem 0 0;letter-spacing:-.03em;text-transform:none}
   .lab-mast{position:relative;margin:1rem 0 0;scroll-margin-top:5rem}
   .lab-panorama{position:relative;display:flex;align-items:center;isolation:isolate;overflow:hidden;
     min-height:clamp(14rem,23vw,18.75rem);padding:2.5rem 4.5%;background:#030a10;color:white}

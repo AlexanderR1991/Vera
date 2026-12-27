@@ -1,0 +1,11 @@
+---
+import OpenResearch from "../../../components/OpenResearch.astro";
+import {categories} from "../../../lib/research-lab.mjs";
+export function getStaticPaths(){
+  return (["de","en"] as const).flatMap(lang=>categories.map(group=>({
+    params:{lang,topic:group.id.slice(4)}, props:{lang,topic:group.id}
+  })));
+}
+const {lang,topic}=Astro.props;
+---
+<OpenResearch {lang} {topic} />

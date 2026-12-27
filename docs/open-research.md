@@ -137,3 +137,19 @@ Die Kategorien im [Labormodul](../src/lib/research-lab.mjs) gruppieren die Versu
 [Hafenstadt 2040](https://alexanderr1991.github.io/Vera/de/open-source-forschung/#klimaschutz) ist ein eigenständiges Aufbauspiel mit erfundenen Punkten und einem vereinfachten Stromspeicher. Die [Spielrechnung](../src/lib/climate-harbour.mjs) und ihr [Test](../tests/climate-harbour.test.mjs) sind von den Messdaten getrennt.
 
 Categories follow the German field names. New fields appear under Other topics until assigned. Each list preserves colour order and the front page still ranks across topics. [R19](methane-replay.md#english) records a failed wind comparison. [Harbour 2040](https://alexanderr1991.github.io/Vera/en/open-source-forschung/#klimaschutz) uses fictional game points, separate from the methane study.
+
+### Archäologie · Archaeology
+
+Jede Rubrik hat eine statische Seite je Sprache. [Die Zuordnung](../src/lib/lab-routes.mjs) bewahrt die bisherigen Fragmente. Für alte Verweise steht auf der Übersicht ohne JavaScript ein anklickbares Ziel bereit. Die Farbe eines Versuchs bewertet weiter nur seinen möglichen Nutzen. Die sechs offenen Querfragen liegen getrennt vom Versuchsarchiv.
+
+**Ein privater Forschungsdurchlauf**
+
+1. Teams suchen parallel nach Originaltexten, Messreihen, Museumsobjekten und modernen Deutungen. Für jedes Objekt zuerst Herkunft, Zeitspanne, Originalsprache, Übersetzung und Unsicherheiten prüfen. Reposts zusammenführen. Ein Pin ist ein Suchhinweis.
+2. Beobachtung und Deutung getrennt formulieren. Ortsmarken nur in regionaler Auflösung erfassen. Historische und heutige Zuschreibungen sowie Rechte der Herkunftsgemeinschaften beachten.
+3. In der privaten Kopie von [archaeology.mjs](../src/lib/archaeology.mjs) eindeutige ID, ungefähre Region, Texte in DE/EN, Beleg und Merkmale ergänzen. Gemeinsame Begriffe vor der Auswertung festlegen. Jede neue Bezeichnung im zweisprachigen [Register](../src/lib/archaeology-view.mjs) aufnehmen.
+4. Mit `node scripts/compare-archaeology.mjs` alle Paarungen ab zwei gemeinsamen Merkmalen prüfen. Mit `node scripts/compare-archaeology.mjs 3` den Grenzwert verschärfen. Die sechs ausgewählten Fragen sind redaktionelle Vorschläge. Wiederholte Merkmale, etwa Wasser und Fischfang, sind keine unabhängigen Belege für eine Verbindung.
+5. Ein anderes Team sucht Gegenbeispiele und alternative Erklärungen. Vorab festlegen, welches Ergebnis die These schwächt. Keine automatischen Einträge im Fragenatlas. Erst fachlich prüfen und Freigabe abwarten.
+
+Each topic has a static page per language. Preserve old fragment IDs. Parallel teams collect primary texts, measurements, museum records and modern interpretations separately. Follow images back to their origins and deduplicate them. Record the region and dating uncertainties, check translations and community rights, then assign features before comparing records. Run the offline comparison at thresholds 2 and 3. Shared tags generate candidates only. A second team defines disconfirming observations and checks alternative explanations. The six cross-topic questions are editorial proposals outside the graded archive. This workflow does not schedule collection or publish anything.
+
+`node --test tests/archaeology.test.mjs` · `npm run build`

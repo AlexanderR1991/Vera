@@ -1,4 +1,6 @@
 ---
+import {pathFor} from "../lib/paths.mjs";
+import {topicSlug,labTargets,experimentTopic} from "../lib/lab-routes.mjs";
 import {research, issueDate} from "../lib/open-research.mjs";
 import project from "../../public/project.json" with {type:"json"};
 import {shifts} from "../lib/research-shifts.mjs";
@@ -15,21 +17,16 @@ const demos={shifts:Shifts, routes:Routes, books:Books, residues:Residues};
 const sha=process.env.GITHUB_SHA ?? "";
 const source=project.repository+"/blob/"+(/^[a-f0-9]{40}$/.test(sha)?sha:"main")+"/";
 
-// Use stable experiment names so a new edition cannot move previous links.
-const byExperiment:Record<string,string> = {
-  reserve:"lab-sensorik", shifts:"lab-logik", routes:"lab-mobilitaet",
-  books:"lab-kultur", residues:"lab-logik"
-};
 ---
 {research.map((item,i)=>{
-  if ((byExperiment[item.experiment] ?? "lab-logik")!==topic) return null;
+  if (("lab-"+experimentTopic(item))!==topic) return null;
   const Demo=demos[item.experiment as keyof typeof demos];
   return <details class="lab-extra lab-journal" data-lab-extra>
     <summary><span>{t("Versuch","Experiment")}</span>{item.title[lang]}</summary>
     <section id={item.id} aria-labelledby={item.id+"-title"}>
     <div class="row-title">
       <a class="issue" href={"#"+item.id}>{i===0?t("Modellversuch","Model experiment"):issueDate(item.date,lang)} · {item.field[lang]}</a>
-      {i===0?<a class="up" href="#entdecken">{t("Mehr Versuche","More experiments")} ↓</a>:<a class="up" href="#ausgabe">{t("Zur Übersicht","Contents")} ↑</a>}
+      {i===0?<a class="up" href="#entdecken">{t("Mehr Versuche","More experiments")} ↓</a>:<a class="up" href={pathFor(lang,topicSlug(labTargets.entdecken),"entdecken")}>{t("Zur Übersicht","Contents")} ↑</a>}
     </div>
     {item.experiment==="reserve"?
       <Reserve {lang} {item} />:
@@ -65,7 +62,7 @@ const byExperiment:Record<string,string> = {
   <section id="zusage" aria-labelledby="zusage-title">
   <div class="row-title">
     <a class="issue" href="#zusage">{t("Vera verbindet zwei Versuche","Vera connects two experiments")}</a>
-    <a class="up" href="#ausgabe">{t("Zur Übersicht","Contents")} ↑</a>
+    <a class="up" href={pathFor(lang,topicSlug(labTargets.entdecken),"entdecken")}>{t("Zur Übersicht","Contents")} ↑</a>
   </div>
   <div class="question">
     <div class="text">
@@ -94,7 +91,7 @@ const byExperiment:Record<string,string> = {
       <h3>{t("Eine Idee für die Planung","A planning idea")}</h3>
       <p>{t("Neben der letzten Schätzung könnte die Software auch die höchste seit der Zusage speichern. Sobald sie zwölf Stunden erreicht, sollte das Team nachsehen, welche Mitteilungen es schon verschickt hat. Welche früheren Zusagen müssten wir noch einmal prüfen?",
         "The software could keep the highest estimate since the promise as well as the latest one. When the peak reaches twelve extra hours, the team could check what it has already told people. Which earlier commitments should we revisit?")}</p>
-      <a class="cite" href="#uebergabe">{t("Dienstplan","Rota")}</a> · <a class="cite" href="#buecher">{t("Zwischenstände","Revisions")}</a> · <a class="cite" href={source+"tests/research-shifts.test.mjs"}>{t("Alle 343 Fälle","All 343 cases")} →</a>
+      <a class="cite" href={pathFor(lang,topicSlug(labTargets.uebergabe),"uebergabe")}>{t("Dienstplan","Rota")}</a> · <a class="cite" href={pathFor(lang,topicSlug(labTargets.buecher),"buecher")}>{t("Zwischenstände","Revisions")}</a> · <a class="cite" href={source+"tests/research-shifts.test.mjs"}>{t("Alle 343 Fälle","All 343 cases")} →</a>
     </div>
   </div>
   </section>
