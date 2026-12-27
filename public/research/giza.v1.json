@@ -1,0 +1,469 @@
+{
+  "version": 1,
+  "locales": ["de", "en"],
+  "scope": ["Redaktionelle Auswahl. Zugang bezieht sich auf die verlinkte Quelle. Keine Rohdaten.", "Editorial selection. Access refers to the linked source. No raw data."],
+  "groups": {
+    "ground": ["Unter der Erde", "Underground"],
+    "inside": ["In der Pyramide", "Inside the pyramid"],
+    "sky": ["Geometrie & Himmel", "Geometry & sky"],
+    "sphinx": ["Sphinx & Tempel", "Sphinx & temples"],
+    "people": ["Menschen & Spuren", "People & traces"]
+  },
+  "access": {
+    "report": ["Bericht oder Bild", "Report or image"],
+    "values": ["Werte im Text", "Values in text"],
+    "export": ["Messwerte zum Download", "Downloadable measurements"],
+    "request": ["Daten auf Anfrage", "Data on request"],
+    "permit": ["Anfrage mit Genehmigung", "Permission required"]
+  },
+  "cases": [
+    {
+      "id": "radar",
+      "group": "ground",
+      "access": "request",
+      "see": "widerstand",
+      "q": ["Wie tief liegt das L im Westfriedhof?", "How deep is the L in the Western Cemetery?"],
+      "fact": ["Südlich des Grabes G 4000 zeigt Bodenradar einen rechten Winkel. Für dieselben Schnitte 14a und 14b nennt Abschnitt 6 Tiefen von 0,45 und 0,96 m. In Abschnitt 7 stehen 0,74 und 1,56 m.", "South of tomb G 4000, ground radar shows a right angle. Section 6 puts slices 14a and 14b at 0.45 and 0.96 m. Section 7 places the same slices at 0.74 and 1.56 m."],
+      "limit": ["Die Laufzeiten stimmen mit der ersten Zahlenreihe überein, wenn man den Sand so modelliert wie das Team. Eine andere Umrechnung oder ein Schreibfehler bleibt möglich. Die Bildunterschrift zu Abb. 17 nennt ebenfalls 0,96 m.", "The travel times fit the first pair using the team’s sand model. A different conversion or a transcription error remains possible. The caption of Fig. 17 also gives 0.96 m."],
+      "test": ["Vergleiche den Zeitnullpunkt und die verwendete Geschwindigkeit in den Originalprofilen mit dem Rechenmodell. Das Team bietet die Daten auf begründete Anfrage an.", "Check the time origin and velocity in the original profiles against the model. The team offers the data on reasonable request."],
+      "sources": [
+        {
+          "ref": "Sato et al. · §§ 6–8 · Fig. 14, 17 · Data Availability",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1002/arp.1940"
+        }
+      ]
+    },
+    {
+      "id": "widerstand",
+      "group": "ground",
+      "access": "request",
+      "see": "mykerinos",
+      "q": ["Liegt unter dem L ein leerer Raum?", "Is there an empty room beneath the L?"],
+      "fact": ["Unter dem flachen Radarsignal zeigt die elektrische Tomografie eine Zone mit hohem Widerstand. Im Abstract reicht sie von etwa 5 bis 10 m Tiefe, im Fazit von 3,5 bis 10 m.", "Electrical tomography shows a highly resistive zone below the shallow radar feature. The abstract places it at about 5 to 10 m depth, the conclusion at 3.5 to 10 m."],
+      "limit": ["Die Messfelder der beiden Verfahren überlappen nur teilweise. Trockener Sand und ein Hohlraum können beide den Stromfluss hemmen. Ein Durchgang zwischen beiden Ebenen ist offen.", "The two surveys overlap imperfectly. Dry sand and an air gap can both impede current. A passage between the two levels remains conjectural."],
+      "test": ["Lege beide Messnetze auf dieselben Koordinaten. Verschiebe die Schwelle für hohen Widerstand. Bleibt die obere Grenze an derselben Stelle?", "Register both grids in one coordinate system. Change the resistivity threshold. Does the upper boundary stay put?"],
+      "sources": [
+        {
+          "ref": "Sato et al. · Abstract · Fig. 10–12 · Conclusions",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1002/arp.1940"
+        }
+      ]
+    },
+    {
+      "id": "mykerinos",
+      "group": "ground",
+      "access": "permit",
+      "see": "nw9",
+      "q": ["Hat Mykerinos einen zweiten Eingang?", "Did Menkaure have a second entrance?"],
+      "fact": ["In der Ostseite liegen zwei auffällige Bereiche. Aus Radar und Ultraschall gemittelt beginnt A1 etwa 1,40 m hinter der Oberfläche, A2 etwa 1,13 m. Elektrisch scheint A1 schon an der Oberfläche zu beginnen.", "Two features appear in the east face. Averaging radar and ultrasound puts A1 about 1.40 m behind the surface and A2 about 1.13 m. Electrical imaging places A1 at the surface."],
+      "limit": ["Das Team deutet die Signale als luftgefüllte Bereiche. Ein hochohmiger Granitblock davor könnte die elektrische Grenze verschieben. Ob ein begehbarer Weg folgt, ist offen.", "The team interprets the signals as air-filled spaces. A resistive granite block in front could shift the electrical boundary. Whether a traversable route follows is unknown."],
+      "test": ["Berechne für offene Fugen und einen durchgehenden Gang die erwarteten Echos. Prüfe beides an Messlinien, die beim Modellbau unbenutzt blieben.", "Predict echoes for open joints and for a continuous passage. Test both against survey lines held back from the modelling."],
+      "sources": [
+        {
+          "ref": "NDT & E International · A1 / A2 · Fig. 11–12 · § 5 · Data availability",
+          "url": "https://www.sciencedirect.com/science/article/pii/S096386952500012X"
+        }
+      ]
+    },
+    {
+      "id": "osiris",
+      "group": "ground",
+      "access": "report",
+      "see": "rinne",
+      "q": ["War das Wasser im Osiris-Schacht geplant?", "Was the water in the Osiris Shaft intentional?"],
+      "fact": ["Unter dem Aufweg des Chephren liegen drei Ebenen. Als das Team die unterste untersuchte, ragte ein Sarkophagdeckel aus dem Wasser.", "Three levels lie below Khafre’s causeway. When the team investigated the lowest one, a sarcophagus lid protruded from the water."],
+      "limit": ["Funde stammen aus mehreren Epochen. Der Pegel bei der Grabung sagt wenig über den Wasserstand bei der Anlage des Schachts.", "Finds span several periods. The excavation water level tells us little about the water level when the shaft was cut."],
+      "test": ["Ordne Sedimente und alte Wasserlinien den jeweiligen Nutzungsphasen zu. Welche Schichten lagen schon vor dem Einbringen des Sarkophags unter Wasser?", "Match sediment and old water marks to each period of use. Which layers were already submerged before the sarcophagus arrived?"],
+      "sources": [
+        {
+          "ref": "Z. Hawass · The Discovery of the Osiris Shaft · 379–397 · Fig. 7–8",
+          "url": "https://giza.fas.harvard.edu/pubdocs/476/full/"
+        }
+      ]
+    },
+    {
+      "id": "chephren",
+      "group": "ground",
+      "access": "report",
+      "see": "osiris",
+      "q": ["Was zeigen die Satellitenbilder unter Chephren?", "What do the satellite images show under Khafre?"],
+      "fact": ["In Medien kursieren räumliche Modelle gewaltiger Schächte. Der verlinkte Bericht dokumentiert die Behauptung und die Einwände von Fachleuten gegen die Auswertung von Satellitenradar.", "Models of enormous shafts have circulated in the media. The linked report documents the claim and expert objections to the satellite radar analysis."],
+      "limit": ["Eine räumliche Darstellung kann das Ergebnis vieler Annahmen sein. Für diese Schächte fehlt hier eine unabhängige Bestätigung vor Ort. Den ausgegrabenen Osiris-Schacht kennt man aus einer anderen Lage.", "A 3D rendering can depend on many assumptions. We have no independent field confirmation of these shafts. The excavated Osiris Shaft is at a different location."],
+      "test": ["Lass das Verfahren zuerst verdeckte Testorte mit bekannten Hohlräumen und leere Kontrollflächen blind unterscheiden. Lege Tiefe und Fehlertoleranz vorher fest.", "First ask the method to distinguish hidden test sites containing known cavities from control areas in a blind trial. Specify depth and error tolerance in advance."],
+      "sources": [
+        {
+          "ref": "National Geographic · Is there really a secret city under Egypt’s Giza pyramids?",
+          "url": "https://www.nationalgeographic.com/history/article/is-there-a-secret-city-under-the-pyramids-"
+        }
+      ]
+    },
+    {
+      "id": "void",
+      "group": "inside",
+      "access": "report",
+      "see": "nordgang",
+      "q": ["Ein Hohlraum von 30 Metern oder mehrere kleinere?", "One 30-metre void or several smaller ones?"],
+      "fact": ["Oberhalb der Großen Galerie trafen mehr kosmische Myonen auf die Detektoren als für massiven Stein zu erwarten war. Drei Detektortechniken zeigen den Überschuss. Der Bereich ist mindestens 30 m lang.", "Above the Grand Gallery more cosmic muons reached the detectors than solid stone would predict. Three detector technologies show the excess. The region extends at least 30 m in length."],
+      "limit": ["Myonen verraten, wie viel Material sie entlang einer Blickrichtung durchquert haben. Mehrere nahe Hohlräume könnten ähnlich aussehen wie eine einzige Halle. Die 30 m bezeichnen die Länge.", "Muons tell us about the amount of material along a line of sight. Several nearby cavities could resemble a single hall. The 30 m describes length."],
+      "test": ["Simuliere beide Grundrisse aus einem zusätzlichen Blickwinkel. Wähle die Detektorposition, an der sich ihre Vorhersagen am deutlichsten trennen.", "Simulate both layouts from an additional viewpoint. Choose the detector position where their predictions differ most."],
+      "sources": [
+        {
+          "ref": "Morishima et al. · ScanPyramids Big Void · Fig. 2g–i, 3–4",
+          "url": "https://arxiv.org/pdf/1711.01576#page=3"
+        }
+      ]
+    },
+    {
+      "id": "nordgang",
+      "group": "inside",
+      "access": "permit",
+      "see": "void",
+      "q": ["Wie lang ist der Gang hinter der Nordfassade?", "How long is the corridor behind the north face?"],
+      "fact": ["Nagoya ermittelt 9,06 ± 0,07 m, das Team der CEA 9,23 ± 0,48 m. Der Gang liegt nahe dem Eingang der Cheopspyramide. Eine Kamera hat ihn von innen gezeigt.", "Nagoya estimates 9.06 ± 0.07 m and the CEA team 9.23 ± 0.48 m. This corridor is near the entrance to Khufu’s pyramid. A camera has shown its interior."],
+      "limit": ["Die Schätzungen liegen 17 cm auseinander. Ihre Bereiche überlappen sich von 8,99 bis 9,13 m. Sie sind miteinander vereinbar. Der große Befund über der Galerie liegt anderswo.", "The estimates differ by 17 cm. Their ranges overlap from 8.99 to 9.13 m. They are compatible. The larger feature over the gallery is elsewhere."],
+      "test": ["Miss im Innenprofil von denselben Endpunkten aus. Vergleiche die Neigung separat. Für Messdaten verlangen die Autoren eine Genehmigung, für den Analysecode eine begründete Anfrage.", "Use identical endpoints on the interior profile. Check the slope separately. The authors require permission for the data and a reasonable request for the analysis code."],
+      "sources": [
+        {
+          "ref": "Procureur et al. · Table 1 · Data & Code availability",
+          "url": "https://www.nature.com/articles/s41467-023-36351-0"
+        },
+        {
+          "ref": "TUM · Endoskopie / Endoscopy",
+          "url": "https://www.tum.de/aktuelles/alle-meldungen/pressemitteilungen/details/bedeutsamer-fund-in-der-cheops-pyramide-von-gizeh"
+        }
+      ]
+    },
+    {
+      "id": "djedi",
+      "group": "inside",
+      "access": "report",
+      "see": "zeichen",
+      "q": ["Wozu dienen zwei winzige Metallösen?", "What were two tiny metal loops for?"],
+      "fact": ["Ein Roboter blickte hinter den ersten Verschlussstein im Südschacht der sogenannten Königinnenkammer. Im rund 19 cm breiten Zwischenraum sah er umgebogene Metallenden und eine rote Linie auf dem Boden.", "A robot looked behind the first blocking stone in the southern shaft of the so-called Queen’s Chamber. It saw bent metal ends and a red line on the floor in a gap about 19 cm wide."],
+      "limit": ["Das Team hält die Ösen für zu klein, um den Stein daran herabzulassen. Zum Ausrichten eines leichteren Gegenstands bräuchte man weniger Kraft. Auch das bleibt eine Vermutung.", "The team considers the loops too small to lower the stone. Aligning a lighter object would require less force. That too is conjecture."],
+      "test": ["Vergleiche die Strichrichtung mit den Steinkanten. Prüfe an Nachbildungen, welche Last die Ösen tragen und welche Abriebspuren dabei entstehen.", "Compare the line with the block edges. Test how much load replicas of the loops can carry and what wear marks result."],
+      "sources": [
+        {
+          "ref": "Richardson et al. · Djedi · § 7.4 · Fig. 25–26",
+          "url": "https://arjunnagendran.com/uploads/3/4/6/9/34697276/djedi_field_robotics.pdf#page=23"
+        }
+      ]
+    },
+    {
+      "id": "nw9",
+      "group": "inside",
+      "access": "permit",
+      "see": "mykerinos",
+      "q": ["Was wirft hinter Granitblock NW9 das Echo zurück?", "What reflects sound behind granite block NW9?"],
+      "fact": ["Ultraschallmessungen von 2022 zeigen an der Nordwand der Königskammer ein wiederkehrendes Echo etwa zwei Meter hinter der Wandoberfläche. Es zieht sich durch Profile über die ganze Blockhöhe. Die Studie erschien 2026.", "Ultrasound measurements made in 2022 on the north wall of the King’s Chamber show a recurring echo about two metres behind the wall surface. Profiles show it across the block’s height. The study appeared in 2026."],
+      "limit": ["Das Team hält eine schräge oder unregelmäßige Grenzfläche für plausibel. Auch Streuung und Mehrfachechos kommen infrage. Die Form eines Raums lässt sich so noch nicht bestimmen.", "The team favours a sloping or irregular interface. Scattering and multiple echoes remain possible. These profiles cannot yet establish the shape of a room."],
+      "test": ["Versetze die Sensoren einmal vor einer bekannten Fuge und einmal vor NW9. Wandert das Echo so, wie es eine schräge Fläche erwarten lässt?", "Shift the sensors first across a known joint and then across NW9. Does the reflection move as predicted for a sloping surface?"],
+      "sources": [
+        {
+          "ref": "Maier et al. · Fig. 5 · Discussion · Data availability",
+          "url": "https://www.nature.com/articles/s41598-026-54151-6"
+        }
+      ]
+    },
+    {
+      "id": "kammern",
+      "group": "inside",
+      "access": "report",
+      "see": "merer",
+      "q": ["Drei Kammern, drei Baupläne?", "Three chambers, three designs?"],
+      "fact": ["Eine Kammer der Cheopspyramide liegt im gewachsenen Fels unter dem Bauwerk. Zwei weitere liegen höher im Mauerwerk.", "One chamber of Khufu’s pyramid was cut into the bedrock below the building. Two others lie higher up in the masonry."],
+      "limit": ["Die Höhenfolge allein passt zu mehreren Geschichten. Der Plan könnte sich geändert haben. Die Räume könnten auch von Beginn an verschiedene Aufgaben gehabt haben.", "The sequence of heights fits several stories. The plan may have changed. The rooms could also have served different purposes from the outset."],
+      "test": ["Suche an den Ganganschlüssen nach abgeschnittenen Steinlagen. Sagt eine nachträgliche Planänderung genau diese Unterbrechungen voraus?", "Look for interrupted courses where passages meet. Would a later design change predict those particular breaks?"],
+      "sources": [
+        {
+          "ref": "Ministry of Tourism and Antiquities · The Great Pyramid",
+          "url": "https://egymonuments.gov.eg/en/monuments/the-great-pyramid/"
+        }
+      ]
+    },
+    {
+      "id": "kreis",
+      "group": "sky",
+      "access": "values",
+      "see": "phi",
+      "q": ["Wie kommt π in eine quadratische Pyramide?", "How does π turn up in a square pyramid?"],
+      "fact": ["Nimm die rekonstruierten Sollmaße der Cheopspyramide. Teile den Umfang von 1 760 Ellen durch die doppelte Höhe von 560 Ellen. Du erhältst 22/7. Das liegt rund 0,040 % über π.", "Use the reconstructed dimensions of Khufu’s pyramid. Divide the perimeter of 1,760 cubits by twice the height, 560 cubits. The result is 22/7, about 0.040% above π."],
+      "limit": ["Mit 22 Fingern Rücksprung je Elle Höhe entsteht dieser Wert schon beim Festlegen der Böschung. Die überlieferten Aufgaben zur Böschung sind jünger.", "A horizontal run of 22 fingers per cubit of rise produces this result as soon as the slope is chosen. Surviving slope problems are later."],
+      "test": ["Verändere die Neigung um einen Finger. Prüfe an weiteren Pyramiden, ob dieselbe Regel auch ihre Maße vorhersagt, bevor du nach anderen Konstanten suchst.", "Change the slope by one finger. Test whether the same rule predicts other pyramids’ dimensions before looking for more constants."],
+      "sources": [
+        {
+          "ref": "A. Rowe · Rylands · 440 × 280",
+          "url": "https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/rowe_bulletin_rylands_library.pdf#page=9"
+        },
+        {
+          "ref": "UCL · Seked",
+          "url": "https://www.ucl.ac.uk/museums-static/digitalegypt/pyramids/angle.html"
+        }
+      ]
+    },
+    {
+      "id": "phi",
+      "group": "sky",
+      "access": "values",
+      "see": "kreis",
+      "q": ["Ist der Goldene Schnitt ein zweiter Treffer?", "Is the golden ratio a second match?"],
+      "fact": ["Vom Gipfel bis zur Mitte einer Basiskante misst die schräge Seitenhöhe im Modell √(280² + 220²) Ellen. Durch 220 geteilt ergibt das rund 1,61859. Der Goldene Schnitt beträgt rund 1,61803.", "The model’s slant height from apex to the middle of a base edge is √(280² + 220²) cubits. Dividing by 220 gives about 1.61859. The golden ratio is about 1.61803."],
+      "limit": ["Mit der Neigung stehen beide Zahlenverhältnisse fest. Ein einziger Entwurf kann uns zweimal überraschen.", "The slope fixes both ratios. A single design choice can surprise us twice."],
+      "test": ["Halte die Neigung fest und verdopple alle Längen. Beide Verhältnisse bleiben gleich. Für zwei bewusste Ziele bräuchten wir einen unabhängigen Hinweis, etwa eine Rechenanweisung.", "Keep the slope fixed and double every length. Both ratios stay the same. Two intentional targets would need independent evidence such as a calculation instruction."],
+      "sources": [
+        {
+          "ref": "A. Rowe · Rylands · 440 × 280",
+          "url": "https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/rowe_bulletin_rylands_library.pdf#page=9"
+        }
+      ]
+    },
+    {
+      "id": "achsen",
+      "group": "sky",
+      "access": "values",
+      "see": "lot",
+      "q": ["Wie genau teilen sich zwei Pyramiden den Norden?", "How closely do two pyramids share north?"],
+      "fact": ["Nell und Ruggles messen für die Nord-Süd-Achsen von Cheops und Chephren −3,6 und −4,1 Bogenminuten gegenüber Nord. Ihre Differenz beträgt eine halbe Bogenminute.", "Nell and Ruggles measure the north–south axes of Khufu and Khafre at −3.6 and −4.1 arcminutes from north. They differ by half an arcminute."],
+      "limit": ["In der Zusammenschau mehrerer Vermessungen ergeben sich andere Werte. Auf Seite 48 korrigiert ein Nachtrag die Angabe für Cheops. Schon die Auswahl erhaltener Kanten zählt.", "Combining several surveys gives different figures. A note on page 48 revises the estimate for Khufu. Even the choice of surviving edges matters."],
+      "test": ["Werte zuerst dieselben Flächen erneut aus. Vergleiche dann die Nebenpyramiden. Wiederholt sich eine charakteristische Abweichung auch dort, wo die Bauteams unabhängig arbeiteten?", "Reanalyse identical surfaces first. Then compare the subsidiary pyramids. Does the same characteristic deviation occur where crews worked independently?"],
+      "sources": [
+        {
+          "ref": "Nell & Ruggles · Table 11 · A, E",
+          "url": "https://arxiv.org/pdf/1302.5622#page=30"
+        },
+        {
+          "ref": "Nell & Ruggles · Note added in proof",
+          "url": "https://arxiv.org/pdf/1302.5622#page=48"
+        }
+      ]
+    },
+    {
+      "id": "lot",
+      "group": "sky",
+      "access": "report",
+      "see": "achsen",
+      "q": ["Reichen zwei Sterne und ein Lot für Norden?", "Could two stars and a plumb line give north?"],
+      "fact": ["Kate Spence schlug ein Verfahren vor, bei dem zwei Sterne gleichzeitig an einer Lotlinie stehen. Die Richtung würde sich über die Jahrhunderte mit dem Sternhimmel ändern.", "Kate Spence proposed observing two stars vertically aligned against a plumb line. The direction would shift over centuries as the sky changes."],
+      "limit": ["Die Methode ist umstritten. Wer das Baujahr aus der Orientierung ableitet und anschließend mit diesem Datum das Verfahren bestätigt, dreht sich im Kreis.", "The method is contested. Inferring the date from the orientation and then using that date to confirm the method would be circular."],
+      "test": ["Lege die Bauzeiten unabhängig fest. Vergleiche dann Vorzeichen und Größe der vorhergesagten Abweichungen mit einem Verfahren über Sonnenschatten.", "Fix construction dates independently. Then compare the sign and size of predicted errors with a solar shadow method."],
+      "sources": [
+        {
+          "ref": "K. Spence · Nature 408 · 320–324",
+          "url": "https://www.nature.com/articles/35042510"
+        },
+        {
+          "ref": "Nature · Discussion",
+          "url": "https://www.nature.com/articles/35089138"
+        }
+      ]
+    },
+    {
+      "id": "sonne",
+      "group": "sky",
+      "access": "values",
+      "see": "tagundnacht",
+      "q": ["Wann stand die Sonne genau zwischen den Pyramiden?", "When was the sun exactly between the pyramids?"],
+      "fact": ["Vom angenommenen Beobachtungspunkt OP1 am Sphinxtempel liegt die Winkelmitte zwischen den inneren Pyramidenecken bei 294,7°. Glen Dash berechnet für den Sonnenuntergang zur Sommersonnenwende 294,9° für 2011 und 295,5° um 2500 v. Chr.", "From the proposed observation point OP1 at the Sphinx Temple, the midpoint between the inner pyramid corners is at 294.7°. Glen Dash calculates summer solstice sunset at 294.9° in 2011 and 295.5° around 2500 BCE."],
+      "limit": ["Am selben Ort passt der jüngere Himmel besser. Durch einen Standortwechsel zu OP2 oder OP3 lässt sich der antike Treffer verbessern. Wer durfte damals wo stehen?", "At the same spot the later sky fits better. Moving to OP2 or OP3 improves the ancient alignment. Who could stand where at the time?"],
+      "test": ["Bestimme begehbare Flächen aus den Bauresten, bevor du den Himmel berechnest. Wiederhole die Suche an Nachbartagen und zähle alle passenden Standorte.", "Determine accessible surfaces from the remains before calculating the sky. Repeat on nearby dates and count every matching viewpoint."],
+      "sources": [
+        {
+          "ref": "G. Dash · Solar Alignments of Giza · 4–6",
+          "url": "https://aeraweb.org/wp-content/uploads/2022/08/aeragram12_2.pdf#page=4"
+        }
+      ]
+    },
+    {
+      "id": "orion",
+      "group": "sky",
+      "access": "report",
+      "see": "sonne",
+      "q": ["Wo steht, dass der König mit Orion aufsteigt?", "Where does it say the king rises with Orion?"],
+      "fact": ["In der Sargkammer von Pepi I. in Sakkara verbindet Spruch 442 den Aufstieg des Königs im Osten und seinen Abstieg im Westen mit Orion.", "In Pepi I’s burial chamber at Saqqara, spell 442 links the king’s ascent in the east and descent in the west with Orion."],
+      "limit": ["Der Text ist jünger als Cheops. Er nennt keine drei Bauplätze für die Gürtelsterne. Die Ähnlichkeit im Grundriss ist eine eigene moderne These.", "The text postdates Khufu. It specifies no three building sites for the belt stars. The resemblance in plan is a separate modern proposal."],
+      "test": ["Lege Epoche, Helligkeiten, Drehung und Spiegelung fest. Sage aus den äußeren Sternen die Lage der mittleren Pyramide voraus. Wie viele andere Dreiergruppen schneiden ebenso gut ab?", "Fix the epoch, brightness, rotation and reflection rules. Use the outer stars to predict the middle pyramid. How many other triples do as well?"],
+      "sources": [
+        {
+          "ref": "TLA · Pepi I · PT 442 · § 821b–c",
+          "url": "https://thesaurus-linguae-aegyptiae.de/text/QSZ4TXYGKJBQBBZ4V6MZEVDFG4/sentences"
+        },
+        {
+          "ref": "V. Orofino · 2011",
+          "url": "https://arxiv.org/abs/1109.6266"
+        }
+      ]
+    },
+    {
+      "id": "rinne",
+      "group": "sphinx",
+      "access": "report",
+      "see": "tempel",
+      "q": ["Warum endet ein Abfluss am Sphinxgraben?", "Why does a drain end at the Sphinx enclosure?"],
+      "fact": ["Am Nordrand des Aufwegs von Chephren läuft eine in den Fels geschlagene Rinne zur oberen Südwestecke des Sphinxgrabens. Stell dir vor, du leitest hier Regenwasser ab. Wohin sollte es ursprünglich fließen?", "On the north side of Khafre’s causeway a rock-cut drain opens into the upper southwest corner of the Sphinx enclosure. Imagine diverting rainwater here. Where was it meant to go?"],
+      "limit": ["Vielleicht existierte der Abfluss bereits, als man den Graben erweiterte. Die heutige Mündung allein liefert kein Kalenderdatum.", "The drain may already have existed when the enclosure was extended. Its present outlet alone cannot give a calendar date."],
+      "test": ["Folge dem Gefälle. Schneidet die Grabenkante eine ältere Rinne ab oder sind die Bearbeitungsspuren am Auslass für diese Kante angelegt?", "Follow the gradient. Does the enclosure edge cut through an older channel, or do tool marks at the outlet accommodate that edge?"],
+      "sources": [
+        {
+          "ref": "AERAgram 5.2 · Summary of Structural Evidence · 1",
+          "url": "https://aeraweb.org/wp-content/uploads/2022/08/aeragram5_2.pdf#page=15"
+        }
+      ]
+    },
+    {
+      "id": "erosion",
+      "group": "sphinx",
+      "access": "report",
+      "see": "rinne",
+      "q": ["Wie viel Zeit steckt in einer runden Felswand?", "How much time is written in a rounded cliff?"],
+      "fact": ["Im Sphinxgraben treten gerundete Verwitterungsformen auf. Gauri und Kollegen untersuchten, wie sich unterschiedlich widerstandsfähige Kalksteinschichten verhalten.", "Rounded weathering profiles occur in the Sphinx enclosure. Gauri and colleagues examined limestone layers of different strengths."],
+      "limit": ["Auch unter trockenen Bedingungen können sich solche Formen entwickeln. Aus einer Rundung allein lässt sich weder die Regenmenge noch ein Alter von zehn Jahrtausenden ablesen.", "Similar profiles can develop under arid conditions. A curve alone cannot give rainfall or establish an age of ten millennia."],
+      "test": ["Vergleiche dieselbe Gesteinsschicht an Stellen mit viel und wenig Abfluss. Halte Salzbelastung, Freilegungszeit und Restaurierungen getrennt fest.", "Compare the same rock layer in high and low runoff areas. Record salt exposure, time since uncovering and repairs separately."],
+      "sources": [
+        {
+          "ref": "Gauri et al. · Geoarchaeology · Abstract",
+          "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/gea.3340100203"
+        }
+      ]
+    },
+    {
+      "id": "tempel",
+      "group": "sphinx",
+      "access": "report",
+      "see": "tagundnacht",
+      "q": ["Warum blieben drei Blöcke vor dem Tempel liegen?", "Why were three blocks left outside the temple?"],
+      "fact": ["An der unfertigen Nordwestecke des Sphinxtempels lagen drei Kernblöcke. Zwei ruhten noch auf lehmigem Gleitmaterial. Säulen und Statuen standen bereits.", "Three core blocks lay near the unfinished northwest corner of the Sphinx Temple. Two still rested on clay used to move them. Columns and statues were already in place."],
+      "limit": ["Die Lage wirkt wie ein abgebrochener Transport. Ein Zwischenlager wäre ebenfalls denkbar. Was die Arbeit beendete, verraten die Steine allein kaum.", "The position looks like an interrupted delivery. It could also be temporary storage. The stones alone tell us little about why work stopped."],
+      "test": ["Vergleiche Maße, Schichtung und Bearbeitungsflächen jedes Blocks mit den Lücken der dritten Steinlage. Gibt es genau eine passende Reihenfolge?", "Compare each block’s dimensions, bedding and worked faces with gaps in the third course. Is there only one arrangement that fits?"],
+      "sources": [
+        {
+          "ref": "AERAgram 5.2 · Walking Off the Job",
+          "url": "https://aeraweb.org/wp-content/uploads/2022/08/aeragram5_2.pdf#page=13"
+        }
+      ]
+    },
+    {
+      "id": "tagundnacht",
+      "group": "sphinx",
+      "access": "report",
+      "see": "sonne",
+      "q": ["Hätte das letzte Licht das Heiligtum erreicht?", "Could the last sunlight reach the sanctuary?"],
+      "fact": ["Zur Tagundnachtgleiche verläuft eine Sichtlinie vom Sphinxtempel über einen kastenartigen Anbau an der Sphinx zur scheinbaren Südkante der Chephren-Pyramide.", "At the equinox a sightline from the Sphinx Temple runs over a box-like feature on the Sphinx towards the apparent southern edge of Khafre’s pyramid."],
+      "limit": ["Ein Lichtstrahl bis ins Heiligtum hängt von den einstigen Wänden und Öffnungen ab. Ausgerechnet dieser Tempel blieb unfertig.", "Sunlight reaching the sanctuary would depend on the ancient walls and openings. This particular temple remained unfinished."],
+      "test": ["Rekonstruiere den belegten Bauzustand und einen möglichen Endzustand getrennt. Prüfe für beide, wann eine Wand oder Säule das Licht blockiert.", "Reconstruct the documented phase separately from a possible completed design. Check when a wall or column blocks the light in each version."],
+      "sources": [
+        {
+          "ref": "AERA · Mapping the Sphinx · Sunset at the equinox",
+          "url": "https://aeraweb.org/mapping-the-sphinx/"
+        }
+      ]
+    },
+    {
+      "id": "grab",
+      "group": "people",
+      "access": "report",
+      "see": "silber",
+      "q": ["Wo blieb der Körper der Königsmutter?", "Where did the queen mother’s body go?"],
+      "fact": ["Am 3. März 1927 öffneten die Ausgräber in G 7000 X den Sarkophag der Hetepheres I. Der Deckel saß an seinem Platz. Der Sarkophag war leer. Hinter einer vermauerten Nische enthielt der Kanopenkasten noch Organreste.", "On 3 March 1927 excavators opened the sarcophagus of Hetepheres I in G 7000 X. Its lid was in place. The sarcophagus was empty. Behind a sealed niche the canopic chest still held organ remains."],
+      "limit": ["Eine Umbettung könnte die Trennung erklären. Ein aufliegender Deckel sagt uns wenig über frühere Öffnungen. Die Objektkarte allein identifiziert die Person hinter den Resten nicht.", "Reburial might explain the separation. A lid in place tells us little about earlier openings. The catalogue entry alone cannot identify the individual from the remains."],
+      "test": ["Prüfe die frühesten Grabungsbilder auf Siegel, Fugen und die Reihenfolge der Verschlüsse. Welche Spuren würden bei einer zweiten Öffnung zurückbleiben?", "Check the earliest excavation images for seals, joints and the sequence of closures. What traces should a second opening leave?"],
+      "sources": [
+        {
+          "ref": "Giza Archives · G 7000 X · Fig. 7–8",
+          "url": "https://gizamedia.rc.fas.harvard.edu/documents/hetepheres_booklet.pdf#page=12"
+        },
+        {
+          "ref": "Grand Egyptian Museum · GEM 6363",
+          "url": "https://gem.eg/en/collection/artefacts/canopic-chest-of-queen-hetepheres-i"
+        }
+      ]
+    },
+    {
+      "id": "silber",
+      "group": "people",
+      "access": "values",
+      "see": "grab",
+      "q": ["Wie weit reiste das Silber der Hetepheres?", "How far did Hetepheres’ silver travel?"],
+      "fact": ["Eine Probe aus den Armreifen trägt eine messbare Spur. Das Verhältnis von Blei-206 zu Blei-204 beträgt 18,8816 ± 0,0009 (2σ). Zusammen mit zwei weiteren Verhältnissen passt es unter den verglichenen Erzen am besten zu den Kykladen.", "One bracelet sample carries a measurable signature. Its lead-206 to lead-204 ratio is 18.8816 ± 0.0009 (2σ). Together with two more ratios, it best fits Cycladic ores among the sources compared."],
+      "limit": ["Auch Lavrion kommt infrage. Die Herkunft eines Erzes verrät weder die Zwischenhändler noch die Route. Eine Probe steht für ein Stück.", "Lavrion remains possible too. Ore provenance leaves both the intermediaries and the route open. One sample speaks for one piece."],
+      "test": ["Lass weitere Stücke ohne Herkunftsetikett zuordnen. Vergleiche simultan alle drei Verhältnisse und prüfe Mischungen mehrerer Lagerstätten.", "Classify additional objects with their labels hidden. Compare all three ratios simultaneously and test mixtures of deposits."],
+      "sources": [
+        {
+          "ref": "Sowada et al. · MFA 47.1702 B2P1 · Table 5 · Fig. 4–5",
+          "url": "https://research-management.mq.edu.au/ws/portalfiles/portal/231019265/Publisher_version.pdf#page=8"
+        }
+      ]
+    },
+    {
+      "id": "kohle",
+      "group": "people",
+      "access": "export",
+      "see": "merer",
+      "q": ["Warum streuen die Datierungen über 400 Jahre?", "Why do the dates span 400 years?"],
+      "fact": ["Die Cheops-Proben der Kampagne von 1995 streuen laut AERA über rund 400 Jahre. Im Archiv mehrerer Kampagnen findest du zum Beispiel zwei Holzkohleproben mit 4062 ± 60 und 4254 ± 59 Radiokohlenstoffjahren vor 1950.", "AERA reports a spread of about 400 years for the 1995 Khufu samples. In the multi-campaign archive two examples of charcoal dates are 4062 ± 60 and 4254 ± 59 radiocarbon years before 1950."],
+      "limit": ["Der Kohlenstoff gelangte beim Wachstum ins Holz. Altes oder wiederverwendetes Holz kann deutlich älter sein als der Mörtel. Die beiden Laborwerte sind unkalibriert und geben keine Bauzeit an.", "Carbon entered the wood as it grew. Old or reused wood may predate the mortar by a long time. The two uncalibrated laboratory values do not date the construction directly."],
+      "test": ["Lade die Tabelle herunter. Trenne Proben nach Material und Kontext. Vergleiche kalibrierte Intervalle kurzlebiger Pflanzen mit Holzkohle aus derselben gesicherten Fuge, sofern beides vorliegt.", "Download the table. Separate samples by material and context. Compare calibrated intervals for short-lived plants and charcoal from the same secure joint where both survive."],
+      "sources": [
+        {
+          "ref": "AERA · How Old Are the Pyramids? · 1984 / 1995",
+          "url": "https://aeraweb.org/projects/how-old-are-the-pyramids/"
+        },
+        {
+          "ref": "IntChron · EDB_435 / EDB_436 · CSV / JSON",
+          "url": "https://intchron.org/egyptdb/record/Giza_Khufu_Pyramid"
+        },
+        {
+          "ref": "Bonani et al. · Appendices 1–2",
+          "url": "https://doi.org/10.1017/S0033822200038558"
+        }
+      ]
+    },
+    {
+      "id": "siedlung",
+      "group": "people",
+      "access": "report",
+      "see": "zeichen",
+      "q": ["Wer schlief in den langen Galerien?", "Who slept in the long galleries?"],
+      "fact": ["In Heit el-Ghurab liegen vier Blöcke langer Galerien. AERA schätzt, dass dort etwa 1 500 bis 2 000 Menschen Platz gefunden hätten.", "Heit el-Ghurab has four blocks of long galleries. AERA estimates they could have accommodated about 1,500 to 2,000 people."],
+      "limit": ["Der Platz beantwortet die Frage nach den Bewohnern nur zum Teil. Wechselnde Bautrupps, eine königliche Garde oder mehrere Nutzungsphasen kämen infrage. Die gesamte Belegschaft lässt sich daraus kaum zählen.", "Capacity tells us little about the occupants. Rotating crews, a royal guard or several phases of use are possible. Total workforce size cannot be read from these rooms."],
+      "test": ["Vergleiche Siegel, Speisereste und Abnutzung je Bauphase mit gesicherten Unterkünften. Würde ein regelmäßiger Wechsel andere Spuren erzeugen als eine ständige Besatzung?", "Compare seals, food remains and wear by phase with known quarters. Would rotating crews leave different traces from long-term occupants?"],
+      "sources": [
+        {
+          "ref": "AERA · Who slept here? · Royal association",
+          "url": "https://aeraweb.org/royal-guard/"
+        }
+      ]
+    },
+    {
+      "id": "merer",
+      "group": "people",
+      "access": "report",
+      "see": "kammern",
+      "q": ["Wie weit bringt uns Merers Logbuch?", "How far does Merer’s log take us?"],
+      "fact": ["Tag 26, eine Ladung Stein aus Tura. Tag 27, Weiterfahrt von Sche-Chufu nach Achet-Chufu. Tag 28, zurück nach Tura. Die Notizen machen eine Fahrt der Mannschaft greifbar.", "Day 26, a load of stone from Tura. Day 27, onward from She-Khufu to Akhet-Khufu. Day 28, back to Tura. The entries let us trace one crew’s journey."],
+      "limit": ["Der Bericht dokumentiert die Anlieferung. Wie der Stein danach hoch auf das Bauwerk kam, steht in diesen Zeilen nicht.", "The log documents delivery. These lines leave open how the stone was then raised up the building."],
+      "test": ["Vergleiche die Übernachtungsorte und Fahrtzeiten mit rekonstruierten Hafenwegen bei unterschiedlichen Wasserständen. Welche Strecke scheidet aus?", "Compare overnight stops and travel times with reconstructed harbour routes at different water levels. Which route can be ruled out?"],
+      "sources": [
+        {
+          "ref": "P. Tallet · Papyrus B I · 150 · 26–28",
+          "url": "https://www.orient-mediterranee.com/wp-content/uploads/2022/04/1705_tallet.pdf#page=6"
+        }
+      ]
+    },
+    {
+      "id": "zeichen",
+      "group": "people",
+      "access": "report",
+      "see": "djedi",
+      "q": ["Wer konnte die roten Linien je sehen?", "Who could ever see the red lines?"],
+      "fact": ["Über der Königskammer finden sich rote Nivellierlinien, Achsen, Ellenangaben und Namen von Arbeitstrupps. Heute liegen diese Zeichen tief im Bauwerk.", "Above the King’s Chamber there are red levelling lines, axes, cubit marks and crew names. Today these marks are buried deep inside the structure."],
+      "limit": ["Eine Markierung kann für die Menschen der nächsten Schicht bestimmt gewesen sein. Die spätere Unsichtbarkeit macht daraus noch keine verschlüsselte Nachricht.", "A mark could have been meant for the next shift. Its later invisibility alone is weak evidence of a coded message."],
+      "test": ["Rekonstruiere, wann jede Markierung verdeckt wurde. Passen die Linien über Fugen hinweg oder enden sie an den Rändern einzelner Blöcke?", "Reconstruct when each mark disappeared from view. Do the lines continue across joints or end at the edges of individual blocks?"],
+      "sources": [
+        {
+          "ref": "AERAgram 7.1 · Of Gangs and Graffiti · 10–11",
+          "url": "https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/lehner_aeragrams/lehner_aeragram7_1_2004.pdf#page=6"
+        }
+      ]
+    }
+  ]
+}

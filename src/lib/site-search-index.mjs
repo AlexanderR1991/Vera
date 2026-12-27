@@ -1,3 +1,4 @@
+import giza from "../../public/research/giza.v1.json" with {type:"json"};
 import {bridges} from "./archaeology.mjs";
 import {topicSlug,experimentTopic} from "./lab-routes.mjs";
 import {categories,runs,anchor,locale,topicOf} from "./research-lab.mjs";
@@ -49,6 +50,11 @@ export function buildSiteSearchIndex(lang) {
     const i=locale(lang);
     add("page",g.name[i],g.items[0].title[i],route(lang,topicSlug(g.id)),
       g.id==="lab-archaeologie" ? "Gizeh Giza Seked Orion Harappa Chankillo Budj Bim" : "");
+  }
+  for (const c of giza.cases){
+    const i=locale(lang);
+    add("page",c.q[i],c.fact[i],route(lang,topicSlug("archaeologie"),"gz-"+c.id),
+      [i?"Giza":"Gizeh",c.id,giza.groups[c.group][i],giza.access[c.access][i]].join(" "));
   }
   for (const b of bridges){
     const i=locale(lang);

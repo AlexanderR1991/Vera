@@ -3,6 +3,7 @@ import {pathFor} from "../lib/paths.mjs";
 import {labTargets,topicSlug,labSearchText} from "../lib/lab-routes.mjs";
 import {research, researchSlug} from "../lib/open-research.mjs";
 import Archaeology from "./Archaeology.astro";
+import giza from "../../public/research/giza.v1.json";
 import {bridges} from "../lib/archaeology.mjs";
 import DaylightHeader from "./DaylightHeader.astro";
 import DaylightCycle from "./DaylightCycle.astro";
@@ -21,7 +22,7 @@ const bridge=bridges.find(x=>"lab-"+x.topic===topic);
 const i=locale(lang);
 const extrasFor=(id:string)=>[...research.filter(x=>topicSlug(labTargets[x.id])===topicSlug(id)).map(x=>x.title[lang]),
   ...bridges.filter(x=>"lab-"+x.topic===id).flatMap(x=>[x.q[i],x.test[i]]),
-  id==="lab-archaeologie" ? "Gizeh Giza Orion Silizium Silicon Harappa Chankillo Seked" :
+  id==="lab-archaeologie" ? "Gizeh Giza Orion Silizium Silicon Harappa Chankillo Seked "+giza.cases.map(c=>c.q[i]+" "+c.id).join(" ") :
   id==="lab-klima" ? "Iris Methan Harbour Hafenstadt" : id==="lab-sensorik" ? "Tageslicht Daylight" : ""].join(" ");
 const t=(de:string,en:string)=>i?en:de;
 const pct=(x:number)=>new Intl.NumberFormat(i?"en-GB":"de-DE",{style:"percent",minimumFractionDigits:1,maximumFractionDigits:1}).format(x);

@@ -1,3 +1,5 @@
+import {renderGiza} from "./giza-view.mjs";
+import {mountGiza} from "./giza-tools.mjs";
 import {finds,bridges,matchingPairs,seked,corridor,weights} from "./archaeology.mjs";
 
 function num(i,n,k=2){return n.toFixed(k).replace(".",i?".":",")}
@@ -111,17 +113,18 @@ function tetra(i,deg){
  <g text-anchor="middle" font-size="12" font-family="monospace" fill="#e1d8ce"><text x="96" y="183">4 ${i?"vertices":"Ecken"}</text><text x="290" y="183">5 ${i?"vertices":"Ecken"}</text></g></svg>`;
 }
 
-function opening(i){
+function opening(i,base){
  const t=(de,en)=>i?en:de;
  return `<header class="ak-horizon">
  <canvas aria-hidden="true" data-desert></canvas>
- <div><small>${t("Gizeh · 4. Dynastie","Giza · Fourth dynasty")}</small>
- <h2>${t("Was bleibt,<br><em>wenn wir gehen?</em>","What remains<br><em>when we leave?</em>")}</h2>
- <p>${t("Eine Schnur um die Pyramide, ein Tagebuch am Roten Meer und eine Königin, die mit uns rechnet.","A cord around a pyramid, a diary by the Red Sea and a queen who counted on us.")}</p></div>
+ <div><small>${t("Archäologie · Gizeh","Archaeology · Giza")}</small>
+ <h2>${t("Was passt hier<br><em>nicht zusammen?</em>","What doesn’t<br><em>add up?</em>")}</h2>
+ <p>${t("Zwei Tiefen für dasselbe Radarbild. Ein leerer Sarkophag. Organreste in der Wandnische. Wir gehen jeder Spur bis zur Quelle nach.","Two depths for the same radar image. An empty sarcophagus beside preserved organs. Follow each clue to its source.")}</p></div>
  <span>${t("Illustration · Ansicht wechseln","Illustration · Change view")} <button type="button" data-scene>☾ ${t("Nacht","Night")}</button></span></header>
- <nav class="ak-index" aria-label="${t("Stationen","Chapters")}">${[["gizeh",t("Gizeh","Giza")],["stimmen",t("Stimmen","Voices")],["welt",t("Weltatlas","World atlas")],["thesen",t("Wilde Thesen","Wild ideas")],["fragen",t("Fragen","Questions")]].map(([k,v],j)=>`<a href="#${k}"><small>0${j+1}</small> ${v}</a>`).join("")}</nav>
+ <nav class="ak-index" aria-label="${t("Stationen","Chapters")}">${[["spuren",t("Gegenproben","Cross-checks")],["befunde",t("Befunde","Evidence")],["gizeh",t("Mathematik","Maths")],["stimmen",t("Stimmen","Voices")],["welt",t("Weltatlas","World atlas")],["thesen",t("Wilde Thesen","Wild ideas")],["fragen",t("Fragen","Questions")]].map(([k,v],j)=>`<a href="#${k}"><small>0${j+1}</small> ${v}</a>`).join("")}</nav>
+ ${renderGiza(i,base)}
  <section id="gizeh" class="ak-unit">
- <small>01　/　${t("Die Mathematik von Gizeh","The mathematics of Giza")}</small>
+ <small>03　/　${t("Die Mathematik von Gizeh","The mathematics of Giza")}</small>
  <h2>${t("Ein Fingerbreit bis π.","One finger from π.")}</h2>
  <p class="lead">${t("Stell dir vor, du baust die Cheopspyramide. Mit jeder Elle Höhe rückst du die Außenkante um fünfeinhalb Handbreit nach innen. Dieser eine Handgriff bringt dich erstaunlich nah an zwei berühmte Zahlen.","Imagine building Khufu’s pyramid. For every cubit of height you move the edge inward by five and a half palms. This single operation brings you remarkably close to two famous numbers.")}</p>
  <div class="ak-plate">
@@ -148,7 +151,7 @@ function opening(i){
 function voices(i){
  const t=(de,en)=>i?en:de;
  return `<section id="stimmen" class="ak-unit">
- <small>02　/　${t("Was Menschen uns hinterließen","What people left us")}</small>
+ <small>04　/　${t("Was Menschen uns hinterließen","What people left us")}</small>
  <h2>${t("„… die darüber reden <em>und nachforschen werden“</em>","“... those who will speak of it <em>and investigate it”</em>")}</h2>
  <p class="lead">${t("Hatschepsut stellt sich vor, dass Menschen in ferner Zukunft vor ihrem Obelisken in Karnak stehen und Fragen stellen. Mit diesem Satz sind wir tatsächlich gemeint.","Hatshepsut imagines people in a distant future standing before her obelisk at Karnak and asking questions. Here we really are among the intended readers.")}</p>
  <small>${t("15. Jh. v. Chr. · Auszug nach J. Assmann","15th century BCE · our rendering after J. Assmann")}</small>　${cite("karnak")}
@@ -172,7 +175,7 @@ function world(i,link){
  const pairs=matchingPairs(), names=ids=>ids.map(k=>esc(item(k).name[i].split(" · ")[0])).join(" × ");
  const keywords=ids=>ids.map(k=>tags[k][i]).join(" · ");
  const first=bridges[0];
- return `<section id="welt" class="ak-unit"><small>03　/　${t("Vergleichende Archäologie","Comparative archaeology")}</small>
+ return `<section id="welt" class="ak-unit"><small>05　/　${t("Vergleichende Archäologie","Comparative archaeology")}</small>
  <h2>${t("Was hat Peru mit <em>Stonehenge</em> zu tun?","What links Peru to <em>Stonehenge?</em>")}</h2>
  <p class="lead">${t("Die Sonne wandert für alle Menschen über den Himmel. Aus derselben Beobachtung entstehen ganz verschiedene Instrumente. Wähle ein Paar und prüfe, wo der Vergleich trägt.","We all see the Sun move across the sky. The same observation gives rise to different instruments. Choose a pair and test where the comparison holds.")}</p>
  <div class="ak-choices">${bridges.map((b,k)=>`<button data-compare="${b.topic}" type="button" aria-pressed="${!k}">${names([b.left,b.right])}</button>`).join("")}</div>
@@ -199,7 +202,7 @@ function world(i,link){
 function theories(i){
  const t=(de,en)=>i?en:de;
  return `<section id="thesen" class="ak-unit">
- <small>04　/　${t("Hypothesen und Gegenproben","Hypotheses and checks")}</small>
+ <small>06　/　${t("Hypothesen und Gegenproben","Hypotheses and checks")}</small>
  <h2>${t("Und wenn es doch <em>eine Startrampe war?</em>","What if it really was <em>a launch ramp?</em>")}</h2>
  <p class="lead">${t("Teti findet seinen Sitz im goldenen Schiff des Re leer vor. Das Motiv der Himmelsreise ist alt. Die Idee einer goldenen Raumkapsel auf der Spitze von Cheops ist eine moderne Lesart. Was müsste sich im Stein zeigen?","Teti finds his seat empty in the golden ship of Re. The motif of a celestial journey is ancient. A golden space capsule atop Khufu’s pyramid is a modern reading. What would we expect in the stone?")}</p>
  ${ref("https://oraec.github.io/corpus/oraec1661-17.html","Teti · PT 359")}　${ref("https://egymonuments.gov.eg/en/monuments/the-great-pyramid/",t("Ägyptische Antikenverwaltung","Egyptian antiquities ministry"))}
@@ -340,9 +343,9 @@ function desert(c,w,h,mode,en){
  }
 }
 
-export function renderArchaeology(lang,link){
+export function renderArchaeology(lang,link,base){
  const i=Number(lang==="en");
- return opening(i)+voices(i)+world(i,link)+theories(i);
+ return opening(i,base)+voices(i)+world(i,link)+theories(i);
 }
 
 export function mountArchaeology(root){
@@ -350,6 +353,7 @@ export function mountArchaeology(root){
  root.dataset.ready="1";
  const one=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)];
  const i=Number(root.dataset.arch==="en"),c=one("[data-desert]");
+ const unmountGiza=mountGiza(root,i);
  let mode=0;
  const paint=()=>{
    const w=c.clientWidth,h=c.clientHeight,scale=Math.min(window.devicePixelRatio||1,2);
@@ -395,5 +399,5 @@ export function mountArchaeology(root){
  const observer=typeof ResizeObserver==="function"?new ResizeObserver(paint):null;
  if(observer)observer.observe(c);
  paint();
- return ()=>{observer?.disconnect();window.removeEventListener("hashchange",sync)};
+ return ()=>{unmountGiza();observer?.disconnect();window.removeEventListener("hashchange",sync)};
 }
