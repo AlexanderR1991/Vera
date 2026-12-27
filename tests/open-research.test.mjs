@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {experimentTopic} from '../src/lib/lab-routes.mjs';
 import {research, researchSlug, researchTitle, issueDate} from '../src/lib/open-research.mjs';
 import {buildSiteSearchIndex} from '../src/lib/site-search-index.mjs';
 import {ui} from '../src/lib/ui.mjs';
@@ -21,7 +22,7 @@ test('The bilingual research journal has stable anchors and dated, traceable ent
     for(const entry of research){
       assert.ok(issueDate(entry.date,lang).length);
       for(const field of ['title','field','kind','intro','finding','use','next']) assert.ok(entry[field][lang].trim());
-      assert.ok(pages.some(page=>page.href.endsWith('/'+researchSlug+'/#'+entry.id) && page.title===entry.title[lang]));
+      assert.ok(pages.some(page=>page.href.endsWith('/'+researchSlug+'/'+experimentTopic(entry)+'/#'+entry.id) && page.title===entry.title[lang]));
     }
   }
 });

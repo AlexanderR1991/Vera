@@ -1,4 +1,6 @@
-import {runs,anchor,locale,topicOf} from "./research-lab.mjs";
+import {bridges} from "./archaeology.mjs";
+import {topicSlug,experimentTopic} from "./lab-routes.mjs";
+import {categories,runs,anchor,locale,topicOf} from "./research-lab.mjs";
 import {research,researchSlug} from "./open-research.mjs";
 import {ui} from "./ui.mjs";
 import {topics} from "./tree.mjs";
@@ -43,13 +45,22 @@ export function buildSiteSearchIndex(lang) {
     add("page", title, pageDescriptions[slug] ?? (lang === "de" ? "Veröffentlichte Projektseite" : "Published project page"),
       route(lang, slug), slug.replace(/-/g, " ") + (slug === "index" ? " WIRKLICH REALLY" : ""));
   }
+  for (const g of categories){
+    const i=locale(lang);
+    add("page",g.name[i],g.items[0].title[i],route(lang,topicSlug(g.id)),
+      g.id==="lab-archaeologie" ? "Gizeh Giza Seked Orion Harappa Chankillo Budj Bim" : "");
+  }
+  for (const b of bridges){
+    const i=locale(lang);
+    add("page",b.q[i],b.test[i],route(lang,topicSlug(b.topic),"querfrage"));
+  }
   for (const run of runs) {
     const i=locale(lang);
-    add("page",run.title[i],run.use[i],route(lang,researchSlug,anchor(run.id)),
+    add("page",run.title[i],run.use[i],route(lang,topicSlug(topicOf(run)[0]),anchor(run.id)),
       [run.id,topicOf(run)[1][i],run.field[i],run.math[i],run.result[i]].join(" "));
   }
   for (const item of research)
-    add("page",item.title[lang],item.intro[lang],route(lang,researchSlug,item.id),item.field[lang]+" "+item.finding[lang]);
+    add("page",item.title[lang],item.intro[lang],route(lang,topicSlug(experimentTopic(item)),item.id),item.field[lang]+" "+item.finding[lang]);
   add("page", lang === "de" ? "Wann lohnt sich eine Rückfrage?" : "When is a follow-up worth asking?",
     lang === "de" ? "Medizinische Forschung für den Alltag. Die Studie PRO-TECT und 64 erfundene Symptomtagebücher." : "Medical research for everyday life. The PRO-TECT trial and 64 fictional symptom diaries.",
     route(lang,"medizin","tagebuch"), lang === "de" ? "Algorithmus Krebs Onkologie Datenlücken" : "Algorithm cancer oncology missing entries");

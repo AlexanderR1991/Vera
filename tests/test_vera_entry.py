@@ -87,7 +87,7 @@ class EntryPathTests(unittest.TestCase):
 
 
 class ResearchLabTests(unittest.TestCase):
-    def test_collapsed_topic_and_game_are_checked_in_both_languages(self):
+    def test_topic_pages_and_game_are_checked_in_both_languages(self):
         actions = "".join(f'<button data-project="{k}"></button>'
                           for k in ("wind", "sun", "heat", "store", "check", "seal", "wait"))
         early = {1, 2, 3, 7, 9, 10, 15}
@@ -95,32 +95,33 @@ class ResearchLabTests(unittest.TestCase):
                           for k in range(17))
         rules = "".join(f'<button data-rule="{k}"></button>' for k in range(3))
         tips = "M0,0h.01" * 365
-        html = ('<div data-lab><header id="ausgabe"><p id="ideas">IDEAS</p></header>'
-                '<div id="kategorien">'
-                '<details id="lab-sensorik" data-lab-topic="lab-sensorik"><summary>Time</summary>'
-                '<svg><radialGradient id="light-lab-sensorik"><stop stop-color="#aaabcc"/></radialGradient></svg>'
+        topics = ["klima", "energie", "mobilitaet", "sensorik", "logik", "kultur", "archaeologie"]
+        demos = {"klima": ["iris", "klimaschutz"], "sensorik": ["tageslicht", "pruefpause"],
+                 "logik": ["uebergabe", "collatz", "zusage"], "mobilitaet": ["wege"], "kultur": ["buecher"]}
+        links = "".join(
+            f'<a id="lab-{k}" data-lab-topic="lab-{k}" href="BASE{k}/"><svg>'
+            f'<radialGradient id="light-lab-{k}"><stop stop-color="#aaab0{j}"/></radialGradient></svg></a>'
+            for j, k in enumerate(topics))
+        legacy = "".join(f'<a id="{key}" href="BASE{k}/#{key}">Open</a>'
+                         for k, keys in demos.items() for key in keys)
+        header = '<header id="ausgabe"><h1>Lab</h1><p id="ideas">IDEAS</p></header>'
+        html = {"": (f'<div data-lab>{header}<div id="kategorien">'
+                     f'<img src="{SITE}images/forschung/iss043-e-86375.jpg">{links}{legacy}'
+                     '<a id="run-r19" href="BASEklima/#run-r19">R19</a></div></div>')}
+        content = {k: "".join(f'<details data-lab-extra><summary>Test</summary>'
+                              f'<section id="{demo}"></section></details>' for demo in demos.get(k, []))
+                   for k in topics}
+        content["sensorik"] = (
                 '<details data-lab-extra><summary>Day</summary><div id="tageslicht" data-year-start="2026-12-25">'
                 '<button data-lat="-52"></button><button data-lat="0"></button>'
                 '<button data-lat="52"></button><button data-lat="69"></button>'
                 '<input type="range" min="0" max="364" aria-label="Day">'
                 f'<svg data-calendar="365"><path data-tips d="{tips}"/></svg>'
                 '<p lang="en" id="peace">Peace between <em>Math and Nature</em></p></div></details>'
-                '<details data-lab-extra><summary>Plan</summary><section id="pruefpause"></section></details></details>'
-                '<details id="lab-logik" data-lab-topic="lab-logik"><summary>Logic</summary>'
-                '<svg><radialGradient id="light-lab-logik"><stop stop-color="#ab1200"/></radialGradient></svg>'
-                '<details data-lab-extra><summary>Rota</summary><section id="uebergabe"></section></details>'
-                '<details data-lab-extra><summary>Math</summary><section id="collatz"></section></details>'
-                '<details data-lab-extra><summary>Promise</summary><section id="zusage"></section></details></details>'
-                '<details id="lab-mobilitaet" data-lab-topic="lab-mobilitaet"><summary>Travel</summary>'
-                '<svg><radialGradient id="light-lab-mobilitaet"><stop stop-color="#ab1201"/></radialGradient></svg>'
-                '<details data-lab-extra><summary>Routes</summary><section id="wege"></section></details></details>'
-                '<details id="lab-kultur" data-lab-topic="lab-kultur"><summary>Culture</summary>'
-                '<svg><radialGradient id="light-lab-kultur"><stop stop-color="#ab1202"/></radialGradient></svg>'
-                '<details data-lab-extra><summary>Books</summary><section id="buecher"></section></details></details>'
-                '<details id="lab-klima" data-lab-topic="lab-klima"><summary>Climate</summary>'
+                '<details data-lab-extra><summary>Plan</summary><section id="pruefpause"></section></details>')
+        content["klima"] = (
                 '<details data-lab-extra><summary>Model</summary>'
-                f'<img src="{SITE}images/forschung/iss043-e-86375.jpg"><img src="{SITE}images/forschung/harbour.png">'
-                '<svg><radialGradient id="light-lab-klima"><stop stop-color="#54f4ab"/></radialGradient></svg>'
+                f'<img src="{SITE}images/forschung/harbour.png">'
                 f'<div id="iris" data-iris><svg>{sectors}</svg>{rules}</div>'
                 '<section id="klimaschutz"><div data-earth>'
                 f'<img src="{SITE}images/forschung/upsala.jpg"><img src="{SITE}images/forschung/elbe.jpg">'
@@ -129,27 +130,38 @@ class ResearchLabTests(unittest.TestCase):
                 '<input type="range" aria-label="Profile"></div>'
                 f'<details data-harbour id="hafenstadt"><summary>City</summary>{actions}'
                 '<svg><path data-trace></path></svg><a href="#iris">Back</a><a href="#run-r19">R19</a></details></section></details>'
-                '<section id="run-r19" data-grade="blue"></section></details></div></div>')
+                '<section id="run-r19" data-grade="blue"></section>')
 
-        def verify(body):
+        content["archaeologie"] = "".join(f'<div id="{key}"></div>' for key in
+            ["gizeh", "seked", "welt", "stimmen", "alpha", "indus", "turn-si"] + ["pair-" + k for k in topics[:-1]])
+        for k in topics:
+            bridge = '<section id="querfrage"></section>' if k != "archaeologie" else ""
+            html[k] = (f'<div data-lab><header><h1>{k}</h1></header><div id="kategorien">'
+                       f'<div id="lab-{k}" data-lab-topic="lab-{k}">{content[k]}{bridge}</div></div></div>')
+
+        def verify(bodies):
             def read(path):
                 title = "Wir bringen Menschen auf Ideen" if path.startswith("de/") else "We give people ideas"
+                slug = path.split("/")[2]
+                base = SITE + path[:2] + "/open-source-forschung/"
+                body = bodies[slug].replace("BASE", base).replace("IDEAS", title)
                 return EntryPage(f'<html lang="{path[:2]}"><head><link rel="canonical" href="{SITE}{path}">'
-                                 f'</head><body>{body.replace("IDEAS", title)}</body></html>')
+                                 f'</head><body>{body}</body></html>')
             return check_lab(read, [{"id": "R19", "impact": "blue"}])
 
         self.assertEqual(verify(html), [])
-        for change in (html.replace("data-lab-topic=", "open data-lab-topic=", 1),
-                       html.replace("data-lab-extra", "open data-lab-extra", 1),
-                       html.replace("</header>", "</header><section>Unsorted</section>")):
-            self.assertTrue(verify(change))
         for token in ("Peace between", "light-lab-klima", "iss043-e-86375.jpg", "harbour.png",
-                      "IDEAS", 'id="tageslicht"', 'id="wege"', 'data-lat="69"', 'data-year-start="2026-12-25"', 'data-calendar="365"',
-                      'data-tips', 'max="364"',
-                      'id="klimaschutz"', 'id="hafenstadt"', 'data-view="elbe"', 'aria-label="Profile"',
-                      "upsala.jpg", "elbe.jpg", "sandy-cay.jpg",
+                      "IDEAS", 'id="tageslicht"', 'id="wege"', 'data-lat="69"', 'data-year-start="2026-12-25"',
+                      'data-calendar="365"', 'data-tips', 'max="364"', 'id="klimaschutz"', 'id="hafenstadt"',
+                      'data-view="elbe"', 'aria-label="Profile"', "upsala.jpg", "elbe.jpg", "sandy-cay.jpg",
                       'href="#run-r19"', 'data-project="seal"', 'data-grade="blue"', 'data-lab-topic="lab-klima"',
-                      'data-rule="0"', 'data-sector="7"', 'data-verdict="early"', 'data-trace', 'href="#iris"'):
+                      'data-rule="0"', 'data-sector="7"', 'data-verdict="early"', 'data-trace', 'href="#iris"',
+                      'id="seked"', 'id="pair-logik"', 'href="BASEklima/#run-r19"', 'href="BASEarchaeologie/"'):
             with self.subTest(token=token):
-                self.assertEqual({e[:2] for e in verify(html.replace(token, ""))}, {"de", "en"})
-        self.assertTrue(verify(html + '<span id="run-r19"></span>'))
+                changed = {k: v.replace(token, "") for k, v in html.items()}
+                self.assertEqual({e[:2] for e in verify(changed)}, {"de", "en"})
+        for slug, before, after in (("", "<a id=", "<details id="),
+                                    ("klima", "data-lab-extra", "open data-lab-extra"),
+                                    ("", "</header>", "</header><section>Unsorted</section>")):
+            self.assertTrue(verify({**html, slug: html[slug].replace(before, after, 1)}))
+        self.assertTrue(verify({**html, "klima": html["klima"] + '<span id="run-r19"></span>'}))

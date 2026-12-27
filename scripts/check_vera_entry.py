@@ -33,6 +33,7 @@ class EntryPage(Page):
         self.marked_links = {}
         self.language_links = []
         self.lab_topics = set()
+        self.lab_links = {}
         self.lab_surface = []
         self.lab_open = []
         self.lab_demos = {}
@@ -75,8 +76,7 @@ class EntryPage(Page):
                 self.first_summary[depth - 1] = props
         if tag not in self.VOID_TAGS:
             self.ancestors.append((tag, props))
-        # Topic lists are native disclosures, so inspect their contents even
-        # while collapsed. This checks delivered markup, not browser behaviour.
+        # Verify the static links and the full contents of each topic separately.
         if "data-unity-strip" in props:
             self.unity_strip += 1
         if tag == "a" and any("data-unity-strip" in parent for _, parent in self.ancestors):
@@ -122,8 +122,10 @@ class EntryPage(Page):
                 self.range_days = props.get("max")
         if tag == "stop" and depth and props.get("stop-color", "").startswith("#"):
             self.light_stops.add((self.ancestors[-2][1].get("id"), props["stop-color"]))
-        if tag == "details" and props.get("data-lab-topic") == props.get("id") and props.get("id"):
+        if tag in ("a", "div") and props.get("data-lab-topic") == props.get("id") and props.get("id"):
             self.lab_topics.add(props["id"])
+            if tag == "a":
+                self.lab_links[props["id"]] = props.get("href", "")
         if tag == "section" and re.fullmatch(r"run-[ar][0-9]+", props.get("id", "")):
             topic = next((p["data-lab-topic"] for t, p in reversed(self.ancestors) if "data-lab-topic" in p), None)
             self.lab_runs[props["id"]] = (topic, props.get("data-grade"))
@@ -255,28 +257,60 @@ def check(read, *, live=False, revision=None):
 def check_lab(read, entries):
     errors = []
     expected = {"run-" + row["id"].lower(): row["impact"] for row in entries}
+    topics = ("klima", "energie", "mobilitaet", "sensorik", "logik", "kultur", "archaeologie")
+    demos = {"iris": "lab-klima", "klimaschutz": "lab-klima", "tageslicht": "lab-sensorik",
+             "pruefpause": "lab-sensorik", "uebergabe": "lab-logik", "wege": "lab-mobilitaet",
+             "buecher": "lab-kultur", "collatz": "lab-logik", "zusage": "lab-logik"}
     for lang in ENTRIES:
         path = lang + "/open-source-forschung/"
         try:
-            page = read(path)
-        except (OSError, ValueError) as error:
+            index = read(path)
+            pages = {k: read(path + k + "/") for k in topics}
+        except (OSError, ValueError, KeyError) as error:
             errors.append(f"{path}: could not read lab: {error}")
             continue
-        if page.lang != lang or page.canonical != urljoin(SITE, path):
-            errors.append(f"{path}: wrong lab language or URL")
-        if page.lab_surface != [("header", "ausgabe"), ("div", "kategorien")] or page.lab_open:
-            errors.append(f"{path}: expected only a header and collapsed topics")
-        demos = {"iris": "lab-klima", "klimaschutz": "lab-klima", "tageslicht": "lab-sensorik",
-                 "pruefpause": "lab-sensorik", "uebergabe": "lab-logik", "wege": "lab-mobilitaet",
-                 "buecher": "lab-kultur", "collatz": "lab-logik", "zusage": "lab-logik"}
-        if page.lab_demos != demos or page.duplicates.intersection(demos):
-            errors.append(f"{path}: missing, duplicate or misplaced interactive experiment")
-        if "lab-klima" not in page.lab_topics or page.duplicates & (page.lab_topics | set(expected) | {"klimaschutz", "hafenstadt"}):
-            errors.append(f"{path}: missing climate topic or ambiguous lab anchor")
-        if set(page.lab_runs) != set(expected) or any(
-                topic not in page.lab_topics or grade != expected.get(run)
-                for run, (topic, grade) in page.lab_runs.items()):
-            errors.append(f"{path}: lab entries, topics or colours differ from the catalogue")
+        if index.lang != lang or index.canonical != urljoin(SITE, path) or index.h1_count != 1:
+            errors.append(f"{path}: wrong lab language, title or URL")
+        if (index.lab_surface != [("header", "ausgabe"), ("div", "kategorien")]
+                or index.lab_open or index.lab_runs or index.lab_demos
+                or list(index.lab_links) != ["lab-" + k for k in topics]
+                or index.duplicates & (index.lab_topics | set(expected) | set(demos))):
+            errors.append(f"{path}: expected a header and seven distinct links without inline topics")
+        if " ".join(" ".join(index.ideas).split()) != LAB_TITLE[lang]:
+            errors.append(f"{path}: wrong header message")
+        lights = {(key, colour) for key, colour in index.light_stops if key in {"light-" + t for t in index.lab_topics}}
+        if len({k for k, _ in lights}) != len(topics) or len({c for _, c in lights}) != len(topics):
+            errors.append(f"{path}: missing or repeated topic accent")
+        if not any(tag == "img" and urljoin(SITE, src) == urljoin(SITE, f"images/forschung/{AURORA}.jpg")
+                   for tag, src in index.refs):
+            errors.append(f"{path}: missing aurora")
+        runs = {}
+        for slug, page in pages.items():
+            topic = "lab-" + slug
+            url = urljoin(SITE, path + slug + "/")
+            if (page.lang != lang or page.canonical != url or page.h1_count != 1
+                    or urljoin(index.canonical or SITE, index.lab_links.get(topic, "")) != url
+                    or page.lab_topics != {topic} or page.lab_open or page.lab_links
+                    or page.duplicates & (set(expected) | set(demos) | {topic, "hafenstadt", "querfrage"})):
+                errors.append(f"{path}{slug}: incorrect topic, URL, language or duplicate")
+            if page.lab_demos != {key: value for key, value in demos.items() if value == topic}:
+                errors.append(f"{path}{slug}: missing or misplaced interactive experiment")
+            if (runs.keys() & page.lab_runs.keys() or any(
+                    group != topic or expected.get(run) != grade for run, (group, grade) in page.lab_runs.items())):
+                errors.append(f"{path}{slug}: duplicate entry, wrong topic or colour")
+            for key in page.lab_runs.keys() | page.lab_demos.keys():
+                if key not in index.ids or not any(tag == "a" and urljoin(index.canonical or SITE, link) == url + "#" + key
+                                                   for tag, link in index.refs):
+                    errors.append(f"{path}: missing forwarding link for {key}")
+            runs.update(page.lab_runs)
+            if slug == "archaeologie":
+                if not {"gizeh", "seked", "welt", "stimmen", "alpha", "indus", "turn-si"} <= page.ids:
+                    errors.append(f"{path}: incomplete archaeology exhibit")
+            elif ("querfrage" not in page.ids or "pair-" + slug not in pages["archaeologie"].ids):
+                errors.append(f"{path}{slug}: missing cross-topic question")
+        if set(runs) != set(expected):
+            errors.append(f"{path}: lab entries differ from the catalogue")
+        page = pages["klima"]
         if page.lab_runs.get("run-r19", (None,))[0] != "lab-klima" or ("a", "#run-r19") not in page.refs:
             errors.append(f"{path}: missing link or climate experiment R19")
         iris = json.loads((ROOT / "src/lib/methane-iris.json").read_text(encoding="utf-8"))
@@ -284,10 +318,19 @@ def check_lab(read, entries):
                 or page.iris_rules != ["0", "1", "2"]
                 or page.iris_sectors != [(str(k), r["outcomes"][0]) for k, r in enumerate(iris)]):
             errors.append(f"{path}: wrong methane iris, default outcomes or comparison rules")
+        images = {urljoin(page.canonical or SITE, src) for tag, src in page.refs if tag == "img"}
+        if urljoin(SITE, "images/forschung/harbour.png") not in images:
+            errors.append(f"{path}: missing harbour landscape")
+        if tuple(page.field_views) != EARTH_PHOTOS or not page.field_probe or any(
+                urljoin(SITE, f"images/forschung/{key}.jpg") not in images for key in EARTH_PHOTOS):
+            errors.append(f"{path}: missing Earth photographs, scene buttons or brightness probe")
+        if not page.game_paths:
+            errors.append(f"{path}: missing harbour game paths")
+        if not {"wind", "sun", "heat", "store", "check", "seal", "wait"} <= page.harbour_projects:
+            errors.append(f"{path}: incomplete climate game")
+        page = pages["sensorik"]
         if " ".join(" ".join(page.motto).split()) != "Peace between Math and Nature":
             errors.append(f"{path}: missing lab inscription")
-        if " ".join(" ".join(page.ideas).split()) != LAB_TITLE[lang]:
-            errors.append(f"{path}: wrong header message")
         try:
             year = date.fromisoformat(page.year_start).year
             days = (date(year, 12, 31) - date(year, 1, 1)).days + 1
@@ -296,23 +339,9 @@ def check_lab(read, entries):
         if (days < 0 or page.day_count != str(days) or page.day_tips != days
                 or page.range_days != str(days - 1) or page.latitudes != ["-52", "0", "52", "69"]):
             errors.append(f"{path}: incomplete daylight calendar or controls")
-        lights = {(key, colour) for key, colour in page.light_stops if key in {"light-" + t for t in page.lab_topics}}
-        if len({k for k, _ in lights}) != len(page.lab_topics) or len({c for _, c in lights}) != len(page.lab_topics):
-            errors.append(f"{path}: missing or repeated topic accent")
-        images = {urljoin(page.canonical or SITE, src) for tag, src in page.refs if tag == "img"}
-        for name in ("harbour.png", f"{AURORA}.jpg"):
-            if urljoin(SITE, f"images/forschung/{name}") not in images:
-                errors.append(f"{path}: missing {name} landscape")
-        if tuple(page.field_views) != EARTH_PHOTOS or not page.field_probe or any(
-                urljoin(SITE, f"images/forschung/{key}.jpg") not in images for key in EARTH_PHOTOS):
-            errors.append(f"{path}: missing Earth photographs, scene buttons or brightness probe")
-        if not page.game_paths:
-            errors.append(f"{path}: missing harbour game paths")
-        if not {"wind", "sun", "heat", "store", "check", "seal", "wait"} <= page.harbour_projects:
-            errors.append(f"{path}: incomplete climate game")
         if not errors:
-            print(f"{path}: {len(page.lab_topics)} collapsed topics, {len(page.lab_demos)} demos, {len(page.lab_runs)} graded entries, "
-                  f"{len(page.harbour_projects)} projects, {len(page.iris_sectors)} iris sectors, three rules, game paths, R19 link, motto, {days} days, four photographs, light profile, harbour and {len(lights)} accents verified")
+            print(f"{path}: {len(topics)} linked pages, {len(demos)} demos, {len(runs)} graded entries, "
+                  f"{days} days, methane, harbour, six bridges and archaeology controls verified")
     return errors
 
 

@@ -1,4 +1,5 @@
-import {runs,categories,highlights,anchor,locale,updated} from "../src/lib/research-lab.mjs";
+import {topicSlug,experimentTopic} from "../src/lib/lab-routes.mjs";
+import {topicOf,runs,categories,highlights,anchor,locale,updated} from "../src/lib/research-lab.mjs";
 import {execFileSync} from "node:child_process";
 import {access,readFile,readdir} from "node:fs/promises";
 import {join} from "node:path";
@@ -50,31 +51,45 @@ for(const lang of ["de","en"]){
    try{await access(join(out,cover));}catch{errors.push("Missing news preview image "+cover);}
   }
   if(slug===researchSlug){
-    const ordered=Array.from(main.matchAll(/id="run-([ar]\d+)"/g),m=>m[1].toUpperCase());
     const sections=Array.from(main.matchAll(/data-lab-topic="([^"]+)"/g),m=>m[1]);
+    if(/<details[^>]*data-lab-topic|<section[^>]*class="lab-run"/.test(main))
+      errors.push("Expected links only on the lab index "+lang);
+    const pages=[];
+    for(const g of categories){
+      const path=topicSlug(g.id), url="/Vera/"+lang+"/"+path+"/";
+      const file=await readFile(join(out,lang,path,"index.html"),"utf8");
+      const content=file.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1]??"";
+      if(!main.includes('href="'+url+'"') || !file.includes('rel="canonical" href="https://alexanderr1991.github.io'+url+'"') ||
+        !content.includes(g.id==="lab-archaeologie"?"data-arch":"lab-bridge") ||
+        g.items.some(r=>!main.includes('href="'+url+'#'+anchor(r.id)+'"') || !content.includes('id="'+anchor(r.id)+'"')))
+        errors.push("Missing topic link, canonical, bridge or legacy path "+url);
+      pages.push(content);
+    }
+    const combined=pages.join("\n");
+    const ordered=Array.from(combined.matchAll(/id="run-([ar]\d+)"/g),m=>m[1].toUpperCase());
     if(sections.join()!==categories.map(g=>g.id).join() ||
        ordered.length!==runs.length || new Set(ordered).size!==runs.length ||
        ordered.join()!==categories.flatMap(g=>g.items.map(r=>r.id)).join() ||
-       !main.includes('id="klimaschutz"') || !main.includes('data-harbour') ||
-       !main.includes(research[0].title[lang]))
+       !combined.includes('id="klimaschutz"') || !combined.includes('data-harbour') ||
+       !combined.includes(research[0].title[lang]))
       errors.push("Research lab order, coverage or latest edition missing for "+lang);
-    const cards=main.match(/<nav id="entdecken"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
-    if (!research.slice(1).every(entry=>cards.includes('href="#'+entry.id+'"')))
+    const cards=combined.match(/<nav id="entdecken"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
+    if (!research.slice(1).every(entry=>cards.includes('href="/Vera/'+lang+'/'+topicSlug(experimentTopic(entry))+'/#'+entry.id+'"')))
       errors.push("Research overview lost a direct link in "+lang);
-    const periods=[...main.matchAll(/<input[^>]*name="reserve-period"[^>]*value="([.0-9]+)"/g)].map(m=>m[1]);
-    const clocks=[...main.matchAll(/<figure data-period="([.0-9]+)"[^>]*>([\s\S]*?)<\/figure>/g)];
+    const periods=[...combined.matchAll(/<input[^>]*name="reserve-period"[^>]*value="([.0-9]+)"/g)].map(m=>m[1]);
+    const clocks=[...combined.matchAll(/<figure data-period="([.0-9]+)"[^>]*>([\s\S]*?)<\/figure>/g)];
     if (periods.join()!=="7,7.5,8" || clocks.length!==3 ||
         clocks.some(([,period,body],i)=>period!==periods[i] ||
           (body.match(/class="day(?: spare)?"/g)??[]).length!==24 ||
           (body.match(/class="day spare"/g)??[]).length!==[0,2,3][i]))
       errors.push("Missing day or incorrect spare slots in the three static calendars for "+lang);
     const hoursLabel=lang==="de" ? "Zusätzliche Übergabezeit im Team" : "Extra handover time across the team";
-    if(!main.match(/<label\b[^>]*for="shift-hours"[^>]*>([^<]+)<\/label>/)?.[1].includes(hoursLabel) ||
+    if(!combined.match(/<label\b[^>]*for="shift-hours"[^>]*>([^<]+)<\/label>/)?.[1].includes(hoursLabel) ||
        !/<input\b[^>]*id="shift-hours"[^>]*type="range"/.test(main))
       errors.push("Missing localized handover slider label in "+lang);
     for(const entry of research){
-      if(!main.includes('id="'+entry.id+'"') || !main.includes(entry.title[lang]) ||
-         !main.includes('href="'+entry.url+'"') || !main.includes('/tests/research-'+entry.experiment+'.test.mjs'))
+      if(!combined.includes('id="'+entry.id+'"') || !combined.includes(entry.title[lang]) ||
+         !combined.includes('href="'+entry.url+'"') || !combined.includes('/tests/research-'+entry.experiment+'.test.mjs'))
         errors.push("Missing experiment, title, source or test for "+entry.id+" in "+lang);
     }
   }
@@ -316,7 +331,7 @@ for (const [file, lang, id] of [
    errors.push("Incorrect opening greeting on " + file);
  const researchLink=lead.indexOf('href="/Vera/'+lang+'/'+researchSlug+'/"');
  if (researchLink<0 || researchLink<lead.indexOf("</h1>") || researchLink>lead.indexOf('class="home-paper"') ||
-     !lead.includes(researchTitle[lang]) || highlights.some(r=>!lead.includes('href="/Vera/'+lang+'/'+researchSlug+'/#'+anchor(r.id)+'"') ||
+     !lead.includes(researchTitle[lang]) || highlights.some(r=>!lead.includes('href="/Vera/'+lang+'/'+topicSlug(topicOf(r)[0])+'/#'+anchor(r.id)+'"') ||
        !lead.includes(r.title[locale(lang)].replaceAll("&","&amp;").replaceAll("<","&lt;"))) || !lead.includes('datetime="'+updated+'"'))
    errors.push("Missing research link and ranked highlights under greeting on "+file);
  if (!lead.includes("I am a knowledge mining algorithm.") || !lead.includes(`href="/Vera/${lang}/knowledge-mining/"`) ||

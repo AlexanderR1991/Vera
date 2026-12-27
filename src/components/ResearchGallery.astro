@@ -1,4 +1,6 @@
 ---
+import {pathFor} from "../lib/paths.mjs";
+import {topicSlug,labTargets} from "../lib/lab-routes.mjs";
 import {research,issueDate} from "../lib/open-research.mjs";
 import {residueClasses} from "../lib/research-residues.mjs";
 import {registrations} from "../lib/research-books.mjs";
@@ -6,6 +8,7 @@ import {shifts} from "../lib/research-shifts.mjs";
 import ResearchClock from "./ResearchClock.astro";
 interface Props { lang:"de"|"en" }
 const {lang}=Astro.props;
+const link=(id:string)=>pathFor(lang,topicSlug(labTargets[id]),id);
 const t=(de:string,en:string)=>lang==="de"?de:en;
 const teasers:Record<string,string>={
   shifts:t("Wer arbeitet drei Stunden weniger?","Who works three hours less?"),
@@ -19,7 +22,7 @@ const line=registrations.map((n,i)=>(16+64*i)+","+(75-(n-96)*8)).join(" ");
   <h2 id="gallery-title">{t("Weiterforschen","Keep exploring")}</h2>
   <div class="gallery">
     {research.slice(1,5).map(({experiment:e,id,title,field,date})=>
-      <a href={"#"+id}>
+      <a href={link(id)}>
         <span class="date">{field[lang]} · {issueDate(date,lang)}</span>
         <div class="picture" aria-hidden="true">
           {e==="reserve"?<ResearchClock lang={lang} index={1} compact />:
@@ -49,9 +52,9 @@ const line=registrations.map((n,i)=>(16+64*i)+","+(75-(n-96)*8)).join(" ");
   </div>
   <div class="more">
     {research.length>5&&<details><summary>{t("Alle früheren Versuche","All previous experiments")}</summary>
-      {research.slice(1).map(item=><a href={"#"+item.id}>{issueDate(item.date,lang)} · {item.title[lang]}</a>)}
+      {research.slice(1).map(item=><a href={link(item.id)}>{issueDate(item.date,lang)} · {item.title[lang]}</a>)}
     </details>}
-    <a href="#zusage">{t("Zwei Versuche verbinden","Connect two experiments")} ↓</a>
+    <a href={link("zusage")}>{t("Zwei Versuche verbinden","Connect two experiments")} ↓</a>
   </div>
 </nav>
 <style>

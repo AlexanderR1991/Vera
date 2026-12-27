@@ -3,11 +3,14 @@ import Layout from "../layouts/SiteLayout.astro";
 import "../styles/experiments.css";
 import ResearchLab from "./ResearchLab.astro";
 import {research, researchSlug} from "../lib/open-research.mjs";
-import {updated} from "../lib/research-lab.mjs";
+import {topicSlug} from "../lib/lab-routes.mjs";
+import {categories,updated} from "../lib/research-lab.mjs";
 import {pathFor} from "../lib/paths.mjs";
 import project from "../../public/project.json" with {type:"json"};
-interface Props { lang:"de"|"en" }
-const {lang}=Astro.props;
+interface Props { lang:"de"|"en"; topic?:string }
+const {lang,topic}=Astro.props;
+const current=categories.find(g=>g.id===topic);
+const title=current?.name[lang==="de"?0:1];
 const t=(de:string,en:string)=>lang==="de"?de:en;
 const intro=t("Was können wir mit neuer Mathematik anfangen? Verändere eine Annahme und schau, wann die Antwort kippt.",
               "What can we do with new mathematics? Change one assumption and see when the answer flips.");
@@ -16,13 +19,13 @@ const source=project.repository+"/blob/"+(/^[a-f0-9]{40}$/.test(sha)?sha:"main")
 const newest=[updated,research[0].date].sort().at(-1);
 
 ---
-<Layout lang={lang} slug={researchSlug} description={intro}>
+<Layout lang={lang} slug={topic ? topicSlug(topic) : researchSlug} pageTitle={title} description={current ? current.items[0].title[lang==="de"?0:1] : intro}>
   <div class="journal vera-experiment container">
-    <ResearchLab {lang} date={newest}>
+    <ResearchLab {lang} {topic} date={newest}>
       <footer class="method">
         <h2>{t("Was würde das Ergebnis ändern?","What would change the result?")}</h2>
-        <p>{t("Wir suchen täglich nach neuen Ansätzen. Nach Freigabe erscheint hier die nächste Ausgabe. Die Beispiele sind konstruiert und mit KI entwickelt. Unsere Tests prüfen die Beispiele. Eine unabhängige fachliche Prüfung der eigenen Rechnungen und ihrer Neuheit steht aus.",
-          "We look for new ideas every day. The next issue appears after approval. Our examples are synthetic and developed with AI. Our tests check those examples. Our calculations and their novelty still need independent review.")}</p>
+        <p>{t("Wir suchen täglich nach neuen Ansätzen. Nach Freigabe erscheint hier die nächste Ausgabe. Wir kennzeichnen Modelle und verlinken die Quellen der historischen Beispiele. KI hat an der Ausarbeitung mitgewirkt. Unsere Tests prüfen die Beispiele. Eine unabhängige fachliche Prüfung der eigenen Rechnungen und ihrer Neuheit steht aus.",
+          "We look for new ideas every day. The next issue appears after approval. We label models and link sources for historical examples. AI helped prepare the material. Our tests check those examples. Our calculations and their novelty still need independent review.")}</p>
         <a href={project.repository+"/commits/main/src/lib/open-research.mjs"}>{t("Änderungen auf GitHub","Revision history on GitHub")} →</a>
         <a href={pathFor(lang,"mitwirken","rueckmeldung")}>{t("Einen Fehler zeigen","Point out an error")} →</a>
         <a href={source+"docs/open-research.md"}>{t("Methode und Vorarbeiten","Method and prior work")} →</a>

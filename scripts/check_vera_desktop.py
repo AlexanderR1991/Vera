@@ -19,6 +19,10 @@ HARNESS = r"""<!doctype html><meta charset="utf-8">
 <iframe width="1366" height="850" src="de/vera-os/"></iframe>
 <iframe width="390" height="810" src="en/vera-os/"></iframe>
 <iframe width="320" height="700" src="de/vera-os/"></iframe>
+<iframe data-lab-test="index" width="320" height="700" src="de/open-source-forschung/"></iframe>
+<iframe data-lab-test="exhibit" width="390" height="810" src="en/open-source-forschung/archaeologie/"></iframe>
+<iframe data-lab-test="exhibit" width="1366" height="850" src="de/open-source-forschung/archaeologie/"></iframe>
+<iframe data-lab-test="legacy" width="390" height="810" src="de/open-source-forschung/#run-r19"></iframe>
 <script>
 window.onload=()=>{
   const results=[];
@@ -27,6 +31,47 @@ window.onload=()=>{
       const doc=frame.contentDocument, w=frame.contentWindow;
       const one=q=>doc.querySelector(q), click=q=>one(q).click();
       const check=(v,name)=>{if(!v) throw Error(frame.width+" "+name)};
+      if(frame.hasAttribute("data-lab-test")){
+        const mode=frame.dataset.labTest;
+        const all=q=>[...doc.querySelectorAll(q)];
+        if(mode==="index"){
+          check(all("a[data-lab-topic]").length===7 && !one("details[data-lab-topic]"),"seven topic links");
+          click(".lab-options > summary");
+          const search=one(".lab-search input");
+          search.value="R19";
+          search.dispatchEvent(new w.Event("input"));
+          const hits=all("a[data-lab-topic]:not([hidden])");
+          check(hits.length===1 && hits[0].id==="lab-klima","filter linked topics");
+          click(".lab-reset");
+          check(all("a[data-lab-topic]:not([hidden])").length===7,"clear lab search");
+        }else if(mode==="legacy"){
+          check(w.location.pathname.endsWith("/klima/") && w.location.hash==="#run-r19"
+            && one("#run-r19 .lab-info").open,"R19 forwarded and open");
+        }else{
+          const exhibit=one("[data-arch]");
+          check(exhibit.dataset.ready==="1" && all(".lab-run").length===3,"archaeology mounted");
+          check(exhibit.scrollWidth<=exhibit.clientWidth+1,"archaeology width");
+          check(one("[data-desert]").width>0 && one("[data-desert]").height>0,"landscape");
+          click('[data-finger="21"]');
+          check(one("#seked").value==="21" && one("[data-geometry]").textContent.includes("420"),"Giza slope");
+          click('[data-finger="22"]');
+          check(one("[data-geometry]").textContent.includes("440"),"Giza reset");
+          for(const [selector,output,value] of [["#turn-si","[data-tetra]",33],["#alpha","[data-angle]",10]]){
+            const before=one(output).innerHTML;
+            one(selector).value=String(value);
+            one(selector).dispatchEvent(new w.Event("input"));
+            check(one(output).innerHTML!==before,selector+" response");
+          }
+          click('[data-weight="16"]');
+          check(one("[data-weigh]").textContent.includes("16 ×"),"Indus prediction");
+          click('[data-compare="klima"]');
+          check(!one("#pair-klima").hidden && one("[data-map]").textContent.includes("Budj Bim")
+            && one("#pair-klima a").href.endsWith("/klima/#querfrage"),"world comparison");
+          check(exhibit.scrollWidth<=exhibit.clientWidth+1,"comparison width");
+        }
+        results.push(frame.width+"px "+mode);
+        continue;
+      }
       if(frame.hasAttribute("data-home")){
         const strip=one("[data-unity-strip]");
         check(strip.offsetHeight>=44 && strip.offsetHeight<=94,"narrow homepage strip");
@@ -285,7 +330,7 @@ def check_desktop():
             server.shutdown()
         if result.returncode or 'data-result="ok"' not in result.stdout:
             raise RuntimeError("Desktop browser test failed "+result.stdout[:350]+" "+result.stderr[-500:])
-        print("Desktop browser test OK · DE 1366px / EN 390px / DE 320px · narrow home strip, unity, enlarged type, missing profile, coverage table, desktop timeline, data analysis, undo, spatial room, required time, focus, editable notes, Humanity, blueprint, angles, downloads, dock, windows, orbit, files, console, themes, dialog, thread")
+        print("Desktop browser test OK · lab links 320px, legacy redirect, archaeology DE 1366px and EN 390px, Giza, Indus and atlas · DE 1366px / EN 390px / DE 320px · narrow home strip, unity, enlarged type, missing profile, coverage table, desktop timeline, data analysis, undo, spatial room, required time, focus, editable notes, Humanity, blueprint, angles, downloads, dock, windows, orbit, files, console, themes, dialog, thread")
 
 
 if __name__ == "__main__":

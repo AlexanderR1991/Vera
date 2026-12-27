@@ -2,6 +2,7 @@
 /* Decorative light on each drawing. Only the separate dots encode grades. */
 const {topic}=Astro.props;
 const light: Record<string,[string,number,number]>={
+  "lab-archaeologie":["#f8bc6d",87,40],
   "lab-klima":["#54f4ab",81,29],
   "lab-energie":["#ffce57",60,40],
   "lab-mobilitaet":["#58baff",107,43],
@@ -14,6 +15,7 @@ const id="light-"+topic;
 const range=(n:number)=>Array.from({length:n},(_,i)=>i);
 const {sin,cos,exp,PI}=Math;
 const sketches: Record<string,(t:number,s:number)=>number[]> = {
+  "lab-archaeologie": (t,s)=>[85+(t*158-73)*s,6+(61+12*(1-Math.abs(2*t-1))-7*t)*s],
   "lab-klima": (t,s)=>[9+145*t+21*s, 49+27*s-38*exp(-19*(t-.48)**2-3*(s-.4)**2)*(1+.18*sin(18*t+s*4)+.11*sin(t*34-s*4))-11*exp(-84*(t-.82)**2)],
   "lab-energie": (t,s)=>[21+t*136+7*sin(s*6.28+t*6),44+30*sin(9*t+s*3)*cos(3*t-s*2)],
   "lab-mobilitaet": (t,s)=>[9+t*160,12+62*s+(1-2*s)*29*sin(t*PI)**2+15*sin(8*t+s*5)*sin(t*PI)],

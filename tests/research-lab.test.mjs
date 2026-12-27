@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {categories, topics, groupRuns, rankRuns, runs, selectHighlights, anchor, locale} from "../src/lib/research-lab.mjs";
+import {topicOf,categories, topics, groupRuns, rankRuns, runs, selectHighlights, anchor, locale} from "../src/lib/research-lab.mjs";
 import {buildSiteSearchIndex} from "../src/lib/site-search-index.mjs";
 const find=id=>runs.find(r=>r.id===id);
 test("The original lab catalogue retains every ID and the unrated archive",()=>{
@@ -44,7 +44,7 @@ test("Site search resolves each title and application to the correct localized f
   for(const lang of ["de","en"]){
     const idx=buildSiteSearchIndex(lang).entries;
     for(const r of runs){
-      const hits=idx.filter(e=>e.href==="/Vera/"+lang+"/open-source-forschung/#"+anchor(r.id));
+      const hits=idx.filter(e=>e.href==="/Vera/"+lang+"/open-source-forschung/"+topicOf(r)[0]+"/#"+anchor(r.id));
       assert.equal(hits.length,1);
       assert.equal(hits[0].title,r.title[locale(lang)]);
       assert.equal(hits[0].description,r.use[locale(lang)]);

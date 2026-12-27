@@ -1,4 +1,9 @@
 ---
+import {pathFor} from "../lib/paths.mjs";
+import {labTargets,topicSlug,labSearchText} from "../lib/lab-routes.mjs";
+import {research, researchSlug} from "../lib/open-research.mjs";
+import Archaeology from "./Archaeology.astro";
+import {bridges} from "../lib/archaeology.mjs";
 import DaylightHeader from "./DaylightHeader.astro";
 import DaylightCycle from "./DaylightCycle.astro";
 import ResearchExperiments from "./ResearchExperiments.astro";
@@ -9,15 +14,22 @@ import MicroPlot from "./MicroPlot.astro";
 import {runs, categories, ranks, evidence, locale, anchor} from "../lib/research-lab.mjs";
 import {issueDate} from "../lib/open-research.mjs";
 import "../styles/research-lab.css";
-const {lang,date}=Astro.props;
+const {lang,date,topic}=Astro.props;
+const current=categories.find(g=>g.id===topic);
+const visibleRuns=current?.items ?? runs;
+const bridge=bridges.find(x=>"lab-"+x.topic===topic);
 const i=locale(lang);
+const extrasFor=(id:string)=>[...research.filter(x=>topicSlug(labTargets[x.id])===topicSlug(id)).map(x=>x.title[lang]),
+  ...bridges.filter(x=>"lab-"+x.topic===id).flatMap(x=>[x.q[i],x.test[i]]),
+  id==="lab-archaeologie" ? "Gizeh Giza Orion Silizium Silicon Harappa Chankillo Seked" :
+  id==="lab-klima" ? "Iris Methan Harbour Hafenstadt" : id==="lab-sensorik" ? "Tageslicht Daylight" : ""].join(" ");
 const t=(de:string,en:string)=>i?en:de;
 const pct=(x:number)=>new Intl.NumberFormat(i?"en-GB":"de-DE",{style:"percent",minimumFractionDigits:1,maximumFractionDigits:1}).format(x);
 const ct=(x:number)=>x.toFixed(3).replace(".",i?".":",")+" ct";
-const groups=Object.entries(ranks).filter(([key])=>runs.some(r=>r.impact===key));
+const groups=Object.entries(ranks).filter(([key])=>visibleRuns.some(r=>r.impact===key));
 ---
 <div class="v-lab" data-lab>
-  <DaylightHeader {lang} title={t("openSource Forschungslabor","openSource Research Lab")}>
+  <DaylightHeader {lang} current={current?.name[i]} back={pathFor(lang,researchSlug,topic)} title={t("openSource Forschungslabor","openSource Research Lab")}>
     <details class="lab-options">
       <summary aria-label={t("Suche, Farben und Methode","Search, colours and method")} title={t("Suche, Farben und Methode","Search, colours and method")}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
@@ -32,12 +44,11 @@ const groups=Object.entries(ranks).filter(([key])=>runs.some(r=>r.impact===key))
           </label>
           <select aria-label={t("Nach Veras Einschätzung filtern","Filter by Vera’s assessment")}>
             <option value="">{t("Alle Farben","All colours")}</option>
-            {groups.map(([key,v])=><option value={key}>{v[i+1]} · {runs.filter(r=>r.impact===key).length}</option>)}
+            {groups.map(([key,v])=><option value={key}>{v[i+1]} · {visibleRuns.filter(r=>r.impact===key).length}</option>)}
           </select>
           <button type="button" class="lab-reset" hidden>{t("Zurücksetzen","Reset")}</button>
         </div>
-        <span class="lab-total" role="status">{runs.length} {t("Versuche","experiments")}</span>
-        <button class="lab-expand" type="button" hidden>{t("Alle öffnen","Expand all")}</button>
+        <span class="lab-total" role="status">{visibleRuns.length} {t("Versuche","experiments")}</span>
         <details class="lab-key">
           <summary>{t("Farben erklärt","Colour key")}</summary>
           <div>
@@ -55,16 +66,28 @@ const groups=Object.entries(ranks).filter(([key])=>runs.some(r=>r.impact===key))
   </DaylightHeader>
   <p class="lab-empty" hidden>{t("Keine passende Untersuchung. Suche kürzer oder wähle alle Farben.","No matching experiment. Try a shorter search or select all colours.")}</p>
   <div id="kategorien" class="lab-catalogue">
-    {categories.map(group=>
-      <details class="lab-category" data-lab-topic={group.id} id={group.id}>
-        <summary class="lab-label">
+    {!current && <nav aria-label={t("Rubriken","Topics")}>
+      {categories.map(group=>
+        <a class="lab-label lab-category" data-lab-topic={group.id} id={group.id}
+          href={pathFor(lang,topicSlug(group.id))}
+          data-extras={extrasFor(group.id)}>
           <h2><LabSketch topic={group.id} />{group.name[i]}</h2>
           <span class="lab-spectrum" aria-hidden="true">
-            {group.items.map(r=><i style={"--rank:"+ranks[r.impact][0]}></i>)}
+            {group.items.map(r=><i data-key={anchor(r.id)} data-grade={r.impact} data-match={labSearchText(r,i)} style={"--rank:"+ranks[r.impact][0]}></i>)}
           </span>
           <span class="lab-count">{group.items.length}</span>
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg>
-        </summary>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg>
+        </a>
+      )}
+    </nav>}
+    {!current && Object.entries(labTargets).map(([target,id])=>
+      <a class="lab-legacy" id={target} data-lab-move href={pathFor(lang,topicSlug(id),target)}>
+        {t("Zum Beitrag","Open entry")} · {target} →
+      </a>
+    )}
+    {categories.filter(g=>g===current).map(group=>
+      <div class="lab-category lab-detail" data-lab-topic={group.id} id={group.id} data-name={group.name[i]}>
+        {group.id==="lab-archaeologie"&&<Archaeology {lang}/>}
         {group.id==="lab-klima"&&<>
           <details class="lab-extra" data-lab-extra>
             <summary><span>{t("Messung","Data")}</span>{t("Wann trügt die Stille?","When does silence mislead?")}</summary>
@@ -80,6 +103,7 @@ const groups=Object.entries(ranks).filter(([key])=>runs.some(r=>r.impact===key))
           <DaylightCycle {lang} {date} />
         </details>}
         <ResearchExperiments {lang} topic={group.id} />
+        <h2 class="lab-list-title" id="fragen">{t("Forschungsfragen","Research questions")}</h2>
         <div class="lab-grid">
           {group.items.map(r=>{
             const key=anchor(r.id), tag=ranks[r.impact];
@@ -139,7 +163,13 @@ const groups=Object.entries(ranks).filter(([key])=>runs.some(r=>r.impact===key))
             </section>
           })}
         </div>
-      </details>
+        {bridge&&<section class="lab-bridge" id="querfrage">
+          <div>{t("Offene Frage aus der Archäologie","An open question from archaeology")}</div>
+          <h3>{bridge.q[i]}</h3><p>{bridge.test[i]}</p>
+          <a href={pathFor(lang,topicSlug("archaeologie"),"pair-"+bridge.topic)}>{t("Die Funde vergleichen","Compare the evidence")} →</a>
+        </section>}
+        <a class="lab-back" href={pathFor(lang,researchSlug,topic)}>← {t("Alle Rubriken","All topics")}</a>
+      </div>
     )}
   </div>
 </div>
