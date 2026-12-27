@@ -72,6 +72,35 @@ window.onload=()=>{
             one(q).value=value;
             one(q).dispatchEvent(new w.Event(event));
           };
+          const skyText=q=>one(q).textContent.replaceAll(",",".");
+          check(one("#sky-pick").options.length===92 && all("[data-sky-star]").length===3,"sky loaded");
+          check(skyText("[data-sky-result]").includes("0.041°") && skyText("[data-sky-plan] strong")==="1 / 25","sky reference epoch");
+          const beforeSky=one("[data-sky-disc]").innerHTML;
+          setGiza("#sky-time","6","input");
+          check(one("[data-sky-disc]").innerHTML!==beforeSky,"sky motion");
+          click("[data-sky-transit]");
+          check(Math.abs(+one("#sky-time").value)<.002,"return to meridian");
+          setGiza("#sky-extent","20");
+          check(skyText("[data-sky-plan] strong")==="4 / 168","larger search");
+          setGiza("#sky-extent","10");
+          setGiza("#sky-year","2550");
+          check(one("#sky-pick").value==="26727" && skyText("[data-sky-result]").includes("0.286°"),"hold star fixed");
+          click('[data-sky-axis="2"]');
+          setGiza("#sky-limit","4");
+          check(one("#sky-pick").options.length===517,"larger catalogue");
+          setGiza("#sky-year","2500");
+          click('[data-sky-axis="4"]');
+          check(one("#sky-pick").value==="14328" && skyText("[data-sky-disc]").includes("89.99°"),"zenith star");
+          click('[data-sky-axis="2"]');
+          setGiza("#sky-pick","32349");
+          click("#sky-alt");
+          check(skyText("[data-sky-result]").includes("Sirius"),"keep Sirius");
+          setGiza("#sky-epsilon","0.1");
+          setGiza("#sky-angle","45.5");
+          check(exhibit.scrollWidth<=exhibit.clientWidth+1,"sky width");
+          click("[data-sky-reset]");
+          check(one("#sky-year").value==="2500" && one("#sky-angle").value==="45" &&
+            !one("#sky-alt").checked && skyText("[data-sky-comparison]").includes("779 / 3600"),"restore sky");
           setGiza("#gz-access","export");
           check(!one("#gz-kohle").hidden && one("#gz-nw9").hidden,"data access filter");
           setGiza("#gz-group","inside");
@@ -363,7 +392,7 @@ def check_desktop():
             server.shutdown()
         if result.returncode or 'data-result="ok"' not in result.stdout:
             raise RuntimeError("Desktop browser test failed "+result.stdout[:350]+" "+result.stderr[-500:])
-        print("Desktop browser test OK · lab links 320px, legacy redirect, archaeology DE 320/1366px and EN 390px, Giza records, filters, three comparisons, Indus and atlas · DE 1366px / EN 390px / DE 320px · narrow home strip, unity, enlarged type, missing profile, coverage table, desktop timeline, data analysis, undo, spatial room, required time, focus, editable notes, Humanity, blueprint, angles, downloads, dock, windows, orbit, files, console, themes, dialog, thread")
+        print("Desktop browser test OK · lab links 320px, legacy redirect, archaeology DE 320/1366px and EN 390px, Giza records, filters, sky, stellar triples, three comparisons, Indus and atlas · DE 1366px / EN 390px / DE 320px · narrow home strip, unity, enlarged type, missing profile, coverage table, desktop timeline, data analysis, undo, spatial room, required time, focus, editable notes, Humanity, blueprint, angles, downloads, dock, windows, orbit, files, console, themes, dialog, thread")
 
 
 if __name__ == "__main__":

@@ -134,6 +134,7 @@ class ResearchLabTests(unittest.TestCase):
 
         content["archaeologie"] = "".join(f'<div id="{key}"></div>' for key in
             ["gizeh", "seked", "welt", "stimmen", "alpha", "indus", "turn-si",
+             "sternhimmel", "sky-year", "sky-time", "sky-limit", "sky-extent",
              "laufzeit", "norden", "horizont", "gz-epsilon", "gz-search", "gz-access", "gz-group"]
             + ["pair-" + k for k in topics[:-1]])
         content["archaeologie"] += f'<a href="{SITE}research/giza.v1.json">JSON</a>'
@@ -162,7 +163,7 @@ class ResearchLabTests(unittest.TestCase):
                       'data-view="elbe"', 'aria-label="Profile"', "upsala.jpg", "elbe.jpg", "sandy-cay.jpg",
                       'href="#run-r19"', 'data-project="seal"', 'data-grade="blue"', 'data-lab-topic="lab-klima"',
                       'data-rule="0"', 'data-sector="7"', 'data-verdict="early"', 'data-trace', 'href="#iris"',
-                      'id="gz-radar"', 'href="#gz-nw9"', 'id="gz-epsilon"', 'research/giza.v1.json',
+                      'id="sky-year"', 'id="gz-radar"', 'href="#gz-nw9"', 'id="gz-epsilon"', 'research/giza.v1.json',
                       'id="seked"', 'id="pair-logik"', 'href="BASEklima/#run-r19"', 'href="BASEarchaeologie/"'):
             with self.subTest(token=token):
                 changed = {k: v.replace(token, "") for k, v in html.items()}
