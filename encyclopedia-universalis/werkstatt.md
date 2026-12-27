@@ -51,23 +51,25 @@
 
 ## Induktion
 
-**Wann liefert die Kurbel Spannung?** Ein Generator wandelt mechanische Arbeit in elektrische Energie um. Dreht eine Kurbel eine Drahtschleife im Magnetfeld, kann sich ändern, wie viel Feld ihre Fläche durchsetzt. Diese Größe heißt magnetischer Fluss. Seine zeitliche Änderung erzeugt eine Induktionsspannung.
+**Wann liefert die Kurbel Spannung?** Ein Generator wandelt mechanische Arbeit in elektrische Energie um. Spannung entsteht, wenn sich beim Drehen der magnetische Fluss durch die Drahtschleife ändert. Er beschreibt, wie viel Magnetfeld ihre Fläche durchsetzt.
 
-**Probe.** Zeichne auf einer Blatthälfte ein gleichmäßiges Punktraster. Jeder Punkt steht für denselben Anteil eines senkrecht aus dem Blatt gerichteten Feldes. Lege aus vier Papierstreifen einen quadratischen Rahmen mit einer Öffnung von zwei Rasterabständen je Seite. Starte außerhalb des Feldes. Schiebe den Rahmen parallel zum Raster. Halte die Ränder jeweils zwischen Punktreihen an. Zähle die eingeschlossenen Punkte nach jedem gleich langen Schritt.
+**Probe.** Zeichne auf Karopapier zwei Reihen zu je sieben Kästchen. Markiere in beiden Reihen die Spalten 3 bis 5. Denke dir nur dort ein gleichmäßiges Magnetfeld senkrecht zum Blatt. Lege einen Papierrahmen mit einem Fenster von 2 × 2 Kästchen über die Spalten 1 und 2. Schiebe ihn fünfmal um je eine Spalte nach rechts. Zähle die markierten Kästchen im Fenster. Jedes trägt gleich viel zum Fluss bei.
 
-| Bewegung im Modell | Anfang | Ende | Mittlere Spannung an der gedachten Schleife |
+| Schritt | Kästchen vorher | Kästchen nachher | Mittlere Spannung der gedachten Schleife |
 | --- | ---: | ---: | --- |
-| Ins Feld hinein | 0 | 4 | eine Polung |
-| Im Feld um einen Rasterabstand verschoben | 4 | 4 | null |
-| Aus dem Feld heraus | 4 | 0 | umgekehrte Polung |
+| 1 | 0 | 2 | eine Polung |
+| 2 | 2 | 4 | eine Polung |
+| 3 | 4 | 4 | null |
+| 4 | 4 | 2 | umgekehrte Polung |
+| 5 | 2 | 0 | umgekehrte Polung |
 
-**Gegenprobe.** In der mittleren Zeile bewegt sich die Schleife bei gleichbleibender Fläche und Ausrichtung. Der Fluss bleibt gleich.
+**Gegenprobe.** In Schritt 3 bleibt der Fluss trotz Bewegung konstant. Auch über alle fünf Schritte ist die mittlere Spannung null. Wer nur Anfang und Ende vergleicht, übersieht die Spannungen mit entgegengesetzter Polung dazwischen.
 
-**Grenze.** Die Punkte veranschaulichen den Fluss. Sie liefern keine Spannung in Volt. Der Rahmen ändert die Überdeckung, der Drehgenerator die Ausrichtung.
+**Grenze.** Der Rahmen ändert die Überdeckung, die Kurbel die Ausrichtung. Dieselbe Flussänderung in halber Zeit verdoppelt den Betrag der mittleren Spannung. Für Voltwerte fehlen Flussmaß und Zeitangaben.
 
 **Davor** [Hebel](werkstatt.md#hebel) · [Zeit](anfang.md#zeit)
 
-**Quelle** [OpenStax · University Physics 2, § 13.1, Faradays Gesetz](https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law) · [§ 13.6, Abb. 13.27, Generator](https://openstax.org/books/university-physics-volume-2/pages/13-6-electric-generators-and-back-emf)
+**Quelle** [OpenStax · University Physics 2, § 13.1, Gleichungen 13.1 und 13.2](https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law) · [§ 13.6, Beispiel 13.9 und Abb. 13.27](https://openstax.org/books/university-physics-volume-2/pages/13-6-electric-generators-and-back-emf)
 
 ## Schalten
 
