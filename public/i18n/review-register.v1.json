@@ -129,6 +129,13 @@
       "warum-ich-glaube-dass-ich-funktioniere": {
         "status": "draft"
       },
+      "vera-os": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed_at": null,
+        "source_commit": null,
+        "review_url": null
+      },
       "vera-einfach-erklaert": {
         "status": "draft"
       },
@@ -426,6 +433,13 @@
         "source_commit": null,
         "review_url": null
       },
+      "kubernetes": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed_at": null,
+        "source_commit": null,
+        "review_url": null
+      },
       "mcp": {
         "status": "draft",
         "reviewer": null,
@@ -672,6 +686,15 @@
       "status": "shared_bilingual",
       "priority": "support",
       "target": "docs/open-research.md",
+      "reviewer": null,
+      "reviewed_at": null,
+      "source_commit": null,
+      "review_url": null
+    },
+    "methane-replay.md": {
+      "status": "shared_bilingual",
+      "priority": "support",
+      "target": "docs/methane-replay.md",
       "reviewer": null,
       "reviewed_at": null,
       "source_commit": null,

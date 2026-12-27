@@ -1,0 +1,18 @@
+---
+import {timeline} from "../lib/timeline.mjs";
+import {base} from "../lib/paths.mjs";
+import project from "../../public/project.json" with {type:"json"};
+import "../styles/timeline.css";
+
+const {lang} = Astro.props;
+// Inert JSON, escaped even for a historical subject containing a closing script tag.
+const data = JSON.stringify(timeline(lang)).replaceAll("<", "\\u003c");
+---
+<div class="vera-timeline" hidden data-base={base} data-repo={project.repository} lang={lang}>
+  <script type="application/json" is:inline set:html={data}></script>
+</div>
+<script>
+  import {mountTimeline} from "../client/timeline.mjs";
+  const strip = document.querySelector(".vera-timeline");
+  if (strip) mountTimeline(strip);
+</script>

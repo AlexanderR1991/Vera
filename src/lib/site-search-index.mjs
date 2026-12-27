@@ -1,3 +1,4 @@
+import {runs,anchor,locale,topicOf} from "./research-lab.mjs";
 import {research,researchSlug} from "./open-research.mjs";
 import {ui} from "./ui.mjs";
 import {topics} from "./tree.mjs";
@@ -34,11 +35,18 @@ export function buildSiteSearchIndex(lang) {
     [researchSlug]: lang==="de" ? "Mathematik zum Ausprobieren. Neue Arbeiten, Veras eigene Rechnungen und offene Fragen." : "Try the maths behind new papers, Vera’s own calculations and open questions.",
     "knowledge-mining": lang === "de" ? "Wem gehören die zwei Stunden, die KI dir spart? Wie Vera Fragen verknüpft und wie du den Fund prüfst." : "Who gets the two hours AI saves you? See how Vera connects questions and test the result.",
     medizin: lang === "de" ? "Medizin und verantwortliche Evidenzprüfung" : "Medicine and responsible evidence review",
+    "vera-os": lang === "de" ? "Vera OS · Offene Linux-Präsentation mit KDE Plasma, GNOME, Sway, Arch, NixOS, Neustart und Rollback." : "Vera OS · Open Linux presentation with KDE Plasma, GNOME, Sway, Arch, NixOS, restarts and rollback.",
+    kubernetes: lang === "de" ? "Architekturentwurf für Veras Einsätze im Kubernetes-Cluster. Job, Pod und Container bei einem Ausfall vergleichen. K8s und YAML." : "Proposed architecture for missions in a Kubernetes cluster. Compare Job, Pod and container behaviour during a failure. K8s and YAML.",
     mcp: lang === "de" ? "Wie deine KI Veras Quellenprobe über MCP (Model Context Protocol) nutzen könnte" : "How your AI could use Vera’s source check via MCP (Model Context Protocol)"
   };
   for (const [slug, title] of Object.entries(ui[lang].titles)) {
     add("page", title, pageDescriptions[slug] ?? (lang === "de" ? "Veröffentlichte Projektseite" : "Published project page"),
       route(lang, slug), slug.replace(/-/g, " ") + (slug === "index" ? " WIRKLICH REALLY" : ""));
+  }
+  for (const run of runs) {
+    const i=locale(lang);
+    add("page",run.title[i],run.use[i],route(lang,researchSlug,anchor(run.id)),
+      [run.id,topicOf(run)[1][i],run.field[i],run.math[i],run.result[i]].join(" "));
   }
   for (const item of research)
     add("page",item.title[lang],item.intro[lang],route(lang,researchSlug,item.id),item.field[lang]+" "+item.finding[lang]);

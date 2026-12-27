@@ -1,0 +1,118 @@
+---
+import {desktops} from "../lib/vera-os.mjs";
+import {compare,people,inks,namesFor,joins,strand,verdict} from "../lib/vera-unity.mjs";
+import {pathFor} from "../lib/paths.mjs";
+import "../styles/vera-unity.css";
+const {lang,source}=Astro.props;
+const t=(de:string,en:string)=>lang==="de"?de:en;
+const start=compare(1);
+const result=start.many;
+const ruleLabels={one:t("Eine für alle","One for all"),many:t("Freie Wahl","Free choice")};
+const columns=[t("Profile","Profiles"),t("Oberflächen","Desktops"),t("Gemeinsamer Kern","Shared core")];
+const options=[...desktops,t("Andere","Other")];
+const format=(n:number)=>n+" / "+people.length;
+const count=(n:number)=>n+t(" von 5"," of 5");
+const bloom=Array.from({length:105},(_,i)=>{
+  const a=i*Math.PI*2/105;
+  return {angle:360*i/105,rx:75+16*Math.sin(5*a),ry:55+8*Math.cos(3*a),stroke:inks[Math.floor(i/21)]};
+});
+---
+<section class="vu" data-unity id="test" aria-labelledby="vu-title">
+  <div class="vu-wrap">
+    <div class="vu-intro">
+      <div>
+        <span class="vu-meta">Vera OS &nbsp; / &nbsp; {t("Testumgebung","Test environment")}</span>
+        <h1 id="vu-title">{t("Ein vereintes Linux","A united Linux")}</h1>
+      </div>
+      <div class="vu-choice" role="group" aria-labelledby="vu-ask">
+        <p id="vu-ask">{t("Welche Oberfläche möchtest du behalten?","Which desktop do you want to keep?")}</p>
+        <div>
+          {options.map((name,i)=><button type="button" disabled data-vu-pick={i} aria-pressed={i===1?"true":"false"}>{name}</button>)}
+        </div>
+      </div>
+    </div>
+    <div class="vu-map">
+      <div class="vu-labels" aria-hidden="true">{columns.map(label=><span>{label}</span>)}</div>
+      <div class="vu-network">
+        <svg class="vu-wires" viewBox="0 0 1000 300" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          {people.map((_,i)=><path data-vu-line={i} d={strand(i,result.paths[i])} stroke={inks[i]} stroke-width=".58" vector-effect="non-scaling-stroke" />)}
+        </svg>
+        <ol class="vu-people">
+          {people.map((name,i)=>(
+            <li data-vu-row={i} style={"--thread:"+inks[i]}>
+              <span>{name??t("Du","You")}</span>
+              <small>{namesFor(start.accepts[i]).join(" / ")}</small>
+              <em hidden>{t("offen","open")}</em>
+              <span class="vu-access" data-vu-assignment>{desktops[result.paths[i]]}</span>
+            </li>
+          ))}
+        </ol>
+        {desktops.map((name,i)=>(
+          <span class="vu-join" data-vu-join={i} style={"top:"+joins[i]+"%"} aria-hidden="true">{name}</span>
+        ))}
+        <div class="vu-centre" aria-hidden="true">
+          <svg viewBox="-100 -100 200 200" fill="none">
+            {bloom.map(b=><ellipse rx={b.rx} ry={b.ry} transform={"rotate("+b.angle+")"} stroke={b.stroke} stroke-width=".46" opacity=".66"/>)}
+            <circle r="41.5" fill="#06090d" stroke="#a9bfce" stroke-width=".52"/>
+            {inks.map((ink,i)=><circle data-vu-arc={i} r="38" stroke={ink} stroke-width="1.7" pathLength="100" stroke-dasharray="19 81" transform={"rotate("+(i*72-90)+")"}/>)}
+          </svg>
+          <div><strong data-vu-total>{format(result.count)}</strong><span>Linux</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="vu-decision">
+      <div class="vu-rules" role="group" aria-label={t("Zwei Regeln vergleichen","Compare two rules")}>
+        {(["one","many"] as const).map(rule=>(
+          <button type="button" disabled data-vu-rule={rule} aria-pressed={rule==="many"?"true":"false"}>
+            <span>{ruleLabels[rule]}</span> <strong>{format(start[rule].count)}</strong>
+          </button>
+        ))}
+      </div>
+      <div class="vu-answer" role="status" aria-atomic="true">
+        <strong data-vu-answer>{verdict(lang,result)}</strong>
+        <span data-vu-solution>{count(result.count)} · {namesFor(result.mask).join(" + ")}</span>
+      </div>
+    </div>
+    <noscript><p>{t("Im gezeigten Beispiel erreicht GNOME allein drei Profile. Alle drei Oberflächen zusammen erreichen fünf. Mit JavaScript kannst du selbst wählen.","GNOME alone matches three profiles here. Together the three desktops match all five. Enable JavaScript to change the example.")}</p></noscript>
+    <p class="vu-plain">{t("Vier Beispielprofile und deine Wahl. Jede Linie führt über eine passende Oberfläche zum selben Linux-Kern. Gestrichelte Linien zeigen, wem noch eine Option fehlt.",
+      "Four sample profiles and your choice. Each line connects a person to the same Linux core through a desktop they accept. A dashed line marks someone still missing an option.")}</p>
+    <details class="vu-math">
+      <summary>{t("Wie bringt uns die Mathematik zusammen?","How does the maths bring us together?")}</summary>
+      <div class="vu-logic">
+        <div>
+          <p>{t("Mina möchte Plasma behalten. Jan nutzt nur Sway. Beide können dieselbe Linux-Basis verwenden, wenn die Oberfläche pro Person wählbar ist.",
+            "Mina wants to keep Plasma. Jan only uses Sway. They can share a Linux base if each person can choose a desktop.")}</p>
+          <p>{t("Bei „Eine für alle“ vergleichen wir die drei einzelnen Oberflächen. Bei „Freie Wahl“ kommen die vier Kombinationen dazu. Jede Person zählt einmal, sobald eine ihrer Möglichkeiten dabei ist.",
+            "“One for all” compares the three single desktops. “Free choice” adds the four combinations. Each person counts once if at least one of their options is available.")}</p>
+          <p>{t("Der Pfeil zeigt das Angebot, das unter der gewählten Regel die meisten Menschen erreicht. Bei Gleichstand gewinnt die kleinere Auswahl, dann die erste passende Zeile.",
+            "The arrow marks the offer that includes the most people under the selected rule. Ties go to the smaller set, then the first matching row.")}</p>
+          <p class="vu-equation"><span class="vu-access">{t("Ein Profil passt, wenn die Schnittmenge aus Wunsch und Angebot nicht leer ist.","A profile matches if its preferences and the offered set intersect.")}</span><span aria-hidden="true">Wᵢ ∩ A ≠ ∅</span></p>
+          <p>{t("Wᵢ sind die akzeptierten Oberflächen einer Person, A ist das Angebot. „Andere“ bleibt offen, bis wir die gewünschte Oberfläche einbeziehen.",
+            "Wᵢ is the set one person accepts and A is the set on offer. Other stays open until we include that desktop.")}</p>
+        </div>
+        <table>
+          <caption>{t("Sieben Angebote","Seven offers")} · <span data-vu-current>{ruleLabels.many}</span></caption>
+          <thead><tr><th scope="col">{t("Angebot","Offer")}</th><th scope="col">{t("Passt für","Matches")}</th></tr></thead>
+          <tbody>{start.trials.map(trial=>(
+            <tr data-vu-option={trial.mask} aria-current={trial.mask===result.mask?"true":"false"}>
+              <th scope="row"><span aria-hidden="true">→</span>{namesFor(trial.mask).join(" + ")}</th>
+              <td>{format(trial.count)}</td>
+            </tr>
+          ))}</tbody>
+        </table>
+      </div>
+      <p>{t("Der Versuch vergleicht Wünsche. Er installiert nichts und prüft weder Hardware noch Treiber. Deine Auswahl bleibt bis zum Neuladen im Browser.",
+        "The trial compares preferences in this browser until you reload. It installs nothing and does not check hardware or drivers.")}</p>
+      <div class="vu-links">
+        <a href={source+"src/lib/vera-unity.mjs"}>{t("Rechnung im Quellcode","Calculation in code")} ↗</a>
+        <a href={source+"tests/vera-unity.test.mjs"}>{t("Tests","Tests")} ↗</a>
+        <a href={pathFor(lang,"forum/vera-os")}>{t("Was fehlt dir?","What is missing for you?")} ↗</a>
+      </div>
+    </details>
+  </div>
+</section>
+<script>
+  import {mountUnity} from "../client/vera-unity.mjs";
+  const test=document.querySelector("[data-unity]");
+  if(test) mountUnity(test);
+</script>

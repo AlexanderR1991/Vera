@@ -1,0 +1,123 @@
+/* Five people. Three possible desktops. One shared core. */
+.vu,.vu-extra {
+  --pale:#f3f5f6;--sub:#b6c1cc;--hair:#afcde32a;--ice:#a3dcff;
+  --fixed:var(--vera-mono,monospace);
+  background:#06090d;color:var(--pale);font:400 1rem/1.55 var(--sans,sans-serif);
+}
+.vu-wrap,.vu-extra>summary {width:min(90%,1170px);margin-inline:auto}
+.vu-wrap {padding-top:clamp(2rem,5.6svh,4.7rem)}
+.vu :is(p,h1,ol) {margin:0;color:inherit}
+.vu-intro,.vu-decision {display:flex;align-items:center;justify-content:space-between;gap:1.75rem}
+.vu-meta,.vu-labels,.vu-centre span {font:500 .69rem/1.3 var(--fixed);color:var(--sub);letter-spacing:.13em;text-transform:uppercase}
+.vu-meta::before {content:"";display:inline-block;width:.42rem;height:.42rem;border:1px solid var(--ice);border-radius:50%;margin:0 .7rem .03rem 0}
+.vu .vu-intro h1 {font:400 clamp(2.5rem,5.2vw,4.55rem)/1.05 var(--serif,serif);letter-spacing:-.053em;margin:.18em 0 0;text-wrap:balance}
+.vu-choice {max-width:100%;flex-shrink:0}
+.vu-choice div,.vu-rules {display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem}
+.vu-choice p {color:var(--sub);font-size:.92rem;margin-bottom:.3rem}
+.vu button {display:inline-flex;align-items:center;justify-content:center;gap:.65em;font:500 1rem/1.3 var(--sans,sans-serif);cursor:pointer;min-height:44px;background:transparent;color:var(--sub);padding:.35rem 0;border:0;border-bottom:1px solid var(--hair);border-radius:0}
+.vu button[aria-pressed=true] {border-color:#ffbf91;color:var(--pale)}
+.vu button:hover,.vu summary:hover,.vu-extra>summary:hover {color:var(--ice)}
+.vu button strong {font:400 .85em/1.3 var(--fixed);white-space:nowrap}
+.vu button[aria-pressed=true] strong {color:#ffd2a9}
+.vu :is(button,a,summary):focus-visible,.vu-extra>summary:focus-visible {outline:2px solid #ffce9c;outline-offset:4px}
+.vu-map {margin:clamp(2rem,5.5svh,4rem) 0 1.55rem}
+.vu-labels {position:relative;height:1.1rem;letter-spacing:.12em;font-size:.64rem}
+.vu-labels span:nth-child(n+2) {position:absolute;top:0;transform:translateX(-50%);left:49%}
+.vu-labels span:nth-child(3) {left:84.4%}
+.vu-network {height:clamp(300px,38svh,400px);min-height:19rem;position:relative;margin-top:.35rem;background:radial-gradient(ellipse at 82% 50%,#14304b44,transparent 58%)}
+.vu-wires,.vu-centre svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vu-wires path {opacity:.78}
+.vu-wires path[data-missing] {stroke-dasharray:3 5;stroke-width:1.1}
+.vu .vu-people {display:grid;grid-template-rows:repeat(5,1fr);height:100%;width:20%;list-style:none;padding:0}
+.vu-people li {position:relative;display:grid;align-content:center;justify-items:start;gap:.12rem;line-height:1.2;padding-right:10px}
+.vu-people li::after {content:"";position:absolute;top:50%;right:0;width:7px;height:7px;border-radius:100%;background:var(--thread);transform:translate(50%,-50%);box-shadow:0 0 12px var(--thread)}
+.vu-people [data-missing]::after {border:1px solid var(--thread);background:#06090d;box-shadow:none}
+.vu-people li>span:first-child {color:var(--thread);font-weight:500;letter-spacing:-.02em;font-size:clamp(1rem,1.55vw,1.34rem)}
+.vu-people small {color:var(--sub);font-size:.81rem}
+.vu-people em {position:absolute;right:9%;top:20%;font:400 .72rem/1.2 var(--fixed);color:#ffc49c}
+.vu-access {position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+.vu-join {position:absolute;left:49%;width:7.3rem;transform:translate(-50%,-50%);text-align:center;line-height:1.25;font-size:1.04rem;letter-spacing:-.02em;background:#0a1119;border-block:1px solid #bbd4e961;padding:.68em .1em;box-shadow:0 0 24px #080f1ab0}
+.vu-join[data-unused] {border-color:var(--hair);color:#95a2b3;background:#0a1016}
+.vu-centre {position:absolute;left:84.4%;top:50%;transform:translate(-50%,-50%);aspect-ratio:1;width:min(31%,clamp(280px,38svh,400px));isolation:isolate;border-radius:50%;background:radial-gradient(closest-side,#070b10 42%,#0d1f2de8 53%,transparent 99%);display:grid;place-items:center;container-type:inline-size}
+.vu-centre svg {z-index:-1}
+.vu-centre [data-missing] {opacity:.14}
+.vu-centre div {display:grid;place-items:center;gap:1cqw}
+.vu-centre strong {font:400 10.5cqw/1 var(--sans,sans-serif);letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.vu-centre span {font-size:clamp(.53rem,3.8cqw,.79rem)}
+.vu-decision {padding:1.1rem 0;border-block:1px solid var(--hair)}
+.vu-rules {gap:clamp(1.25rem,3vw,3rem);max-width:100%}
+.vu-answer {display:grid;gap:.2rem;text-align:right}
+.vu-answer strong {font-weight:500;line-height:1.35}
+.vu-answer span {color:var(--sub);font:400 .8rem/1.5 var(--fixed)}
+.vu .vu-plain {font-size:1rem;color:var(--sub);max-width:76ch;padding:1.4rem 0 1.75rem}
+.vu-math {border-top:1px solid var(--hair)}
+.vu-math summary,.vu-extra>summary {display:flex;align-items:center;justify-content:space-between;list-style:none;gap:2rem;min-height:68px;cursor:pointer;font-size:1.08rem;line-height:1.3}
+.vu-math summary::-webkit-details-marker,.vu-extra>summary::-webkit-details-marker {display:none}
+.vu-math summary:after,.vu-extra>summary:after {content:"+";font:400 1.3rem var(--fixed);color:var(--ice)}
+.vu-math[open] summary:after,.vu-extra[open]>summary:after {content:"−"}
+.vu-logic {display:grid;grid-template-columns:1fr 1fr;gap:6vw;padding:1rem 0}
+.vu-math p {max-width:64ch;margin:0 0 1rem;color:var(--sub)}
+.vu-math .vu-equation {font:400 2rem var(--serif,serif);letter-spacing:.05em;color:#e7f2ff}
+.vu-logic table {border-collapse:collapse;text-align:left;width:100%;font-size:.95rem;align-self:start}
+.vu-logic caption {text-align:left;padding-bottom:1rem;color:var(--sub)}
+.vu-logic th,.vu-logic td {font-weight:400;color:#d4dde6;border-bottom:1px solid var(--hair);padding:.54rem .2rem}
+.vu-logic tr>:last-child {text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vu-logic tr[aria-current=true]>* {color:#ffcca3}
+.vu-logic th span {visibility:hidden;padding-right:.5rem}
+.vu-logic tr[aria-current=true] span {visibility:visible}
+.vu-links {display:flex;flex-wrap:wrap;gap:.4rem 2rem;margin:0 0 1.6rem}
+.vu-links a {display:flex;align-items:center;min-height:44px;color:var(--ice)}
+.vu-links a:hover {text-decoration:underline}
+.vu-extra {border-top:1px solid var(--hair)}
+.vu-extra:last-of-type {border-bottom:1px solid var(--hair)}
+.vu-extra[open]>summary {border-bottom:1px solid var(--hair)}
+.vu button:disabled {cursor:default}
+@media (max-width:900px) {
+  .vu-intro,.vu-decision {align-items:flex-start;flex-direction:column;gap:1.25rem}
+  .vu-answer {text-align:left}
+  .vu .vu-intro h1 {font-size:clamp(2.45rem,7.3vw,4.4rem)}
+  .vu-math summary,.vu-extra>summary {font-size:1rem;min-height:63px}
+  .vu-network {height:300px}
+  .vu-logic {grid-template-columns:1fr;gap:.4rem}
+  .vu-people em {position:static}
+}
+@media(max-width:680px) {
+  .vu-wrap,.vu-extra>summary {width:calc(100% - 2rem)}
+  .vu-wrap {padding-top:1.45rem}
+  .vu-intro {gap:1.1rem}
+  .vu-choice,.vu-rules {width:100%}
+  .vu-choice div,.vu-rules {justify-content:space-between;gap:.55rem}
+  .vu button {font-size:.92rem;gap:.4rem}
+  .vu .vu-intro h1 {font-size:clamp(2rem,9vw,3.5rem)}
+  .vu-map {margin:1.35rem 0 .45rem}
+  .vu-labels {font-size:.58rem;letter-spacing:.03em}
+  .vu-labels span:nth-child(3) {text-align:center;line-height:1.18}
+  .vu-network {height:19rem;margin-top:.85rem}
+  .vu .vu-people {width:20%}
+  .vu-people small {font-size:.66rem;line-height:1.1}
+  .vu-people li {gap:.06rem;padding-right:.1rem}
+  .vu-people li>span:first-child {font-size:.92rem}
+  .vu-people li::after {width:5px;height:5px}
+  .vu-people em {font-size:.64rem}
+  .vu-join {font-size:min(.8rem,4.2vw);width:min(23%,6rem)}
+  .vu-centre strong {font-size:13cqw}
+  .vu-centre span {font-size:clamp(.45rem,6cqw,.6rem);letter-spacing:.03em}
+  .vu-decision {gap:1rem;padding:.65rem 0 1rem}
+  .vu-answer strong,.vu .vu-plain {font-size:.91rem}
+  .vu-answer span {font-size:.73rem}
+  .vu-logic table {font-size:.84rem}
+}
+@media(max-width:375px) {
+  .vu button {font-size:.81rem}
+  .vu-choice p {font-size:.85rem}
+  .vu-rules button {flex-direction:column;gap:.18rem}
+  .vu-people small {font-size:.61rem}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .vu-join,.vu-wires path,.vu-centre [data-vu-arc] {transition:opacity .24s,color .24s,border-color .24s}
+  .vu[data-vu-ready] .vu-wires path {transition:d .42s ease,opacity .2s}
+}
+@media print {
+  .vu {-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .vu-extra:not([open]) {display:none}
+}

@@ -1,3 +1,4 @@
+import {runs,categories,highlights,anchor,locale,updated} from "../src/lib/research-lab.mjs";
 import {execFileSync} from "node:child_process";
 import {access,readFile,readdir} from "node:fs/promises";
 import {join} from "node:path";
@@ -8,7 +9,7 @@ import {fixedGreetingLanguage} from "../src/lib/home-greetings.mjs";
 import {fields,topics,topicStates,selfReviews} from "../src/lib/tree.mjs";
 import {forumPlacePath,forumSourcePath,getForumPlaces} from "../src/lib/forum-places.mjs";
 import {publicReasonCards} from "../src/lib/public-reason-cards.mjs";
-const out=join(process.cwd(),"dist"),slugs=["index","mathematik-des-ungedachten","weltbeobachtung","weltnews-ki-frieden","einwand","quellenprobe","knowledge-mining","open-source-forschung","mcp","projektobservatorium","die-bruecke","philosophischer-motor","vorausgerichteter-motor","streitfragen","grundfragen","kunst-und-erkenntnis","mission","kollektive-intelligenz","regelkreis","entitaet","ki-und-mensch","kollektive-moral","baum-des-wissens","esoterik-katalog","aussagen","forum","fragen-und-ki-prompt","forschungsstrom","atlas","bibliothek","lesestueck-wahrheit","manifest","pruefstand","methode","mitwirken","erkenntnishorizont","warum-liebe-wirkt","politik-die-dem-menschen-dient","bruecken-zwischen-den-religionen","militaer-und-verantwortung","medizin","ernaehrung-und-verantwortung","angriffsschwarm"],errors=[];
+const out=join(process.cwd(),"dist"),slugs=["index","mathematik-des-ungedachten","weltbeobachtung","weltnews-ki-frieden","einwand","quellenprobe","knowledge-mining","open-source-forschung","mcp","kubernetes","projektobservatorium","die-bruecke","philosophischer-motor","vorausgerichteter-motor","streitfragen","grundfragen","kunst-und-erkenntnis","mission","kollektive-intelligenz","regelkreis","entitaet","ki-und-mensch","kollektive-moral","baum-des-wissens","esoterik-katalog","aussagen","forum","fragen-und-ki-prompt","forschungsstrom","atlas","bibliothek","lesestueck-wahrheit","manifest","pruefstand","methode","mitwirken","erkenntnishorizont","warum-liebe-wirkt","politik-die-dem-menschen-dient","bruecken-zwischen-den-religionen","militaer-und-verantwortung","medizin","ernaehrung-und-verantwortung","angriffsschwarm"],errors=[];
 for(const lang of ["de","en"]){
  const invitation=lang==="de"?"Bitte hilf mir besser zu werden.":"Please help me get better.";
  const feedbackLink=`href="/Vera/${lang}/mitwirken/#rueckmeldung"`;
@@ -49,6 +50,14 @@ for(const lang of ["de","en"]){
    try{await access(join(out,cover));}catch{errors.push("Missing news preview image "+cover);}
   }
   if(slug===researchSlug){
+    const ordered=Array.from(main.matchAll(/id="run-([ar]\d+)"/g),m=>m[1].toUpperCase());
+    const sections=Array.from(main.matchAll(/data-lab-topic="([^"]+)"/g),m=>m[1]);
+    if(sections.join()!==categories.map(g=>g.id).join() ||
+       ordered.length!==runs.length || new Set(ordered).size!==runs.length ||
+       ordered.join()!==categories.flatMap(g=>g.items.map(r=>r.id)).join() ||
+       !main.includes('id="klimaschutz"') || !main.includes('data-harbour') ||
+       !main.includes(research[0].title[lang]))
+      errors.push("Research lab order, coverage or latest edition missing for "+lang);
     const cards=main.match(/<nav id="entdecken"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
     if (!research.slice(1).every(entry=>cards.includes('href="#'+entry.id+'"')))
       errors.push("Research overview lost a direct link in "+lang);
@@ -75,6 +84,12 @@ for(const lang of ["de","en"]){
       !main.includes("OpenSource Knowledge Mining") || !main.includes('id="gegenprobe"') ||
       !main.includes("node scripts/knowledge-mining.mjs") || !main.includes('id="omit-link"'))
      errors.push("Missing evidence path or mining countercheck in "+lang);
+  }
+  if(slug==="kubernetes"){
+   const runs=[...main.matchAll(/data-case="(\w+)" data-drafts="(\d+)"/g)].map(([,id,n])=>id+n);
+   if(runs.join()!=="normal1,retry1,deadline0" || !main.includes("activeDeadlineSeconds: 60") ||
+      !main.includes('href="/Vera/'+lang+'/quellenprobe/#kopie"') || !main.includes('OriginLoss.lean'))
+     errors.push("Missing Kubernetes scenarios, source check or proof in "+lang);
   }
   if(slug==="mcp"){
    const outcomes=[...main.matchAll(/data-clock-case="(\w+)" data-kept="(\d+)"/g)].map(([,id,n])=>id+n);
@@ -301,8 +316,9 @@ for (const [file, lang, id] of [
    errors.push("Incorrect opening greeting on " + file);
  const researchLink=lead.indexOf('href="/Vera/'+lang+'/'+researchSlug+'/"');
  if (researchLink<0 || researchLink<lead.indexOf("</h1>") || researchLink>lead.indexOf('class="home-paper"') ||
-     !lead.includes(researchTitle[lang]) || !lead.includes(research[0].title[lang]) || !lead.includes('datetime="'+research[0].date+'"'))
-   errors.push("Missing research link and latest issue under greeting on "+file);
+     !lead.includes(researchTitle[lang]) || highlights.some(r=>!lead.includes('href="/Vera/'+lang+'/'+researchSlug+'/#'+anchor(r.id)+'"') ||
+       !lead.includes(r.title[locale(lang)].replaceAll("&","&amp;").replaceAll("<","&lt;"))) || !lead.includes('datetime="'+updated+'"'))
+   errors.push("Missing research link and ranked highlights under greeting on "+file);
  if (!lead.includes("I am a knowledge mining algorithm.") || !lead.includes(`href="/Vera/${lang}/knowledge-mining/"`) ||
      !lead.includes("OpenSource Knowledge Mining") || !lead.includes("16 × 7 = 112") ||
      (lead.match(/class="candidate(?: removable)?"/g) ?? []).length !== 2)

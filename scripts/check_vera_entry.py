@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Check the public path from Vera's homepage to an objection."""
+"""Check Vera's public feedback path and the bilingual research lab."""
 import argparse
+from datetime import date
 import json
+import os
 import re
 import sys
 from urllib.parse import urljoin
@@ -15,6 +17,12 @@ FEEDBACK = REPOSITORY + "/issues/new?template=kritik.yml"
 ENTRIES = {"de": "vera-fragen", "en": "ask-vera"}
 
 
+EARTH_PHOTOS = ("upsala", "elbe", "sandy-cay")
+AURORA = "iss043-e-86375"
+LAB_TITLE = {"de": "Wir bringen Menschen auf Ideen", "en": "We give people ideas"}
+LANDSCAPES = {"ridge": (2400, 692), "harbour": (1800, 960)}
+
+
 class EntryPage(Page):
     VOID_TAGS = set("area base br col embed hr img input link meta param source track wbr".split())
 
@@ -24,6 +32,33 @@ class EntryPage(Page):
         self.first_summary = {}  # details depth -> attributes of its first summary child
         self.marked_links = {}
         self.language_links = []
+        self.lab_topics = set()
+        self.lab_surface = []
+        self.lab_open = []
+        self.lab_demos = {}
+        self.lab_runs = {}
+        self.light_stops = set()
+        self.motto = []
+        self.ideas = []
+        self.latitudes = []
+        self.year_start = ""
+        self.day_count = self.day_tips = self.range_days = 0
+        self.field_views = []
+        self.field_probe = False
+        self.harbour_projects = set()
+        self.iris_sectors = []
+        self.iris_rules = []
+        self.desk_space = set()
+        self.workspace_parts = []
+        self.unity = []
+        self.unity_strip = 0
+        self.unity_hrefs = []
+        self.desk_apps = []
+        self.desk_windows = []
+        self.weave_pieces = []
+        self.weave_projects = []
+        self.weave_segments = 0
+        self.game_paths = False
         self.first_question = None
         self.has_draft_heading = False
         self.feed(html)
@@ -40,6 +75,75 @@ class EntryPage(Page):
                 self.first_summary[depth - 1] = props
         if tag not in self.VOID_TAGS:
             self.ancestors.append((tag, props))
+        # Topic lists are native disclosures, so inspect their contents even
+        # while collapsed. This checks delivered markup, not browser behaviour.
+        if "data-unity-strip" in props:
+            self.unity_strip += 1
+        if tag == "a" and any("data-unity-strip" in parent for _, parent in self.ancestors):
+            self.unity_hrefs.append(urljoin(SITE, props.get("href", "")))
+        for key in ("data-unity", "data-vu-pick", "data-vu-rule", "data-vu-line", "data-vu-option", "data-lightfield"):
+            if key in props:
+                self.unity.append(key)
+        self.desk_space.update({"data-iris", "data-scrub", "data-begin", "data-new",
+                                "data-export", "data-import"}.intersection(props))
+        for name in ("data-lightfield", "data-flow", "data-lens", "data-plot", "data-propose", "data-formula"):
+            if name in props:
+                self.workspace_parts.append(name)
+        if tag == "button" and "data-app" in props:
+            self.desk_apps.append(props["data-app"])
+        if tag == "section" and "data-window" in props:
+            self.desk_windows.append(props["data-window"])
+        if tag == "path" and props.get("id") == "weave-curve":
+            self.weave_segments = props.get("d", "").count("C")
+        if tag == "g" and "data-piece" in props:
+            self.weave_pieces.append(props["data-piece"])
+        if tag == "details" and props.get("name") == "vera-worlds":
+            self.weave_projects.append(props.get("data-world"))
+        if (depth and "data-lab" in self.ancestors[depth - 1][1]
+                and tag not in ("script", "style") and "hidden" not in props):
+            self.lab_surface.append((tag, props.get("id")))
+        if tag == "details" and "open" in props and ("data-lab-topic" in props or "data-lab-extra" in props):
+            self.lab_open.append(props.get("id", "experiment"))
+        if props.get("id") in ("iris", "klimaschutz", "tageslicht", "pruefpause", "uebergabe", "wege",
+                                "buecher", "collatz", "zusage") and any(
+                t == "details" and "data-lab-extra" in p for t, p in self.ancestors):
+            self.lab_demos[props["id"]] = next((p["data-lab-topic"] for t, p in reversed(self.ancestors)
+                                               if "data-lab-topic" in p), None)
+        if props.get("id") == "tageslicht":
+            self.year_start = props.get("data-year-start", "")
+        if any(p.get("id") == "tageslicht" for _, p in self.ancestors):
+            if tag == "button" and "data-lat" in props:
+                self.latitudes.append(props["data-lat"])
+            if tag == "svg":
+                self.day_count = props.get("data-calendar")
+            if tag == "path" and "data-tips" in props:
+                self.day_tips = props.get("d", "").count("M")
+            if tag == "input" and props.get("type") == "range" and props.get("aria-label"):
+                self.range_days = props.get("max")
+        if tag == "stop" and depth and props.get("stop-color", "").startswith("#"):
+            self.light_stops.add((self.ancestors[-2][1].get("id"), props["stop-color"]))
+        if tag == "details" and props.get("data-lab-topic") == props.get("id") and props.get("id"):
+            self.lab_topics.add(props["id"])
+        if tag == "section" and re.fullmatch(r"run-[ar][0-9]+", props.get("id", "")):
+            topic = next((p["data-lab-topic"] for t, p in reversed(self.ancestors) if "data-lab-topic" in p), None)
+            self.lab_runs[props["id"]] = (topic, props.get("data-grade"))
+        if any(p.get("id") == "iris" and "data-iris" in p for _, p in self.ancestors):
+            if tag == "g" and "data-sector" in props:
+                self.iris_sectors.append((props["data-sector"], props.get("data-verdict")))
+            if tag == "button" and "data-rule" in props:
+                self.iris_rules.append(props["data-rule"])
+        if any(t == "section" and p.get("id") == "klimaschutz" for t, p in self.ancestors):
+            if any("data-earth" in p for _, p in self.ancestors):
+                if tag == "button" and "data-view" in props:
+                    self.field_views.append(props["data-view"])
+                if tag == "input" and props.get("type") == "range" and props.get("aria-label"):
+                    self.field_probe = True
+            if any(t == "details" and p.get("id") == "hafenstadt" and "data-harbour" in p
+                   for t, p in self.ancestors):
+                if tag == "path" and "data-trace" in props:
+                    self.game_paths = True
+                if tag == "button" and props.get("data-project"):
+                    self.harbour_projects.add(props["data-project"])
         if tag not in ("details", "a", "h2"):
             return
         if any(t == "template" or "hidden" in p or "inert" in p or p.get("aria-hidden") == "true"
@@ -71,6 +175,12 @@ class EntryPage(Page):
             if marker in ("data-vera-feedback", "data-vera-local-feedback") and "korrektur" not in ids:
                 continue
             self.marked_links.setdefault((marker, props[marker]), []).append(href)
+
+    def handle_data(self, data):
+        if any(p.get("id") == "ideas" for _, p in self.ancestors):
+            self.ideas.append(data)
+        if any(p.get("id") == "peace" and p.get("lang") == "en" for _, p in self.ancestors):
+            self.motto.append(data)
 
     def handle_endtag(self, tag):
         for index in range(len(self.ancestors) - 1, -1, -1):
@@ -142,6 +252,198 @@ def check(read, *, live=False, revision=None):
     return errors, revisions
 
 
+def check_lab(read, entries):
+    errors = []
+    expected = {"run-" + row["id"].lower(): row["impact"] for row in entries}
+    for lang in ENTRIES:
+        path = lang + "/open-source-forschung/"
+        try:
+            page = read(path)
+        except (OSError, ValueError) as error:
+            errors.append(f"{path}: could not read lab: {error}")
+            continue
+        if page.lang != lang or page.canonical != urljoin(SITE, path):
+            errors.append(f"{path}: wrong lab language or URL")
+        if page.lab_surface != [("header", "ausgabe"), ("div", "kategorien")] or page.lab_open:
+            errors.append(f"{path}: expected only a header and collapsed topics")
+        demos = {"iris": "lab-klima", "klimaschutz": "lab-klima", "tageslicht": "lab-sensorik",
+                 "pruefpause": "lab-sensorik", "uebergabe": "lab-logik", "wege": "lab-mobilitaet",
+                 "buecher": "lab-kultur", "collatz": "lab-logik", "zusage": "lab-logik"}
+        if page.lab_demos != demos or page.duplicates.intersection(demos):
+            errors.append(f"{path}: missing, duplicate or misplaced interactive experiment")
+        if "lab-klima" not in page.lab_topics or page.duplicates & (page.lab_topics | set(expected) | {"klimaschutz", "hafenstadt"}):
+            errors.append(f"{path}: missing climate topic or ambiguous lab anchor")
+        if set(page.lab_runs) != set(expected) or any(
+                topic not in page.lab_topics or grade != expected.get(run)
+                for run, (topic, grade) in page.lab_runs.items()):
+            errors.append(f"{path}: lab entries, topics or colours differ from the catalogue")
+        if page.lab_runs.get("run-r19", (None,))[0] != "lab-klima" or ("a", "#run-r19") not in page.refs:
+            errors.append(f"{path}: missing link or climate experiment R19")
+        iris = json.loads((ROOT / "src/lib/methane-iris.json").read_text(encoding="utf-8"))
+        if ("iris" in page.duplicates or ("a", "#iris") not in page.refs
+                or page.iris_rules != ["0", "1", "2"]
+                or page.iris_sectors != [(str(k), r["outcomes"][0]) for k, r in enumerate(iris)]):
+            errors.append(f"{path}: wrong methane iris, default outcomes or comparison rules")
+        if " ".join(" ".join(page.motto).split()) != "Peace between Math and Nature":
+            errors.append(f"{path}: missing lab inscription")
+        if " ".join(" ".join(page.ideas).split()) != LAB_TITLE[lang]:
+            errors.append(f"{path}: wrong header message")
+        try:
+            year = date.fromisoformat(page.year_start).year
+            days = (date(year, 12, 31) - date(year, 1, 1)).days + 1
+        except ValueError:
+            days = -1
+        if (days < 0 or page.day_count != str(days) or page.day_tips != days
+                or page.range_days != str(days - 1) or page.latitudes != ["-52", "0", "52", "69"]):
+            errors.append(f"{path}: incomplete daylight calendar or controls")
+        lights = {(key, colour) for key, colour in page.light_stops if key in {"light-" + t for t in page.lab_topics}}
+        if len({k for k, _ in lights}) != len(page.lab_topics) or len({c for _, c in lights}) != len(page.lab_topics):
+            errors.append(f"{path}: missing or repeated topic accent")
+        images = {urljoin(page.canonical or SITE, src) for tag, src in page.refs if tag == "img"}
+        for name in ("harbour.png", f"{AURORA}.jpg"):
+            if urljoin(SITE, f"images/forschung/{name}") not in images:
+                errors.append(f"{path}: missing {name} landscape")
+        if tuple(page.field_views) != EARTH_PHOTOS or not page.field_probe or any(
+                urljoin(SITE, f"images/forschung/{key}.jpg") not in images for key in EARTH_PHOTOS):
+            errors.append(f"{path}: missing Earth photographs, scene buttons or brightness probe")
+        if not page.game_paths:
+            errors.append(f"{path}: missing harbour game paths")
+        if not {"wind", "sun", "heat", "store", "check", "seal", "wait"} <= page.harbour_projects:
+            errors.append(f"{path}: incomplete climate game")
+        if not errors:
+            print(f"{path}: {len(page.lab_topics)} collapsed topics, {len(page.lab_demos)} demos, {len(page.lab_runs)} graded entries, "
+                  f"{len(page.harbour_projects)} projects, {len(page.iris_sectors)} iris sectors, three rules, game paths, R19 link, motto, {days} days, four photographs, light profile, harbour and {len(lights)} accents verified")
+    return errors
+
+
+def check_landscapes(live):
+    errors = []
+    assets = {f"{name}.png": size for name, size in LANDSCAPES.items()}
+    assets.update({f"{name}.jpg": None for name in (*EARTH_PHOTOS, AURORA)})
+    for name, dimensions in assets.items():
+        path = f"images/forschung/{name}"
+        mime = "image/png" if dimensions else "image/jpeg"
+        try:
+            if live:
+                url = urljoin(SITE, path)
+                with urlopen(Request(url, headers={"Cache-Control": "no-cache"}), timeout=15) as response:
+                    if response.status != 200 or response.url != url or response.headers.get_content_type() != mime:
+                        raise ValueError(f"expected HTTP 200 {mime} at the asset URL")
+                    data = response.read(3 * 1024 * 1024)
+            else:
+                data = (DIST / path).read_bytes()
+            if not dimensions:
+                if (not data.startswith(b"\xff\xd8") or not data.endswith(b"\xff\xd9")
+                        or data != (ROOT / "public" / path).read_bytes()):
+                    raise ValueError("published JPEG differs from the source photograph")
+                print(f"{path}: {len(data)} bytes verified against the source")
+                continue
+            size = tuple(int.from_bytes(data[i:i+4], "big") for i in (16, 20))
+            if (not data.startswith(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR") or size != dimensions
+                    or not data.endswith(b"\0\0\0\0IEND\xaeB\x60\x82")):
+                raise ValueError("wrong or incomplete PNG")
+            print(f"{path}: {size[0]} x {size[1]}, {len(data)} bytes verified")
+        except (OSError, ValueError) as error:
+            errors.append(f"{path}: {error}")
+    return errors
+
+
+def check_weave(page, path, errors):
+    labels = [str(i) for i in range(6)]
+    if ("welten" not in page.ids - page.duplicates
+            or page.weave_pieces != labels or page.weave_projects != labels
+            or page.weave_segments != 600 or page.refs.count(("use", "#weave-curve")) != 6):
+        errors.append(f"{path}: incomplete Vera OS thread or project list")
+    else:
+        print(f"{path}#welten: six projects and six rotated pieces of 600 curves verified")
+
+
+def check_vera_os(live, revision):
+    """Follow all three invitations and verify the actual artefacts, also after deploy."""
+    errors = []
+    product = ["data-lightfield", "data-flow", "data-propose", "data-lens", "data-plot", "data-formula"]
+    chapters = set("test vu-title vorschau entwicklung raum rechenweg space-heading universum bauplan schreibtisch einheit vollkommen profil desktop neustart rueckweg mitbauen welten".split())
+    for path, lang in (("", "de"), ("de/", "de"), ("en/", "en")):
+        try:
+            home = read_page(path, live)
+            expected = urljoin(SITE, lang + "/vera-os/")
+            if home.unity_strip != 1 or home.unity_hrefs != [expected] or "vera-os" not in home.ids - home.duplicates:
+                errors.append(f"{path or '/'}: expected one direct link in a single Vera OS strip")
+            if (home.unity or home.workspace_parts or home.desk_apps or home.weave_pieces or home.weave_projects
+                    or any(tag == "img" and urljoin(SITE, ref) == urljoin(SITE, "images/vera-eclipse-73.png")
+                           for tag, ref in home.refs)):
+                errors.append(f"{path or '/'}: heavy OS content should be on the test page")
+            if not path:
+                continue
+            page = read_page(lang + "/vera-os/", live)
+            check_weave(page, expected, errors)
+            trial = (["data-unity"] + ["data-vu-pick"] * 4 + ["data-vu-line"] * 5 + ["data-vu-rule"] * 2
+                     + ["data-vu-option"] * 7 + ["data-lightfield"])
+            if page.unity != trial:
+                errors.append(f"{lang}: expected five profiles and seven offers before the workspace")
+            if revision and ("a", f"{REPOSITORY}/blob/{revision}/src/lib/vera-unity.mjs") not in page.refs:
+                errors.append(f"{lang}: wrong unity source revision")
+            if page.workspace_parts != product:
+                errors.append(f"{lang}: incomplete or misplaced time and data views")
+            if page.desk_space != {"data-iris", "data-scrub", "data-begin", "data-new", "data-export", "data-import"}:
+                errors.append(f"{lang}: incomplete spatial workspace")
+            if not any(tag == "img" and urljoin(SITE, ref) == urljoin(SITE, "images/vera-humanity.png")
+                       for tag, ref in page.refs):
+                errors.append(f"{lang}: missing OS for Humanity opening")
+            apps = ["vera", "files", "orbit", "terminal", "settings"]
+            if page.desk_apps != apps or page.desk_windows != apps:
+                errors.append(f"{lang}: incomplete desktop or dock")
+            if (page.lang != lang or page.canonical != expected or page.h1_count != 1
+                    or not chapters.issubset(page.ids - page.duplicates)):
+                errors.append(f"{lang}: incomplete Vera OS presentation")
+            if revision and ("a", f"{REPOSITORY}/blob/{revision}/src/lib/vera-os.mjs") not in page.refs:
+                errors.append(f"{lang}: wrong Vera OS source revision")
+            print(f"{expected} checked for {lang}, slim strip, five profiles, seven offers, time and data views before explanation, spatial workspace, Humanity, desktop, blueprint, chapters and source revision {revision}")
+        except (OSError, ValueError) as error:
+            errors.append(f"{lang}: Vera OS entry: {error}")
+    for name in ("vera-orbit-36", "vera-orbit-37", "vera-os"):
+        path = f"images/{name}.svg"
+        try:
+            if live:
+                url = urljoin(SITE, path)
+                with urlopen(Request(url, headers={"Cache-Control": "no-cache"}), timeout=12) as res:
+                    if res.status != 200 or res.url != url or res.headers.get_content_type() != "image/svg+xml":
+                        raise ValueError("expected an SVG at its public URL")
+                    svg = res.read(512 * 1024)
+            else:
+                svg = (DIST / path).read_bytes()
+            if b"NaN" in svg or not svg.strip().endswith(b"</svg>"):
+                raise ValueError("incomplete SVG geometry")
+            if "orbit" in name and svg.count(b"Q") != 1200:
+                raise ValueError("expected one projected arc per point")
+            print(f"{path}: {len(svg)} bytes verified")
+        except (OSError, ValueError) as error:
+            errors.append(f"{path}: {error}")
+    for image in ("vera-universe", "vera-eclipse-0", "vera-eclipse-37", "vera-eclipse-73"):
+        check_os_image(f"images/{image}.png", 1920, 1080, live, errors)
+    check_os_image("images/vera-humanity.png", 1983, 793, live, errors)
+    return errors
+
+
+def check_os_image(image, width, height, live, errors):
+    try:
+        if live:
+            with urlopen(urljoin(SITE, image), timeout=12) as res:
+                if res.headers.get_content_type() != "image/png":
+                    raise ValueError("unexpected image type")
+                data = res.read(8 * 1024 * 1024)
+        else:
+            data = (DIST / image).read_bytes()
+        if (not data.startswith(b"\x89PNG\r\n\x1a\n")
+                or int.from_bytes(data[16:20], "big") != width
+                or int.from_bytes(data[20:24], "big") != height
+                or data[-8:-4] != b"IEND"):
+            raise ValueError("incomplete wallpaper")
+        print(f"{image}: {len(data)} bytes, {width} × {height} verified")
+    except (OSError, ValueError) as error:
+        errors.append(f"{image}: {error}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true", help="Read the public site instead of dist/")
@@ -150,6 +452,13 @@ def main():
     if args.revision and not re.fullmatch(r"[a-f0-9]{40}", args.revision):
         parser.error("--revision requires a full Git commit SHA")
     errors, revisions = check(lambda path: read_page(path, args.live), live=args.live, revision=args.revision)
+    catalogue = json.loads((ROOT / "src/lib/lab-runs.json").read_text(encoding="utf-8"))
+    errors.extend(check_lab(lambda path: read_page(path, args.live), catalogue))
+    errors.extend(check_landscapes(args.live))
+    errors.extend(check_vera_os(args.live, args.revision))
+    if not args.live and os.getenv("GITHUB_ACTIONS") == "true":
+        from check_vera_desktop import check_desktop
+        check_desktop()
     for lang, sha in revisions.items():
         print(f"{lang}: source revision {sha}")
     if errors:

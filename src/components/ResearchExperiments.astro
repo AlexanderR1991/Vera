@@ -1,0 +1,147 @@
+---
+import {research, issueDate} from "../lib/open-research.mjs";
+import project from "../../public/project.json" with {type:"json"};
+import {shifts} from "../lib/research-shifts.mjs";
+import Gallery from "./ResearchGallery.astro";
+import Reserve from "./ResearchReserve.astro";
+import Shifts from "./ResearchShifts.astro";
+import Routes from "./ResearchRoutes.astro";
+import Books from "./ResearchBooks.astro";
+import Residues from "./ResearchResidues.astro";
+interface Props { lang:"de"|"en"; topic:string }
+const {lang, topic}=Astro.props;
+const t=(de:string,en:string)=>lang==="de"?de:en;
+const demos={shifts:Shifts, routes:Routes, books:Books, residues:Residues};
+const sha=process.env.GITHUB_SHA ?? "";
+const source=project.repository+"/blob/"+(/^[a-f0-9]{40}$/.test(sha)?sha:"main")+"/";
+
+// Use stable experiment names so a new edition cannot move previous links.
+const byExperiment:Record<string,string> = {
+  reserve:"lab-sensorik", shifts:"lab-logik", routes:"lab-mobilitaet",
+  books:"lab-kultur", residues:"lab-logik"
+};
+---
+{research.map((item,i)=>{
+  if ((byExperiment[item.experiment] ?? "lab-logik")!==topic) return null;
+  const Demo=demos[item.experiment as keyof typeof demos];
+  return <details class="lab-extra lab-journal" data-lab-extra>
+    <summary><span>{t("Versuch","Experiment")}</span>{item.title[lang]}</summary>
+    <section id={item.id} aria-labelledby={item.id+"-title"}>
+    <div class="row-title">
+      <a class="issue" href={"#"+item.id}>{i===0?t("Modellversuch","Model experiment"):issueDate(item.date,lang)} · {item.field[lang]}</a>
+      {i===0?<a class="up" href="#entdecken">{t("Mehr Versuche","More experiments")} ↓</a>:<a class="up" href="#ausgabe">{t("Zur Übersicht","Contents")} ↑</a>}
+    </div>
+    {item.experiment==="reserve"?
+      <Reserve {lang} {item} />:
+      <div class="question">
+      <div class="text">
+        <h2 id={item.id+"-title"}>{item.title[lang]}</h2>
+        <p class="lead">{item.intro[lang]}</p>
+      </div>
+      <div class="trial"><Demo lang={lang} /></div>
+      </div>}
+    <details class="evidence" open={item.experiment!=="reserve"}>
+      <summary>{t("Was sagt die Forschung?","What does the research say?")}</summary>
+      <div class="context">
+        <h3>{item.kind[lang]}</h3>
+        <p>{item.finding[lang]}</p>
+        <a class="cite" href={item.url}>{item.cite} →</a>
+        <h3>{t("Was wir damit tun können","What we can do with it")}</h3>
+        <p>{item.use[lang]}</p>
+      </div>
+    <div class="next">
+      <p><span>{t("Offene Frage","Open question")}</span>{item.next[lang]}</p>
+      <div>
+        <a href={source+"src/lib/research-"+item.experiment+".mjs"}>{t("Quellcode","Code")} →</a>
+        <a href={source+"tests/research-"+item.experiment+".test.mjs"}>{t("Test nachrechnen","Reproduce")} →</a>
+      </div>
+    </div>
+    </details>
+  </section>
+  {i===0&&<Gallery {lang} />}</details>
+})}
+{topic==="lab-logik"&&<details class="lab-extra lab-journal" data-lab-extra>
+  <summary><span>{t("Versuch","Experiment")}</span>{t("Hält die Zusage auch morgen?","Will the promise still hold tomorrow?")}</summary>
+  <section id="zusage" aria-labelledby="zusage-title">
+  <div class="row-title">
+    <a class="issue" href="#zusage">{t("Vera verbindet zwei Versuche","Vera connects two experiments")}</a>
+    <a class="up" href="#ausgabe">{t("Zur Übersicht","Contents")} ↑</a>
+  </div>
+  <div class="question">
+    <div class="text">
+      <h2 id="zusage-title">{t("Hält die Zusage auch morgen?","Will the promise still hold tomorrow?")}</h2>
+      <p class="lead">{t("Wir versprechen dem Team, dass nach dem Teilen niemand mehr zwölf Stunden arbeiten muss. Dann ändern sich die Schätzungen für die Übergabe zweimal.",
+        "We promise the team that after sharing, nobody will have to work twelve hours or more. Then the estimated handover time changes twice.")}</p>
+    </div>
+    <div class="trial">
+      <table>
+        <caption>{t("Drei Schätzungen für denselben Dienstplan","Three estimates for the same rota")}</caption>
+        <thead><tr>
+          <th scope="col">{t("Fassung","Version")}</th>
+          <th scope="col">{t("Extra im Team","Extra, team")}</th>
+          <th scope="col">{t("Je Person","Each")}</th>
+          <th scope="col">{t("Unter 12 h?","Below 12 h?")}</th>
+        </tr></thead>
+        <tbody>{[3,15,6].map((h,i)=><tr>
+          <th scope="row">{i+1}</th><td>+{h} h</td><td>{shifts(h).each} h</td>
+          <td>{shifts(h).saved>0 ? t("Ja","Yes") : t("Nein","No")}</td>
+        </tr>)}</tbody>
+      </table>
+      <p>{t("Bei sieben möglichen Schätzungen von 0 bis 18 Stunden in Dreierschritten gibt es 343 Folgen. In 48 davon hält die Zusage am Anfang und am Ende, dazwischen aber nicht. Das zählt Modellfälle, keine beobachteten Häufigkeiten.",
+        "Seven estimates from 0 to 18 hours in steps of three give 343 sequences. In 48 of them the promise holds at both ends but fails in the middle. These are model cases, not observed frequencies.")}</p>
+    </div>
+    <div class="context">
+      <h3>{t("Eine Idee für die Planung","A planning idea")}</h3>
+      <p>{t("Neben der letzten Schätzung könnte die Software auch die höchste seit der Zusage speichern. Sobald sie zwölf Stunden erreicht, sollte das Team nachsehen, welche Mitteilungen es schon verschickt hat. Welche früheren Zusagen müssten wir noch einmal prüfen?",
+        "The software could keep the highest estimate since the promise as well as the latest one. When the peak reaches twelve extra hours, the team could check what it has already told people. Which earlier commitments should we revisit?")}</p>
+      <a class="cite" href="#uebergabe">{t("Dienstplan","Rota")}</a> · <a class="cite" href="#buecher">{t("Zwischenstände","Revisions")}</a> · <a class="cite" href={source+"tests/research-shifts.test.mjs"}>{t("Alle 343 Fälle","All 343 cases")} →</a>
+    </div>
+  </div>
+  </section>
+</details>}
+<style>
+  .question{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0 var(--space)}
+  h1,h2,h3,p{margin:0}
+  .evidence{border-block-start:1px solid var(--vera-line)}
+  .evidence summary{padding:1rem 0;line-height:1.4;font-weight:500;min-height:3.5rem}
+  .evidence .context{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--space)}
+  .evidence .context :is(h3,p):nth-of-type(2){grid-column:2}
+  .evidence .cite{grid-area:3/1}
+  .evidence .context h3{grid-row:1;margin-top:.7rem}
+  .evidence .context p{grid-row:2}
+  .question+.evidence{margin-top:1.6rem}
+  #pruefpause{padding-bottom:1.4rem}
+  .lab-extra h2{font-size:clamp(2.1rem,3.8vw,3.55rem);line-height:1.04;margin-bottom:1.1rem}
+  .issue,.next span{font:500 .78rem/1.6 var(--vera-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--vera-signal)}
+  .lead{font-size:clamp(1.13rem,1.5vw,1.33rem);line-height:1.45;text-wrap:pretty;max-width:46ch}
+  .row-title{display:flex;align-items:center;gap:1.25rem}
+  a:hover{text-decoration:underline;text-underline-offset:.25em}
+  section{padding-block:var(--space);border-top:1px solid #52575a}
+  section{scroll-margin-top:5.5rem}
+  .row-title{justify-content:space-between;margin-bottom:1.45rem}
+  .up,.cite,.next a{font-size:.92rem;color:var(--vera-ice)}
+  .up{flex-shrink:0}
+  .trial{min-width:0;grid-column:2;grid-row:1/3;align-self:start;padding:clamp(1rem,2.1vw,1.9rem);background:var(--vera-panel)}
+  .question{grid-template-rows:auto 1fr}
+  .context h3{margin:1.6rem 0 .45rem;font:600 1rem/1.45 var(--sans);letter-spacing:0}
+  .context p{line-height:1.62;font-size:1.025rem;text-wrap:pretty}
+  .cite{display:inline-block;margin-top:.7rem;line-height:1.4}
+  .next{display:flex;justify-content:space-between;align-items:end;gap:1rem 2rem;flex-wrap:wrap;margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--vera-line)}
+  .next p{font:italic 400 1.33rem/1.4 var(--serif);max-width:52ch;color:var(--vera-paper);text-wrap:pretty}
+  .next span{display:block;margin-bottom:.3rem}
+  .next a+a{display:inline-block;margin-inline-start:1.25rem}
+  table{width:100%;margin-bottom:1.35rem;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  caption{text-align:left;margin-bottom:.85rem}
+  td,th{text-align:right;border-bottom:1px solid var(--vera-line);padding:.7rem .22rem;color:var(--vera-ice)}
+  th:first-child{text-align:left}
+  thead th{color:var(--vera-dim);font-size:.85rem;font-weight:500;line-height:1.25}
+  tbody tr:nth-child(2) :is(td,th){color:var(--vera-signal)}
+  @media(max-width:26rem){td,th{font-size:.91rem}thead th{font-size:.77rem}}
+  @media(max-width:54rem){
+    .question,.evidence .context{display:block}
+    .evidence .context h3{margin-top:1.2rem}
+    .trial{margin-block:1.6rem}
+    .row-title{gap:.65rem}
+    .row-title .issue,.up{font-size:.74rem;letter-spacing:.02em}
+  }
+</style>

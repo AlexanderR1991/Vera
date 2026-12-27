@@ -1,0 +1,244 @@
+---
+import "../styles/experiments.css";
+import Layout from "../layouts/SiteLayout.astro";
+import ClusterCutaway from "./ClusterCutaway.astro";
+import {pathFor} from "../lib/paths.mjs";
+import {jobName, deadline, jobTemplate, scenarios} from "../lib/kubernetes-demo.mjs";
+import project from "../../public/project.json" with {type:"json"};
+interface Props {lang:"de"|"en"}
+const {lang}=Astro.props;
+const t=(de:string,en:string)=>lang==="de"?de:en;
+const intro=t("Wie Vera Forschungsaufträge mit Kubernetes steuern könnte. Probiere aus, was passiert, wenn ein Pod die Quellenprobe liefert und danach ausfällt.",
+  "How Vera could run research tasks on Kubernetes. See what happens when a Pod delivers a source check and then fails.");
+const sha=process.env.GITHUB_SHA ?? "";
+const source=project.repository+"/blob/"+(/^[a-f0-9]{40}$/.test(sha)?sha:"main")+"/";
+const docs="https://kubernetes.io/docs/concepts/";
+const cases={
+  normal:{label:t("Normaler Lauf","Normal run"),
+    note:t("Pod A liefert die Quellenprobe und endet erfolgreich. Der Job ist fertig. Ob der Bus fährt, bleibt offen.",
+      "Pod A returns the source check and exits successfully. The Job is complete. Whether the bus runs is still an open question.")},
+  retry:{label:t("Pod-Ausfall","Pod failure"),
+    note:t("Pod A liefert sein Ergebnis und fällt danach aus. Der Job-Controller erzeugt Pod B. Er liefert für dieselbe Einsatz-ID dasselbe Ergebnis. Vera behält einen Entwurf und protokolliert beide Versuche.",
+      "Pod A delivers its result, then fails. The Job controller creates Pod B. It returns identical output for the same mission ID. Vera keeps one draft and records both attempts.")},
+  deadline:{label:t("Zeitlimit","Timeout"),
+    note:t("Nach "+deadline+" Sekunden fehlt die erste Ausgabe noch. Kubernetes beendet den Versuch. Das Zeitlimit gilt für den ganzen Job, deshalb entfällt der zweite Versuch. Es gibt keinen Befund.",
+      "After "+deadline+" seconds there is still no output. Kubernetes stops the attempt. The deadline covers the entire Job, so the unused retry expires too. There is no finding.")}
+};
+const example=scenarios.map(s=>({...s,...cases[s.id as keyof typeof cases],counts:[
+  [s.pods.length,s.pods.length===1?t("Versuch","Attempt"):t("Versuche","Attempts")],
+  [s.writes,s.writes===1?t("Ausgabe","Output"):t("Ausgaben","Outputs")],
+  [s.draft?1:0,s.draft?t("Entwurf","Draft"):t("Entwürfe","Drafts")],
+  [0,t("Freigaben","Approvals")]
+]}));
+---
+<Layout lang={lang} slug="kubernetes" description={intro}>
+<article class="cluster vera-experiment">
+  <header class="split">
+    <div>
+      <p class="eyebrow">{t("Kubernetes  /  Architekturentwurf","Kubernetes  /  Architecture proposal")}</p>
+      <h1>{t("Jeder Einsatz","Every mission")} <em>{t("läuft im Container.","runs in a container.")}</em></h1>
+      <p class="lead">{t("Wir geben Vera eine Frage, einen festen Datenstand und ein Zeitlimit. Kubernetes organisiert die Ausführung. Menschen entscheiden, was veröffentlicht wird.",
+        "We give Vera a question, a fixed set of inputs and a deadline. Kubernetes manages execution. People decide what to publish.")}</p>
+      <p>{t("Im Entwurf beschreibt ein Job den Einsatz. Für jeden Versuch startet ein Pod mit einem Container. Darin läuft Veras Prüfprogramm.",
+        "In this design, a Job describes the mission. Each attempt starts a Pod with one container running Vera’s check.")}</p>
+      <a href="#simulation">{t("Einen Ausfall simulieren","Simulate a failure")} ↓</a>
+    </div>
+    <ClusterCutaway {lang}/>
+  </header>
+
+  <section id="simulation" aria-labelledby="test-heading">
+    <p class="eyebrow">{t("01  /  Simulation  ·  Kein Cluster verbunden","01  /  Simulation  ·  No cluster connected")}</p>
+    <h2 id="test-heading">{t("Was passiert, wenn der Pod ausfällt?","What happens if the Pod fails?")}</h2>
+    <p>{t("Fährt nach der Lesung am Mittwoch noch ein Bus? Drei Meldungen sagen Ja, doch alle gehen auf denselben Aushang zurück. Der Fahrer widerspricht. Prüfe dieselben erfundenen Meldungen unter drei Bedingungen.",
+      "Will there be a bus after Wednesday’s reading? Three reports say yes, all citing the same notice. The driver disagrees. Try the same fictional reports under three different conditions.")}</p>
+    <fieldset>
+      <legend>{t("Ablauf wählen","Choose a scenario")}</legend>
+      <div class="options">
+        {example.map(s=><label><input type="radio" name="scenario" value={s.id} checked={s.id==="retry"} aria-controls="job-output"/>{s.label}</label>)}
+      </div>
+    </fieldset>
+    <div id="job-output" aria-live="polite" aria-atomic="true">
+      {example.map(s=><div class="run" data-case={s.id} data-drafts={s.draft?1:0}>
+        <h3 class="fallback">{s.label}</h3>
+        <div class="stage">
+          <div class="track">
+            <div class="id"><span>Job</span><strong>{jobName}</strong></div>
+            <ol>
+              {s.pods.map((outcome:string,i:number)=><li class:list={[{failed:outcome!=="Succeeded"}]}>
+                <span>Pod {i?"B":"A"}</span>
+                <strong>{outcome==="DeadlineExceeded"?t("Zeit abgelaufen","Timed out"):outcome}</strong>
+              </li>)}
+            </ol>
+            <div class="condition"><span>{t("Job-Status","Job condition")}</span><strong>{s.condition}</strong></div>
+          </div>
+          <div class="counts">
+            {s.counts.map(([n,title])=>
+              <div><b>{n}</b><span>{title}</span></div>)}
+          </div>
+        </div>
+        <div class="result">
+          <p>{s.note}</p>
+          <aside>
+            <span>{t("Quellenprobe","Source check")}</span>
+            <strong>{s.draft?t("Widerspruch bleibt","Conflict remains"):t("Kein Ergebnis","No result")}</strong>
+            <code>{s.draft?"status = "+s.draft.status:"reason = DeadlineExceeded"}</code>
+          </aside>
+        </div>
+      </div>)}
+    </div>
+    <a href={pathFor(lang,"quellenprobe","kopie")}>{t("Die drei Meldungen zum Aushang zurückverfolgen","Trace the three reports back to the notice")} →</a>
+  </section>
+
+  <section class="split spec" id="job" aria-labelledby="job-heading">
+    <div>
+      <p class="eyebrow">{t("02  /  Vom Auftrag zum Ergebnis","02  /  From mission to result")}</p>
+      <h2 id="job-heading">{t("Wer steuert was?","Who controls what?")}</h2>
+      <h3>{t("Vera wählt den Cluster.","Vera selects the cluster.")}</h3>
+      <p>{t("Eine autorisierte Person legt fest, welche Daten wo verarbeitet werden dürfen. Veras Steuerdienst würde den Auftrag an die API eines dafür zugelassenen Clusters senden. Ein fester Image-Digest legt fest, welche Version des Programms und der enthaltenen Beispieldaten jeder Versuch nutzt.",
+        "An authorised person defines where each dataset may be processed. Vera’s proposed dispatcher would submit a Job to an approved cluster’s API. The image digest pins the program and the example data it contains.")}</p>
+      <details>
+        <summary>{t("Wie verteilen wir Einsätze auf mehrere Cluster?","How would we route missions across clusters?")}</summary>
+        <p>{t("Die Quellenprobe könnte in einem CPU-Cluster laufen. Für ein Bildmodell käme ein GPU-Cluster infrage, sofern die Bilder dort verarbeitet werden dürfen. Fehlt im erlaubten Cluster die Kapazität, wartet der Auftrag. Ein Wechsel des Clusters braucht eine eigene Entscheidung.",
+          "The source check could run in a CPU cluster. An image model could use a GPU cluster if the images may be processed there. When the approved cluster is full, the task waits. Switching clusters requires a separate decision.")}</p>
+      </details>
+      <h3>{t("Kubernetes wählt den Rechner.","Kubernetes picks the worker.")}</h3>
+      <p>{t("Der Scheduler sucht einen Node mit Platz für 0,1 CPU und 64 MiB RAM. Dort lässt das Kubelet den Container starten. Seine Limits liegen bei 0,5 CPU und 128 MiB.",
+        "The scheduler looks for a node that can accommodate 0.1 CPU and 64 MiB of memory. The kubelet on that node asks the runtime to start the container. Its limits are 0.5 CPU and 128 MiB.")}</p>
+      <h3>{t("Der Job begrenzt die Versuche.","The Job limits retries.")}</h3>
+      <p><code>restartPolicy: Never</code> {t("verhindert einen Neustart des Containers im selben Pod. Mit","prevents the container from restarting in the same Pod. With")} <code>backoffLimit: 1</code> {t("kann der Controller nach einem Fehler einen Ersatz-Pod erzeugen. Das Zeitlimit von 60 Sekunden gilt für den gesamten Job.",
+        "the controller can create a replacement Pod after a failure. The 60-second deadline applies across attempts.")}</p>
+    </div>
+    <figure>
+      <figcaption>{t("Job-Vorlage  /  Beispielwerte","Job template  /  Example values")}</figcaption>
+      <pre tabindex="0" aria-label="Kubernetes Job YAML"><code>{jobTemplate}</code></pre>
+      <p>{t("Die Image-Adresse und der Digest sind Platzhalter. Für einen echten Lauf fehlen das gebaute Image, der Steuerdienst und ein dauerhafter Ergebnisspeicher.",
+        "The image address and digest are placeholders. A real run needs a built image, a dispatcher and a persistent result store.")}</p>
+    </figure>
+  </section>
+
+  <section class="split verify" id="pruefen" aria-labelledby="check-heading">
+    <div>
+      <p class="eyebrow">{t("03  /  Selbst nachprüfen","03  /  Verify it yourself")}</p>
+      <h2 id="check-heading">{t("Zwei Läufe.","Two runs.")} <em>{t("Ein Befund.","One finding.")}</em></h2>
+      <p>{t("Für einen einzelnen Fall reicht der lokale Befehl im Vera-Repository. Die Simulation nutzt beim Seitenbau dieselbe Quellenprobe. Die Pod-Ausfälle sind erfunden.",
+        "For a single case, run this command in the Vera repository. The simulation uses the same source check when the site is built. The Pod failures are fictional.")}</p>
+      <pre tabindex="0" aria-label={t("Lokaler Befehl","Local command")}><code>node scripts/quellenprobe.mjs bus</code></pre>
+      <p>{t("Die Ausgabe enthält", "The output includes")} <code>"status": "conflict"</code>. {t("Auch beim zweiten Lauf widerspricht der Fahrer dem Aushang.","The driver still contradicts the notice on the second run.")}</p>
+      <a href={source+"scripts/quellenprobe.mjs"}>{t("Quellcode ansehen","Read the source")} ↗</a>
+    </div>
+    <div>
+      <h3>{t("Was ein Cluster leisten müsste","When a cluster would help")}</h3>
+      <p>{t("Bei vielen unabhängigen Aufträgen könnten mehrere Rechner gleichzeitig arbeiten. Den Betrieb würden wir erst erwägen, wenn der Vergleich mit einer lokalen Warteschlange kürzere Wartezeiten bei vertretbaren Kosten zeigt.",
+        "Many independent tasks could run in parallel across workers. We would consider operating a cluster if it cut waiting times at an acceptable cost compared with a local queue.")}</p>
+      <details>
+        <summary>{t("Wie verhindern wir doppelte Ergebnisse?","How would we handle duplicate results?")}</summary>
+        <p>{t("Auch bei einem einzigen gewünschten Erfolg kann ein Programm mehrfach starten. Ein externer Dienst müsste die Ausgaben samt Pod-UID erfassen und pro Einsatz-ID atomar vergleichen. Identische Ausgaben zählen einmal. Weichen sie ab, bleiben beide Fassungen gesperrt, bis ein Mensch sie geprüft hat.",
+          "Even a Job requesting one success can start a program twice. An external collector would record outputs with Pod UIDs and compare them atomically by mission ID. Identical results count once. If they differ, both versions stay on hold for human review.")}</p>
+        <p>{t("Ein Abbruch muss auch verspätete Ausgaben sperren. Solange dieser Test fehlschlägt, bleibt der Betrieb ausgesetzt.",
+          "Cancellation must also block late results. A failed cancellation test would prevent rollout.")}</p>
+      </details>
+      <details>
+        <summary>{t("Was ist in Lean bewiesen?","What does the Lean proof establish?")}</summary>
+        <p>{t("Fällt der Aushang als Quelle weg, verlieren alle drei Zusagen ihre Grundlage. Eine weitere Kopie ändert daran nichts. Der Lean-Satz gilt für festgelegte Quellenabhängigkeiten. Die verteilte Speicherung müsste separat geprüft werden.",
+          "Remove the notice and all three positive reports lose their basis. One more copy cannot change that. The Lean theorem assumes fixed source dependencies. Distributed storage needs its own tests.")}</p>
+        <a href={source+"research/lean/VeraMath/OriginLoss.lean#L82-L95"}>OriginLoss.duplicate_iff ↗</a>
+      </details>
+    </div>
+  </section>
+  <nav aria-label={t("Kubernetes-Dokumentation","Kubernetes documentation")}>
+    <strong>{t("Kubernetes-Dokumentation","Kubernetes documentation")}</strong>
+    <a href={docs+"architecture/"}>Scheduler ↗</a>
+    <a href={docs+"workloads/controllers/job/"}>Jobs ↗</a>
+    <a href={docs+"workloads/pods/"}>Pods ↗</a>
+    <a href={docs+"containers/images/"}>Images ↗</a>
+    <a href={docs+"configuration/manage-resources-containers/"}>{t("Ressourcen","Resources")} ↗</a>
+  </nav>
+</article>
+</Layout>
+<style>
+  .cluster {width:min(72rem,100% - clamp(2.25rem,9vw,8rem));margin:auto;color:var(--vera-paper)}
+  .split,.result {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,5vw,5rem)}
+  header {align-items:center}
+  header,section {padding-block:clamp(2.5rem,4.6vw,4.25rem)}
+  section,nav {border-top:1px solid var(--vera-line)}
+  h1,h2,h3,p,pre,figure,ol {margin:0}
+  h1 {font-size:clamp(2.55rem,5.58vw,4.85rem);line-height:1.04}
+  h2 {font-size:clamp(2.15rem,4.05vw,3.8rem);line-height:1.08}
+  h3 {font-size:1.18rem;line-height:1.3;letter-spacing:-.02em}
+  h1 em,h2 em {color:var(--tool-cool);display:block}
+  p {max-width:70ch;line-height:1.56;font-size:1.07rem}
+  h1 + p,p + p,h2 + p {margin-top:1.1rem}
+  h3 + p {margin-top:.55rem}
+  p + h3,h2 + h3,p + details {margin-top:1.55rem}
+  p.eyebrow {color:var(--tool-accent);margin-bottom:1rem}
+  p.lead {font-size:clamp(1.16rem,1.8vw,1.46rem);line-height:1.42;color:var(--vera-paper)}
+  a {display:inline-block;font-weight:600;color:var(--tool-cool);text-decoration:underline;text-underline-offset:.25em;padding:.6rem 0}
+  header a,#job-output + a {margin-top:1rem}
+  fieldset {border:0;min-width:0;margin:1.6rem 0 1.15rem;padding:0}
+  legend {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .options,nav {display:flex;flex-wrap:wrap;gap:.5rem}
+  label {display:flex;align-items:center;gap:.6rem;min-height:44px;cursor:pointer;border:1px solid var(--tool-edge);padding:.5rem 1rem;line-height:1.25}
+  input {width:1rem;height:1rem;accent-color:var(--tool-cool);margin:0}
+  label:has(:checked) {background:var(--tool-cool-wash);color:var(--tool-cool);border-color:currentColor}
+  label:has(:focus-visible) {outline:2px solid var(--tool-accent);outline-offset:3px}
+  @supports not selector(:has(input:checked)) {fieldset {display:none}}
+  @supports selector(:has(input:checked)) {
+    @media screen {
+      .fallback,fieldset:has([value="normal"]:checked) + div .run:not([data-case="normal"]),
+      fieldset:has([value="retry"]:checked) + div .run:not([data-case="retry"]),
+      fieldset:has([value="deadline"]:checked) + div .run:not([data-case="deadline"]) {display:none}
+    }
+  }
+  .stage {background:var(--vera-panel);padding:clamp(1.1rem,3vw,2.4rem);border-block:1px solid var(--vera-line)}
+  .track,.track ol {display:flex;align-items:center}
+  .track ol {padding:0;list-style:none;flex:1}
+  .track ol::after,li::before {content:"";height:1px;background:var(--tool-edge);flex:1}
+  .track ol::after {margin:0 1.25rem;min-width:1rem}
+  .track li {display:grid;align-items:center;grid-template-columns:minmax(.5rem,1fr) auto;column-gap:1.25rem;flex:1}
+  li::before {grid-row:1/3;width:calc(100% - 1.25rem);margin-left:1.25rem}
+  li span,li strong {grid-column:2}
+  .track span,aside span,.counts span,figcaption {display:block;color:var(--vera-dim);font:500 .8rem/1.45 var(--vera-mono)}
+  .track strong {font:500 clamp(1.05rem,2vw,1.5rem)/1.5 var(--vera-mono);color:var(--tool-cool)}
+  .id strong {color:var(--vera-paper)}
+  .track .failed strong,[data-case="deadline"] .condition strong {color:var(--tool-accent)}
+  .counts {border-top:1px solid var(--vera-line);margin-top:1.6rem;padding-top:1.25rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}
+  .counts div {display:flex;align-items:center;gap:.75rem}
+  .counts b {font:400 2.45rem/1 var(--serif)}
+  .result {grid-template-columns:1.6fr 1fr;margin-top:1.6rem;align-items:start}
+  aside {padding-left:1.5rem;border-left:2px solid var(--tool-accent)}
+  aside strong {display:block;font:400 clamp(1.45rem,2.45vw,2rem)/1.25 var(--serif);margin:.2rem 0}
+  code {color:var(--tool-cool);font:.9em/1.55 var(--vera-mono)}
+  pre {margin:1rem 0;background:var(--vera-panel);color:var(--tool-cool);white-space:pre;overflow:auto;padding:1.2rem;line-height:1.5;text-align:left}
+  pre code {font-size:clamp(.83rem,1.13vw,.95rem)}
+  .spec figure {align-self:center;min-width:0}
+  figure p {font-size:.95rem}
+  details {border-block-start:1px solid var(--vera-line);padding-block:1rem}
+  details:last-child {border-bottom:1px solid var(--vera-line)}
+  details p {margin-top:.7rem}
+  .spec details + h3 {margin-top:.65rem}
+  summary {font-weight:600}
+  nav {padding-block:1.5rem 3rem;align-items:center;column-gap:1.25rem}
+  @media(max-width:54rem) {
+    .split,.result {grid-template-columns:minmax(0,1fr);gap:1.4rem}
+    header :global(figure) {width:min(100%,29rem);margin:auto}
+    h1 {font-size:clamp(2.3rem,9vw,4.2rem)}
+    .counts div {flex-direction:column;align-items:start;gap:.35rem}
+  }
+  @media(max-width:43rem) {
+    .track,.track ol {display:grid;gap:.7rem}
+    .track li,.track .id,.track .condition {display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
+    .track li::before,.track ol::after {display:none}
+    .counts {grid-template-columns:repeat(2,1fr);row-gap:1rem}
+    .counts div {flex-direction:row;align-items:center;gap:.6rem}
+    .counts b {font-size:1.9rem}
+    label {font-size:.92rem;padding:.45rem .7rem}
+    pre {padding:.8rem}
+    .verify pre {white-space:pre-wrap}
+    .stage {padding:1rem}
+  }
+  @media print {
+    fieldset {display:none}
+    .run {break-inside:avoid;margin-block:1.2rem}
+    pre {white-space:pre-wrap}
+  }
+</style>

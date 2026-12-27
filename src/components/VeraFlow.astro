@@ -1,0 +1,81 @@
+---
+const {lang}=Astro.props;
+const t=(de:string,en:string)=>lang==="de"?de:en;
+---
+<div class="vf-main" data-flow>
+  <div class="vf-left">
+    <div class="vf-hero">
+      <div class="vf-over">{t("Meine Zeit","My time")}</div>
+      <div class="vf-amount"><strong data-amount>25</strong><span>min</span>
+        <div class="vf-nudge">
+          <button type="button" data-less aria-label={t("Fünf Minuten weniger","Five minutes less")}>−</button>
+          <button type="button" data-more aria-label={t("Fünf Minuten mehr","Five minutes more")}>+</button>
+        </div>
+      </div>
+      <output data-caption aria-live="polite"></output>
+      <button type="button" data-start>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2Q3 0 5 1L15 7Q16 8 15 9L5 15Q3 16 3 14Z"/></svg>
+        <span>{t("Fokus starten","Start focus")}</span>
+      </button>
+    </div>
+    <div class="vf-span">
+      <div class="vf-names" data-names></div>
+      <div class="vf-axis">
+        <div data-strip aria-hidden="true"></div>
+        <div class="vf-ticks" aria-hidden="true"></div>
+        <input data-horizon type="range" min="1" max="180" step="1" value="25" aria-label={t("Zeit in Minuten","Time in minutes")}/>
+      </div>
+      <div class="vf-scale"><span>0</span><span data-mid></span><span data-end>25 min</span></div>
+    </div>
+  </div>
+  <div class="vf-card">
+    <div class="vf-title">
+      <h2>{t("Vorhaben","Tasks")}</h2>
+      <button type="button" data-details aria-label={t("Rechenweg anzeigen","Show calculation")} title={t("Rechenweg anzeigen","Show calculation")}>i</button>
+    </div>
+    <div class="vf-totals"><span data-open-total></span><span data-complete></span></div>
+    <div class="vf-rows" data-tasks></div>
+    <button type="button" data-first hidden>＋ {t("Erste Notiz","First note")}</button>
+    <button type="button" data-propose hidden><strong></strong><span></span><i aria-hidden="true">↗</i></button>
+    <button type="button" data-revert hidden>↶ {t("Zeit zurücksetzen","Undo time change")}</button>
+    <div data-fit hidden></div>
+  </div>
+</div>
+<div class="vf-data" data-lens hidden>
+  <div class="vf-chart vf-card">
+    <div class="vf-legend">
+      <div>
+        <span class="vf-over" data-source-name></span>
+        <select data-column aria-label={t("Datenreihe","Data series")}></select>
+      </div>
+      <button type="button" data-table>{t("CSV öffnen","Open CSV")} ↑</button>
+    </div>
+    <div class="vf-reading"><strong data-value></strong><span data-row-name></span></div>
+    <div class="vf-plot">
+      <div class="vf-y" aria-hidden="true"><span data-top-value></span><span data-bottom-value></span></div>
+      <canvas data-plot aria-hidden="true"></canvas>
+      <input type="range" data-cursor aria-label={t("Zeile auswählen","Select row")} min="1" max="5" step="1" />
+    </div>
+    <div class="vf-ends"><span data-left-end></span><span data-right-end></span></div>
+    <div class="vf-annot"><span data-observations></span><button type="button" data-unload hidden>{t("CSV schließen","Close CSV")} ×</button></div>
+  </div>
+  <div class="vf-card vf-stats">
+    <h2>{t("Auf einen Blick","At a glance")}</h2>
+    <dl>
+      <div><dt>{t("Mittelwert","Mean")}</dt><dd data-mean></dd></div>
+      <div><dt>Median</dt><dd data-median></dd></div>
+      <div><dt><button type="button" data-low>Minimum ↗</button></dt><dd data-minimum></dd></div>
+      <div><dt><button type="button" data-high>Maximum ↗</button></dt><dd data-maximum></dd></div>
+      <div><dt>{t("Ende − Anfang","Last − first")}</dt><dd data-difference></dd></div>
+    </dl>
+    <button type="button" data-to-note>{t("Notiz öffnen","Open note")} ↗</button>
+    <label class="vf-decimal" hidden>{t("Dezimalzeichen","Decimal separator")}
+      <select data-decimal>
+        <option value="auto">{t("Automatisch","Auto")}</option>
+        <option value="point">{t("Punkt","Point")} · 1.234</option>
+        <option value="comma">{t("Komma","Comma")} · 1,234</option>
+      </select>
+    </label>
+    <span data-convention></span>
+  </div>
+</div>
