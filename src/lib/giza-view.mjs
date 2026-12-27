@@ -86,7 +86,7 @@ function entry(record,i){
  <div class="gz-links"><small>${t("Fundstelle","Source")} · ${caption}</small>${sources(record)}</div>
  <div class="gz-next"><a href="#gz-${id}">${t("Direktlink","Permalink")} #${number(cases.indexOf(record))}</a>
  ${related[id]?`<a href="#${related[id]}">${t("Im Labor ansehen","View in the lab")} →</a>`:""}
- <a href="#gz-${see}">${t("Vergleiche","Compare")} #${number(cases.indexOf(other))} →</a>
+ <a href="#gz-${see}" aria-label="${t("Vergleiche","Compare")} #${number(cases.indexOf(other))} · ${escape(other.q[i])}">${t("Vergleiche","Compare")} #${number(cases.indexOf(other))} →</a>
  <a href="#befunde">${t("Zur Suche","Back to search")} ↑</a></div></div>
  </details></section>`;
 }
@@ -97,7 +97,7 @@ export function renderGiza(i,base="/"){
  return bench(i)+`<section class="ak-unit gz" id="befunde">
  <small>02　/　${t("Gizeh · Offenes Register","Giza · Open register")}</small>
  <h2>${t("Was fehlt uns <em>zum Beweis?</em>","What would it take <em>to know?</em>")}</h2>
- <p class="lead">${t("Die Ausgräber heben einen Sarkophagdeckel. Darunter liegt nichts. Ein Abfluss endet am Graben der Sphinx. Hinter Granit antwortet ein Echo. Wähle eine Spur und prüfe, woher die Geschichte stammt.","Excavators lift a sarcophagus lid. It is empty. A drain ends at the Sphinx enclosure. An echo returns from behind granite. Pick a trail and trace the story to its source.")}</p>
+ <p class="lead">${t("Die Ausgräber heben einen Sarkophagdeckel. Darunter liegt nichts. Ein Abfluss endet am Graben der Sphinx. Hinter Granit antwortet ein Echo. Wähle eine Spur und prüfe, woher die Geschichte stammt.","Excavators lift the lid of an empty sarcophagus. A drain ends at the Sphinx enclosure. An echo returns from behind granite. Pick a trail and trace the story to its source.")}</p>
  <details class="gz-note"><summary>${t("Welche Daten können wir selbst prüfen?","Which data can we check ourselves?")}</summary>
  <p>${t("Bei der Radiokarbondatierung kannst du einzelne Laborwerte herunterladen. Für die Radardaten vom Westfriedhof nennt das Team eine begründete Anfrage. Bei NW9 kommt die Genehmigung des ägyptischen Ministeriums für Tourismus und Altertümer hinzu.","You can download individual radiocarbon measurements. For the Western Cemetery radar data, the team specifies a reasonable request. For NW9, permission from the Egyptian Ministry of Tourism and Antiquities is also required.")}</p>
  <p>${t("Der Filter beschreibt den Zugang laut verlinkter Quelle. Hier wurde keine Datenanfrage gestellt. Wer eine Einschränkung untersuchen will, kann Datensatz, zuständige Stelle, Datum, Antwort und Begründung dokumentieren. Eine fehlende Datei allein belegt keine Absicht.","The filter describes access as stated by the linked source. No data request was sent here. To investigate a restriction, record the dataset, authority, date, response and reason. A missing file alone cannot establish intent.")}</p>
