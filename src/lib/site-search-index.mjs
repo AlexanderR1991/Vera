@@ -51,6 +51,9 @@ export function buildSiteSearchIndex(lang) {
     add("page",g.name[i],g.items[0].title[i],route(lang,topicSlug(g.id)),
       g.id==="lab-archaeologie" ? "Gizeh Giza Seked Orion Harappa Chankillo Budj Bim" : "");
   }
+  add("page",lang==="de"?"Gizeh · Zeigen die Schächte auf Orion?":"Giza · Do the shafts point to Orion?",
+    lang==="de"?"Sternhimmel, Schachtwinkel und Grundriss mit anderen Bauplänen vergleichen.":"Compare the night sky, shaft angles and pyramid centres against other designs.",
+    route(lang,topicSlug("archaeologie"),"sternhimmel"),"Alnitak Alnilam Mintaka Sirius Kochab Thuban Präzession precession");
   for (const c of giza.cases){
     const i=locale(lang);
     add("page",c.q[i],c.fact[i],route(lang,topicSlug("archaeologie"),"gz-"+c.id),

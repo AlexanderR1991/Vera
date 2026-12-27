@@ -4,6 +4,7 @@ import {topicSlug} from "../lib/lab-routes.mjs";
 import {renderArchaeology} from "../lib/archaeology-view.mjs";
 import "../styles/archaeology.css";
 import "../styles/giza.css";
+import "../styles/giza-sky.css";
 interface Props { lang:"de"|"en" }
 const {lang}=Astro.props;
 const html=renderArchaeology(lang,(topic:string,id:string)=>pathFor(lang,topicSlug(topic),id),base);

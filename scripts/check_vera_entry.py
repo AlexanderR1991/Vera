@@ -256,21 +256,22 @@ def check(read, *, live=False, revision=None):
     return errors, revisions
 
 
-def check_giza_data(live):
+def check_giza_data(live, path=GIZA_PATH):
     try:
         if live:
-            url = urljoin(SITE, GIZA_PATH)
+            url = urljoin(SITE, path)
             with urlopen(Request(url, headers={"Cache-Control": "no-cache"}), timeout=12) as res:
                 if res.status != 200 or res.url != url:
                     raise ValueError("unexpected response for public dataset")
                 payload = res.read(1024 * 1024)
         else:
-            payload = (DIST / GIZA_PATH).read_bytes()
-        if json.loads(payload) != GIZA:
-            raise ValueError("Giza register differs from this revision")
-        print(f"{GIZA_PATH}: {len(GIZA['cases'])} bilingual Giza records match the release")
+            payload = (DIST / path).read_bytes()
+        expected = json.loads((ROOT / "public" / path).read_text(encoding="utf-8"))
+        if json.loads(payload) != expected:
+            raise ValueError("Giza data differs from this revision")
+        print(f"{path}: {len(expected.get('cases') or expected.get('stars'))} records match the release")
     except (OSError, ValueError) as error:
-        return [f"{GIZA_PATH}: {error}"]
+        return [f"{path}: {error}"]
     return []
 
 
@@ -326,6 +327,7 @@ def check_lab(read, entries):
             if slug == "archaeologie":
                 anchors = {"gz-" + c["id"] for c in GIZA["cases"]}
                 controls = {"gizeh", "seked", "welt", "stimmen", "alpha", "indus", "turn-si",
+                            "sternhimmel", "sky-year", "sky-time", "sky-limit", "sky-extent",
                             "laufzeit", "norden", "horizont", "gz-epsilon", "gz-search", "gz-access", "gz-group"}
                 links = {urljoin(url, ref) for tag, ref in page.refs if tag == "a"}
                 required = {url + "#" + key for key in anchors} | {urljoin(SITE, GIZA_PATH)}
@@ -512,6 +514,7 @@ def main():
     catalogue = json.loads((ROOT / "src/lib/lab-runs.json").read_text(encoding="utf-8"))
     errors.extend(check_lab(lambda path: read_page(path, args.live), catalogue))
     errors.extend(check_giza_data(args.live))
+    errors.extend(check_giza_data(args.live, "research/giza-stars.v1.json"))
     errors.extend(check_landscapes(args.live))
     errors.extend(check_vera_os(args.live, args.revision))
     if not args.live and os.getenv("GITHUB_ACTIONS") == "true":

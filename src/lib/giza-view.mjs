@@ -15,7 +15,7 @@ function bench(i){
  const refs=id=>`<div class="gz-links">${sources(cases.find(c=>c.id===id))}<a href="#gz-${id}">${t("Zum Befund","View the evidence")} ↓</a></div>`;
 
  return `<section class="ak-unit gz" id="spuren">
- <small>01　/　${t("Gizeh · Drei Gegenproben","Giza · Three cross-checks")}</small>
+ <small>02　/　${t("Gizeh · Drei Gegenproben","Giza · Three cross-checks")}</small>
  <nav class="ak-choices gz-switch" aria-label="${t("Gegenprobe auswählen","Choose a cross-check")}" data-gz-controls hidden>
  ${tools.map(([id,label],j)=>`<button type="button" data-gz-target="${id}" aria-pressed="${j===0}">${label}</button>`).join("")}
  </nav>
@@ -95,7 +95,7 @@ export function renderGiza(i,base="/"){
  const t=(de,en)=>i?en:de;
  const opts=sets=>Object.entries(sets).map(([id,label])=>`<option value="${id}">${escape(label[i])}</option>`).join("");
  return bench(i)+`<section class="ak-unit gz" id="befunde">
- <small>02　/　${t("Gizeh · Offenes Register","Giza · Open register")}</small>
+ <small>03　/　${t("Gizeh · Offenes Register","Giza · Open register")}</small>
  <h2>${t("Was fehlt uns <em>zum Beweis?</em>","What would it take <em>to know?</em>")}</h2>
  <p class="lead">${t("Die Ausgräber heben einen Sarkophagdeckel. Darunter liegt nichts. Ein Abfluss endet am Graben der Sphinx. Hinter Granit antwortet ein Echo. Wähle eine Spur und prüfe, woher die Geschichte stammt.","Excavators lift the lid of an empty sarcophagus. A drain ends at the Sphinx enclosure. An echo returns from behind granite. Pick a trail and trace the story to its source.")}</p>
  <details class="gz-note"><summary>${t("Welche Daten können wir selbst prüfen?","Which data can we check ourselves?")}</summary>

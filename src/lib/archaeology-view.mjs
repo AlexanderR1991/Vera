@@ -1,3 +1,4 @@
+import {renderSky,mountSky} from "./giza-sky-view.mjs";
 import {renderGiza} from "./giza-view.mjs";
 import {mountGiza} from "./giza-tools.mjs";
 import {finds,bridges,matchingPairs,seked,corridor,weights} from "./archaeology.mjs";
@@ -119,12 +120,13 @@ function opening(i,base){
  <canvas aria-hidden="true" data-desert></canvas>
  <div><small>${t("Archäologie · Gizeh","Archaeology · Giza")}</small>
  <h2>${t("Was passt hier<br><em>nicht zusammen?</em>","What doesn’t<br><em>add up?</em>")}</h2>
- <p>${t("Zwei Tiefen für dasselbe Radarbild. Ein leerer Sarkophag. Organreste in der Wandnische. Wir gehen jeder Spur bis zur Quelle nach.","Two depths for the same radar image. An empty sarcophagus beside preserved organs. Follow each clue to its source.")}</p></div>
+ <p>${t("Ein Schacht zeigt fast auf Orion. Ein Radarbild hat zwei Tiefen. Wir gehen jeder Spur bis zur Quelle nach.","A shaft points close to Orion. One radar image has two depths. Follow each clue to its source.")}</p></div>
  <span>${t("Illustration · Ansicht wechseln","Illustration · Change view")} <button type="button" data-scene>☾ ${t("Nacht","Night")}</button></span></header>
- <nav class="ak-index" aria-label="${t("Stationen","Chapters")}">${[["spuren",t("Gegenproben","Cross-checks")],["befunde",t("Befunde","Evidence")],["gizeh",t("Mathematik","Maths")],["stimmen",t("Stimmen","Voices")],["welt",t("Weltatlas","World atlas")],["thesen",t("Wilde Thesen","Wild ideas")],["fragen",t("Fragen","Questions")]].map(([k,v],j)=>`<a href="#${k}"><small>0${j+1}</small> ${v}</a>`).join("")}</nav>
+ <nav class="ak-index" aria-label="${t("Stationen","Chapters")}">${[["sternhimmel",t("Sternhimmel","Night sky")],["spuren",t("Gegenproben","Cross-checks")],["befunde",t("Befunde","Evidence")],["gizeh",t("Mathematik","Maths")],["stimmen",t("Stimmen","Voices")],["welt",t("Weltatlas","World atlas")],["thesen",t("Wilde Thesen","Wild ideas")],["fragen",t("Fragen","Questions")]].map(([k,v],j)=>`<a href="#${k}"><small>0${j+1}</small> ${v}</a>`).join("")}</nav>
+ ${renderSky(i,base)}
  ${renderGiza(i,base)}
  <section id="gizeh" class="ak-unit">
- <small>03　/　${t("Die Mathematik von Gizeh","The mathematics of Giza")}</small>
+ <small>04　/　${t("Die Mathematik von Gizeh","The mathematics of Giza")}</small>
  <h2>${t("Ein Fingerbreit bis π.","One finger from π.")}</h2>
  <p class="lead">${t("Stell dir vor, du baust die Cheopspyramide. Mit jeder Elle Höhe rückst du die Außenkante um fünfeinhalb Handbreit nach innen. Dieser eine Handgriff bringt dich erstaunlich nah an zwei berühmte Zahlen.","Imagine building Khufu’s pyramid. For every cubit of height you move the edge inward by five and a half palms. This single operation brings you remarkably close to two famous numbers.")}</p>
  <div class="ak-plate">
@@ -151,7 +153,7 @@ function opening(i,base){
 function voices(i){
  const t=(de,en)=>i?en:de;
  return `<section id="stimmen" class="ak-unit">
- <small>04　/　${t("Was Menschen uns hinterließen","What people left us")}</small>
+ <small>05　/　${t("Was Menschen uns hinterließen","What people left us")}</small>
  <h2>${t("„… die darüber reden <em>und nachforschen werden“</em>","“... those who will speak of it <em>and investigate it”</em>")}</h2>
  <p class="lead">${t("Hatschepsut stellt sich vor, dass Menschen in ferner Zukunft vor ihrem Obelisken in Karnak stehen und Fragen stellen. Mit diesem Satz sind wir tatsächlich gemeint.","Hatshepsut imagines people in a distant future standing before her obelisk at Karnak and asking questions. Here we really are among the intended readers.")}</p>
  <small>${t("15. Jh. v. Chr. · Auszug nach J. Assmann","15th century BCE · our rendering after J. Assmann")}</small>　${cite("karnak")}
@@ -175,7 +177,7 @@ function world(i,link){
  const pairs=matchingPairs(), names=ids=>ids.map(k=>esc(item(k).name[i].split(" · ")[0])).join(" × ");
  const keywords=ids=>ids.map(k=>tags[k][i]).join(" · ");
  const first=bridges[0];
- return `<section id="welt" class="ak-unit"><small>05　/　${t("Vergleichende Archäologie","Comparative archaeology")}</small>
+ return `<section id="welt" class="ak-unit"><small>06　/　${t("Vergleichende Archäologie","Comparative archaeology")}</small>
  <h2>${t("Was hat Peru mit <em>Stonehenge</em> zu tun?","What links Peru to <em>Stonehenge?</em>")}</h2>
  <p class="lead">${t("Die Sonne wandert für alle Menschen über den Himmel. Aus derselben Beobachtung entstehen ganz verschiedene Instrumente. Wähle ein Paar und prüfe, wo der Vergleich trägt.","We all see the Sun move across the sky. The same observation gives rise to different instruments. Choose a pair and test where the comparison holds.")}</p>
  <div class="ak-choices">${bridges.map((b,k)=>`<button data-compare="${b.topic}" type="button" aria-pressed="${!k}">${names([b.left,b.right])}</button>`).join("")}</div>
@@ -202,7 +204,7 @@ function world(i,link){
 function theories(i){
  const t=(de,en)=>i?en:de;
  return `<section id="thesen" class="ak-unit">
- <small>06　/　${t("Hypothesen und Gegenproben","Hypotheses and checks")}</small>
+ <small>07　/　${t("Hypothesen und Gegenproben","Hypotheses and checks")}</small>
  <h2>${t("Und wenn es doch <em>eine Startrampe war?</em>","What if it really was <em>a launch ramp?</em>")}</h2>
  <p class="lead">${t("Teti findet seinen Sitz im goldenen Schiff des Re leer vor. Das Motiv der Himmelsreise ist alt. Die Idee einer goldenen Raumkapsel auf der Spitze von Cheops ist eine moderne Lesart. Was müsste sich im Stein zeigen?","Teti finds his seat empty in the golden ship of Re. The motif of a celestial journey is ancient. A golden space capsule atop Khufu’s pyramid is a modern reading. What would we expect in the stone?")}</p>
  ${ref("https://oraec.github.io/corpus/oraec1661-17.html","Teti · PT 359")}　${ref("https://egymonuments.gov.eg/en/monuments/the-great-pyramid/",t("Ägyptische Antikenverwaltung","Egyptian antiquities ministry"))}
@@ -221,7 +223,7 @@ function theories(i){
  <details><summary>${t("Orion · Drei Sterne, drei Pyramiden","Orion · Three stars, three pyramids")}</summary>
  <p>${t("Die Pyramidentexte verbinden den König mit Orion. Eine eigene Frage ist, ob der Grundriss von Gizeh dessen Gürtel abbildet. Eine astronomische Analyse hält einen Vergleich bei Beobachtung mit bloßem Auge für möglich. Wie viele andere Dreiergruppen passen ebenso gut?","The Pyramid Texts associate the king with Orion. Whether Giza’s plan maps his belt is a separate question. One astronomical analysis finds the comparison compatible with naked-eye observation. How many other triples fit just as well?")}</p>
  <p>${t("Vor der Suche Epoche, Helligkeitsgrenze, erlaubte Drehung und Spiegelung festlegen. Das mittlere Objekt anhand der beiden äußeren vorhersagen und den Abstand zur tatsächlichen Lage für alle Kandidaten messen.","Set epoch, brightness limit and allowed rotations and reflections before searching. Predict the middle point from the two outer ones and measure the residual for every candidate.")}</p>
- ${ref("https://arxiv.org/abs/1109.6266","V. Orofino · 2011")}</details>
+ <a href="#sternhimmel">${t("Den Gürtel vergleichen","Test the belt")} ↑</a>　${ref("https://arxiv.org/abs/1109.6266","V. Orofino · 2011")}</details>
  <details><summary>${t("Resonanzraum, Wasserbau oder Kraftwerk?","Resonator, hydraulic structure or power plant?")}</summary>
  <p>${t("Stell dir vor, wir hören in der Königskammer einen Ton, der lange nachklingt. Ab wann wäre das ein Hinweis auf eine geplante Funktion? Wir würden vorab eine Frequenz aus den Maßen vorhersagen und die Nachhallzeit mit ähnlich großen Kammern aus demselben Material vergleichen.","Imagine a note lingering in the King’s Chamber. When would that point to an intended function? We would predict a frequency from the dimensions first, then compare decay times in rooms of similar size and material.")}</p>
  <p>${t("Für ein hydraulisches System zeichnen wir Zulauf, Gefälle und Auslass ein. Sind alle drei in derselben Bauphase vorhanden? Ein Wasserstand zur Zeit der Ausgrabung reicht dafür kaum aus.","For a hydraulic system we would trace the inlet, gradient and outlet. Did all three exist in the same phase? A water level recorded during excavation can tell us very little about that.")}</p>
@@ -361,6 +363,7 @@ export function mountArchaeology(root){
  root.dataset.ready="1";
  const one=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)];
  const i=Number(root.dataset.arch==="en"),c=one("[data-desert]");
+ mountSky(root,i);
  const unmountGiza=mountGiza(root,i);
  let mode=0;
  const paint=()=>{
