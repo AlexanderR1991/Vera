@@ -8,7 +8,7 @@ export const topicSlug = id => researchSlug + "/" + id.replace(/^lab-/, "");
 // Keep the fragment map finite. The URL hash never becomes a redirect destination.
 export const labTargets = {
   iris:"klima", "mi-title":"klima", klimaschutz:"klima", hafenstadt:"klima",
-  tageslicht:"sensorik", nasa:"sensorik", peace:"sensorik",
+  tageslicht:"sensorik", peace:"sensorik",
   "sy-how":"sensorik","sy-colour":"sensorik","sy-spokes":"sensorik",
   entdecken:experimentTopic(research[0]), "gallery-title":experimentTopic(research[0]),
   zusage:"logik","zusage-title":"logik","shift-hours":"logik",
