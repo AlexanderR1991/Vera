@@ -17,6 +17,8 @@ FEEDBACK = REPOSITORY + "/issues/new?template=kritik.yml"
 ENTRIES = {"de": "vera-fragen", "en": "ask-vera"}
 
 
+GIZA_PATH = "research/giza.v1.json"
+GIZA = json.loads((ROOT / "public" / GIZA_PATH).read_text(encoding="utf-8"))
 EARTH_PHOTOS = ("upsala", "elbe", "sandy-cay")
 AURORA = "iss043-e-86375"
 LAB_TITLE = {"de": "Wir bringen Menschen auf Ideen", "en": "We give people ideas"}
@@ -254,6 +256,24 @@ def check(read, *, live=False, revision=None):
     return errors, revisions
 
 
+def check_giza_data(live):
+    try:
+        if live:
+            url = urljoin(SITE, GIZA_PATH)
+            with urlopen(Request(url, headers={"Cache-Control": "no-cache"}), timeout=12) as res:
+                if res.status != 200 or res.url != url:
+                    raise ValueError("unexpected response for public dataset")
+                payload = res.read(1024 * 1024)
+        else:
+            payload = (DIST / GIZA_PATH).read_bytes()
+        if json.loads(payload) != GIZA:
+            raise ValueError("Giza register differs from this revision")
+        print(f"{GIZA_PATH}: {len(GIZA['cases'])} bilingual Giza records match the release")
+    except (OSError, ValueError) as error:
+        return [f"{GIZA_PATH}: {error}"]
+    return []
+
+
 def check_lab(read, entries):
     errors = []
     expected = {"run-" + row["id"].lower(): row["impact"] for row in entries}
@@ -304,8 +324,16 @@ def check_lab(read, entries):
                     errors.append(f"{path}: missing forwarding link for {key}")
             runs.update(page.lab_runs)
             if slug == "archaeologie":
-                if not {"gizeh", "seked", "welt", "stimmen", "alpha", "indus", "turn-si"} <= page.ids:
-                    errors.append(f"{path}: incomplete archaeology exhibit")
+                anchors = {"gz-" + c["id"] for c in GIZA["cases"]}
+                controls = {"gizeh", "seked", "welt", "stimmen", "alpha", "indus", "turn-si",
+                            "laufzeit", "norden", "horizont", "gz-epsilon", "gz-search", "gz-access", "gz-group"}
+                links = {urljoin(url, ref) for tag, ref in page.refs if tag == "a"}
+                required = {url + "#" + key for key in anchors} | {urljoin(SITE, GIZA_PATH)}
+                if (not (anchors | controls) <= page.ids or page.duplicates & (anchors | controls)
+                        or not required <= links):
+                    errors.append(f"{path}: incomplete archaeology exhibit or missing Giza link")
+                else:
+                    print(f"{path}{slug}: {len(anchors)} Giza anchors, permalinks and register link verified")
             elif ("querfrage" not in page.ids or "pair-" + slug not in pages["archaeologie"].ids):
                 errors.append(f"{path}{slug}: missing cross-topic question")
         if set(runs) != set(expected):
@@ -483,6 +511,7 @@ def main():
     errors, revisions = check(lambda path: read_page(path, args.live), live=args.live, revision=args.revision)
     catalogue = json.loads((ROOT / "src/lib/lab-runs.json").read_text(encoding="utf-8"))
     errors.extend(check_lab(lambda path: read_page(path, args.live), catalogue))
+    errors.extend(check_giza_data(args.live))
     errors.extend(check_landscapes(args.live))
     errors.extend(check_vera_os(args.live, args.revision))
     if not args.live and os.getenv("GITHUB_ACTIONS") == "true":

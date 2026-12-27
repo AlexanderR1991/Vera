@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from check_vera_entry import ENTRIES, FEEDBACK, SITE, EntryPage, check, check_lab
+from check_vera_entry import ENTRIES, FEEDBACK, GIZA, SITE, EntryPage, check, check_lab
 
 
 def entry_pages():
@@ -133,7 +133,13 @@ class ResearchLabTests(unittest.TestCase):
                 '<section id="run-r19" data-grade="blue"></section>')
 
         content["archaeologie"] = "".join(f'<div id="{key}"></div>' for key in
-            ["gizeh", "seked", "welt", "stimmen", "alpha", "indus", "turn-si"] + ["pair-" + k for k in topics[:-1]])
+            ["gizeh", "seked", "welt", "stimmen", "alpha", "indus", "turn-si",
+             "laufzeit", "norden", "horizont", "gz-epsilon", "gz-search", "gz-access", "gz-group"]
+            + ["pair-" + k for k in topics[:-1]])
+        content["archaeologie"] += f'<a href="{SITE}research/giza.v1.json">JSON</a>'
+        content["archaeologie"] += "".join(
+            f'<section id="gz-{c["id"]}"><a href="#gz-{c["id"]}">Link</a></section>'
+            for c in GIZA["cases"])
         for k in topics:
             bridge = '<section id="querfrage"></section>' if k != "archaeologie" else ""
             html[k] = (f'<div data-lab><header><h1>{k}</h1></header><div id="kategorien">'
@@ -156,6 +162,7 @@ class ResearchLabTests(unittest.TestCase):
                       'data-view="elbe"', 'aria-label="Profile"', "upsala.jpg", "elbe.jpg", "sandy-cay.jpg",
                       'href="#run-r19"', 'data-project="seal"', 'data-grade="blue"', 'data-lab-topic="lab-klima"',
                       'data-rule="0"', 'data-sector="7"', 'data-verdict="early"', 'data-trace', 'href="#iris"',
+                      'id="gz-radar"', 'href="#gz-nw9"', 'id="gz-epsilon"', 'research/giza.v1.json',
                       'id="seked"', 'id="pair-logik"', 'href="BASEklima/#run-r19"', 'href="BASEarchaeologie/"'):
             with self.subTest(token=token):
                 changed = {k: v.replace(token, "") for k, v in html.items()}

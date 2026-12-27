@@ -20,8 +20,9 @@ HARNESS = r"""<!doctype html><meta charset="utf-8">
 <iframe width="390" height="810" src="en/vera-os/"></iframe>
 <iframe width="320" height="700" src="de/vera-os/"></iframe>
 <iframe data-lab-test="index" width="320" height="700" src="de/open-source-forschung/"></iframe>
-<iframe data-lab-test="exhibit" width="390" height="810" src="en/open-source-forschung/archaeologie/"></iframe>
+<iframe data-lab-test="exhibit" width="390" height="810" src="en/open-source-forschung/archaeologie/#gz-nw9"></iframe>
 <iframe data-lab-test="exhibit" width="1366" height="850" src="de/open-source-forschung/archaeologie/"></iframe>
+<iframe data-lab-test="exhibit" width="320" height="730" src="de/open-source-forschung/archaeologie/"></iframe>
 <iframe data-lab-test="legacy" width="390" height="810" src="de/open-source-forschung/#run-r19"></iframe>
 <script>
 window.onload=()=>{
@@ -52,6 +53,38 @@ window.onload=()=>{
           check(exhibit.dataset.ready==="1" && all(".lab-run").length===3,"archaeology mounted");
           check(exhibit.scrollWidth<=exhibit.clientWidth+1,"archaeology width");
           check(one("[data-desert]").width>0 && one("[data-desert]").height>0,"landscape");
+          check(all("[data-gz-case]").length>=26 && !one("#laufzeit").hidden,"Giza records");
+          if(w.location.hash==="#gz-nw9")check(one("#gz-nw9 details").open,"Giza direct link");
+          const plot=q=>one("[data-gz-plot="+q+"] strong").textContent.replaceAll(",",".");
+          check(plot("radar").includes("0.955"),"radar baseline");
+          click('[data-gz-e="2.25"]');
+          check(plot("radar").includes("1.559"),"radar sensitivity");
+          click('[data-gz-e="6"]');
+          click('[data-gz-target="norden"]');
+          check(one("#laufzeit").hidden && !one("#norden").hidden && plot("survey")==="3.35 cm","direction");
+          all('[data-gz-chart="survey"]')[2].click();
+          check(plot("survey")==="10.70 cm","late survey correction");
+          click('[data-gz-target="horizont"]');
+          all('[data-gz-chart="sun"]')[0].click();
+          check(!one("#horizont").hidden && plot("sun").includes("0.2"),"solstice");
+          click('[data-gz-target="laufzeit"]');
+          const setGiza=(q,value,event="change")=>{
+            one(q).value=value;
+            one(q).dispatchEvent(new w.Event(event));
+          };
+          setGiza("#gz-access","export");
+          check(!one("#gz-kohle").hidden && one("#gz-nw9").hidden,"data access filter");
+          setGiza("#gz-group","inside");
+          check(!one("[data-gz-empty]").hidden,"combined filters");
+          click("[data-gz-clear]");
+          setGiza("#gz-search","nw9","input");
+          check(all("[data-gz-case]:not([hidden])").length===1 && !one("#gz-nw9").hidden,"find block");
+          w.history.replaceState(null,"","#gz-radar");
+          w.dispatchEvent(new w.Event("hashchange"));
+          check(!one("#gz-radar").hidden && one("#gz-radar details").open && !one("#gz-search").value,"cross-filter link");
+          for(const d of all(".gz-card"))d.open=true;
+          check(exhibit.scrollWidth<=exhibit.clientWidth+1,"open Giza records width");
+          for(const d of all(".gz-card"))d.open=false;
           click('[data-finger="21"]');
           check(one("#seked").value==="21" && one("[data-geometry]").textContent.includes("420"),"Giza slope");
           click('[data-finger="22"]');
@@ -330,7 +363,7 @@ def check_desktop():
             server.shutdown()
         if result.returncode or 'data-result="ok"' not in result.stdout:
             raise RuntimeError("Desktop browser test failed "+result.stdout[:350]+" "+result.stderr[-500:])
-        print("Desktop browser test OK · lab links 320px, legacy redirect, archaeology DE 1366px and EN 390px, Giza, Indus and atlas · DE 1366px / EN 390px / DE 320px · narrow home strip, unity, enlarged type, missing profile, coverage table, desktop timeline, data analysis, undo, spatial room, required time, focus, editable notes, Humanity, blueprint, angles, downloads, dock, windows, orbit, files, console, themes, dialog, thread")
+        print("Desktop browser test OK · lab links 320px, legacy redirect, archaeology DE 320/1366px and EN 390px, Giza records, filters, three comparisons, Indus and atlas · DE 1366px / EN 390px / DE 320px · narrow home strip, unity, enlarged type, missing profile, coverage table, desktop timeline, data analysis, undo, spatial room, required time, focus, editable notes, Humanity, blueprint, angles, downloads, dock, windows, orbit, files, console, themes, dialog, thread")
 
 
 if __name__ == "__main__":
