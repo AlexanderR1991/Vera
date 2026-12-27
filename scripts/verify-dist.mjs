@@ -85,7 +85,7 @@ for(const lang of ["de","en"]){
       errors.push("Missing day or incorrect spare slots in the three static calendars for "+lang);
     const hoursLabel=lang==="de" ? "Zusätzliche Übergabezeit im Team" : "Extra handover time across the team";
     if(!combined.match(/<label\b[^>]*for="shift-hours"[^>]*>([^<]+)<\/label>/)?.[1].includes(hoursLabel) ||
-       !/<input\b[^>]*id="shift-hours"[^>]*type="range"/.test(main))
+       !/<input\b[^>]*id="shift-hours"[^>]*type="range"/.test(combined))
       errors.push("Missing localized handover slider label in "+lang);
     for(const entry of research){
       if(!combined.includes('id="'+entry.id+'"') || !combined.includes(entry.title[lang]) ||
