@@ -126,7 +126,11 @@ window.onload=()=>{
           swap.value="7";
           swap.dispatchEvent(new w.Event("input"));
           check(number("[data-flour]")===1.75 && number("[data-barley]")===1.75,"quarter measures");
-          check(all("#sternprobe tbody tr").length===4,"fixed star pairings");
+          check(all("#sternprobe > .thc-books tbody tr").length===4,"fixed star pairings");
+          const fits=all("#datierung tbody tr");
+          check(fits.length===2 && fits[0].cells[1].textContent==="2407" && fits[1].cells[1].textContent==="2503",
+            "different northern shaft measurements");
+          check(one("#lesarten").textContent.includes("njwt"),"pyramid town reading");
           for(const d of all("#human-computer details"))d.open=true;
           check(one("#pair-klima a").href.endsWith("/klima/#querfrage"),"topic bridge");
           check(exhibit.scrollWidth<=exhibit.clientWidth+1,"open study width");
