@@ -1,0 +1,38 @@
+{
+  "id": "sonnenfenster",
+  "parent": "A10.transfer",
+  "origin": "ai_draft",
+  "kind": "counterexample",
+  "url": "https://doi.org/10.3390/act13030085",
+  "locator": [
+    "Stelzmann et al. (2024), Abb. 12, verzögertes Schließen. Der folgende Modellfall ist eine eigene Rechnung.",
+    "Stelzmann et al. (2024), Fig. 12, delayed closure. The model below is our own calculation."
+  ],
+  "change": [
+    "Vom Leitstern hinter einer Blende zur Sonne. Für jede von drei Richtungen betrachten wir zwei Fälle mit gleicher Geometrie, einmal ist voller Durchlass erwünscht, einmal völliger Schatten.",
+    "From a guide star behind a mask to the sun. For each of three directions we pair identical geometry with opposite needs, full sun and full shade."
+  ],
+  "finding": [
+    "Bei 0, 40 oder 100 % Durchlass betragen die Fehlerpaare in Prozentpunkten 100/0, 60/40 und 0/100. Ihr Mittel ist immer 50. Jede feste richtungsabhängige Blende trifft diese Grenze.",
+    "At 0, 40 or 100% transmission, the errors in percentage points are 100/0, 60/40 and 0/100. The mean is always 50. Any fixed direction-only mask has this limit."
+  ],
+  "objection": [
+    "Echte Tage sind ungleich gewichtet. Eine zweite Temperatur liefert noch keine zuverlässige Aussage über den Bedarf.",
+    "Real days carry different weights. A second temperature alone cannot establish what people need."
+  ],
+  "lesson": [
+    "Bei gleicher Eingabe und entgegengesetzten Zielen fehlt dem Mechanismus Information.",
+    "If identical inputs need opposite outputs, the mechanism lacks information."
+  ],
+  "next": {
+    "angle": "signal",
+    "question": [
+      "Wann verschläft ein träger Schattenfühler den sonnigen Morgen?",
+      "When does a slow shaded sensor miss a sunny morning?"
+    ],
+    "test": [
+      "Starte bei S=20. Ersetze S je Schritt durch (S+Luft)/2. Schließe bei S≥22 und Sonne−S≥6. Vergleiche mit Schließen ab Sonne≥30 für die Folgen 02 und 32.",
+      "Start at S=20. Set S=(S+air)/2 each step. Close when S≥22 and sun−S≥6. Compare to closing at sun≥30 on sequences 02 and 32."
+    ]
+  }
+}

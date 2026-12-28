@@ -1,0 +1,38 @@
+{
+  "id": "regenwaage",
+  "parent": "R24.refute",
+  "origin": "ai_draft",
+  "kind": "counterexample",
+  "url": "https://doi.org/10.1016/j.agrformet.2019.02.044",
+  "locator": [
+    "Sypka (2019), § 2.1, Kalibrierung zweier Schalen. Eigener Transfer der Summenprobe auf eine Gartenweiche.",
+    "Sypka (2019), § 2.1, calibrating two buckets. Our transfer of the totals check to a garden diverter."
+  ],
+  "change": [
+    "Eine korrekte Summe kann ungleiche Anteile verbergen. Zwei unterschiedlich große Kippschalen geben abwechselnd 95 und 105 ml ab. Ein Schaltrad legt nach jeder Leerung das nächste Beet fest.",
+    "The right total can hide unequal shares. Two buckets tip 95 and 105 ml by turns. After each tip a cam selects the next bed."
+  ],
+  "finding": [
+    "Nach vier Portionen erhält jedes Beet mit ABBA 200 ml. ABAB liefert 190 und 210 ml. Nach drei Portionen ist die Lücke bei ABBA mit 105 statt 85 ml größer.",
+    "After four tips ABBA delivers 200 ml per bed. ABAB gives 190 and 210 ml. After three tips ABBA has the larger gap at 105 versus 85 ml."
+  ],
+  "objection": [
+    "Ein idealer gleichmäßiger Stromteiler bleibt bei jeder Unterbrechung vorn oder gleichauf. Ein Rad kann klemmen.",
+    "An ideal equal flow splitter wins or ties at any cutoff. A wheel can stick."
+  ],
+  "lesson": [
+    "Prüfe jeden möglichen Abbruch, auch wenn die Endsumme stimmt.",
+    "Check every possible cutoff even when the final total is right."
+  ],
+  "next": {
+    "angle": "build",
+    "question": [
+      "Was passiert, wenn die Weiche der Regenwaage einmal stehen bleibt?",
+      "What if the rain diverter misses one advance?"
+    ],
+    "test": [
+      "Lass das Rad einmal nach Portion 1, 2 oder 3 stehen. Es setzt danach normal fort. Vergleiche die größte Differenz nach vier Portionen mit ABAB.",
+      "Skip one advance after tip 1, 2 or 3. Resume normally. Compare the worst gap after four tips against ABAB."
+    ]
+  }
+}

@@ -1,3 +1,4 @@
+import {inventions} from "./inventions.mjs";
 import {bridges,chapters,studyTerms,tombs} from "./human-computer.mjs";
 import {topicSlug,experimentTopic} from "./lab-routes.mjs";
 import {categories,runs,anchor,locale,topicOf} from "./research-lab.mjs";
@@ -51,6 +52,11 @@ export function buildSiteSearchIndex(lang) {
   add("page",lang==="de"?"Forschungsmotor":"Research engine",
     lang==="de"?"Fragen, Gegenproben und Anleitungen zum Mitforschen.":"Questions, counterexamples and practical guides.",
     route(lang,researchSlug,"forschungsmotor"),"KI-Schwarm Reststück Bus Aufzug Journal Crossref arXiv experiment offcuts access");
+  for (const p of inventions) {
+    const i=locale(lang);
+    add("page",p.name[i]+" · "+p.question[i],p.aim[i],route(lang,researchSlug,p.id),
+      [p.code,p.keywords[i],p.request[i],i?"Vera projects volunteer computing":"Veras Projekte Rechne mit Rechenleistung"].join(" "));
+  }
   for (const g of categories){
     const i=locale(lang);
     add("page",g.name[i],g.items[0].title[i],route(lang,topicSlug(g.id)),

@@ -16,8 +16,8 @@ export function mountResearchStart(root) {
     expand.setAttribute("aria-expanded",String(open));
     expand.textContent = open ? t("Weniger","Less") : t("Mehr","More");
   }
-  function choose() {
-    card = pickCard(cards,card);
+  function choose(preferred) {
+    card = cards.find(c=>c.id===preferred) ?? pickCard(cards,card);
     const task = assignment(card,language,labUrl,feedbackUrl);
     field.value = task.prompt;
     find("[data-id]").textContent = card.id;
@@ -49,7 +49,9 @@ export function mountResearchStart(root) {
     run.focus();
   });
   expand.addEventListener("click",() => reveal(panel.hidden));
-  choose();
+  const pinned=typeof location==="undefined" ? null : new URLSearchParams(location.search).get("frage");
+  choose(pinned);
+  if (pinned===card.id && location.hash==="#forsche") reveal(true);
   next.hidden = cards.length < 2;
   find("[data-plain]").hidden = true;
   find("[data-controls]").hidden = false;

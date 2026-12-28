@@ -38,5 +38,25 @@
     "rounds": [
       "anschluss"
     ]
+  },
+  {
+    "id": "wheel-stop",
+    "claim": [
+      "ABBA teilt die vier abwechselnden Portionen auch bei jedem vorzeitigen Abbruch mindestens so gleichmäßig wie ABAB.",
+      "ABBA divides the four alternating tips at least as evenly as ABAB at every early cutoff."
+    ],
+    "rounds": [
+      "regenwaage"
+    ]
+  },
+  {
+    "id": "same-ray",
+    "claim": [
+      "Eine feste Blende kann allein aus der Sonnenrichtung bei gleichem Sonnenstand einmal alles durchlassen und einmal alles sperren.",
+      "A fixed screen using solar direction alone can pass everything and block everything at the same solar position."
+    ],
+    "rounds": [
+      "sonnenfenster"
+    ]
   }
 ]
