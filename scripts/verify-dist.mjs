@@ -316,6 +316,12 @@ for (const [file, lang, id] of [
  }
  if (!html.includes('href="#' + id + '"')) errors.push("Entity query not linked from " + file);
  const header = html.match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0] ?? "";
+ if (!header.includes(`href="/Vera/${lang}/repository/#orchestration"`))
+   errors.push("Missing orchestration link at the top of "+file);
+ const orbit = await readFile(join(out,lang,"repository/index.html"),"utf8");
+ if (!["orchestration","stage-5","job-3","files"].every(id=>orbit.includes('id="'+id+'"')) ||
+     !orbit.includes("scripts/vera-swarm.mjs") || !orbit.includes("data-tree-tiles"))
+   errors.push("Incomplete static orchestration or directory tree for "+lang);
  // The local objection tool and the visitor's own question must be reachable
  // before the pinboard, even without client scripts or opening a disclosure.
  const lead = (html.match(/<section class="home-opening"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "").split("<details")[0];

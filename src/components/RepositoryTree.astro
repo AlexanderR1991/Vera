@@ -1,5 +1,6 @@
 ---
 import "../styles/experiments.css";
+import Orchestration from "./Orchestration.astro";
 import Layout from "../layouts/SiteLayout.astro";
 import {publicRepositoryTree, repositoryEntryUrl} from "../lib/repository-tree.mjs";
 import {loadRepositorySnapshot} from "../lib/repository-tree-snapshot.mjs";
@@ -62,15 +63,16 @@ const rootEntries = snapshot.entries.filter(entry => !entry.path.includes("/"))
 const typeLabel = type => type === "tree" ? t.folder : type === "commit" ? t.submodule : t.file;
 ---
 
-<Layout lang={lang} slug="repository" pageTitle={t.title} description={t.intro}>
+<Layout lang={lang} slug="repository" pageTitle={de ? "So arbeitet Vera · Repository-Baum" : "How Vera works · Repository tree"} description={t.intro}>
   <section class="container repository-tree vera-experiment" data-repository={repository} data-snapshot={JSON.stringify(snapshot)} data-copy={JSON.stringify(t)}>
-    <header class="repo-intro">
+    <Orchestration {lang} {snapshot} {repository} />
+    <header class="repo-intro" id="files">
       <svg class="repo-mark" viewBox="12 12 176 176" aria-hidden="true" focusable="false">
         <circle cx="100" cy="100" r="80" pathLength="360" fill="none" stroke="currentColor"
           stroke-width="3" stroke-dasharray="346 14" transform="rotate(-38 100 100)" />
       </svg>
       <p class="repo-kicker">Vera / GitHub / main</p>
-      <h1>{t.title}</h1>
+      <h2>{t.title}</h2>
       <p class="repo-lead">{t.intro}</p>
     </header>
 
@@ -120,9 +122,10 @@ const typeLabel = type => type === "tree" ? t.folder : type === "commit" ? t.sub
 
 <style>
   .repository-tree {
-    padding-block: clamp(32px, 6vw, 80px);
+    padding-bottom: clamp(32px, 6vw, 80px);
   }
   .repo-intro {
+    padding-top: clamp(32px, 5vw, 70px);
     margin: 0 auto clamp(22px, 3vw, 40px);
     text-align: center;
   }
@@ -142,7 +145,7 @@ const typeLabel = type => type === "tree" ? t.folder : type === "commit" ? t.sub
     text-transform: uppercase;
     letter-spacing: .12em;
   }
-  .repo-intro h1 {
+  .repo-intro h2 {
     margin: 0;
     font: 400 clamp(2.2rem, 6.6vw, 5rem)/1.05 var(--serif);
     letter-spacing: -.055em;
