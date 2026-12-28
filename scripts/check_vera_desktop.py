@@ -45,6 +45,19 @@ window.onload=()=>{
           check(hits.length===1 && hits[0].id==="lab-klima","filter linked topics");
           click(".lab-reset");
           check(all("a[data-lab-topic]:not([hidden])").length===7,"clear lab search");
+          const engine=one("#forschungsmotor .v-engine");
+          click(".v-engine > summary");
+          engine.dispatchEvent(new w.Event("toggle"));
+          check(engine.open && all(".ve-kit").length>=3 && all(".ve-card").length>0,"research engine mounted");
+          const selection=one(".v-engine [data-mode]"), query=one(".v-engine [data-find]");
+          selection.value="all";
+          query.value="q.zwei-tausche";
+          query.dispatchEvent(new w.Event("input"));
+          check(all(".ve-card").length===1,"exact follow-up search");
+          click(".ve-card > summary");
+          one(".ve-card").dispatchEvent(new w.Event("toggle"));
+          check(all(".ve-card .ve-log").length>=3 && one(".ve-card textarea"),"research history and notes");
+          check(engine.scrollWidth<=engine.clientWidth+1,"research engine width");
         }else if(mode==="legacy"){
           check(w.location.pathname.endsWith("/klima/") && w.location.hash==="#run-r19"
             && one("#run-r19 .lab-info").open,"R19 forwarded and open");

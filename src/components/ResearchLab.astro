@@ -68,8 +68,8 @@ const groups=Object.entries(ranks).filter(([key])=>visibleRuns.some(r=>r.impact=
     </details>
   </DaylightHeader>
   <p class="lab-empty" hidden>{t("Keine passende Untersuchung. Suche kürzer oder wähle alle Farben.","No matching experiment. Try a shorter search or select all colours.")}</p>
-  {!current && <ResearchEngine {lang}/>}
   <div id="kategorien" class="lab-catalogue">
+    {!current && <ResearchEngine {lang}/>}
     {!current && <nav aria-label={t("Rubriken","Topics")}>
       {categories.map(group=>
         <a class="lab-label lab-category" data-lab-topic={group.id} id={group.id}
