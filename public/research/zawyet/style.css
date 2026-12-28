@@ -154,3 +154,15 @@ canvas:focus-visible,input:focus-visible{outline:2px solid #ffc367;outline-offse
   #plaque h2{margin-bottom:0}
   #plaque{max-width:calc(100vw - 90px)}
 }
+.stills .interactive{display:none}
+.stills #poster.wide{object-fit:contain}
+@media(min-aspect-ratio:2/1){.stills #poster{object-fit:contain}}
+.stills #still-info{border-left:2px solid #e8c999;padding-left:1em}
+@media(orientation:portrait){
+  .stills #poster{top:43%;transform:translateY(-50%);height:min(62vh,106vw)}
+  .stills #poster.wide{height:auto;max-height:60vh}
+  .stills .veil{background:linear-gradient(#130f0a99,transparent 25%,transparent 55%,#111515 79%)}
+}
+@media(max-width:840px) and (min-height:571px){
+  .stills:has(#extras[hidden]) #plaque{bottom:84px}
+}
