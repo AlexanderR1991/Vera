@@ -1,0 +1,66 @@
+[
+  {
+    "id": "ice-atlantis",
+    "sec": 284,
+    "title": ["Datiert Platon den Untergang von Atlantis?", "Does Plato date the sinking of Atlantis?"],
+    "claim": ["Hancock deutet Platons Atlantis-Erzählung als Erinnerung an eine weltweite Flut. Eine Jahreszahl für den Untergang rechnet er im Gespräch nicht aus.", "Hancock interprets Plato’s Atlantis story as a memory of a worldwide flood. He does not calculate a date for the sinking in this interview."],
+    "finding": ["Im Kritias beziehen sich 9.000 Jahre auf den Krieg. Setzen wir für Solons Zeit beispielhaft 600 v. Chr. an, ergibt unsere Rechnung 600 + 9.000 = 9.600 v. Chr., rund 11.550 Jahre vor 1950. Im Timaios versinkt die Insel erst später, ohne bezifferten Abstand zum Krieg.", "In Critias the 9,000 years refer to the war. Taking 600 BCE as a round figure for Solon’s time, our calculation gives 600 + 9,000 = 9,600 BCE, roughly 11,550 years before 1950. In Timaeus the island sinks later, with no numerical interval after the war."],
+    "test": ["Stammen ähnliche Flutgeschichten aus einem einzigen Ereignis? Nur unabhängig überlieferte Texte mit überprüfbaren Ortsangaben heranziehen und lokale Flutschichten getrennt datieren. Unvereinbare Zeitfenster sprächen gegen eine gemeinsame Flut.", "Do similar flood stories reflect a single event? Use independently transmitted accounts with verifiable locations and date local flood deposits separately. Incompatible time windows would argue against a common flood."],
+    "sources": [
+      {"name": "Plato · Timaeus 23e", "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0059.tlg031.perseus-grc2:23/"},
+      {"name": "Plato · Critias 108e", "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0059.tlg032.perseus-grc2:108/"},
+      {"name": "Plato · Timaeus 25c–d", "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0059.tlg031.perseus-grc2:25/"},
+      {"name": "Diogenes Laertius · Solon", "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0004.tlg001.perseus-eng2:1.2/"}
+    ]
+  },
+  {
+    "id": "ice-comet",
+    "sec": 406,
+    "title": ["Was löste die Jüngere Dryas aus?", "What triggered the Younger Dryas?"],
+    "claim": ["Hancock hält einen Schauer von Kometenfragmenten vor rund 12.800 Jahren für die plausibelste Erklärung der abrupten Abkühlung. Er lässt andere Ursachen offen.", "Hancock favours a shower of comet fragments some 12,800 years ago as the cause of the abrupt cooling. He leaves other explanations open."],
+    "finding": ["Nach dem Interview berichteten Ro und Kollegen von einem großen Vulkanausbruch kurz vor der Abkühlung. In grönländischen Eisbohrkernen fanden sie am Übergang Spuren des Ausbruchs und kein Einschlagssignal. Das schwächt die Kometenhypothese, lässt die Ursache aber offen.", "After the interview, Ro and colleagues reported a large volcanic eruption shortly before the cooling. At the transition they found traces of the eruption in Greenland ice cores and no impact signal. This weakens the comet hypothesis, leaving the cause open."],
+    "test": ["Welche Spur kommt zuerst? Unabhängige Bohrkerne anhand ihrer Jahresschichten vergleichen. Ein erst nach dem Kälteeinbruch abgelagertes Signal müsste durch eine messbare Verzögerung erklärt werden.", "Which signal comes first? Compare annual layers in independent cores. A signal deposited after cooling began would require a measurable delay to explain the sequence."],
+    "sources": [
+      {"name": "Firestone et al. · 2007", "url": "https://doi.org/10.1073/pnas.0706977104"},
+      {"name": "Holliday et al. · 2023", "url": "https://doi.org/10.1016/j.earscirev.2023.104502"},
+      {"name": "Sweatman et al. · 2024", "url": "https://doi.org/10.1016/j.earscirev.2024.104960"},
+      {"name": "Ro et al. · 2026", "url": "https://doi.org/10.1038/s41467-026-79916-5"}
+    ]
+  },
+  {
+    "id": "ice-mammoth",
+    "sec": 579,
+    "title": ["Starben alle Wollhaarmammuts zugleich aus?", "Did all woolly mammoths die out together?"],
+    "claim": ["Hancock ordnet das Verschwinden mehrerer eiszeitlicher Großtiere, darunter der Wollhaarmammuts, einem gemeinsamen Zeitfenster vor etwa 12.800 Jahren zu.", "Hancock places the disappearance of several large Ice Age animals, including woolly mammoths, in the same window around 12,800 years ago."],
+    "finding": ["Auf der Wrangelinsel überlebten Wollhaarmammuts bis vor rund 4.000 Jahren, also etwa 8.800 Jahre länger. Damit scheidet ein weltweites Aussterben dieser Art in jenem Zeitfenster aus. Regionale Verluste bleiben möglich.", "Woolly mammoths survived on Wrangel Island until about 4,000 years ago, roughly 8,800 years later. That rules out a global extinction of this species in the proposed window. Regional losses remain possible."],
+    "test": ["Hielten sich Inselpopulationen systematisch länger? Die jüngsten direkt datierten Knochen von Inseln und benachbartem Festland vergleichen. Bei gleicher Fundzahl und Datierungsgenauigkeit müsste der Abstand bestehen bleiben.", "Did island populations consistently survive longer? Compare the youngest directly dated bones from islands and adjacent mainland sites. The gap should persist when sample sizes and dating precision are matched."],
+    "sources": [
+      {"name": "Vartanyan et al. · 1993", "url": "https://doi.org/10.1038/362337a0"},
+      {"name": "Dehasque et al. · 2024", "url": "https://doi.org/10.1016/j.cell.2024.05.033"}
+    ]
+  },
+  {
+    "id": "ice-sea",
+    "sec": 598,
+    "title": ["Stieg das Meer zu Beginn der Kältephase plötzlich schneller?", "Did sea level rise faster as cooling began?"],
+    "claim": ["Hancock schlägt vor, die Hitze explodierender Kometenfragmente habe zu Beginn der Jüngeren Dryas einen plötzlichen Schmelzwasserschub ausgelöst.", "Hancock proposes that heat from exploding comet fragments caused a sudden meltwater pulse at the start of the Younger Dryas."],
+    "finding": ["Korallen vor Barbados zeigen einen weiter steigenden Meeresspiegel. Zwischen 13.900 und 11.650 Jahren vor heute sank die rekonstruierte Anstiegsrate von etwa 20 auf 4 mm pro Jahr. Der große Schmelzwasserpuls 1A vor Tahiti endete bereits vor mehr als 14.310 Jahren, gut 1.500 Jahre vor Hancocks Zeitpunkt.", "Corals off Barbados record continued sea-level rise. The reconstructed rate fell from about 20 to 4 mm per year between 13,900 and 11,650 years ago. The large meltwater pulse 1A off Tahiti ended more than 14,310 years ago, over 1,500 years before Hancock’s proposed event."],
+    "test": ["Wie groß könnte ein übersehener Sprung sein? Künstliche Sprünge in die regional korrigierten Korallenreihen einsetzen. Nur Größen ausschließen, die trotz Datierungsspielraum und Messlücken zuverlässig wiedergefunden werden.", "How large a jump could have escaped detection? Inject artificial jumps into regionally corrected coral records. Only exclude sizes that are reliably recovered despite dating uncertainties and sampling gaps."],
+    "sources": [
+      {"name": "Abdul et al. · 2016", "url": "https://doi.org/10.1002/2015PA002847"},
+      {"name": "Deschamps et al. · 2012", "url": "https://doi.org/10.1038/nature10902"}
+    ]
+  },
+  {
+    "id": "ice-layer",
+    "sec": 1152,
+    "title": ["Kann eine schwarze Schicht einen Kometen verraten?", "Can a dark layer reveal a comet?"],
+    "claim": ["Hancock deutet einen dunklen Streifen auf einem Foto als Brandruß. Er nennt unter anderem Nanodiamanten, winzige Kügelchen und Iridium als Hinweise auf einen Einschlag.", "Hancock interprets a dark band in a photograph as wildfire soot. He cites nanodiamonds, tiny spheres and iridium among the clues to an impact."],
+    "finding": ["Pigati und Kollegen fanden an 10 von 13 untersuchten Feuchtgebietsstandorten mindestens eines von mehreren Merkmalen, darunter erhöhte Iridiumwerte oder magnetische Kügelchen. Die dunklen Schichten waren rund 6.000 bis über 40.000 Jahre alt. Solche Einzelmerkmale erklären die fotografierte Schicht daher nicht eindeutig.", "At 10 of 13 wetland sites, Pigati and colleagues found at least one of several markers, including elevated iridium or magnetic spheres. The dark layers ranged from about 6,000 to over 40,000 years old. These individual markers cannot uniquely explain the photographed layer."],
+    "test": ["Können Labore das Alter der gesuchten Schicht allein an der Kombination der Spuren erkennen? Proben derselben Ablagerungsart aus verschiedenen Zeiten anonym mischen und die Zuordnungen vor der Entschlüsselung festhalten.", "Can labs identify the target horizon from the combination of markers alone? Blind them to the dates of samples from similar environments across different periods and record their predictions before revealing the ages."],
+    "sources": [
+      {"name": "Haynes · 2008", "url": "https://doi.org/10.1073/pnas.0800560105"},
+      {"name": "Pigati et al. · 2012", "url": "https://doi.org/10.1073/pnas.1200296109"}
+    ]
+  }
+]

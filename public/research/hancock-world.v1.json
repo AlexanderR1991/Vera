@@ -1,0 +1,171 @@
+[
+  {
+    "id": "world-gobekli",
+    "sec": 1222,
+    "title": ["Wohin zeigten die Pfeiler von Göbekli Tepe?", "Where did the pillars of Göbekli Tepe point?"],
+    "claim": [
+      "Hancock spricht von präzisen astronomischen Ausrichtungen und sagt, die Erbauer hätten die Anlage absichtlich verschüttet.",
+      "Hancock describes precise astronomical alignments and says the builders deliberately buried the site."
+    ],
+    "finding": [
+      "Hancock nennt hier keinen Zielstern. Giulio Magli hat die Achsen der Bauten B, C und D mit dem Aufgang des Sirius verglichen und bezeichnet die Deutung selbst als spekulativ. Die Füllschichten in Bau D sprechen auch für mehrere Hangrutschungen.",
+      "Hancock names no target star here. Giulio Magli compared the axes of buildings B, C and D with the rising of Sirius and called the interpretation speculative. Sediment layers in building D also point to several landslides."
+    ],
+    "test": [
+      "Sagen wir für einen unabhängig datierten Neubefund die Richtung des Siriusaufgangs am örtlichen Horizont voraus, bevor wir den Grundriss sehen. Trifft sie besser als die örtliche Hangrichtung?",
+      "Predict the rising direction of Sirius on the local horizon for an independently dated new find before seeing its plan. Does that prediction beat the local slope direction?"
+    ],
+    "sources": [
+      {"name": "Magli · 2015", "url": "https://doi.org/10.1007/s00004-015-0277-1"},
+      {"name": "Clare · DAI · 2020", "url": "https://publications.dainst.org/journals/efb/article/download/2596/7095"},
+      {"name": "Dietrich et al. · 2019", "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0215214"}
+    ]
+  },
+  {
+    "id": "world-caral",
+    "sec": 1554,
+    "title": ["Entstanden die Pyramiden von Caral vor dem Ackerbau?", "Did Caral’s pyramids predate farming?"],
+    "claim": [
+      "Hancock rückt Caral-Supe zeitlich an die frühen Städte Sumers um 3500 v. Chr. Ab Minute 27 nennt er die Erbauer Jäger und Sammler ohne Landwirtschaft.",
+      "Hancock dates Caral-Supe close to the early cities of Sumer around 3500 BCE. After minute 27 he describes the builders as hunter-gatherers without agriculture."
+    ],
+    "finding": [
+      "Für den Fundort Caral in Peru beschreiben Shady Solís und ihr Team Monumentalbauten und Bewässerungslandwirtschaft im Zeitraum 2627–1977 v. Chr. Kulturpflanzen und Meeresnahrung ergänzten einander. Diese Daten betreffen Caral und setzen keinen Anfangstermin für das ganze Tal.",
+      "At Caral in Peru, Shady Solís and colleagues report monumental buildings and irrigated farming in the period 2627–1977 BCE. Crops and marine foods complemented each other. These dates concern Caral and do not establish when development began across the entire valley."
+    ],
+    "test": [
+      "Datieren wir kurzlebige Pflanzenreste aus den frühesten Bauphasen und aus bewässerten Feldern getrennt. Nur wenn der Bau nachweislich früher begann, gewinnt die These eines Vorsprungs vor lokalem Ackerbau an Gewicht.",
+      "Date short-lived plant remains from the earliest construction phases and irrigated fields separately. An earlier start to construction would support the claim that it preceded local farming."
+    ],
+    "sources": [
+      {"name": "Shady Solís, Haas & Creamer · 2001", "url": "https://doi.org/10.1126/science.1059519"}
+    ]
+  },
+  {
+    "id": "world-shicras",
+    "sec": 1653,
+    "title": ["Dämpfen Steine in Fasernetzen Erschütterungen?", "How much shaking can stones in fibre bags absorb?"],
+    "claim": [
+      "Hancock deutet die steingefüllten Netze in peruanischen Plattformen als Erdbebenschutz. Die Steine könnten sich bewegen und so einen Einsturz verhindern.",
+      "Hancock interprets stone-filled bags in Peruvian platforms as earthquake protection. He suggests that allowing movement could prevent collapse."
+    ],
+    "finding": [
+      "Im Rüttelversuch mit nachgebauten Shicras kamen bei sinusförmiger Anregung von 6,0 m/s² oben 3,8 m/s² an. Das sind rund 37 % weniger Beschleunigung. Ob die Erbauer das beabsichtigten und ob ein ganzes Bauwerk standhielt, bleibt offen.",
+      "In a shaking-table experiment with replica shicras, a sinusoidal input of 6.0 m/s² produced 3.8 m/s² at the top. That is about 37% less acceleration. The builders’ intent and the ability of a complete structure to withstand an earthquake remain open."
+    ],
+    "test": [
+      "Vergleichen wir bei gleicher Steinmasse, Auflast und Anregung lose Schüttung, runde und flache Säcke. Falls die Drehung der Säcke entscheidend ist, müssten runde Säcke die Beschleunigung stärker senken.",
+      "Compare loose fill, round bags and flat bags under the same stone mass, load and shaking. If rolling is the key mechanism, round bags should reduce acceleration more."
+    ],
+    "sources": [
+      {"name": "Fukuyama et al. · 2016", "url": "https://doi.org/10.5610/jaee.16.11_11"}
+    ]
+  },
+  {
+    "id": "world-apkallu",
+    "sec": 3068,
+    "title": ["Lässt sich eine Kette von Lehrern bis vor die Flut verfolgen?", "Can we trace a chain of teachers back before the flood?"],
+    "claim": [
+      "Hancock fragt, ob die mesopotamischen Weisen, die Apkallu, Wissen über eine Katastrophe hinweg bewahrten. Einen Geheimbund nennt er eine offene Vermutung.",
+      "Hancock asks whether the Mesopotamian sages known as apkallu carried knowledge through a catastrophe. He presents a secret society as a conjecture."
+    ],
+    "finding": [
+      "Eine Tafel aus Uruk von 165 v. Chr. führt sieben mythische Weise vor der Flut auf, danach einen anderen Weisen und später Gelehrte. Sie belegt die Erzählung einer Tradition. Eine lückenlose Lehrerfolge seit der Eiszeit lässt sich daraus nicht ableiten.",
+      "A tablet from Uruk dated to 165 BCE lists seven mythical sages before the flood, another sage afterwards and later scholars. It documents a story of succession. It cannot establish an unbroken line of teachers since the Ice Age."
+    ],
+    "test": [
+      "Ein seltenes Rechenverfahren mit demselben ungewöhnlichen Fehler in aufeinanderfolgenden, unabhängig datierten Texten wäre ein Hinweis auf Weitergabe. Wie weit reicht eine solche Spur tatsächlich zurück?",
+      "A rare calculation with the same unusual error in successive, independently dated texts would suggest transmission. How far back can we actually trace such a pattern?"
+    ],
+    "sources": [
+      {"name": "Helle · 2018", "url": "https://pure.au.dk/ws/files/166884869/The_Role_of_Authors_in_the_Uruk_List_of_Kings_and_Sages_Canonization_and_Cultural_Contact_Pdf_2018.pdf"}
+    ]
+  },
+  {
+    "id": "world-amazonia",
+    "sec": 4052,
+    "title": ["Wie viele Erdwerke hat der Laser im Amazonasgebiet erfasst?", "How many Amazonian earthworks did the laser survey detect?"],
+    "claim": [
+      "Hancock nennt Tausende geometrische Erdwerke und verweist auf die Laservermessung unter dem Kronendach in Acre.",
+      "Hancock speaks of thousands of geometric earthworks and points to laser surveys beneath the forest canopy in Acre."
+    ],
+    "finding": [
+      "Nach dem Interview publizierte das Team im Juli 2026 seine LiDAR-Daten zu 432 Erdwerken in Acre und Amazonas. 36 waren bekannt, also waren 396 oder rund 92 % neu. Die Schätzung von über 20.000 Erdwerken für das südwestliche Amazonien beruht auf einer Hochrechnung.",
+      "In July 2026, after the interview, the team published LiDAR results covering 432 earthworks in Acre and Amazonas. Of these, 36 were known, leaving 396 new records, about 92%. The estimate of over 20,000 earthworks across southwestern Amazonia is an extrapolation."
+    ],
+    "test": [
+      "Sagen wir die Dichte in bisher nicht untersuchten Flächen voraus und losen dann neue Flugstreifen aus. Überschätzt das Modell besonders dicht bewaldete Gebiete, wenn wir die Sichtbarkeit am Boden berücksichtigen?",
+      "Predict densities in unsurveyed areas, then randomly choose new flight strips. Does the model overestimate the number in dense forest once we account for how well the laser detects the ground?"
+    ],
+    "sources": [
+      {"name": "Pärssinen et al. · 2026", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13558069/"}
+    ]
+  },
+  {
+    "id": "world-gunung",
+    "sec": null,
+    "book": "From Indonesia to Turkey",
+    "title": ["Datieren tiefe Bodenproben einen Bau in Gunung Padang?", "Can deep soil samples date construction at Gunung Padang?"],
+    "claim": [
+      "Hancock deutet Gesteinsfragmente aus Bohrkernen auf Java als Hinweise auf tiefe Bauphasen. Er nennt für organisches Material aus der Tiefe Daten bis 22.000 v. Chr. und früher.",
+      "Hancock interprets rock fragments in drill cores from Java as evidence of deep construction phases. He reports dates as early as 22,000 BCE and earlier for organic matter at depth."
+    ],
+    "finding": [
+      "Die Zeitschrift Archaeological Prospection zog 2024 die spätere Studie von Natawidjaja und seinem Team zurück. Die datierten Bodenproben ließen sich keinem sicher menschengemachten Befund zuordnen. Das Alter der tiefen Böden lässt den Bauzeitpunkt offen.",
+      "In 2024 Archaeological Prospection retracted the later study by Natawidjaja and colleagues. The dated soil samples lacked a secure link to any human-made feature. The age of deep soil leaves the date of construction open."
+    ],
+    "test": [
+      "Falls sich in der Tiefe eine gesetzte Steinlage nachweisen lässt, könnten kurzlebige Pflanzenreste aus versiegelten Schichten direkt darunter und darüber den Bau zeitlich eingrenzen. Fällt das Intervall tatsächlich in die Eiszeit?",
+      "If a deliberately laid course of stone is found at depth, short-lived plant remains from sealed layers immediately below and above it could bracket construction. Would that interval fall in the Ice Age?"
+    ],
+    "sources": [
+      {"name": "Hancock · 2014", "url": "https://grahamhancock.com/indonesia-to-turkey-hancock/"},
+      {"name": "Archaeological Prospection · 2024", "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/arp.1932"}
+    ]
+  },
+  {
+    "id": "world-serpent",
+    "sec": null,
+    "book": "For the Record",
+    "title": ["Ist der Serpent Mound in Ohio 12.800 Jahre alt?", "Is Ohio’s Serpent Mound 12,800 years old?"],
+    "claim": [
+      "Hancock schreibt den Bau indigenen Gemeinschaften Nordamerikas zu und hält einen Ursprung vor rund 12.800 Jahren für möglich.",
+      "Hancock credits Indigenous peoples of North America with building the earthwork and proposes that its origins might reach back some 12,800 years."
+    ],
+    "finding": [
+      "Für die erste Aufschüttung werden etwa 300 v. Chr. und 1100 n. Chr. diskutiert. Umstritten ist, ob der jüngere Befund einen Neubau oder eine Reparatur erfasst. Keine der beiden Datierungen stützt einen eiszeitlichen Ursprung.",
+      "Proposed dates for initial construction include around 300 BCE and 1100 CE. The debate concerns whether the later evidence dates the original construction or a repair. Neither date supports an Ice Age origin."
+    ],
+    "test": [
+      "Trennen wir in den vorhandenen Bohrprofilen alten Boden, erste Aufschüttung und Reparaturen. Bleibt ein frühes Baudatum übrig, wenn nur sicher der ersten Schüttung zugehörige Proben zählen?",
+      "Separate the old ground surface, first mound fill and repairs in existing core records. Does an early construction date survive when only samples securely tied to the first fill count?"
+    ],
+    "sources": [
+      {"name": "Hancock · 2022", "url": "https://grahamhancock.com/hancockg21-serpentmound/"},
+      {"name": "Lepper et al. · 2018", "url": "https://www.cambridge.org/core/journals/cambridge-archaeological-journal/article/abs/arguments-for-the-age-of-serpent-mound/52318DAD1CF14EA426D1B6D286A91930"},
+      {"name": "Colavito · Archaeology · 2026", "url": "https://archaeology.org/issues/july-august-2026/features/secrets-of-the-serpent/"}
+    ]
+  },
+  {
+    "id": "world-yonaguni",
+    "sec": null,
+    "book": "Underworld",
+    "title": ["Haben Menschen vor Yonaguni eine Rampe in den Fels gehauen?", "Did people carve a ramp into the rock off Yonaguni?"],
+    "claim": [
+      "Hancock vermutet, dass Menschen einen natürlichen Felshügel westlich der Hauptterrassen bearbeiteten. Er beschreibt dort eine etwa drei Meter breite, gebogene Rampe.",
+      "Hancock suggests that people reshaped a natural rocky rise west of the main terraces. He describes a curved ramp about three metres wide."
+    ],
+    "finding": [
+      "Kan und sein Team dokumentierten vor der japanischen Insel mehrere flache Felsplateaus mit Kanten entlang natürlicher Klüfte und beobachteten fortlaufende Erosion. Sie meldeten dort keine menschlichen Spuren. Ob jemand die konkrete Rampe nachbearbeitete, bleibt offen.",
+      "Kan and colleagues documented several flat-topped outcrops off the Japanese island with edges following natural fractures and observed active erosion. They reported no human traces there. Whether anyone modified this particular ramp remains open."
+    ],
+    "test": [
+      "Vergleichen wir anonymisierte 3D-Ausschnitte der Rampe und benachbarter Felsen derselben Gesteinsschicht. Finden sich regelmäßig wiederkehrende Schlagspuren quer zu natürlichen Klüften nur an der vermuteten Rampe?",
+      "Compare unlabelled 3D surface patches from the ramp and nearby outcrops in the same rock layer. Are repeated impact marks cutting across natural fractures unique to the proposed ramp?"
+    ],
+    "sources": [
+      {"name": "Hancock · 2002", "url": "https://grahamhancock.com/underworld/"},
+      {"name": "Kan et al. · 2024", "url": "https://www.jstage.jst.go.jp/article/ajg/2024s/0/2024s_121/_article/-char/en"}
+    ]
+  }
+]

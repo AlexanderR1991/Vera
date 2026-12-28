@@ -1,3 +1,4 @@
+import {renderHancock,mountHancock} from "./hancock-view.mjs";
 import {renderNile,mountNile} from "./nile-atlas.mjs";
 import {overview,mountGuide} from "./archaeology-guide.mjs";
 import {renderFractals,mountFractals} from "./fractal-view.mjs";
@@ -121,6 +122,7 @@ function opening(i,base){
  const t=(de,en)=>i?en:de;
  return `${overview(i,base)}
  ${renderNile(i,base)}
+ ${renderHancock(i,base)}
  ${renderFractals(i,base)}
  ${renderSky(i,base)}
  ${renderGiza(i,base)}
@@ -130,6 +132,7 @@ function opening(i,base){
  <div><small>${t("Die Mathematik von Gizeh","The mathematics of Giza")}</small>
  <h2>${t("Ein Fingerbreit <em>bis π.</em>","One finger <em>from π.</em>")}</h2></div>
  <span>${t("Illustration · Ansicht wechseln","Illustration · Change view")} <button type="button" data-scene>☾ ${t("Nacht","Night")}</button></span></header>
+ <a href="#hancock">${t("Hancocks Maßstab 1 ∶ 43.200 prüfen","Test Hancock’s scale of 1 ∶ 43,200")} →</a>
  <p class="lead">${t("Stell dir vor, du baust die Cheopspyramide. Mit jeder Elle Höhe rückst du die Außenkante um fünfeinhalb Handbreit nach innen. Dieser eine Handgriff bringt dich erstaunlich nah an zwei berühmte Zahlen.","Imagine building Khufu’s pyramid. For every cubit of height you move the edge inward by five and a half palms. This single operation brings you remarkably close to two famous numbers.")}</p>
  <div class="ak-plate">
  <small>${t("Mittelschnitt · Modell mit 280 Ellen Höhe","Central section · model with a height of 280 cubits")}</small>
@@ -365,6 +368,7 @@ export function mountArchaeology(root){
  const i=Number(root.dataset.arch==="en"),c=one("[data-desert]");
  const unmountGuide=mountGuide(root);
  const unmountNile=mountNile(root,i);
+ const unmountHancock=mountHancock(root,i);
  const unmountFractals=mountFractals(root,i);
  mountSky(root,i);
  const unmountGiza=mountGiza(root,i);
@@ -413,5 +417,5 @@ export function mountArchaeology(root){
  const observer=typeof ResizeObserver==="function"?new ResizeObserver(paint):null;
  if(observer)observer.observe(c);
  paint();
- return ()=>{unmountGuide();unmountNile?.();unmountFractals?.();unmountGiza();observer?.disconnect();window.removeEventListener("hashchange",sync)};
+ return ()=>{unmountGuide();unmountNile?.();unmountHancock?.();unmountFractals?.();unmountGiza();observer?.disconnect();window.removeEventListener("hashchange",sync)};
 }
