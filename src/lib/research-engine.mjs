@@ -143,6 +143,10 @@ export function mountEngine(el){
     draw(true);
   }
   el.addEventListener("toggle",init);
-  if(location.hash==="#forschungsmotor") el.open=true;
-  init();
+  function reveal(){
+    if(location.hash==="#forschungsmotor") el.open=true;
+    init();
+  }
+  window.addEventListener("hashchange",reveal);
+  reveal();
 }

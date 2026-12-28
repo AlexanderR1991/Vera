@@ -19,7 +19,8 @@ const roots=runs.map(run=>{
 const items=stream.items.map(({title,url})=>({title,url}));
 const payload=JSON.stringify({lab,roots,items,i}).replace(/</g,"\\u003c");
 ---
-<details id="forschungsmotor" class="v-engine">
+<section id="forschungsmotor" aria-label={t("Forschungsmotor","Research engine")}>
+<details class="v-engine">
   <summary>
     <strong>{t("Forschungsmotor","Research engine")}</strong>
     <span>{lab.rows.length} {t("Fragen","questions")} · {kits.length} {t("Anleitungen","guides")}</span>
@@ -78,6 +79,7 @@ const payload=JSON.stringify({lab,roots,items,i}).replace(/</g,"\\u003c");
   </div>
   <script type="application/json" is:inline data-engine-data set:html={payload}></script>
 </details>
+</section>
 <script>
   import {mountEngine} from "../lib/research-engine.mjs";
   document.querySelectorAll(".v-engine").forEach(mountEngine);

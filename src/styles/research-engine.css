@@ -1,4 +1,5 @@
-.v-lab .v-engine{border-bottom:1px solid var(--rule);scroll-margin-top:5rem;overflow-wrap:anywhere;font:1rem/1.55 var(--sans)}
+#forschungsmotor{scroll-margin-top:5rem}
+.v-lab .v-engine{border-bottom:1px solid var(--rule);overflow-wrap:anywhere;font:1rem/1.55 var(--sans)}
 .v-engine summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:.45rem 1rem;flex-wrap:wrap}
 .v-engine>summary{min-height:4rem;padding-block:.65rem!important}
 .v-engine>summary strong,.v-lab .v-engine h3{font:normal clamp(1.4rem,3vw,2rem)/1.18 var(--serif,Georgia,serif)}
