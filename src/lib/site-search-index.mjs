@@ -1,7 +1,7 @@
 import giza from "../../public/research/giza.v1.json" with {type:"json"};
 import {chapters} from "./archaeology-guide.mjs";
 import {bridges} from "./archaeology.mjs";
-import {topicSlug,experimentTopic} from "./lab-routes.mjs";
+import {topicSlug,experimentTopic,followUpTerms} from "./lab-routes.mjs";
 import {categories,runs,anchor,locale,topicOf} from "./research-lab.mjs";
 import {research,researchSlug} from "./open-research.mjs";
 import {ui} from "./ui.mjs";
@@ -85,7 +85,7 @@ export function buildSiteSearchIndex(lang) {
   for (const run of runs) {
     const i=locale(lang);
     add("page",run.title[i],run.use[i],route(lang,topicSlug(topicOf(run)[0]),anchor(run.id)),
-      [run.id,topicOf(run)[1][i],run.field[i],run.math[i],run.result[i]].join(" "));
+      [run.id,topicOf(run)[1][i],run.field[i],run.math[i],run.result[i],followUpTerms(run.id,i)].filter(Boolean).join(" "));
   }
   for (const item of research)
     add("page",item.title[lang],item.intro[lang],route(lang,topicSlug(experimentTopic(item)),item.id),item.field[lang]+" "+item.finding[lang]);

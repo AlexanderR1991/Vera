@@ -36,6 +36,10 @@
 .lab-question p{color:var(--muted);font:400 .86rem/1.45 var(--sans);margin-top:.28rem}
 .lab-equation{display:flex;align-items:center;justify-content:end;gap:.65rem;text-align:right;font:400 .95rem/1.45 var(--vera-mono);color:var(--rank);font-variant-numeric:tabular-nums}
 .lab-equation em{font-style:normal;color:var(--vera-ice)}
+/* Keep the follow-up link above the disclosure's full-row click target. */
+.lab-question .lab-follow{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.55rem;min-height:44px;max-width:100%;font:500 .9rem/1.35 var(--sans)}
+.lab-follow:is(:hover,:focus-visible) span:first-child{text-decoration:underline;text-underline-offset:.2em}
+.lab-follow:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .lab-info{display:contents}
 .lab-info::details-content{grid-column:1/-1}
 @media(min-width:981px){.lab-run .lab-info::details-content{grid-column:2/-1}}

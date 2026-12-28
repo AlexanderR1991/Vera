@@ -18,5 +18,8 @@ export const labTargets = {
     return [key,key+"-title",...(r.chart?.cases ?? []).map((_,i)=>key+"-case-"+i)].map(id=>[id,g.id]);
   })))
 };
+export const secondChoice=["Wer bekommt die zweite Wahl?","Who gets a second choice?"];
+export const followUpTerms=(id,i)=>id==="R18"
+  ? secondChoice[i]+" "+(i?"second start time peak load":"zweite Startzeit Lastspitze") : "";
 export const labSearchText=(r,i)=>[r.id,...["field","title","use","math","why","result","limit"]
-  .map(k=>r[k][i]),r.credit].join(" ");
+  .map(k=>r[k][i]),r.credit,followUpTerms(r.id,i)].filter(Boolean).join(" ");
