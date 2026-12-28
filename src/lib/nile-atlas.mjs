@@ -96,6 +96,7 @@ export function renderNile(i,base){
     <input type="range" min="${min}" max="${max}" step="${step}" value="${value}" data-nl="${key}"></label>`;
   const site=t("Fundort","Site");
   return `<section id="nilatlas" class="ak-unit nl">
+    ${sites.map(s=>`<span id="nilort-${s.id}"></span>`).join("")}
     <small>${t("Ägypten","Egypt")} · ${sites.length} ${t("Orte","sites")} · ${temples.rows.length} ${t("Bauachsen","building axes")}</small>
     <h2>${t("Nilatlas","Nile atlas")}</h2>
     <div class="nl-modes nl-js" role="group" aria-label="${t("Ansicht","View")}">
@@ -275,6 +276,16 @@ export function mountNile(root,i){
     draw();
   }
   function route(){
+    const focusSite=sites.find(s=>location.hash==="#nilort-"+s.id);
+    if(focusSite){
+      state.type=control("type").value="";
+      state.period=0;
+      control("period").value="0";
+      setSite(focusSite);
+      if(mode==="orte"){level=0;draw()}
+      else switchTo("orte");
+      return;
+    }
     const match=buttons.find(b=>location.hash==="#"+b.id);
     if(match||location.hash==="#nilatlas")switchTo(match?.dataset.nlMode||"orte");
   }

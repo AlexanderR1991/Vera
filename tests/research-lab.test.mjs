@@ -9,7 +9,7 @@ test("The original lab catalogue retains every ID and the unrated archive",()=>{
   }
   assert.ok(runs.filter(r=>r.id.startsWith("A")).every(r=>r.evidence==="archive"));
 });
-test("A better potential rating moves to the top, a new grey entry never takes a home slot",()=>{
+test("A better potential rating moves to the top, a new grey entry stays outside the highlight selection",()=>{
   const mock=(id,impact,date="2026-12-25")=>({...find("R18"),id,impact,date});
   const rows=[mock("R1","blue"),mock("R2","orange","2026-12-22"),mock("R3","blue"),mock("R4","gray","2026-12-27")];
   const sorted=rankRuns(rows);

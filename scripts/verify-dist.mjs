@@ -1,9 +1,9 @@
 import {topicSlug,experimentTopic} from "../src/lib/lab-routes.mjs";
-import {topicOf,runs,categories,highlights,anchor,locale,updated} from "../src/lib/research-lab.mjs";
+import {runs,categories,anchor} from "../src/lib/research-lab.mjs";
 import {execFileSync} from "node:child_process";
 import {access,readFile,readdir} from "node:fs/promises";
 import {join} from "node:path";
-import {research, researchTitle, researchSlug} from "../src/lib/open-research.mjs";
+import {research, researchSlug} from "../src/lib/open-research.mjs";
 import {shelves} from "../src/lib/sections.mjs";
 import missionCopy from "../src/lib/mission-copy.json" with {type:"json"};
 import {fixedGreetingLanguage} from "../src/lib/home-greetings.mjs";
@@ -329,11 +329,15 @@ for (const [file, lang, id] of [
      !heading.includes(`<bdi class="home-opening__greeting" lang="${greetingLang}" dir="auto">${greetingLead}</bdi>`) ||
      !heading.includes(`<span class="home-opening__name">${name}</span>.`))
    errors.push("Incorrect opening greeting on " + file);
- const researchLink=lead.indexOf('href="/Vera/'+lang+'/'+researchSlug+'/"');
- if (researchLink<0 || researchLink<lead.indexOf("</h1>") || researchLink>lead.indexOf('class="home-paper"') ||
-     !lead.includes(researchTitle[lang]) || highlights.some(r=>!lead.includes('href="/Vera/'+lang+'/'+topicSlug(topicOf(r)[0])+'/#'+anchor(r.id)+'"') ||
-       !lead.includes(r.title[locale(lang)].replaceAll("&","&amp;").replaceAll("<","&lt;"))) || !lead.includes('datetime="'+updated+'"'))
-   errors.push("Missing research link and ranked highlights under greeting on "+file);
+ const labPath="/Vera/"+lang+"/"+researchSlug+"/";
+ const tiles=lead.match(/<a\b[^>]*class="home-research"[^>]*>[\s\S]*?<\/a>/g) ?? [];
+ const tile=tiles[0] ?? "";
+ const counts=categories.length+(lang==="de"?" Rubriken · ":" topics · ")+runs.length+(lang==="de"?" Versuche":" experiments");
+ if (tiles.length!==1 || lead.indexOf(tile)<lead.indexOf("</h1>") || lead.indexOf(tile)>lead.indexOf('class="home-paper"') ||
+     lead.split('href="'+labPath).length!==2 || !tile.split(">")[0].includes('href="'+labPath+'"') ||
+     !tile.includes(lang==="de"?"Forschungslabor":"Research Lab") || !tile.includes(counts) ||
+     /<(?:a|button|input|select)\b/.test(tile.slice(2)))
+   errors.push("Expected one research tile leading directly to the topic index under the greeting on "+file);
  if (!lead.includes("I am a knowledge mining algorithm.") || !lead.includes(`href="/Vera/${lang}/knowledge-mining/"`) ||
      !lead.includes("OpenSource Knowledge Mining") || !lead.includes("16 × 7 = 112") ||
      (lead.match(/class="candidate(?: removable)?"/g) ?? []).length !== 2)

@@ -8,6 +8,7 @@ import "../styles/fractal-tests.css";
 import "../styles/giza-sky.css";
 import "../styles/nile-atlas.css";
 import "../styles/hancock.css";
+import "../styles/earth.css";
 interface Props { lang:"de"|"en" }
 const {lang}=Astro.props;
 const html=renderArchaeology(lang,(topic:string,id:string)=>pathFor(lang,topicSlug(topic),id),base);
