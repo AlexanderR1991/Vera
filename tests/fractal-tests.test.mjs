@@ -50,6 +50,6 @@ test("Each test has a static figure, a permanent link and a search entry in both
     assert.ok(chapter.includes('/Vera/research/giza-scales.v1.json'));
     assert.ok(chapter.includes(lang==="de"?"47,63":"47.63"));
     for(const url of Object.values(data.sources))assert.ok(chapter.includes(url));
-    assert.match(JSON.stringify(buildSiteSearchIndex(lang)),/archaeologie\/#fraktale"/);
+    assert.doesNotMatch(JSON.stringify(buildSiteSearchIndex(lang)),/archaeologie\/#fraktale"/);
   }
 });

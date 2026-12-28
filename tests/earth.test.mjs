@@ -78,7 +78,7 @@ test("World questions and Nile sites are bilingual, sourced, indexed and indepen
       const id="ort-"+s.id;
       assert.equal(html.split('id="'+id+'"').length,2);
       assert.ok(html.includes('href="#'+id+'"'));
-      assert.ok(links.has("/Vera/"+lang+"/open-source-forschung/archaeologie/#"+id));
+      assert.ok(!links.has("/Vera/"+lang+"/open-source-forschung/archaeologie/#"+id));
       if(s.href)assert.ok(html.includes('id="'+s.href.slice(1)+'"'));
     }
   }

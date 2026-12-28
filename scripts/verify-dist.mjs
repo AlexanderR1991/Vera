@@ -65,6 +65,12 @@ for(const lang of ["de","en"]){
         errors.push("Missing topic link, canonical, bridge or legacy path "+url);
       pages.push(content);
     }
+    const study=pages[categories.findIndex(g=>g.id==="lab-archaeologie")];
+    if(!study?.includes("The Human Computer") || !study.includes('id="sternprobe"') ||
+      /id="(?:giza|hancock|nilatlas|welt|run-r2[012])"/.test(study))
+      errors.push("Archaeology study missing or archived sections still published "+lang);
+    const stale=(await readdir(join(out,"research"))).filter(f=>/^(?:giza[.-]|hancock-|nile-|zawyet$|giza$)/.test(f));
+    if(stale.length) errors.push("Retired research assets in build: "+stale.join(", "));
     const combined=pages.join("\n");
     const ordered=Array.from(combined.matchAll(/id="run-([ar]\d+)"/g),m=>m[1].toUpperCase());
     if(sections.join()!==categories.map(g=>g.id).join() ||

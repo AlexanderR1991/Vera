@@ -22,7 +22,7 @@ HARNESS = r"""<!doctype html><meta charset="utf-8">
 <iframe data-orbit-test width="320" height="740" src="de/repository/#orbit-3"></iframe>
 <iframe data-orbit-test width="1366" height="850" src="en/repository/#learn-0"></iframe>
 <iframe data-lab-test="index" width="320" height="700" src="de/open-source-forschung/?ansicht=history#forschungsmotor"></iframe>
-<iframe data-lab-test="exhibit" width="390" height="810" src="en/open-source-forschung/archaeologie/#gz-nw9"></iframe>
+<iframe data-lab-test="exhibit" width="390" height="810" src="en/open-source-forschung/archaeologie/#amt-1457"></iframe>
 <iframe data-lab-test="exhibit" width="1366" height="850" src="de/open-source-forschung/archaeologie/"></iframe>
 <iframe data-lab-test="exhibit" width="320" height="730" src="de/open-source-forschung/archaeologie/"></iframe>
 <iframe data-lab-test="legacy" width="390" height="810" src="de/open-source-forschung/#run-r19"></iframe>
@@ -111,155 +111,29 @@ window.onload=()=>{
             && one("#run-r19 .lab-info").open,"R19 forwarded and open");
         }else{
           const exhibit=one("[data-arch]");
-          check(exhibit.dataset.ready==="1" && all(".lab-run").length===3,"archaeology mounted");
-          check(exhibit.scrollWidth<=exhibit.clientWidth+1,"archaeology width");
-          check(one("[data-desert]").width>0 && one("[data-desert]").height>0,"landscape");
-          check(all("[data-gz-case]").length>=26 && !one("#laufzeit").hidden,"Giza records");
-          if(w.location.hash==="#gz-nw9")check(one("#gz-nw9 details").open,"Giza direct link");
-          const route=id=>{
-            w.history.replaceState(null,"","#"+id);
-            w.dispatchEvent(new w.Event("hashchange"));
-          };
-          const shown=id=>!one("#"+id).closest("[hidden]");
-          const globe=one(".earth-mounted"), selected=()=>globe.dataset.selected;
-          if(!w.location.hash)check(!one(".ak-unit:not([hidden])") && !shown("zawyet")
-            && globe.clientHeight>400 && !one(".lab-grid").offsetHeight,"map only");
-          check(!one(".ak-viewer iframe") && all(".ak-directory a").length===8,"on-demand scene");
-          route("karte-nil");
-          check(selected()==="khufu" && shown("ort-khufu") && all("[data-location][data-theme=nile]").length===26,"Nile zoom");
-          route("giza");
-          check(shown("giza") && all("[data-twin-beam]").length===9,"GIZA profiles");
-          click('[data-twin-beam="1"]');
-          check(one("[data-twin-edge]") && all('[data-twin-interval="1"][data-active=true]').length===2,"edge beam");
-          click('[data-twin-beam="2"]');
-          check(one("[data-twin-reading]").textContent.replaceAll(",",".").includes("7.62 mm") &&
-            !one("[data-twin-edge]") && exhibit.scrollWidth<=exhibit.clientWidth+1,"GIZA width difference");
-          route("ort-rapa-nui");
-          check(selected()==="rapa-nui" && !shown("ort-khufu") && shown("ort-rapa-nui"),"Pacific station");
-          click("[data-theme-filter=nile]");
-          check(all("[data-place]:not([hidden])").length===26,"Nile place filter");
-          click("[data-theme-filter=all]");
-          check(all("[data-place]:not([hidden])").length>=64,"global place filter");
-          route("fragen");
-          check(globe.hidden && one(".lab-grid").offsetHeight>0 && one(".ak-return a").hash==="#ort-rapa-nui","questions from globe");
-          route("zawyet");
-          check(shown("zawyet") && globe.hidden && all("#zawyet a[data-visit]").length===2,"3D entry");
-          route("nilatlas");
-          check(shown("nilatlas") && one(".nl-ready") && all("[data-nl=siteId] option").length===26,"Nile sites");
-          check(one("[data-nl-out=site]").textContent.includes("28 m"),"Djoser shaft");
-          click("#nil-achsen");
-          check(one("[data-nl-out=axis]").textContent.includes("21 / 93"),"Nile axes");
-          click("[data-nl=exclude]");
-          check(one("[data-nl-out=axis]").textContent.includes("6 / 35"),"Nile without Luxor");
-          check(exhibit.scrollWidth<=exhibit.clientWidth+1,"Nile width");
-          click("#nil-fluss");
-          check(one("[data-nl-out=geo]").textContent.includes("Ghoneim"),"former Nile branch");
-          click("#nil-himmel");
-          check(one(".nl-sky") && one("[data-nl-out=sky]").textContent.includes("Alnitak"),"Nile sky");
-          route("nilort-abu");
-          check(one("[data-nl=siteId]").value==="abu","site-specific link from globe");
-          route("hancock");
-          check(shown("hancock") && all(".hc-entry").length===30,"Hancock records");
-          check(one(".hc-count b").textContent==="9","scale degeneracy");
-          click("[data-hc-fit=balanced]");
-          check(one(".hc-values strong").textContent.replace(",",".").includes("0.191"),"common scale");
-          const tol=one("[data-hc-width]");
-          tol.value="1";
-          tol.dispatchEvent(new w.Event("input",{bubbles:true}));
-          check(one(".hc-count b").textContent==="0","tight scale tolerance");
-          check(exhibit.scrollWidth<=exhibit.clientWidth+1,"Hancock width");
-          route("hc-world-shicras");
-          check(one("#hc-world-shicras").closest("details").open && one("#hc-world-shicras").closest(".hc-group").open,"Shicra deep link");
-          route("fraktale-sarg");
-          check(shown("fraktale-sarg") && !shown("zawyet") && !shown("fraktale-lilien"),"deep fractal link");
-          click('#fraktale-sarg button[value="2"]');
-          check(one("#fraktale-sarg .fx-stage").textContent.includes("Zawyet"),"vat comparison");
-          route("find-ybc");
-          check(shown("find-ybc") && one("#find-ybc").closest("details").open,"atlas source");
-          route("archaeologie-themen");
-          check(!shown("zawyet") && !one(".ak-unit:not([hidden])") && !globe.hidden
-            && !one(".lab-grid").offsetHeight && selected()==="nil","back to globe");
-          route("spuren");
-          const plot=q=>one("[data-gz-plot="+q+"] strong").textContent.replaceAll(",",".");
-          check(plot("radar").includes("0.955"),"radar baseline");
-          click('[data-gz-e="2.25"]');
-          check(plot("radar").includes("1.559"),"radar sensitivity");
-          click('[data-gz-e="6"]');
-          click('[data-gz-target="norden"]');
-          check(one("#laufzeit").hidden && !one("#norden").hidden && plot("survey")==="3.35 cm","direction");
-          all('[data-gz-chart="survey"]')[2].click();
-          check(plot("survey")==="10.70 cm","late survey correction");
-          click('[data-gz-target="horizont"]');
-          all('[data-gz-chart="sun"]')[0].click();
-          check(!one("#horizont").hidden && plot("sun").includes("0.2"),"solstice");
-          click('[data-gz-target="laufzeit"]');
-          const setGiza=(q,value,event="change")=>{
-            one(q).value=value;
-            one(q).dispatchEvent(new w.Event(event));
-          };
-          route("sternhimmel");
-          const skyText=q=>one(q).textContent.replaceAll(",",".");
-          check(one("#sky-pick").options.length===92 && all("[data-sky-star]").length===3,"sky loaded");
-          check(skyText("[data-sky-result]").includes("0.041°") && skyText("[data-sky-plan] strong")==="1 / 25","sky reference epoch");
-          const beforeSky=one("[data-sky-disc]").innerHTML;
-          setGiza("#sky-time","6","input");
-          check(one("[data-sky-disc]").innerHTML!==beforeSky,"sky motion");
-          click("[data-sky-transit]");
-          check(Math.abs(+one("#sky-time").value)<.002,"return to meridian");
-          setGiza("#sky-extent","20");
-          check(skyText("[data-sky-plan] strong")==="4 / 168","larger search");
-          setGiza("#sky-extent","10");
-          setGiza("#sky-year","2550");
-          check(one("#sky-pick").value==="26727" && skyText("[data-sky-result]").includes("0.286°"),"hold star fixed");
-          click('[data-sky-axis="2"]');
-          setGiza("#sky-limit","4");
-          check(one("#sky-pick").options.length===517,"larger catalogue");
-          setGiza("#sky-year","2500");
-          click('[data-sky-axis="4"]');
-          check(one("#sky-pick").value==="14328" && skyText("[data-sky-disc]").includes("89.99°"),"zenith star");
-          click('[data-sky-axis="2"]');
-          setGiza("#sky-pick","32349");
-          click("#sky-alt");
-          check(skyText("[data-sky-result]").includes("Sirius"),"keep Sirius");
-          setGiza("#sky-epsilon","0.1");
-          setGiza("#sky-angle","45.5");
-          check(exhibit.scrollWidth<=exhibit.clientWidth+1,"sky width");
-          click("[data-sky-reset]");
-          check(one("#sky-year").value==="2500" && one("#sky-angle").value==="45" &&
-            !one("#sky-alt").checked && skyText("[data-sky-comparison]").includes("779 / 3600"),"restore sky");
-          route("befunde");
-          setGiza("#gz-access","export");
-          check(!one("#gz-kohle").hidden && one("#gz-nw9").hidden,"data access filter");
-          setGiza("#gz-group","inside");
-          check(!one("[data-gz-empty]").hidden,"combined filters");
-          click("[data-gz-clear]");
-          setGiza("#gz-search","nw9","input");
-          check(all("[data-gz-case]:not([hidden])").length===1 && !one("#gz-nw9").hidden,"find block");
-          w.history.replaceState(null,"","#gz-radar");
-          w.dispatchEvent(new w.Event("hashchange"));
-          check(!one("#gz-radar").hidden && one("#gz-radar details").open && !one("#gz-search").value,"cross-filter link");
-          for(const d of all(".gz-card"))d.open=true;
-          check(exhibit.scrollWidth<=exhibit.clientWidth+1,"open Giza records width");
-          for(const d of all(".gz-card"))d.open=false;
-          route("gizeh");
-          click('[data-finger="21"]');
-          check(one("#seked").value==="21" && one("[data-geometry]").textContent.includes("420"),"Giza slope");
-          click('[data-finger="22"]');
-          check(one("[data-geometry]").textContent.includes("440"),"Giza reset");
-          route("thesen");
-          for(const [selector,output,value] of [["#turn-si","[data-tetra]",33],["#alpha","[data-angle]",10]]){
-            const before=one(output).innerHTML;
-            one(selector).value=String(value);
-            one(selector).dispatchEvent(new w.Event("input"));
-            check(one(output).innerHTML!==before,selector+" response");
-          }
-          route("welt");
-          click('[data-weight="16"]');
-          check(one("[data-weigh]").textContent.includes("16 ×"),"Indus prediction");
-          click('[data-compare="klima"]');
-          check(!one("#pair-klima").hidden && one("[data-map]").textContent.includes("Budj Bim")
-            && one("#pair-klima a").href.endsWith("/klima/#querfrage"),"world comparison");
-          check(exhibit.scrollWidth<=exhibit.clientWidth+1,"comparison width");
+          check(exhibit.dataset.ready==="1" && all(".lab-run").length===1 && one("#run-r24"),"one archaeology study");
+          check(one("#human-computer h2").textContent==="The Human Computer","study title");
+          check(!one("#giza,#hancock,#welt,#nilatlas,#fraktale"),"archived exhibits absent");
+          if(w.location.hash==="#amt-1457")check(one("#amt-1457").open,"tomb direct link");
+          const swap=one("#hc-swap"), period=one("#hc-period");
+          const number=sel=>Number(one(sel).textContent.replace(",","."));
+          check(number("[data-volume]")===52.25 && number("[data-barley]")===5,"first ledger");
+          click("[data-correct]");
+          check(number("[data-volume]")===52.25 && !number("[data-barley]"),"correct allocation");
+          period.value="III";
+          period.dispatchEvent(new w.Event("change"));
+          check(number("[data-volume]")===63.25 && number("[data-barley]")===9,"second ledger");
+          swap.value="7";
+          swap.dispatchEvent(new w.Event("input"));
+          check(number("[data-flour]")===1.75 && number("[data-barley]")===1.75,"quarter measures");
+          check(all("#sternprobe > .thc-books tbody tr").length===4,"fixed star pairings");
+          const fits=all("#datierung tbody tr");
+          check(fits.length===2 && fits[0].cells[1].textContent==="2407" && fits[1].cells[1].textContent==="2503",
+            "different northern shaft measurements");
+          check(one("#lesarten").textContent.includes("njwt"),"pyramid town reading");
+          for(const d of all("#human-computer details"))d.open=true;
+          check(one("#pair-klima a").href.endsWith("/klima/#querfrage"),"topic bridge");
+          check(exhibit.scrollWidth<=exhibit.clientWidth+1,"open study width");
         }
         results.push(frame.width+"px "+mode);
         continue;
@@ -527,7 +401,7 @@ def check_desktop():
             server.shutdown()
         if result.returncode or 'data-result="ok"' not in result.stdout:
             raise RuntimeError("Desktop browser test failed "+result.stdout[:350]+" "+result.stderr[-500:])
-        print("Desktop browser test OK · research orbit DE 320px / EN 1366px, journal deep link, lab links 320px, legacy redirect, archaeology DE 320/1366px and EN 390px, Giza records, filters, sky, stellar triples, three comparisons, Indus and atlas · DE 1366px / EN 390px / DE 320px · narrow home strip, unity, enlarged type, missing profile, coverage table, desktop timeline, data analysis, undo, spatial room, required time, focus, editable notes, Humanity, blueprint, angles, downloads, dock, windows, orbit, files, console, themes, dialog, thread")
+        print("Desktop browser test OK · research orbit DE 320px / EN 1366px, journal deep link, lab links 320px, legacy redirect, archaeology DE 320/1366px and EN 390px, Human Computer accounts, title evidence and four shafts · DE 1366px / EN 390px / DE 320px · narrow home strip, unity, enlarged type, missing profile, coverage table, desktop timeline, data analysis, undo, spatial room, required time, focus, editable notes, Humanity, blueprint, angles, downloads, dock, windows, orbit, files, console, themes, dialog, thread")
 
 
 if __name__ == "__main__":

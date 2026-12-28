@@ -1,21 +1,224 @@
 ---
-import {base,pathFor} from "../lib/paths.mjs";
+import {pathFor} from "../lib/paths.mjs";
 import {topicSlug} from "../lib/lab-routes.mjs";
-import {renderArchaeology} from "../lib/archaeology-view.mjs";
-import "../styles/archaeology.css";
-import "../styles/giza.css";
-import "../styles/giza-twin.css";
-import "../styles/fractal-tests.css";
-import "../styles/giza-sky.css";
-import "../styles/nile-atlas.css";
-import "../styles/hancock.css";
-import "../styles/earth.css";
+import {compareSky} from "../lib/human-sky.mjs";
+import {sources, chapters, tombs, bridges} from "../lib/human-computer.mjs";
+import {accounts, goods, fmt} from "../lib/human-ledger.mjs";
+import "../styles/human-computer.css";
+
 interface Props { lang:"de"|"en" }
 const {lang}=Astro.props;
-const html=renderArchaeology(lang,(topic:string,id:string)=>pathFor(lang,topicSlug(topic),id),base);
+const i=lang==="de"?0:1;
+const t=(de:string,en:string)=>i?en:de;
+const cite=(keys:string[])=>keys.map(key=>sources[key as keyof typeof sources]);
+const shaftLinks=["https://www.rombergintegrali.org/gizapiramitleri/g1/upuautproject/thefindings/theuppersouthshaft/uppersouth.html","https://www.rombergintegrali.org/gizapiramitleri/g1/upuautproject/thefindings/theuppernorthshaft/uppernorth.html","https://www.rombergintegrali.org/gizapiramitleri/g1/upuautproject/thefindings/thelowersouthshaft/lowersouth.html","https://www.rombergintegrali.org/gizapiramitleri/g1/upuautproject/thefindings/thelowernorthshaft/lowernorth.html"];
+const paths=[t("König S","King S"),t("König N","King N"),t("Königin S","Queen S"),t("Königin N","Queen N")];
+const degrees=(n:number)=>fmt(Number(n.toFixed(2)),i)+"°";
+const nav=[
+  ["papyrus-h",t("Nachrechnen","Recalculate")],["grabamt",t("Gräber","Tombs")],
+  ["lesarten",t("Hieroglyphen","Hieroglyphs")],["prozessor",t("Cheops","Khufu")],
+  ["sternprobe",t("Sterne","Stars")],["datierung",t("Datierung","Dating")],["pruefplan",t("Prüfplan","Protocol")]
+];
+const words=[
+  ["jmj-r",t("Vorsteher oder Aufseher. Der Titel zeigt Verantwortung an. Die konkrete Tätigkeit ergibt sich erst aus dem Zusammenhang.","Overseer or supervisor. The title indicates responsibility. The actual work depends on context.")],
+  ["Axt-xwfw",t("Achet-Chufu, „Horizont des Cheops“. Der Eigenname kann für einen institutionellen Zusammenhang stehen. Wie weit er hier reicht, ist strittig.","Akhet-Khufu, “Horizon of Khufu”. The name can refer to an institution. Its exact scope here is disputed.")],
+  ["Hm-nTr xwfw",t("Ein weiterer Titel bezeichnet den Priesterdienst für Cheops. Hier stimmen die Kataloge im Kern überein.","A further title refers to priestly service for Khufu. The two catalogues agree on the substance here.")]
+];
 ---
-<div class="ak" data-arch={lang} set:html={html}></div>
+<article id="human-computer" class="thc" data-arch={lang} data-lab-extra>
+  <header class="thc-cover">
+    <div>
+      <p class="thc-tag">{t("Gizeh  /  Altes Reich  /  Hypothese","Giza  /  Old Kingdom  /  Hypothesis")}</p>
+      <h2>The Human Computer</h2>
+      <p class="thc-lead">{t("Wie konnten Tausende zusammenarbeiten, wenn niemand alles im Blick hatte?","How could thousands work together when no one could see the whole picture?")}</p>
+    </div>
+    <svg viewBox="0 0 360 224" fill="none" stroke="currentColor" aria-hidden="true">
+      <g stroke-opacity=".35" stroke-width="1">
+        {Array.from({length:11},(_,n)=><path d={"M"+(13+n*15)+" "+(132+n*6)+"l167 -66 M"+(13+n*16.7)+" "+(132-n*6.6)+"l150 60"}/>)}
+      </g>
+      <path d="M37 134 172 19 308 134 172 188Z" fill="#121921" stroke="#e9c18b"/>
+      <path d="M172 19 308 134 172 188Z" fill="#352a23" stroke="#e9c18b"/>
+      {Array.from({length:10},(_,k)=><path stroke="#e9c18b" opacity=".34" d={"M172 "+(19+k*15)+" 308 134"}/>)}
+      <path stroke="#c1dfeb" d="M14 144h35l51-20h48l28 12h38l39 17h82m-210-29-24-11H63m151 23 38-15h65" />
+      {[[14,144],[63,113],[125,124],[214,136],[317,121],[335,153]].map(([x,y])=><circle cx={x} cy={y} r="4" fill="#c1dfeb" stroke="none"/>)}
+      <circle cx="172" cy="19" r="13" stroke="#e9c18b" stroke-dasharray="2 4"/>
+    </svg>
+  </header>
+  <p class="thc-intro">{t("Die These lautet, dass die Gesellschaft selbst rechnete. Menschen beobachteten, Schreiber hielten Unterschiede fest, andere konnten danach handeln. Mit „Computer“ meinen wir hier diese Arbeitsteilung. Die offene Frage ist, ob der Bau selbst einen Rechenschritt übernahm.","The hypothesis is that society itself computed. People observed, scribes recorded discrepancies and others could act on them. Here “computer” means this division of work. The open question is whether the monument itself performed a calculation.")}</p>
+  <nav aria-label={t("Kapitel der Studie","Study chapters")}>{nav.map(([key,name])=><a href={"#"+key}>{name} ↓</a>)}</nav>
+
+  <section id="papyrus-h">
+    <p class="thc-tag">01 / Wadi el-Jarf · Papyrus H</p>
+    <h3>{t("Fünf Maße Gerste fehlen.","Five measures of barley are missing.")}</h3>
+    <p>{t("Eine königliche Mannschaft erwartet 17 Maße Gerste. Zwölf kommen an. Was muss der nächste Mensch wissen, damit die richtige Ware ankommt? Vergleiche zwei getrennte Abrechnungen aus der Zeit des Cheops.","A royal crew expects 17 measures of barley. Twelve arrive. What does the next person need to know to send the right goods? Compare two separate accounts from Khufu’s reign.")}</p>
+    <div class="thc-books">
+      {accounts.map(a=><table>
+        <caption>{t("Abschnitt","Section")} {a.id}</caption>
+        <thead><tr>{[t("Ware","Item"),t("Soll","Due"),t("Erhalt","In"),t("Offen","Owed")].map(x=><th scope="col">{x}</th>)}</tr></thead>
+        <tbody>{[...a.rows,a.total].map((row,r)=><tr>
+          <th scope="row">{goods[r]?.[i]??t("Summe","Total")}</th>
+          {row.map((n,j)=><td>{a.restored.includes(r+"."+j)?"["+fmt(n,i)+"]":fmt(n,i)}</td>)}
+        </tr>)}</tbody>
+      </table>)}
+    </div>
+    <p class="thc-note">{t("Nach der Rekonstruktion in AERAgram 23, S. 21. Eckige Klammern markieren ergänzte Zahlen. Die rote Spalte zeigt den Rückstand. Die Mengen stehen in Volumenmaßen. Das gesonderte Brot bleibt außerhalb der Summe. Die Zuordnung zu einer konkreten Gizeh-Fahrt ist offen.","After the reconstruction in AERAgram 23, p. 21. Brackets indicate restored numbers. Red marks the arrears. Quantities are volume measures. The separate bread entry is excluded. Assignment to a specific Giza voyage is uncertain.")}</p>
+    <div class="thc-cite">{cite(["ledger","edition"]).map(([name,url])=><a href={url}>{name} ↗</a>)}</div>
+    <div class="thc-sim">
+      <p class="thc-tag">{t("Gedankenexperiment  /  Nachlieferung","Thought experiment  /  Second shipment")}</p>
+      <h4>{t("Die Summe stimmt. Stimmt die Lieferung?","The total is right. Is the shipment?")}</h4>
+      <p>{t("Wir ergänzen jede Fehlmenge. Dann ersetzen wir in der neuen Ladung einen Teil der Gerste durch Mehl. Die ursprünglichen Zahlen oben bleiben unverändert.","Fill every shortfall, then replace some barley in the new shipment with flour. The figures above stay unchanged.")}</p>
+      <div class="thc-controls" hidden>
+        <label>{t("Abschnitt","Section")} <select id="hc-period">{accounts.map(a=><option>{a.id}</option>)}</select></label>
+        <label for="hc-swap">{t("Gerste durch Mehl ersetzen","Replace barley with flour")} <b data-transfer>5</b></label>
+        <input id="hc-swap" type="range" min="0" max="20" value="20" step="1"/>
+        <button type="button" data-correct>{t("Richtig zuteilen","Correct the order")}</button>
+      </div>
+      <div class="thc-out" aria-live="polite" aria-atomic="true">
+        <div><small>{t("Nachlieferung gesamt","Shipment total")}</small><strong data-volume>{fmt(52.25,i)}</strong></div>
+        <div><small>{t("Mehl zu viel","Excess flour")}</small><strong data-flour>5</strong></div>
+        <div><small>{t("Gerste fehlt","Barley missing")}</small><strong data-barley>5</strong></div>
+      </div>
+      <p class="thc-note">{t("Die zweite Lieferung ist erfunden. Der Versuch zeigt, was eine einzige Zahl verschweigt. Er belegt keine historische Nachlieferung.","The second shipment is fictional. It shows what a single number leaves out. No historical resupply is established.")}</p>
+    </div>
+  </section>
+
+  <section id="grabamt">
+    <p class="thc-tag">{t("02 / Gräber und Ämter","02 / Tombs and offices")}</p>
+    <h3>{t("Lag hier der Verantwortliche?","Was the person in charge buried here?")}</h3>
+    <p>{t("Fünf ausgewählte Fälle vom Westfriedhof. Wir unterscheiden den Grabherrn, weitere genannte Personen, die tatsächlich Bestatteten und das betreute Bauwerk. Das ist eine erste Fallprüfung. Aus ihr lässt sich keine Häufigkeit für ganz Gizeh ableiten.","Five selected cases from the Western Cemetery. We distinguish the tomb owner, other people named, individuals actually buried and the monument under supervision. This first set of cases cannot estimate a rate for all of Giza.")}</p>
+    {tombs.map((x,j)=><details open={j===3} id={"amt-"+x.name.split(" ")[1]}>
+      <summary>{x.name}</summary><p>{x.body[i]}</p>
+      <div class="thc-cite">{cite(x.refs).map(([name,url])=><a href={url}>{name} ↗</a>)}</div>
+    </details>)}
+    <p class="thc-result">{t("Die starke Fassung „jedes Grab gehört genau zu einer Komponente“ scheitert an Mehrfachämtern. Eine schwächere Vorhersage bleibt prüfbar. Hilft die Lage dabei, ein Amt vorherzusagen, wenn Zeit, Rang und Familie schon bekannt sind?","Multiple offices challenge a strict one-tomb, one-component mapping. A narrower prediction survives. Does location help predict an office once date, rank and family are known?")}</p>
+  </section>
+
+  <section id="lesarten">
+    <p class="thc-tag">{t("03 / Quellenkritik","03 / Reading the evidence")}</p>
+    <h3>{t("Pyramide oder Pyramidenstadt?","Pyramid or pyramid town?")}</h3>
+    <p>{t("Der Stein von Rosette erlaubt Vergleiche zwischen Hieroglyphen, Demotisch und Griechisch. Er ist viel jünger als Gizeh. Ob wir einen bestimmten Titel im Alten Reich richtig verstehen, prüfen wir an wiederkehrenden Zeichen, parallelen Titeln und dem Fundort.","The Rosetta Stone allows comparisons across hieroglyphs, Demotic and Greek. It is much later than Giza. Understanding a particular Old Kingdom title requires repeated signs, parallel titles and archaeological context.")}</p>
+    <p class="thc-note">{t("G 1457 · Auszüge aus der Umschrift von Digital Giza. Die Großbuchstaben kodieren ägyptische Laute. Sie sind keine Abbildung der Inschrift.","G 1457 · Excerpts from Digital Giza’s transliteration. Capital letters encode Egyptian sounds. This is not a facsimile.")}</p>
+    <dl>{words.map(([term,meaning])=><div><dt>{term}</dt><dd>{meaning}</dd></div>)}</dl>
+    <p>{t("Digital Giza ordnet die Aufsicht der Pyramide zu, Porter und Moss der Pyramidenstadt. Beide verbinden das Amt mit Cheops. Ob der Titel Bauaufsicht, Verwaltung oder Kultbetrieb im Einzelnen betraf, lässt sich daraus nicht entscheiden.","Digital Giza assigns oversight to the pyramid, Porter and Moss to the pyramid town. Both connect the office to Khufu. These entries cannot decide the precise responsibilities for construction, administration or cult service.")}</p>
+    <p>{t("Der Unterschied lässt sich auf ein Wort eingrenzen. Zahi Hawass führt für G 1457 unter Nr. 57 zusätzlich njwt auf und verweist auf Foto A 7736. Das Wort bedeutet Stadt oder Siedlung. Damit hat die Lesart Pyramidenstadt eine konkrete Grundlage. Ob das Wort am Objekt selbst steht oder redaktionell ergänzt wurde, bleibt am Foto zu kontrollieren. Für G 4513 nennt Hawass unter Nr. 50 ebenfalls zwei königliche Anlagen.","One word matters. Under no. 57 for G 1457, Zahi Hawass includes njwt and cites photograph A 7736. The word means town or settlement. This supports the pyramid-town reading. Whether it is written on the object or supplied by the editor still needs checking against the image. For G 4513, Hawass also lists two royal establishments under no. 50.")}</p>
+    <div class="thc-cite">
+      <a href="https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/hawass_diss_1987.pdf#page=704">Z. Hawass · 1987, nos. 50, 57 ↗</a>
+      <a href="https://thesaurus-linguae-aegyptiae.de/lemma/80890">Thesaurus Linguae Aegyptiae · 80890 ↗</a>
+      {cite(["nis","pm","photo","draw","rosetta","scripts"]).map(([name,url])=><a href={url}>{name} ↗</a>)}</div>
+    <details><summary>{t("Was müsste eine zweite Lesung leisten?","What would a second reading require?")}</summary>
+      <p>{t("Zwei Kataloge können dieselbe Vorlage benutzen. Der Abgleich ist daher keine unabhängige Neulesung am Original. Für G 1457 wären Türrolle und Scheintür getrennt zu fotografieren und ohne Kenntnis der These zu transkribieren. Markiere Lücken, Namensrahmen und Ortszeichen. Vergleiche dann zeitgleiche Schreibungen für Pyramide und Pyramidenstadt. Bleiben beide Deutungen möglich, werte den Fall zweimal aus.","Two catalogues may share a source. This comparison is not an independent reading of the stone. Photograph the lintel and false door of G 1457 separately and transcribe them blind to the hypothesis. Mark gaps, cartouches and place signs. Compare contemporary spellings for pyramid and pyramid town. If both remain possible, score the case both ways.")}</p>
+    </details>
+  </section>
+
+  <section id="sternprobe">
+    <p class="thc-tag">{t("04 / Die vier Schächte","04 / The four shafts")}</p>
+    <h3>{t("Vier Sterne zur selben Zeit?","Four stars at the same time?")}</h3>
+    <p>{t("Eine moderne Zeichnung verbindet die Kammern mit Sternen und Gottheiten. Eine Fassung findet sich als Abbildung 11 in den unten verlinkten Lehrunterlagen. Die Zuordnungen sind Vorschläge. Aus der Skizze selbst lassen sich weder Winkel noch ein Beobachtungsdatum ablesen.","A modern diagram connects the chambers to stars and deities. A version appears as figure 11 in the teaching notes linked below. The identifications are proposals. The sketch itself supplies neither measured angles nor an observation date.")}</p>
+    <div class="thc-cite"><a href="https://morfologia.arch.duth.gr/1o_etos/pdf/iliasmos.pdf#page=8">{t("Zeichnung","Diagram")} · σχ. 11 ↗</a></div>
+    <p>{t("Ein Schnitt durch die Pyramide kann vier Sterne auf einmal zeigen. Am Himmel erreichen sie ihre größte Höhe zu unterschiedlichen Zeiten. Wir prüfen vier vorgeschlagene Zuordnungen für 2570 v. Chr. bei 29,98° Nord. Der Zeitpunkt ist ein Modellwert.","A cross-section can show four stars at once. In the sky they reach their greatest height at different times. We test four proposed pairings at 29.98° north for a model year of 2570 BCE.")}</p>
+    <p>{t("Im oberen Südschacht liegen zunächst 1,72 m waagerecht. Dann folgen wechselnde Steigungen und ein Abschnitt mit 45°. Auch die anderen Schächte beginnen waagerecht. Im unteren Südschacht dokumentierte ein Roboter Sperrsteine. Wir verlängern ausgewählte Abschnitte gedanklich nach Norden oder Süden. Vom Raum aus gibt es keine geraden Sichtlinien zu den vier Sternen.","The upper southern shaft starts with 1.72 horizontal metres. Changing slopes follow, including a 45° section. The other shafts also begin horizontally. A robot documented blocking stones in the lower southern shaft. We project selected sections due north or south. The rooms have no straight sight lines to these four stars.")}</p>
+    <div class="thc-books"><table>
+      <caption>{t("Winkelabstand vom Schacht","Angular distance from shaft")}</caption>
+      <thead><tr>{[t("Stern","Star"),t("Neigung","Slope"),"Min.",t("Gleichzeitig","Together")].map(x=><th scope="col">{x}</th>)}</tr></thead>
+      <tbody>{compareSky(2570).map((x,j)=><tr>
+        <th scope="row">{x.star}<br/><small>{paths[j]}</small></th>
+        <td>{degrees(x.slope)}</td><td>{degrees(x.minimum)}</td><td>{degrees(x.whenAlnitak)}</td>
+      </tr>)}</tbody>
+    </table></div>
+    <p class="thc-note">{t("Min. ist der kleinste Abstand im Lauf eines Sterntags für jeden Stern einzeln. Gleichzeitig gilt für den Moment, in dem Alnitak am höchsten steht. Sirius verfehlt seine Richtung dann um rund 20°. Die symbolische Deutung braucht keine Gleichzeitigkeit.","Min. is each star’s smallest offset over a sidereal day. Together is the instant Alnitak reaches its highest point. Sirius then misses its direction by around 20°. A symbolic interpretation need not require simultaneity.")}</p>
+    <section id="datierung">
+      <h4>{t("Kann der Himmel das Baujahr verraten?","Can the sky date construction?")}</h4>
+      <p>{t("Wir prüfen 1.001 Modelljahre von 3000 bis 2000 v. Chr. Für einen einzigen Moment genügen schon zwei Sterne als Gegenprobe. Die Südrichtungen liegen im Modell 5,39° auseinander, Alnitak und Sirius über den ganzen Zeitraum rund 21,2°. Die Erddrehung verschiebt beide Sterne gemeinsam. Sie kann diese Lücke nicht schließen.","We test 1,001 model years from 3000 to 2000 BCE. Two stars suffice to test a single instant. The model southern axes are 5.39° apart, while Alnitak and Sirius stay about 21.2° apart throughout. Earth’s rotation moves both stars together. It cannot close this gap.")}</p>
+      <svg viewBox="0 0 360 128" width="100%" style="max-width:37rem" role="img" aria-label={t("Zwei Winkel im selben Maßstab. Sternabstand 21,2 Grad, Schachtabstand 5,39 Grad.","Two angles on one scale. Stars 21.2 degrees apart, shaft directions 5.39 degrees apart.")}>
+        {[[21.2,38,"#b7dcec"],[5.3922,99,"#edc18a"]].map(([a,y,color])=><g transform={"translate(12 "+y+")"} stroke={String(color)} fill="none">
+          <path d={"M160 "+(-160*Math.tan(Number(a)*Math.PI/360))+"L0 0L160 "+(160*Math.tan(Number(a)*Math.PI/360))} stroke-width="1.5"/>
+          <text x="179" y="5" stroke="none" fill={String(color)} font-size="14">{Number(y)===38?t("Sterne","Stars"):t("Schächte","Shafts")} · {degrees(Number(a))}</text>
+        </g>)}
+      </svg>
+      <p>{t("Erlauben wir jedem Stern eine eigene Uhrzeit, finden wir für Alnitak die beste Annäherung 2492, für Thuban 2333, für Sirius 2359 und für Kochab 2381 v. Chr. Diese Einzelwerte widersprechen einer eindeutigen Datierung. Deshalb testen wir auch, wann die größte der vier Abweichungen am kleinsten ist.","Allowing each star its own time gives the closest matches for Alnitak in 2492, Thuban in 2333, Sirius in 2359 and Kochab in 2381 BCE. These separate fits do not give one date. We also ask which year minimises the largest of the four errors.")}</p>
+      <div class="thc-books"><table>
+        <caption>{t("Gleiche Sterne, andere Messstrecke","Same stars, different measured segment")}</caption>
+        <thead><tr>{[t("Oben N","Upper N"),t("Jahr v. Chr.","Year BCE"),t("Größter Fehler","Max. error"),t("Jahre ≤ 0,5°","Years ≤ 0.5°")].map(x=><th scope="col">{x}</th>)}</tr></thead>
+        <tbody>
+          <tr><th scope="row">{degrees(32.6)}</th><td>2407</td><td>{degrees(.41517)}</td><td>34</td></tr>
+          <tr><th scope="row">{degrees(31.2)}</th><td>2503</td><td>{degrees(.44428)}</td><td>28</td></tr>
+        </tbody>
+      </table></div>
+      <p class="thc-note">{t("Die letzte Spalte zählt die Jahre, in denen alle vier Einzelabweichungen höchstens ein halbes Grad betragen. Das ist eine gewählte Toleranz. Der Wechsel zwischen zwei vermessenen Abschnitten verschiebt die beste Näherung um 96 Jahre. Keines dieser Jahre datiert den Bau.","The last column counts years in which all four individual offsets are at most half a degree. This tolerance is a choice. Changing between two surveyed sections shifts the best fit by 96 years. Neither year dates construction.")}</p>
+      <h4>{t("Was hätte man empfangen können?","What could people have received?")}</h4>
+      <p>{t("Draußen lässt sich ein wiederkehrender Sterndurchgang als Zeitsignal beobachten. Ein Mensch könnte es per Ruf oder Notiz weitergeben. Am Bau wäre ein Lichtempfänger eine andere Hypothese. Sie braucht einen Weg für das Licht, eine messbare Veränderung und eine Regel zum Ablesen. Ein gerader Strahl aus dem Stern bis in die Kammer scheitert an der Schachtgeometrie.","Outdoors, a recurring stellar transit can be observed as a time signal. A person could pass it along by voice or in writing. A built-in light receiver would require a light path, a measurable change and a rule for reading it. The geometry rules out a straight ray from the star into the chamber.")}</p>
+      <p>{t("Ein erhaltenes Beispiel für Zeitmessung mit Sternen liefern die diagonalen Sterntafeln. Sie ordnen Sterngruppen in zwölf Zeilen und 36 Spalten an. Auf Sargdeckeln sind sie für die 11. und 12. Dynastie bezeugt, Jahrhunderte nach Cheops. Hier ist die Zuordnung zwischen Beobachtung und Stunde tatsächlich aufgeschrieben.","A surviving example of stellar timekeeping comes from diagonal star tables. They arrange star groups in twelve rows and 36 columns. Coffin lids attest them in Dynasties 11 and 12, centuries after Khufu. Here the link between observation and hour is written down.")}</p>
+      <div class="thc-cite">
+        <a href="https://www.museoegizio.it/en/collections-and-research/projects/the-diagonal-star-tables-of-ancient-egypt-corpus-texts-and-cosmology/">Museo Egizio · Mereru ↗</a>
+        <a href="https://gizamedia.rc.fas.harvard.edu/documents/trimble_mio_10_1964.pdf#page=2">V. Trimble · Orion, 1964 ↗</a>
+        <a href="https://www.nature.com/articles/35042510">K. Spence · Nature, 2000 ↗</a>
+        <a href="https://www.nature.com/articles/35089140">Nature · 2001 ↗</a>
+        <a href="https://github.com/AlexanderR1991/Vera/blob/main/src/lib/human-sky.mjs">scanSky ↗</a>
+      </div>
+    </section>
+    <details id="sternmethode"><summary>{t("Wie empfindlich ist das Ergebnis?","How sensitive is the result?")}</summary>
+      <p>{t("Für Thuban sinkt der kleinste Abstand von 1,33° auf 0,07°, wenn wir oben im Norden die äußeren elf Meter mit 31,2° wählen. Unten im Norden variieren lokale Messwerte von 33,3° bis 40,1°. Die 39,12° sind eine Modellannahme. Für 2500 v. Chr. statt 2570 v. Chr. sinkt Alnitaks Abstand von 0,38° auf 0,04°. Die Nachkommastellen beschreiben das Modell. Sie geben keine Messgenauigkeit an.","For Thuban the minimum offset falls from 1.33° to 0.07° if we take the outer eleven metres of the upper north shaft at 31.2°. Lower northern measurements vary locally from 33.3° to 40.1°. The 39.12° slope is a model assumption. Using 2500 rather than 2570 BCE reduces Alnitak’s offset from 0.38° to 0.04°. Decimal places describe model output, not measurement precision.")}</p>
+      <p>{t("HYG-Sternpositionen mit linearer Raumbewegung und Präzession nach Vondrák et al. Wir vergleichen die Deklinationen und zur gemeinsamen Zeit den räumlichen Winkel. Ohne Atmosphäre, Tageslicht und freie Sicht. Eine zeitgenössische Zuordnung der vier Sterne zu den vier Schächten fehlt.","HYG positions with linear space motion and precession after Vondrák et al. We compare declinations and, at the common time, angular separation in space. Atmosphere, daylight and obstructions are omitted. No contemporary assignment of the four stars to these shafts has been established.")}</p>
+      <div class="thc-cite">
+        {shaftLinks.map((url,j)=><a href={url}>Upuaut · {paths[j]} ↗</a>)}
+        <a href="https://www.leeds.ac.uk/news-technology/news/article/4548/the-robot-opening-a-window-on-an-ancient-civilisation">University of Leeds ↗</a>
+        <a href="https://doi.org/10.1051/0004-6361/201117274">Vondrák et al. ↗</a>
+        <a href="https://github.com/AlexanderR1991/Vera/blob/main/src/lib/human-sky.mjs">{t("Rechnung","Calculation")} ↗</a>
+        <a href="https://github.com/AlexanderR1991/Vera/blob/main/public/research/giza-stars.v1.json">HYG 4.1 © David Nash / Astronexus · {t("Auswahl und Berechnung","Selection and calculations")} Vera ↗</a>
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0 ↗</a>
+      </div>
+    </details>
+  </section>
+
+  <section id="spurenlesen">
+    <p class="thc-tag">{t("05 / Elf Prüfungen","05 / Eleven checks")}</p>
+    <h3>{t("Welche Rolle spielte Gizeh?","What role did Giza play?")}</h3>
+    {chapters.map((x,j)=><details id={x.id} open={j===0}>
+      <summary><span>{x.label[i]}</span>{x.q[i]}</summary>
+      <p>{x.data[i]}</p><p class="thc-limit">{x.limit[i]}</p>
+      <div class="thc-cite">{cite(x.refs).map(([name,url])=><a href={url}>{name} ↗</a>)}</div>
+    </details>)}
+  </section>
+
+  <section id="pruefplan">
+    <p class="thc-tag">{t("06 / Forschungsplan","06 / Research protocol")}</p>
+    <h3>{t("Was könnte die These widerlegen?","What could disprove the hypothesis?")}</h3>
+    <ol>
+      <li><b>{t("Die Rückmeldung.","Feedback.")}</b> {t("Suche zu einem Rückstand eine spätere Anweisung mit derselben Mannschaft, Ware, Einheit und Frist. Prüfe, ob die Menge auf die Abweichung reagiert oder bloß einem festen Zeitplan folgt. Ohne verbindenden Beleg bleibt eine reine Schuldenliste die einfachere Erklärung.","Look for a later order matching a shortfall by crew, goods, unit and deadline. Check whether its quantity responds to the discrepancy or follows a fixed schedule. Without a linking record, a register of debts remains the simpler explanation.")}</li>
+      <li><b>{t("Der Ort.","Location.")}</b> {t("Erfasse auch Gräber ohne passenden Titel. Trenne Bauphasen, spätere Bestattungen und fehlende Texte. Halte ganze Familien für den Test zurück. Vergleiche Vorhersagen aus Zeit, Rang und Familie mit denselben Vorhersagen plus Weglänge. Bringt die Lage bei diesen neuen Fällen keinen Vorteil, verliert die räumliche These ihre Stütze.","Include tombs without matching titles. Separate building phases, later burials and missing texts. Hold out entire families. Compare predictions from date, rank and kinship with predictions that also use path length. If location adds nothing on the held-out cases, the spatial hypothesis loses support.")}</li>
+      <li><b>{t("Das Bauwerk.","The monument.")}</b> {t("Lege Eingabe, Regel und erwartete Ausgabe vorab fest. Vergleiche mit einem gewöhnlichen Bau gleicher Abmessungen und mit einer Gruppe, die allein mit Schrift arbeitet. Gelingt die Aufgabe ohne das Monument ebenso gut, ist seine Notwendigkeit für diese Aufgabe widerlegt.","Specify input, rule and expected output in advance. Compare an ordinary structure of the same dimensions and a group using written records alone. If the task works equally well without the monument, it is unnecessary for that task.")}</li>
+    </ol>
+    <div class="thc-cite">{cite(["cem","hutchins"]).map(([name,url])=><a href={url}>{name} ↗</a>)}</div>
+    <details><summary>{t("Sechs Fragen aus anderen Fachgebieten","Six questions from other fields")}</summary>
+      {bridges.map(b=><div class="thc-pair" id={"pair-"+b.topic}><a href={pathFor(lang,topicSlug(b.topic),"querfrage")}>{b.q[i]} ↗</a><p>{b.test[i]}</p></div>)}
+    </details>
+  </section>
+</article>
+
 <script>
-  import {mountArchaeology} from "../lib/archaeology-view.mjs";
-  document.querySelectorAll("[data-arch]").forEach(mountArchaeology);
+  import {shipment,accounts,fmt} from "../lib/human-ledger.mjs";
+  for (const root of document.querySelectorAll<HTMLElement>("[data-arch]")) {
+    const i=root.dataset.arch==="de"?0:1;
+    const period=root.querySelector<HTMLSelectElement>("#hc-period")!;
+    const swap=root.querySelector<HTMLInputElement>("#hc-swap")!;
+    function update(){
+      const result=shipment(period.value,Number(swap.value));
+      for(const [name,value] of Object.entries({transfer:Number(swap.value)/4,volume:result.volume,flour:Math.abs(result.balance[0]),barley:result.short})){
+        root.querySelector("[data-"+name+"]")!.textContent=fmt(value,i);
+      }
+      swap.setAttribute("aria-valuetext",fmt(Number(swap.value)/4,i)+(i?" measures":" Maße"));
+    }
+    period.addEventListener("change",()=>{
+      swap.max=String(4*accounts[period.selectedIndex].rows[1][2]);
+      swap.value=swap.max;
+      update();
+    });
+    swap.addEventListener("input",update);
+    root.querySelector("[data-correct]")!.addEventListener("click",()=>{swap.value="0";update()});
+    root.querySelector<HTMLElement>(".thc-controls")!.hidden=false;
+    period.value="I";
+    swap.value="20";
+    update();
+    root.dataset.ready="1";
+  }
 </script>

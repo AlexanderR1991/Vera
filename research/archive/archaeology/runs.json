@@ -1,0 +1,50 @@
+[
+  {
+    "id": "R20",
+    "date": "2026-12-27",
+    "impact": "white",
+    "evidence": "hypothesis",
+    "field": ["Archäologie","Archaeology"],
+    "title": ["Könnte der Nordkorridor eine steile Startrampe gewesen sein?","Could the north corridor have been a steep launch ramp?"],
+    "use": ["Lege vor dem Blick auf die Messung einen Winkel fest.","Pick a slope before you look at the measurement."],
+    "math": ["α = −0,3° ± 1,5°","α = −0.3° ± 1.5°"],
+    "why": ["Die Vermutung liefert eine konkrete Vorhersage. Eine Anwendung bleibt offen.","The idea yields a concrete prediction. Its use is unclear."],
+    "result": ["Eine Neigung von +5° liegt außerhalb des angegebenen Nagoya-Bereichs, innerhalb des weiteren CEA-Bereichs. Bei +10° passen beide Bereiche nicht.","A +5° slope falls outside the reported Nagoya range and inside the wider CEA range. +10° fits neither."],
+    "limit": ["Die Messung betrifft die Längsachse dieses Hohlraums. Für die Spitze, einen Antrieb oder eine Kapsel liefert sie keinen Nachweis.","This measurement concerns the long axis of this cavity. It gives no evidence for the apex, propulsion or a capsule."],
+    "source": "https://www.nature.com/articles/s41467-023-36351-0",
+    "credit": "ScanPyramids · Table 1",
+    "visual": [-1.8,-0.3,1.2]
+  },
+  {
+    "id": "R21",
+    "date": "2026-12-27",
+    "impact": "white",
+    "evidence": "initial",
+    "field": ["Archäologie","Archaeology"],
+    "title": ["Wie viele Bauentscheidungen stecken in zwei erstaunlichen Zahlen?","How many design choices hide behind two remarkable numbers?"],
+    "use": ["Prüfe, wie ein einziger Fingerbreit die Nähe zu π und φ verändert.","Test how a single finger changes the distances to π and φ."],
+    "math": ["U/(2h) = 22/7","P/(2h) = 22/7"],
+    "why": ["Die Rechnung macht eine häufige Doppelzählung sichtbar. Ob sie historische Entwürfe erklärt, ist offen.","The arithmetic exposes double counting. Its relevance to historical design remains open."],
+    "result": ["Bei 22 Fingern Rücksprung je Elle liegen beide relativen Abweichungen unter 0,05 %. Bei 21 oder 23 Fingern liegt keine darunter.","With a 22-finger run per cubit both relative errors are below 0.05%. At 21 or 23 neither is."],
+    "limit": ["Das ist ein Vergleich mit Nachbarwerten in einem idealisierten Modell. Eine Bauabsicht folgt daraus nicht.","These are neighbouring values in an ideal model. They cannot establish design intent."],
+    "source": "https://www.ucl.ac.uk/museums-static/digitalegypt/pyramids/angle.html",
+    "credit": "UCL · Digital Egypt",
+    "visual": [3,3.142857142857143,3.2857142857142856]
+  },
+  {
+    "id": "R22",
+    "date": "2026-12-27",
+    "impact": "white",
+    "evidence": "hypothesis",
+    "field": ["Archäologie","Archaeology"],
+    "title": ["Wie weit reist ein Gewichtsmaß, bevor es sich verändert?","How far can a weight standard travel before it changes?"],
+    "use": ["Sage aus vier leichten Gewichtsklassen die schwereren an zwei Orten im Industal voraus.","Predict heavier classes at two Indus sites from four light weight classes."],
+    "math": ["64 × 0,87 g = 55,68 g","64 × 0.87 g = 55.68 g"],
+    "why": ["Die Streuung könnte etwas über Werkstätten verraten. Dafür fehlen uns Einzelmessungen.","Variation might reveal workshop practices. We lack individual measurements."],
+    "result": ["Die Mittel der 64er-Klasse liegen in Harappa bei 51,97 g und in Mohenjo-Daro bei 54,36 g. Die Abweichungen haben dasselbe Vorzeichen.","The means for class 64 are 51.97 g at Harappa and 54.36 g at Mohenjo-daro. Both errors have the same sign."],
+    "limit": ["Die Klassen wurden schon in der Publikation gebildet. Bei nur drei Harappa-Stücken kann ein einziges Gewicht das Mittel merklich verschieben.","Classes are inherited from the publication. With just three Harappa specimens one weight can shift the mean considerably."],
+    "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+    "credit": "J. M. Kenoyer · 9.3",
+    "visual": [51.97,54.36,55.68]
+  }
+]

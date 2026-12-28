@@ -17,8 +17,8 @@ FEEDBACK = REPOSITORY + "/issues/new?template=kritik.yml"
 ENTRIES = {"de": "vera-fragen", "en": "ask-vera"}
 
 
-GIZA_PATH = "research/giza.v1.json"
-GIZA = json.loads((ROOT / "public" / GIZA_PATH).read_text(encoding="utf-8"))
+STUDY = {"human-computer", "papyrus-h", "grabamt", "lesarten", "sternprobe", "datierung", "prozessor", "himmel", "pruefplan"}
+LEDGER = "https://aeraweb.org/wp-content/uploads/2024/09/AERAgram23_1-2.pdf#page=21"
 EARTH_PHOTOS = ("upsala", "elbe", "sandy-cay")
 AURORA = "iss043-e-86375"
 LAB_TITLE = {"de": "Wir bringen Menschen auf Ideen", "en": "We give people ideas"}
@@ -256,25 +256,6 @@ def check(read, *, live=False, revision=None):
     return errors, revisions
 
 
-def check_giza_data(live, path=GIZA_PATH):
-    try:
-        if live:
-            url = urljoin(SITE, path)
-            with urlopen(Request(url, headers={"Cache-Control": "no-cache"}), timeout=12) as res:
-                if res.status != 200 or res.url != url:
-                    raise ValueError("unexpected response for public dataset")
-                payload = res.read(1024 * 1024)
-        else:
-            payload = (DIST / path).read_bytes()
-        expected = json.loads((ROOT / "public" / path).read_text(encoding="utf-8"))
-        if json.loads(payload) != expected:
-            raise ValueError("Giza data differs from this revision")
-        print(f"{path}: {len(expected.get('cases') or expected.get('stars'))} records match the release")
-    except (OSError, ValueError) as error:
-        return [f"{path}: {error}"]
-    return []
-
-
 def check_lab(read, entries):
     errors = []
     expected = {"run-" + row["id"].lower(): row["impact"] for row in entries}
@@ -325,17 +306,16 @@ def check_lab(read, entries):
                     errors.append(f"{path}: missing forwarding link for {key}")
             runs.update(page.lab_runs)
             if slug == "archaeologie":
-                anchors = {"gz-" + c["id"] for c in GIZA["cases"]}
-                controls = {"gizeh", "seked", "welt", "stimmen", "alpha", "indus", "turn-si",
-                            "sternhimmel", "sky-year", "sky-time", "sky-limit", "sky-extent",
-                            "laufzeit", "norden", "horizont", "gz-epsilon", "gz-search", "gz-access", "gz-group"}
+                controls = STUDY | {"hc-period", "hc-swap", "amt-4513", "sternmethode"}
+                legacy = {"giza", "gizeh", "nilatlas", "hancock", "welt", "fraktale", "sternhimmel",
+                          "run-r20", "run-r21", "run-r22"}
                 links = {urljoin(url, ref) for tag, ref in page.refs if tag == "a"}
-                required = {url + "#" + key for key in anchors} | {urljoin(SITE, GIZA_PATH)}
-                if (not (anchors | controls) <= page.ids or page.duplicates & (anchors | controls)
+                required = {url + "#" + key for key in STUDY - {"human-computer", "himmel"}} | {LEDGER}
+                if (not controls <= page.ids or page.duplicates & controls or page.ids & legacy
                         or not required <= links):
-                    errors.append(f"{path}: incomplete archaeology exhibit or missing Giza link")
+                    errors.append(f"{path}: incomplete Human Computer study or retired chapter present")
                 else:
-                    print(f"{path}{slug}: {len(anchors)} Giza anchors, permalinks and register link verified")
+                    print(f"{path}{slug}: The Human Computer, tombs, ledger, shafts and links verified")
             elif ("querfrage" not in page.ids or "pair-" + slug not in pages["archaeologie"].ids):
                 errors.append(f"{path}{slug}: missing cross-topic question")
         if set(runs) != set(expected):
@@ -513,8 +493,6 @@ def main():
     errors, revisions = check(lambda path: read_page(path, args.live), live=args.live, revision=args.revision)
     catalogue = json.loads((ROOT / "src/lib/lab-runs.json").read_text(encoding="utf-8"))
     errors.extend(check_lab(lambda path: read_page(path, args.live), catalogue))
-    errors.extend(check_giza_data(args.live))
-    errors.extend(check_giza_data(args.live, "research/giza-stars.v1.json"))
     errors.extend(check_landscapes(args.live))
     errors.extend(check_vera_os(args.live, args.revision))
     if not args.live and os.getenv("GITHUB_ACTIONS") == "true":
