@@ -1,0 +1,34 @@
+.ak .fx-lab{background:radial-gradient(ellipse at 87% 35%,#142e3d80,transparent 58%),linear-gradient(150deg,#0d2130,#06131c 82%);font-variant-numeric:tabular-nums}
+.v-lab .ak .fx-lab h2{max-width:38ch;font-size:clamp(1.95rem,4.2cqw,3.55rem);line-height:1.13}
+.v-lab .ak .fx-lab h3{margin:1.45rem 0 1.1rem;line-height:1.16;font-size:clamp(1.38rem,2.7cqw,2rem)}
+.ak .fx-index,.ak .fx-refs,.ak .fx-controls,.ak .fx-end{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;align-items:center}
+.ak .fx-index{gap:.15rem 1.35rem;margin-top:1.55rem;border-bottom:1px solid var(--edge)}
+.v-lab .ak .fx-index a{padding:.75rem 0;font:500 1rem/1.35 var(--sans,Arial,sans-serif);color:#bfced9;border-bottom:2px solid transparent}
+.v-lab .ak .fx-index a[aria-current]{color:var(--sand);border-color:currentColor}
+.ak .fx-controls>div{display:flex;flex-wrap:wrap;gap:.35rem}
+.ak .fx-controls button{font-size:.87rem}
+.ak .fx-stage{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(1.25rem,3cqw,2.5rem);align-items:center;margin:1.45rem 0;padding:1.4rem 0;border-block:1px solid var(--edge)}
+.ak .fx-stage figure{margin:0;min-width:0}
+.ak .fx-stage svg{max-width:34rem}
+.ak .fx-stage figcaption{font:400 .83rem/1.5 var(--sans,Arial,sans-serif);color:#b4c6cf;margin:.9rem 0 0}
+.ak .fx-reading strong{display:block;color:var(--sand);font:400 clamp(2.2rem,4.6cqw,4rem)/1.07 var(--serif,Georgia,serif);letter-spacing:-.03em}
+.ak .fx-reading small{color:var(--teal);margin:.5rem 0}
+.v-lab .ak .fx-reading p{margin-bottom:0}
+.ak .fx-lab details div{max-width:72ch;font-size:.95rem;color:#c6d5e0;padding:.3rem 0 .9rem}
+.ak .fx-lab table{margin-top:1rem}
+.ak .fx-lab td,.ak .fx-lab th{font-weight:400}
+.ak .fx-lab td:last-child{color:var(--teal)}
+.ak .fx-lab tr th:first-child{width:37%}
+.ak .fx-refs{gap:.6rem 1.3rem}
+.ak .fx-end{justify-content:space-between;margin-top:1.1rem;border-top:1px solid var(--edge);padding-top:1rem}
+.ak .fx-lab article{scroll-margin-top:10rem}
+@container(max-width:720px){
+ .ak .fx-stage{grid-template-columns:minmax(0,1fr);gap:1.1rem;margin:1rem 0}
+ .ak .fx-index{gap:0 1rem}
+ .v-lab .ak .fx-index a{font-size:.93rem}
+ .ak .fx-controls button{font-size:.79rem;padding:.5rem .65rem}
+ .ak .fx-lab table{font-size:.75rem}
+ .ak .fx-reading strong{font-size:2.4rem}
+ .ak .fx-lab article{scroll-margin-top:12.5rem}
+}
+@media print{.ak .fx-lab article[hidden]{display:block!important}.ak .fx-index,.ak .fx-controls{display:none}}

@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "note": "Published dimensions, reconstructions and summary statistics. No coordinates extracted from a rendered model. Plans list long and short spans. Units are local to each series.",
+  "sources": {
+    "petrie": "https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/petrie_gizeh.pdf",
+    "centres": "https://pdfs.petrieproject.com/cu31924012038927.pdf#page=164",
+    "legon": "https://gizamedia.rc.fas.harvard.edu/documents/legon_de_10_1988.pdf#page=12",
+    "hawass": "https://gizamedia.rc.fas.harvard.edu/documents/hawass_treasures_138-149.pdf#page=10",
+    "mr": "https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/maragioglio_piramidi.pdf#page=81",
+    "lehner": "https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/lehner_hetepheres.pdf#page=61",
+    "zawyet": "https://pyramidexplorer.org/explorer/",
+    "ramisch": "https://doi.org/10.1016/j.quaint.2012.02.045",
+    "table": "https://www.academia.edu/28507473/Fractals_in_topography_Application_to_geoarchaeological_studies_in_the_surroundings_of_the_necropolis_of_Dahshur_Egypt",
+    "harbour": "https://api.pageplace.de/preview/DT0400.9783447194716_A28912291/preview-9783447194716_A28912291.pdf#page=19",
+    "met": "https://www.metmuseum.org/art/collection/search/551348",
+    "monnier": "https://fundacionieae.es/wp-content/uploads/2024/08/draft_paper_2022_updated_version_Scient.pdf#page=10",
+    "abydos": "https://www.cambridge.org/core/journals/cambridge-archaeological-journal/article/entheotopos-on-a-heuristic-viewpoint-concerning-sacred-landscapes-creation-in-ancient-egypt/5E364275D01F4A4910D3F19ED9DA321D",
+    "reliefs": "https://digitalcommons.fau.edu/etd_general_6/522/"
+  },
+  "petrieInches": {
+    "source": "petrie, pp. 11, 23, 27 (Base), 30. Opposite sides paired by length. Queen's chamber dimensions corrected for salt.",
+    "casing": [[9069.4,9069.5],[9067.7,9068.6]],
+    "king": [[412.78,412.53],[206.43,206.16]],
+    "queen": [226.47,205.85],
+    "cofferOuter": [89.62,38.50],
+    "cofferInner": [78.06,26.81]
+  },
+  "centreBoxInches": {
+    "source": "centres, Petrie 1883 §92. West and south from Khufu on rotated axes, not a necropolis boundary.",
+    "westSouth": [[0,0],[13165.8,13931.6],[22616,29102]]
+  },
+  "pyramids": {
+    "source": "legon table I, Petrie. Hawass pp. 142–144. Maragioglio & Rinaldi IV pp. 80–92, horizontal reference through each NW corner. Small pyramids in G I a, b, c order.",
+    "mainInches": [9068.8,8474.9,4153.6],
+    "hawassMetres": [49.5,49,46.25],
+    "mrCubits": [90,90,85]
+  },
+  "zawyetMetres": {
+    "source": "zawyet, Great Pit and VII, after Barsanti and Maragioglio & Rinaldi VI plate 3. Secondary compilation, approximate.",
+    "vatInside": [2.10,1.06],
+    "vatBlock": [3.15,2.22],
+    "floor": [25,11.70],
+    "rim": [28,14.50]
+  },
+  "dahshur": {
+    "source": "ramisch, table 1 and figure 9. Rows are domains 1–5. Columns are west, intermediate and east window transects. Pearson r of drainage and topographic fractal dimensions. Rounded published values, not raw DEM data.",
+    "r": [[-0.45,0.23,0.60],[-0.81,-0.13,0.74],[0.94,0.92,-0.63],[0.28,0.30,-0.15],[0.95,0.67,0.10]]
+  },
+  "lilies": {"source":"monnier, notes 32–34. Motif counts by level, not measurements of Met object 29.2.1.", "tiers":[[4,8,16],[8,16,32]]}
+}

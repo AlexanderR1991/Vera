@@ -28,8 +28,12 @@ export function mountCatalogue(lab) {
     const name=index?box.querySelector("h2").textContent:box.dataset.name;
     const rows=Array.from(box.querySelectorAll(index?".lab-spectrum i":".lab-run"),el=>
       ({el,text:fold(name+" "+(el.dataset.match||el.textContent))}));
-    const extras=Array.from(box.querySelectorAll("[data-lab-extra],.lab-bridge,[data-arch]"),el=>
-      ({el,text:fold(name+" "+(el.querySelector(":scope > summary")||el).textContent)}));
+    const extras=Array.from(box.querySelectorAll("[data-lab-extra],.lab-bridge"),el=>{
+      // Chapter links are the visible results. Index the source text they open as well.
+      const target=el.matches('a[href^="#"]')?document.getElementById(el.hash.slice(1)):null;
+      const title=(el.querySelector(":scope > summary")||el).textContent;
+      return {el,text:fold(name+" "+title+" "+(target?.textContent||""))};
+    });
     return {box,rows,extras,count:box.querySelector(".lab-count"),extra:fold(box.dataset.extras||"")};
   });
   let filtering = false;
@@ -75,6 +79,10 @@ export function mountCatalogue(lab) {
     if (target && lab.contains(target) && target.matches("a[data-lab-move]")) {
       location.replace(target.href);
       return;
+    }
+    if(filtering && target?.closest("[data-arch]")){
+      clearFilters();
+      options.open=false;
     }
     revealLabTarget(lab,target,clearFilters);
   }

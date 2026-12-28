@@ -1,0 +1,156 @@
+
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#151919;color:#faf6ed;font:14px/1.45 system-ui,sans-serif;overflow:hidden;color-scheme:dark;user-select:none}
+canvas,#poster,.veil{position:absolute;inset:0;width:100%;height:100%;display:block}
+canvas{touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#poster{object-fit:cover;pointer-events:none}
+.veil{pointer-events:none;background:linear-gradient(to bottom,#110f0ba8,transparent 28%,transparent 65%,#0a0b0ccb 100%)}
+.mono{font:500 11px/1.4 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:1.75px}
+header,.bottom,.side,#plaque{position:absolute}
+header,.bottom{left:clamp(16px,3vw,54px);right:clamp(16px,3vw,54px);display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+header{top:max(env(safe-area-inset-top),26px)}
+h1{font:normal clamp(30px,3.8vw,60px)/1.08 Georgia,serif;margin:8px 0;letter-spacing:-.04em}
+header .mono{color:#f5dcad;display:flex;gap:11px;align-items:center;font-size:11px}
+.row,nav{display:flex;align-items:center;gap:6px;pointer-events:auto}
+
+button{color:inherit;font:inherit;line-height:1;border:1px solid #fff3;border-radius:8px;padding:0 15px;height:42px;cursor:pointer;background:#171817c9;backdrop-filter:blur(14px);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;}
+button:focus-visible,a:focus-visible{outline:2px solid #ffc367;outline-offset:3px}
+button:hover{background:#24221ff5;border-color:#fff8}
+button.ico{width:42px;padding:0}
+button[aria-pressed=true]{background:#f2e7d2;color:#27221c}
+svg{height:19px;width:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+.side{top:50%;right:clamp(16px,3vw,54px);transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
+
+.bottom{bottom:max(24px,env(safe-area-inset-bottom));align-items:center}
+.bottom>div{pointer-events:auto}
+
+nav{border-radius:11px;gap:2px;background:#121514d9;border:1px solid #ffffff3d;padding:4px;box-shadow:0 4px 14px #0001;backdrop-filter:blur(14px)}
+nav button{background:transparent;backdrop-filter:none;border:0;height:38px;border-radius:7px}
+
+#plaque{left:clamp(16px,3vw,54px);bottom:100px;max-width:min(520px,calc(100vw - 90px));pointer-events:none;text-shadow:0 1px 4px #000e,0 1px 14px #000a;isolation:isolate}
+#plaque:before{content:"";position:absolute;inset:-55px max(-24%,-35px) -52px -25%;background:radial-gradient(ellipse at 45% 50%,#0c0907af,transparent 73%);z-index:-1}
+
+h2{font:normal clamp(24px,2.4vw,36px)/1.1 Georgia,serif;letter-spacing:-.025em;margin:8px 0 5px}
+#plaque .mono{color:#f5d399}
+#blurb{margin:6px 0 0;font-size:14px;text-wrap:pretty}
+#sunPane{position:absolute;right:53px;top:50%;transform:translateY(-50%);width:232px;background:#171917ed;padding:18px;border:1px solid #fff3;border-radius:12px}
+
+input{display:block;width:100%;accent-color:#e4c48c;margin:18px 0 3px}
+#sunPane .row{justify-content:space-between;font-size:12px;color:#dfd3bf}
+#sunPane p{margin:12px 0 0;font-size:12px}
+
+#compass{position:absolute;right:calc(3vw + 8px);top:106px;pointer-events:none;padding:5px;text-shadow:0 1px 5px #0009;text-align:center;transform-origin:50% 70%;font:12px ui-monospace,monospace}
+#compass svg{display:block;filter:drop-shadow(0 1px 3px #0009);margin:auto;height:32px;width:24px}
+
+#status{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:8px;max-width:96vw;padding:15px 20px;background:#171917da;color:#fff;pointer-events:none;text-align:center}
+
+dialog{background:#1b201ffe;color:#f6f1e9;padding:30px 32px;width:min(560px,94vw);max-height:86dvh;overflow-y:auto;border-radius:16px;border:1px solid #fff3;box-shadow:0 35px 120px #0007;user-select:text;line-height:1.65}
+dialog::backdrop{background:#05070691;backdrop-filter:blur(6px)}
+dialog .mono{color:#e8bc78;margin:15px 0}
+dialog h2{margin-bottom:20px}
+dialog p{color:#d8d8d4}
+dialog a{color:#eed09e;text-underline-offset:3px}
+dialog .ico{position:sticky;float:right;top:0}
+
+[hidden]{display:none!important}
+
+@media(min-width:1000px){#switch{min-width:183px}
+}
+
+@media(max-width:840px){nav button{font-size:13px;padding:0 11px}
+.bottom{align-items:flex-start;flex-direction:column-reverse;gap:10px}
+.bottom nav{width:100%;justify-content:space-between}
+#plaque{bottom:141px}
+#switch,#man{height:37px;font-size:13px}
+.side{right:13px}
+#blurb{font-size:13px}
+#compass{top:82px}
+header h1{font-size:31px}
+}
+
+@media(max-width:540px){header{top:max(18px,env(safe-area-inset-top))}
+header .mono{letter-spacing:1.1px;font-size:9.5px}
+header h1{font-size:28px}
+#inf span{display:none}
+#inf{width:40px;padding:0}
+.bottom{bottom:max(env(safe-area-inset-bottom),14px)}
+.bottom nav{overflow-x:auto;scrollbar-width:none}
+nav button{flex:1;padding:0 9px;font-size:12px;height:37px}
+.bottom,header{left:12px;right:12px}
+.side{gap:4px}
+button.ico{width:39px;height:39px}
+#plaque{left:17px;bottom:128px;width:calc(100vw - 54px);max-width:365px}
+#blurb{font-size:12px;max-width:310px}
+#compass{right:15px}
+#plaque .mono{font-size:10px}
+#plaque h2{font-size:25px}
+dialog{padding:18px 22px}
+}
+
+@media(max-width:380px){nav button{padding:0 6px}}
+
+@media(max-height:570px){header{top:10px}
+header h1{font-size:23px;margin-top:3px}
+#blurb,#compass{display:none}
+#plaque{bottom:68px}
+#plaque h2{font-size:19px}
+.bottom{bottom:9px;flex-direction:row;align-items:center}
+nav button{padding:0 8px;font-size:12px}
+.bottom nav{width:auto}
+#switch,#man{padding:0 9px;font-size:12px}
+.side{top:49%}
+.side button{height:32px;width:34px}
+}
+
+#tape{position:fixed;inset:0;width:100%;height:100%;display:none;pointer-events:none;overflow:hidden}
+#measureGuide{position:absolute;background:#141615ec;color:#ffdea2;pointer-events:none;left:50%;bottom:98px;border-radius:8px;font-size:13px;border:1px solid #ffffff3d;transform:translateX(-50%);padding:10px 14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+@media(max-width:840px){#measureGuide{bottom:134px}
+}
+
+@media(max-height:570px){#measureGuide{bottom:66px}
+}
+
+@media(max-height:570px) and (max-width:620px){.bottom{flex-direction:column-reverse;align-items:flex-start;gap:4px}
+#plaque{bottom:101px}
+#plaque .mono{display:none}
+#measureGuide{bottom:103px}
+.bottom nav{width:100%;overflow:auto}
+#switch,#man{height:31px}
+}
+
+@media(max-height:480px){.side{gap:3px}
+.side button{width:31px;height:29px}
+}
+
+@media(min-width:541px) and (max-width:940px){.bottom nav button{padding:0 10px;font-size:12px}
+}
+
+
+/* Accessible fallback and interactions in the exhibit frame. */
+html[lang=de] #about [lang=en],html[lang=en] #about [lang=de]{display:none}
+header h1,header .mono{text-shadow:0 1px 5px #000b}
+canvas:focus-visible,input:focus-visible{outline:2px solid #ffc367;outline-offset:-3px}
+#cursor{position:absolute;width:18px;height:18px;border:2px solid #121d24;border-radius:50%;box-shadow:0 0 0 2px #ffe0a2;transform:translate(-50%,-50%);pointer-events:none}
+#cursor:before{content:"";position:absolute;inset:5px;border-radius:50%;background:#ffe0a2;box-shadow:0 0 0 2px #121d24}
+#tape{pointer-events:none}
+.notice{color:#fff;background:#141615e0;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);padding:16px;border-radius:8px}
+#sunPane{z-index:5;max-width:calc(100vw - 80px)}
+.side{z-index:2}
+#measureGuide{width:max-content;max-width:95vw;white-space:normal;text-align:center}
+@media(max-width:440px){
+  .bottom nav button{padding-inline:3px}
+  .bottom nav{gap:0}
+  header .mono{gap:5px}
+}
+@media(max-width:345px){
+  .bottom nav button{font-size:11px;padding-inline:1px}
+  header .mono{letter-spacing:.5px}
+}
+@media(max-height:500px){
+  #measureGuide{font-size:11px;padding:4px 8px}
+  #plaque h2{margin-bottom:0}
+  #plaque{max-width:calc(100vw - 90px)}
+}
