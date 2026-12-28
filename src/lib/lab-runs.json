@@ -609,5 +609,22 @@
     "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
     "credit": "J. M. Kenoyer · 9.3",
     "visual": [51.97,54.36,55.68]
+  },
+  {
+    "id": "R23",
+    "date": "2026-12-28",
+    "impact": "violet",
+    "evidence": "model",
+    "field": ["Entscheidungstheorie","Decision theory"],
+    "title": ["Die unsichtbare Tür · Welchen Weg kann ich wirklich nutzen?","The invisible door · Which route can I actually use?"],
+    "use": ["Prüfe, ob jemand rechtzeitig den richtigen Eingang erkennt. In Berlin macht es einen Unterschied, ob man lesen oder sich anmelden will.","Check whether someone can identify the right entrance in time. In Berlin the answer depends on whether you want to read or register."],
+    "math": ["63 h offen → 48 h mit möglichem Service","63 h open → 48 h with possible service"],
+    "why": ["Wer Zugänge oder einen Widerruf verspricht, könnte schon bei der Planung zeigen, wie Menschen diese Möglichkeit selbst nutzen können. Das könnte viele öffentliche und digitale Dienste verändern.","Services could show at the design stage how people can actually get in or withdraw. This could change how many public and digital services work."],
+    "result": ["In der Regelwoche von vier Bibliotheken in Friedrichshain-Kreuzberg ist zwischen 10 und 19 Uhr immer ein Haus geöffnet. In 15 der 63 Stunden bieten alle offenen Häuser weder Anmeldung noch persönliche Beratung an. Im Modell braucht ein fester Standort für eine lückenlose Beratung 16 zusätzliche Standortstunden. Zwei getrennte Auskünfte, von denen jede allein genügen muss, brauchen ebenso viele.","In the regular week at four libraries in Friedrichshain-Kreuzberg, at least one branch is open throughout 10 am to 7 pm. During 15 of the 63 hours, none of the open branches offers registration or personal advice. The model requires 16 extra branch hours for continuous advice at a fixed location. Two separate signals, each sufficient on its own, require just as many."],
+    "limit": ["Die Pläne vom 28.12.2026 zeigen mögliche Servicezeiten. Sonderöffnungszeiten, Anfahrt, Personal und tatsächliche Nutzung sind im Vergleich unberücksichtigt. Die Wirkung für Menschen ist offen.","The schedules consulted on 28 December 2026 show possible service hours. The comparison excludes holiday hours, travel, staffing and actual use. Benefits for people remain untested."],
+    "source": "https://www.berlin.de/stadtbibliothek-friedrichshain-kreuzberg/aktuelles/aktuelle-oeffnungszeiten/",
+    "credit": "Stadtbibliothek Friedrichshain-Kreuzberg · Berlin",
+    "visual": [63,48],
+    "chart": {"kind":"share","caption":["Regelwoche · Stunden mit mindestens einem passenden Haus","Regular week · hours with at least one suitable branch"],"cases":[{"name":["Geöffnet","Open"],"values":[63,63]},{"name":["Mögliche Anmeldung","Possible registration"],"values":[48,63]}]}
   }
 ]

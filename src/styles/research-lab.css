@@ -32,6 +32,9 @@
 .lab-id b{font-weight:500;letter-spacing:.025em}
 .lab-dot{width:7px;height:7px;border-radius:50%;background:var(--rank)}
 
+/* A real link above the full-row disclosure target, also reachable by keyboard. */
+.v-lab .lab-door{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;color:var(--rank);font:500 .92rem/1.35 var(--sans);text-underline-offset:.2em}
+.v-lab .lab-door:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .lab-question h3{font:500 1.04rem/1.25 var(--sans);letter-spacing:-.015em}
 .lab-question p{color:var(--muted);font:400 .86rem/1.45 var(--sans);margin-top:.28rem}
 .lab-equation{display:flex;align-items:center;justify-content:end;gap:.65rem;text-align:right;font:400 .95rem/1.45 var(--vera-mono);color:var(--rank);font-variant-numeric:tabular-nums}
