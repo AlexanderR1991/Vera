@@ -137,7 +137,10 @@ export function mountEngine(el){
     search.addEventListener("input",()=>draw());
     for(const ctrl of [mode,angle]) ctrl.addEventListener("change",()=>draw());
     find("[data-clear]").onclick=()=>{search.value=angle.value=""; mode.value="open"; draw(); search.focus();};
-    const requested=new URLSearchParams(location.search).get("frage");
+    const params=new URLSearchParams(location.search);
+    const requested=params.get("frage");
+    const view=params.get("ansicht");
+    if(["reading","history","open"].includes(view)) mode.value=view;
     if(nodes.has(requested)||runs.has(requested)){mode.value="all"; search.value=requested;}
     find("[data-explore]").hidden=false;
     draw(true);

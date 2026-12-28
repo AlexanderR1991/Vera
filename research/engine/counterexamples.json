@@ -1,0 +1,42 @@
+[
+  {
+    "id": "longest",
+    "claim": [
+      "Der längste Rest ist immer die beste Wahl, wenn sein Profil am häufigsten gefragt ist.",
+      "The longest offcut is always best if its profile is requested most often."
+    ],
+    "rounds": [
+      "regalfach"
+    ]
+  },
+  {
+    "id": "two-edits",
+    "claim": [
+      "Auch bei zwei Längenänderungen kostet die Vorauswahl nie mehr Stangen als der längste Rest.",
+      "Even after two length changes, planning ahead never costs more bars than keeping the longest piece."
+    ],
+    "rounds": [
+      "zwei-tausche"
+    ]
+  },
+  {
+    "id": "arrival",
+    "claim": [
+      "Die zuletzt eingetroffene Busposition ist immer die jüngste Messung.",
+      "The last bus position to arrive is always the most recent measurement."
+    ],
+    "rounds": [
+      "busuhr"
+    ]
+  },
+  {
+    "id": "links",
+    "claim": [
+      "Ein Anschluss auf jeder Etage garantiert einen durchgehenden Weg.",
+      "A link on each floor guarantees a continuous route."
+    ],
+    "rounds": [
+      "anschluss"
+    ]
+  }
+]

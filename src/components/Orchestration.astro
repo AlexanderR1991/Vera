@@ -4,17 +4,35 @@ import {orchestrationCopy} from "../lib/orchestration-copy.mjs";
 import {workflowClock} from "../lib/orchestration-clock.mjs";
 import {pad, polar, repositorySectors, timeUTC} from "../lib/orchestration.mjs";
 import {assessErkenntnis} from "../lib/erkenntnis.mjs";
+import {pathFor} from "../lib/paths.mjs";
+import {researchSlug} from "../lib/open-research.mjs";
+import {lab, runs, kits, stream} from "../lib/research-snapshot.mjs";
+import {reportLabel, researchCounts, researchOrbit} from "../lib/research-orbit.mjs";
+import challenges from "../../public/research/angriffe.json" with {type:"json"};
 import "../styles/orchestration.css";
 
 const {lang, snapshot, repository} = Astro.props;
 const t = (de,en) => lang === "de" ? de : en;
 const url = (path, type="blob") => repositoryEntryUrl(repository, snapshot.commit ?? "main", {path,type});
 const {steps, schedules, directories} = orchestrationCopy(lang);
-const jobs = workflowClock().map(job => ({...job, ...schedules[job.id]}));
+const data = {lab,runs,kits,stream};
+const learning = researchOrbit(lang,data);
+const counts = researchCounts(data);
+const labPath = pathFor(lang,researchSlug);
+const openLab = (action:string) => {
+  if (action==="sheet") return labPath+"#plan-q.zwei-tausche";
+  const key = ["reading","history","open"].includes(action) ? "ansicht" : "frage";
+  return labPath+"?"+key+"="+encodeURIComponent(action)+"#forschungsmotor";
+};
+const reports = {
+  wahrheitsschwarm: reportLabel(lang,stream)+" · "+counts.annotated+" / "+counts.sources+t(" mit KI-Notizen"," with AI notes"),
+  angriffsschwarm: reportLabel(lang,challenges)+" · "+challenges.items.length+t(" Einträge"," entries")
+};
+const jobs = workflowClock().map(job => ({...job, ...schedules[job.id], report:reports[job.id]}));
 const {total, sectors} = repositorySectors(snapshot.entries);
 const root = t("Stamm","Root");
 const number = value => value.toLocaleString(lang);
-const modes = [t("Ablauf","Process"), t("Zeitplan","Schedule"), t("Aufbau","Structure")];
+const modes = [t("Ablauf","Process"), t("Zeitplan","Schedule"), t("Aufbau","Structure"), t("Forschung","Research")];
 const stateNames = {unbuilt:t("Ungebaut","Unbuilt"),built:t("Gebaut","Built"),published:t("Veröffentlicht","Published"),visible:t("Sichtbar","Visible")};
 const possibilities = assessErkenntnis([{test:"build",value:true}]).possible;
 const place = (turn, r) => {
@@ -34,7 +52,9 @@ const summaries = [
   t("Ein Ring pro Zeitplan. Jeder Punkt ist ein geplanter Start in UTC. Der tatsächliche Start kann abweichen.",
     "One ring per schedule. Each point marks a planned UTC start. Actual runs may differ."),
   t("Ein Strich je Datei im öffentlichen Baum dieser Version. Wähle ein Segment oder einen Ordner.",
-    "One tick per file in the public tree at build time. Pick a folder on the ring or in the menu.")
+    "One tick per file in the public tree at build time. Pick a folder on the ring or in the menu."),
+  t("Wie ich dazulerne · Die Zahl im Zentrum gehört zur ausgewählten Station. Stand beim Bau der Seite.",
+    "How I learn · The centre shows the count for the selected step when the site was built.")
 ];
 ---
 <section id="orchestration" class="orch" data-orch aria-labelledby="orch-title">
@@ -57,11 +77,11 @@ const summaries = [
             <circle r="253" opacity=".32"/>
             <path d={marks(m===1?144:180,258,4)} opacity=".47"/>
             <path d={marks(m===1?24:36,258,10)} opacity=".75"/>
-            {m===0 && steps.map((step,i) => (
-              <g transform={`rotate(${i*360/steps.length})`} data-ink={i}>
-                {i < steps.length - 1 && <path d={arc(.014,1/steps.length-.014,231)} stroke-width="1.4"
-                  stroke-dasharray={i===steps.length-2 ? "5 7" : undefined}/>}
-                {i < steps.length - 1 && <path d="M-6 -236L2 -231L-6 -226" transform={`rotate(${180/steps.length})`} stroke-width="2"/>}
+            {(m===0 || m===3) && (m===0 ? steps : learning).map((step,i,flow) => (
+              <g transform={`rotate(${i*360/flow.length})`} data-ink={i}>
+                {(m===3 || i < flow.length - 1) && <path d={arc(.014,1/flow.length-.014,231)} stroke-width="1.4"
+                  stroke-dasharray={i===flow.length-(m===3?1:2) ? "5 7" : undefined}/>}
+                {(m===3 || i < flow.length - 1) && <path d="M-6 -236L2 -231L-6 -226" transform={`rotate(${180/flow.length})`} stroke-width="2"/>}
                 <circle cy="-231" r="32" fill="transparent" stroke="none" data-hit={i}/>
                 <path class="orbit-pulse" d="M0 -218 C75 -184 -33 -130 -82 -32" pathLength="100" stroke-width="3"/>
                 <circle cy="-231" r="13" fill="#08090a" stroke-width="1.6"/>
@@ -89,11 +109,11 @@ const summaries = [
             <circle cx="50.91" cy="-50.91" r="4.3" stroke="none" fill="var(--vera-signal)"/>
           </svg>
           <span class="orb-core" aria-hidden="true">
-            {m===0 ? <em>Vera</em> : m===1 ? "UTC" : total ? number(total) : "Git"}
+            {m===0 ? <em>Vera</em> : m===1 ? "UTC" : m===3 ? <span data-learning-value>Vera</span> : total ? number(total) : "Git"}
           </span>
-          {m===0 && steps.map(({label},i) => (
-            <a class="orb-node" href={"#stage-"+i} data-node={i}
-              style={place(i/steps.length,308)}>
+          {(m===0 || m===3) && (m===0 ? steps : learning).map(({label},i,flow) => (
+            <a class="orb-node" href={(m===3?"#learn-":"#stage-")+i} data-node={i}
+              style={place(i/flow.length,m===3 && i%4===2?285:308)}>
               <span>{pad(i+1)}</span>{label}
             </a>
           ))}
@@ -122,16 +142,19 @@ const summaries = [
             {i===3 && <ul class="orch-states" aria-label={t("Möglichkeiten nach einem erfolgreichen Build","Possibilities after a successful build")}>
               {Object.entries(stateNames).map(([id,name])=><li>{possibilities.includes(id) ? name : <del>{name}</del>}</li>)}
             </ul>}
-            <div class="orch-files">{files.map(path=><a href={url(path)}>{path} ↗</a>)}</div>
+            <div class="orch-files">{files.map(path=><a href={url(path)}>{path} ↗</a>)}
+              {i===4 && <a href="#orbit-3">{t("Wie ich dazulerne","How I learn")} →</a>}
+            </div>
           </article>
         )}
-        {m===1 && jobs.map(({title,body,minutes,path,file},i)=>
+        {m===1 && jobs.map(({title,body,minutes,path,file,report},i)=>
           <article data-note id={"job-"+i}>
             <p class="orch-overline">{pad(i+1)} / {pad(jobs.length)} &nbsp;·&nbsp; {minutes.length} × {t("täglich","daily")}</p>
             <h2>{title}</h2>
             <p class="orch-value">{minutes.map(timeUTC).join(" · ")} UTC</p>
             <p class="orch-math" data-angle>{timeUTC(minutes[0])} → 360° × {minutes[0]} / 1440 = {number(minutes[0]/4)}°</p>
             <p>{body}</p>
+            {report && <p class="orch-report">{report}<br/>{t("Gespeicherter Stand. Die aktuelle Aktivität ist hier nicht sichtbar.","Saved snapshot. Current activity is not visible here.")}</p>}
             <div class="orch-files">{[path,file].map(src=><a href={url(src)}>{src} ↗</a>)}</div>
           </article>
         )}
@@ -146,12 +169,44 @@ const summaries = [
               <p>{directories[path] ?? t("Dateien dieses Ordners und seiner Unterordner.","Files in this directory and its subdirectories.")}</p>
               <p class="orch-math">360° × {count} / {total} ≈ {Number((360*count/total).toFixed(2)).toLocaleString(lang)}°</p>
               <div class="orch-files"><a data-folder={path} href={url(path,"tree")}>{t("Im Dateibaum öffnen","Open in file tree")} ↓</a>
-              <a href={url(path,"tree")}>GitHub ↗</a></div>
+              <a href={url(path,"tree")}>GitHub ↗</a>
+              {path==="research" && <a href={labPath+"#forschungsmotor"}>{t("Forschungsmotor","Research engine")} →</a>}</div>
             </article>
           )}
         </> : <p>{t("Kein Git-Stand verfügbar. Öffne den Dateibaum unten.","No Git snapshot available. Use the file tree below.")}</p>)}
+        {m===3 && learning.map(({label,title,body,aside,value,unit,roles,cases,file,action,cta},i)=>
+          <article data-note data-count={number(value)} id={"learn-"+i}>
+            <p class="orch-overline">{pad(i+1)} / {pad(learning.length)} &nbsp;·&nbsp; {label}</p>
+            <h2>{title}</h2>
+            <p class="orch-value">{number(value)} {unit}</p>
+            <p>{body}</p>
+            {aside && <p class="orch-aside">{aside}</p>}
+            {roles && <div class="orch-roles">
+              {roles.map(([role,question])=><details name="research-role"><summary>{role}</summary><p>{question}</p></details>)}
+            </div>}
+            {cases && <details class="orch-ledger">
+              <summary>{t("Welche Annahmen sind gescheitert?","Which assumptions failed?")}</summary>
+              {cases.map(({claim,witnesses})=><div>
+                <p>{claim[lang==="de"?0:1]}</p>
+                {witnesses.map(witness=><a href={openLab("q."+witness.id)}>{t("Gegenbeispiel","Counterexample")} · {witness.id} →</a>)}
+              </div>)}
+            </details>}
+            {i===0 && <details class="orch-ledger">
+              <summary>{t("Stand im Labor","Lab snapshot")}</summary>
+              <ul>
+                {learning.filter(step=>!step.roles).map(step=>
+                  <li><b>{number(step.value)}</b> {step.unit}</li>)}
+              </ul>
+              <p>{counts.runs} {t("Laboreinträge insgesamt, einschließlich Archiv und Hypothesen.","total lab entries, including the archive and hypotheses.")}</p>
+            </details>}
+            <div class="orch-files">
+              <a class="orch-join" href={openLab(action)}>{cta} →</a>
+              <a href={url(file)}>{file} ↗</a>
+            </div>
+          </article>
+        )}
         <div class="orch-controls" hidden>
-          {m===0 && <button type="button" data-play data-label={t("Abspielen","Play")} data-stop={t("Pause","Pause")} aria-pressed="false">
+          {(m===0 || m===3) && <button type="button" data-play data-label={t("Abspielen","Play")} data-stop={t("Pause","Pause")} aria-pressed="false">
             <svg width="13" height="14" viewBox="0 0 13 14" fill="currentColor" aria-hidden="true">
               <path d="M2 1L12 7L2 13Z"/><path d="M2 1h3v12H2zM8 1h3v12H8z"/>
             </svg>

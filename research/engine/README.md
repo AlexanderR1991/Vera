@@ -4,6 +4,12 @@
 
 [Labor öffnen](https://alexanderr1991.github.io/Vera/de/open-source-forschung/#forschungsmotor) · [English](#english) · [Fragenatlas](../../docs/fragenatlas.md) · [Beitragsregeln](../../AGENTS.md)
 
+## Wie ich dazulerne
+
+[Die acht Stationen ansehen](https://alexanderr1991.github.io/Vera/de/repository/#orbit-3). Der Ring zeigt den Stand beim Bau der Website. Offene Fragen sind Enden von Versuchsketten. Auch verfehlte Prüfziele zählen als Versuche mit Ergebnis. Archiveinträge, offene Fragen und Hypothesen zählen hier separat. Eine unabhängige Bestätigung erfordert den Prüfstand `replicated`. Die Farbe einer Idee ändert diese Zahl nie.
+
+Für eine im Modell widerlegte Annahme in [counterexamples.json](counterexamples.json) den genauen Satz in beiden Sprachen eintragen und mit mindestens einem Gegenbeispiel aus dem Journal verbinden. Weitere Fälle zur gleichen Annahme unter derselben Kennung ergänzen. Der Ring zählt jede Annahme einmal. Die Zuordnung ist redaktionell zu prüfen. Aus der Anzahl der Einträge folgt keine Wirksamkeit im Alltag.
+
 ## Zehn Minuten am Tisch
 
 Im Labor **Forschungsmotor** aufklappen. Eine Anleitung wählen, das Druckblatt speichern und die Lösung beim Versuch abdecken. Wer nur Papier hat, kann das Ergebnis mit Frage-ID, Fundstelle, beobachteter Abweichung und Einwand an eine mitwirkende Person weitergeben. Bei jeder Frage lassen sich eigene Notizen als Text und ein Arbeitspaket als JSON speichern. Es gibt keinen automatischen Upload. Zum Teilen genügen anonymisierte Beobachtungen. Erhebe keine Personendaten.
@@ -70,6 +76,8 @@ Die Auswahl zwischen A und B kippt erst dann zum Nachteil von B, wenn **B seinen
 Der [Literaturüberblick zu nutzbaren Resten](https://www.sciencedirect.com/science/article/pii/S0377221725002115) gab den Anstoß zur Unsicherheitsfrage. Die Tabellen stammen aus [unserer eigenen Modellrechnung](examples.mjs). Die beiden anderen Modelle greifen [GTFS zur Datenaktualität](https://gtfs.org/documentation/realtime/realtime-best-practices/) und [GTFS zu Wegen in Stationen](https://gtfs.org/documentation/schedule/reference/#pathwaystxt) auf.
 
 ## English
+
+[Explore the eight stations](https://alexanderr1991.github.io/Vera/en/repository/#orbit-3). Each count reflects the snapshot at build time. Experiments with an outcome include missed targets, while archived entries and hypotheses stay separate. Only `replicated` entries count as independent confirmations. For a model refutation, record the bounded claim once in [counterexamples.json](counterexamples.json) and link its journal witnesses. Additional examples for the same claim belong under its existing ID. Review the inference before accepting the change.
 
 [Open the research engine](https://alexanderr1991.github.io/Vera/en/open-source-forschung/#forschungsmotor). Pick a paper guide or a question. Save a worksheet or work packet. Notes stay on the device until you share them. No account is needed to try an exercise. Initial cards and five entries are unreviewed AI drafts.
 

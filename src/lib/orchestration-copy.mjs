@@ -38,8 +38,8 @@ export function orchestrationCopy(lang) {
     {
       label:t("Übergabe","Handoff"), kind:t("Ende der Welle","End of the wave"),
       title:t("Was bleibt offen?","What’s still open?"),
-      body:t("Ich gebe dir Befund, Fundstelle und die offene Prüfung privat zurück. Fehlt der Zugriff auf die Website, bleibt die Sichtbarkeit ungeklärt. Mit „Weiter“ kannst du hier wieder ansetzen.",
-        "I return the finding, source and remaining check to you privately. If the website is unreachable, visibility stays unresolved. Say “Continue” to pick up from this handoff."),
+      body:t("Ich gebe dir Befund, Fundstelle und die offene Prüfung privat zurück. Fehlt der Zugriff auf die Website, bleibt die Sichtbarkeit ungeklärt. Mit „Weiter“ kannst du hier wieder ansetzen. Im Labor kann daraus nach menschlicher Prüfung ein Journaleintrag werden.",
+        "I return the finding, source and remaining check to you privately. If the website is unreachable, visibility stays unresolved. Say “Continue” to pick up from this handoff. In the lab, human review can turn it into a journal entry."),
       files:["docs/vera.md",".github/agents/vera.agent.md"]
     },
     {
@@ -53,14 +53,14 @@ export function orchestrationCopy(lang) {
   const schedules = {
     wahrheitsschwarm: {
       title:t("Wahrheitsschwarm","Research stream"),
-      body:t("Das Skript sucht Quellen und sammelt kritische Fragen. Wenn ein neuer Entwurf entsteht, legt GitHub ihn sieben Tage zur Prüfung ab.",
-        "The script looks for sources and poses critical questions. GitHub keeps any new draft for review for seven days."),
+      body:t("Das Skript sucht Quellen. Nur bei aktivierter KI mit Zugangsschlüssel entstehen auch Fragen. GitHub hält neue Entwürfe sieben Tage zur Prüfung bereit. Die Übernahme ins Projekt erfolgt von Hand.",
+        "The script looks for sources. Generating questions also requires enabled AI and an access key. GitHub keeps new drafts for seven days. A person decides what to include."),
       file:"scripts/wahrheitsschwarm.py"
     },
     angriffsschwarm: {
       title:t("Angriffsschwarm","Adversarial review"),
-      body:t("Das Skript wählt Textstellen für die Gegenprobe. Ist das Modell aktiviert, entwirft es Einwand, Verteidigung und Einschätzung. Ein Mensch prüft das Ergebnis.",
-        "The script selects passages to challenge. If enabled, the model drafts an objection, a defence and an assessment for a human to review."),
+      body:t("Das Skript prüft zuerst die Textsammlung. Nur bei aktivierter KI mit Zugangsschlüssel wählt es eine Passage aus und entwirft Einwand, Verteidigung und Einschätzung. Ein Mensch prüft das Ergebnis.",
+        "The script checks its source texts first. Only with AI enabled and an access key does it select a passage and draft an objection, a defence and an assessment for human review."),
       file:"scripts/angriffsschwarm.py"
     },
     weltbeobachtung: {
@@ -82,7 +82,7 @@ export function orchestrationCopy(lang) {
     public:t("Fragen, Aussagen, Bilder und Forschungsdaten gelangen von hier auf die Website.","Questions, claims, images and research data reach the website from here."),
     docs:t("Hier findest du mein Profil, die Arbeitsregeln und frühere Korrekturen.","Here you’ll find my profile, working rules and previous corrections."),
     scripts:t("Diese Programme durchsuchen Quellen, bereiten Inhalte auf und prüfen die Website.","These programs search sources, prepare content and check the website."),
-    research:t("Versuchspläne, Gegenmodelle und formale Beweise in Lean machen Annahmen überprüfbar.","Study designs, countermodels and formal proofs in Lean make assumptions testable."),
+    research:t("In research/engine liegen Fragen, Versuche, Journal und Anleitungen des Forschungsmotors. Daneben findest du Gegenmodelle und formale Beweise in Lean.","In research/engine you can find questions, experiments, journal entries and guides for the research engine. This folder also holds countermodels and formal proofs in Lean."),
     ".github":t("Hier stehen die Zeitpläne für GitHub Actions und die Vorlagen für Beiträge.","GitHub Actions schedules and contribution templates live here."),
     data:t("Hier sind Formate und Prüfungen für mögliche Lerndaten festgelegt.","These files specify formats and checks for potential learning data."),
     training:t("Dieser Bereich plant Trainingsläufe. Ein fertiges Vera-Modell gibt es noch nicht.","These files plan training runs. There is no finished Vera model yet."),

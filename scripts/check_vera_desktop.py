@@ -19,7 +19,9 @@ HARNESS = r"""<!doctype html><meta charset="utf-8">
 <iframe width="1366" height="850" src="de/vera-os/"></iframe>
 <iframe width="390" height="810" src="en/vera-os/"></iframe>
 <iframe width="320" height="700" src="de/vera-os/"></iframe>
-<iframe data-lab-test="index" width="320" height="700" src="de/open-source-forschung/"></iframe>
+<iframe data-orbit-test width="320" height="740" src="de/repository/#orbit-3"></iframe>
+<iframe data-orbit-test width="1366" height="850" src="en/repository/#learn-0"></iframe>
+<iframe data-lab-test="index" width="320" height="700" src="de/open-source-forschung/?ansicht=history#forschungsmotor"></iframe>
 <iframe data-lab-test="exhibit" width="390" height="810" src="en/open-source-forschung/archaeologie/#gz-nw9"></iframe>
 <iframe data-lab-test="exhibit" width="1366" height="850" src="de/open-source-forschung/archaeologie/"></iframe>
 <iframe data-lab-test="exhibit" width="320" height="730" src="de/open-source-forschung/archaeologie/"></iframe>
@@ -32,6 +34,39 @@ window.onload=()=>{
       const doc=frame.contentDocument, w=frame.contentWindow;
       const one=q=>doc.querySelector(q), click=q=>one(q).click();
       const check=(v,name)=>{if(!v) throw Error(frame.width+" "+name)};
+      if(frame.hasAttribute("data-orbit-test")){
+        const orbit=one("#orbit-3"), core=one("[data-learning-value]");
+        const active=()=>one("#orbit-3 [data-note]:not([hidden])");
+        check(orbit && !orbit.hidden && active().id==="learn-0","research deep link");
+        check(all("[data-mode-pick]").length===4 && all("#orbit-3 [data-node]").length===8,"four views and eight stops");
+        const nav=one(".orch-modes");
+        check(nav.scrollWidth<=nav.clientWidth+1,"tab width");
+        click("#orbit-3 [data-play]");
+        check(one("#orbit-3 [data-play]").getAttribute("aria-pressed")==="true","research tour starts");
+        for(let i=0;i<8;i++){
+          click('#orbit-3 [data-node="'+i+'"]');
+          check(active().id==="learn-"+i && core.textContent===active().dataset.count,"count and stop agree");
+          check(one('#orbit-3 [data-node="'+i+'"]').getAttribute("aria-current")==="true","selected stop");
+          check(active().querySelector(".orch-join").pathname.endsWith("/open-source-forschung/"),"link to lab");
+          check(doc.documentElement.scrollWidth<=doc.documentElement.clientWidth+1,"orbit width at "+i);
+        }
+        check(one("#orbit-3 [data-play]").getAttribute("aria-pressed")==="false","manual choice pauses tour");
+        click("#orbit-3 [data-next]");
+        check(active().id==="learn-0","cycle returns to start");
+        click("#learn-0 summary");
+        check(all("#learn-0 li").length>=5,"lab summary");
+        click('#orbit-3 [data-node="4"]');
+        click("#learn-4 summary");
+        check(all("#learn-4 .orch-ledger a").length>=4,"model witnesses");
+        click('[data-mode-pick][href="#orbit-1"]');
+        check(!one("#orbit-1").hidden && one("#job-0 .orch-report"),"dated report");
+        click('[data-mode-pick][href="#orbit-0"]');
+        click('#orbit-0 [data-node="4"]');
+        click('#stage-4 a[href="#orbit-3"]');
+        check(!orbit.hidden && active().id==="learn-0","handoff to research");
+        results.push(frame.width+"px research orbit");
+        continue;
+      }
       if(frame.hasAttribute("data-lab-test")){
         const mode=frame.dataset.labTest;
         const all=q=>[...doc.querySelectorAll(q)];
@@ -46,8 +81,7 @@ window.onload=()=>{
           click(".lab-reset");
           check(all("a[data-lab-topic]:not([hidden])").length===7,"clear lab search");
           const engine=one("#forschungsmotor .v-engine");
-          click(".v-engine > summary");
-          engine.dispatchEvent(new w.Event("toggle"));
+          check(engine.open && one(".v-engine [data-mode]").value==="history","journal from research orbit");
           check(engine.open && all(".ve-kit").length>=3 && all(".ve-card").length>0,"research engine mounted");
           const selection=one(".v-engine [data-mode]"), query=one(".v-engine [data-find]");
           selection.value="all";
@@ -477,7 +511,7 @@ def check_desktop():
             server.shutdown()
         if result.returncode or 'data-result="ok"' not in result.stdout:
             raise RuntimeError("Desktop browser test failed "+result.stdout[:350]+" "+result.stderr[-500:])
-        print("Desktop browser test OK · lab links 320px, legacy redirect, archaeology DE 320/1366px and EN 390px, Giza records, filters, sky, stellar triples, three comparisons, Indus and atlas · DE 1366px / EN 390px / DE 320px · narrow home strip, unity, enlarged type, missing profile, coverage table, desktop timeline, data analysis, undo, spatial room, required time, focus, editable notes, Humanity, blueprint, angles, downloads, dock, windows, orbit, files, console, themes, dialog, thread")
+        print("Desktop browser test OK · research orbit DE 320px / EN 1366px, journal deep link, lab links 320px, legacy redirect, archaeology DE 320/1366px and EN 390px, Giza records, filters, sky, stellar triples, three comparisons, Indus and atlas · DE 1366px / EN 390px / DE 320px · narrow home strip, unity, enlarged type, missing profile, coverage table, desktop timeline, data analysis, undo, spatial room, required time, focus, editable notes, Humanity, blueprint, angles, downloads, dock, windows, orbit, files, console, themes, dialog, thread")
 
 
 if __name__ == "__main__":

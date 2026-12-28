@@ -35,16 +35,18 @@ export function paintOrbit(canvas, mode, active, groups) {
     ctx.stroke();
   }
   ctx.globalCompositeOperation = "lighter";
+  // Both the review and the research loop use evenly spaced stations.
+  const stations = mode===0 || mode===3;
   // A fan of cubic curves for each stage, planned start, or directory.
   groups.forEach((g,i) => {
     const selected = i === active;
     const color = selected ? warm : cold;
     const start = Number(g.dataset.start), end = Number(g.dataset.end);
     const turns = mode === 1 ? [...g.querySelectorAll("[data-minute]")].map(el=>Number(el.dataset.minute)/1440)
-      : [mode === 0 ? i/groups.length : (start+end)/2];
+      : [stations ? i/groups.length : (start+end)/2];
     for (const turn of turns) {
-      const radius = mode===0 ? 231 : mode===1 ? 132+i*36 : 220;
-      const amount = mode===2 ? Math.ceil((end-start)*1200) : mode===0 ? 204 : 52;
+      const radius = stations ? 231 : mode===1 ? 132+i*36 : 220;
+      const amount = mode===2 ? Math.ceil((end-start)*1200) : stations ? Math.round(1224/groups.length) : 52;
       haze(...polar(turn,radius),selected?62:28,color,selected ? .25 : .12);
       for (let j=0;j<amount;j++) {
         const f=(j+.5)/amount;

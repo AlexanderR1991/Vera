@@ -49,6 +49,9 @@ export function buildSiteSearchIndex(lang) {
     add("page", title, pageDescriptions[slug] ?? (lang === "de" ? "Veröffentlichte Projektseite" : "Published project page"),
       route(lang, slug), slug.replace(/-/g, " ") + (slug === "index" ? " WIRKLICH REALLY" : ""));
   }
+  add("page",lang==="de"?"So arbeitet Vera · Wie ich dazulerne":"How Vera works · How I learn",
+    lang==="de"?"Von der ersten Frage über die Gegenprobe bis zur nächsten Forschungsrunde.":"From a question through a counterexample to the next round.",
+    route(lang,"repository","orbit-3"),"Forschung Forschungsjournal Forschungskreislauf Research journal learning cycle");
   add("page",lang==="de"?"Forschungsmotor":"Research engine",
     lang==="de"?"Fragen, Gegenproben und Anleitungen zum Mitforschen.":"Questions, counterexamples and practical guides.",
     route(lang,researchSlug,"forschungsmotor"),"KI-Schwarm Reststück Bus Aufzug Journal Crossref arXiv experiment offcuts access");

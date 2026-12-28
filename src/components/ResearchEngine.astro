@@ -1,17 +1,14 @@
 ---
 import {pathFor} from "../lib/paths.mjs";
 import {topicSlug} from "../lib/lab-routes.mjs";
-import {runs,topicOf,anchor,locale} from "../lib/research-lab.mjs";
-import {angles,assemble} from "../../research/engine/engine.mjs";
-import kits from "../../research/engine/kits.json" with {type:"json"};
-import stream from "../../public/research/stream.json" with {type:"json"};
+import {topicOf,anchor,locale} from "../lib/research-lab.mjs";
+import {lab,runs,kits,stream} from "../lib/research-snapshot.mjs";
+import {angles} from "../../research/engine/engine.mjs";
 import "../styles/research-engine.css";
 const {lang}=Astro.props;
 const i=locale(lang);
 const t=(de:string,en:string)=>i?en:de;
-const seeds=import.meta.glob("../../research/engine/sources/*.json",{eager:true,import:"default"});
-const rounds=import.meta.glob("../../research/engine/rounds/*.json",{eager:true,import:"default"});
-const lab=assemble(runs,Object.values(seeds),Object.values(rounds));
+const journalSize=lab.rows.filter(row=>row.round).length;
 const roots=runs.map(run=>{
   const {id,title,result,limit,source,field}=run;
   return {id,title,result,limit,source,field,href:pathFor(lang,topicSlug(topicOf(run)[0]),anchor(id))};
@@ -29,7 +26,7 @@ const payload=JSON.stringify({lab,roots,items,i}).replace(/</g,"\\u003c");
   <div class="ve-body">
     <p>{t("Nimm eine Frage mit. Prüfe sie allein, mit anderen oder mit einem KI-Schwarm. Auch ein gescheiterter Versuch hilft, wenn der Nächste weiß, woran es lag.",
       "Pick a question. Test it alone, with others or with a team of AI agents. Even a failed attempt helps if the next person knows what went wrong.")}</p>
-    <small>{t("KI-Entwürfe · ungeprüft","AI drafts · unreviewed")} · {Object.keys(rounds).length} {t("Runden im Journal","journal entries")} · {lab.order.length} {t("offene Fragen","open questions")}</small>
+    <small>{t("KI-Entwürfe · ungeprüft","AI drafts · unreviewed")} · {journalSize} {t("Runden im Journal","journal entries")} · {lab.order.length} {t("offene Fragen","open questions")}</small>
     <h3>{t("Am Tisch ausprobieren","Try it on paper")}</h3>
     {kits.map(kit=>
       <details class="ve-kit" id={"plan-"+kit.id}>
@@ -75,7 +72,7 @@ const payload=JSON.stringify({lab,roots,items,i}).replace(/</g,"\\u003c");
     </div>
     <noscript>{t("Die Suche nutzt JavaScript. Alle Fragen und Versuche stehen auch im Repository.","Search uses JavaScript. All questions and tests are also available in the repository.")}</noscript>
     <p class="ve-end">{t("Deine Notizen bleiben auf deinem Gerät. Prüfe sie vor dem Teilen. Ein Mensch entscheidet, was in die nächste Runde gelangt.",
-      "Your notes stay on your device. Check them before sharing. A human decides what enters the next round.")} <a href="https://github.com/AlexanderR1991/Vera/tree/main/research/engine">{t("Anleitung und Beiträge","Guide and contributions")} ↗</a></p>
+      "Your notes stay on your device. Check them before sharing. A human decides what enters the next round.")} <a href="https://github.com/AlexanderR1991/Vera/tree/main/research/engine">{t("Anleitung und Beiträge","Guide and contributions")} ↗</a> · <a href={pathFor(lang,"repository","orbit-3")}>{t("Wie ich dazulerne","How I learn")} →</a></p>
   </div>
   <script type="application/json" is:inline data-engine-data set:html={payload}></script>
 </details>
