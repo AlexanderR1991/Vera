@@ -33,6 +33,7 @@ window.onload=()=>{
     for(const frame of document.querySelectorAll("iframe")){
       const doc=frame.contentDocument, w=frame.contentWindow;
       const one=q=>doc.querySelector(q), click=q=>one(q).click();
+      const all=q=>[...doc.querySelectorAll(q)];
       const check=(v,name)=>{if(!v) throw Error(frame.width+" "+name)};
       if(frame.hasAttribute("data-orbit-test")){
         const orbit=one("#orbit-3"), core=one("[data-learning-value]");
@@ -69,7 +70,6 @@ window.onload=()=>{
       }
       if(frame.hasAttribute("data-lab-test")){
         const mode=frame.dataset.labTest;
-        const all=q=>[...doc.querySelectorAll(q)];
         if(mode==="index"){
           check(all("a[data-lab-topic]").length===7 && !one("details[data-lab-topic]"),"seven topic links");
           click(".lab-options > summary");
