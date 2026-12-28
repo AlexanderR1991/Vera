@@ -36,6 +36,8 @@ export function mountCatalogue(lab) {
     });
     return {box,rows,extras,count:box.querySelector(".lab-count"),extra:fold(box.dataset.extras||"")};
   });
+  const shelf=one("[data-projects]");
+  const projects=Array.from(lab.querySelectorAll("[data-machine]"),el=>({el,text:fold(el.dataset.terms)}));
   let filtering = false;
   function filter() {
     const words = fold(search.value.trim()).split(/\s+/).filter(Boolean);
@@ -63,6 +65,14 @@ export function mountCatalogue(lab) {
       total += found;
       demos += extra;
     }
+    let shown=0;
+    for (const {el,text} of projects) {
+      el.hidden=!!(rank.value && rank.value!==el.dataset.grade) ||
+        words.some(q=>/^[ra]\d+$/.test(q) || !text.includes(q));
+      if (!el.hidden) shown++;
+    }
+    if (shelf) shelf.hidden=!shown;
+    total+=shown;
     filtering = active;
     const hits = total + demos;
     one(".lab-total").textContent = hits+" "+(de ? "Treffer" : hits===1 ? "match" : "matches");

@@ -1,6 +1,10 @@
 // Only small synthetic checks that fit in a chat. Never turn arbitrary source
 // text, incoming contributions or user input into instructions for another AI.
 const cases = {
+  "q.regenwaage": ["Die Schalen liefern 95, 105, 95, 105 ml. Das Rad beginnt auf dem ersten Buchstaben von ABBA bzw. ABAB. A und B sind zwei Beete.",
+    "Buckets tip 95, 105, 95, 105 ml. Start on the first letter of ABBA or ABAB. A and B are two beds."],
+  "q.sonnenfenster": ["Wettercode (Luft, Sonne in °C, Ziel) 0=(18,30,offen), 2=(22,30,zu), 3=(26,38,zu). Zähle falsche Stellungen.",
+    "Weather code (air, sun in °C, goal) 0=(18,30,open), 2=(22,30,closed), 3=(26,38,closed). Count wrong positions."],
   "A1.refute": ["Nimm einen abgelesenen Wert von 8 s und einen Uhrfehler bis ±5 s.",
     "Use a displayed age of 8 s and clock error up to ±5 s."],
   "A2.refute": ["Die Stempel zeigen 2 s und 9 s. Beim Neustart springt die Uhr auf null zurück.",

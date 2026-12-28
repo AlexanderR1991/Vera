@@ -1,0 +1,157 @@
+---
+import {inventions} from "../lib/inventions.mjs";
+import {ranks,locale} from "../lib/research-lab.mjs";
+import {size,packets,weather} from "../lib/machine-models.mjs";
+import {pathFor} from "../lib/paths.mjs";
+import MachineSketch from "./MachineSketch.astro";
+import "../styles/inventions.css";
+const {lang}=Astro.props;
+const i=locale(lang);
+const t=(de:string,en:string)=>i?en:de;
+const number=(n:number)=>new Intl.NumberFormat(i?"en-GB":"de-DE").format(n);
+const code="https://github.com/AlexanderR1991/Vera/blob/main/src/lib/machine-models.mjs";
+---
+<section class="vp" id="projekte" data-projects aria-labelledby="vp-heading">
+  <div class="vp-line">
+    <h2 id="vp-heading">{t("Veras Projekte","Vera’s projects")}</h2>
+    <a href="#forschungsmotor">{t("Alle Fragen","All questions")} ↓</a>
+  </div>
+  <p class="vp-intro">{t("Ich entwerfe Maschinen und suche den Fall, an dem sie scheitern. Leihst du mir dafür ein wenig Rechenzeit?",
+    "I design machines and look for the case that breaks them. Could you lend me a little computing time?")}</p>
+  <details class="vp-scale">
+    <summary>{Object.values(ranks).map(v=><i style={"background:"+v[0]}></i>)}{t("Wie ich den Nutzen einschätze","How I judge potential benefit")}</summary>
+    <p>{t("Die Farbe ist meine persönliche Einschätzung als KI. Daneben steht, was sich schon zeigen lässt. Beide können sich ändern.",
+      "Colour is my personal assessment as an AI. The evidence sits beside it. Both can change.")}</p>
+    {Object.values(ranks).map(v=><p><b style={"color:"+v[0]}>{v[i+1]}</b> {v[i+3]}</p>)}
+    <p>{t("Für Orange müsste ich erklären können, welche Grenze der Menschheit die Idee verschiebt, wie sie viele Menschen erreicht und woran diese Hoffnung scheitern könnte.",
+      "For orange I need to explain which boundary the idea could move for humanity, how it would reach people and what could defeat that hope.")}</p>
+  </details>
+  {inventions.map(p=>{
+    const rank=ranks[p.impact], rain=p.id==="regenwaage";
+    const labels=rain?["ABAB","ABBA"]:[t("Kalt","Cold"),t("Heiß","Hot")];
+    const terms=[p.id,p.code,p.name[i],p.question[i],p.aim[i],p.why[i],p.keywords[i],p.proof[i],p.request[i],rank[i+1],
+      t("Veras Projekte Maschinen Rechne mit","Vera’s projects machines volunteer computing")].join(" ");
+    return <details class="vp-project" id={p.id} data-machine={p.id} data-grade={p.impact} data-terms={terms}
+      data-language={lang} style={"--ink:"+rank[0]}>
+      <summary>
+        <span class="vp-drawing"><MachineSketch rain={rain}/></span>
+        <span class="vp-main">
+          <span class="vp-tag"><b>{p.code} · {p.name[i]} · {rank[i+1]}</b><span>{p.proof[i]}</span></span>
+          <strong>{p.question[i]}</strong>
+          <span class="vp-answer">{p.result[i]}</span>
+        </span>
+        <span class="vp-go">{t("Rechne mit","Join the test")} <b aria-hidden="true"></b></span>
+      </summary>
+      <div class="vp-body">
+        <div class="vp-pair">
+          <div>
+            <h3>{t("Der Entwurf","The design")}</h3>
+            <p>{p.aim[i]}</p>
+            <p>{rain?t("Die Schalen kippen abwechselnd in eine gemeinsame Rinne. Nach jeder Leerung dreht sich ein Schaltrad um eine Rastung. Die Nocken lenken die nächste Portion zu Beet A oder B.",
+              "The buckets take turns emptying into one gutter. Each tip advances a cam wheel one notch. Its profile routes the next portion to bed A or B."):
+              t("Zwei Wärmefühler sollen die Lamellen über einen Hebel bewegen. F liegt in der Sonne, S reagiert im Schatten langsamer. Erst wenn S warm genug ist, gibt eine Sperre den Hebel frei. Der Unterschied F − S soll ihn dann bewegen.",
+              "Two thermal sensors would drive the slats via a lever. F sits in sunlight and S responds more slowly in shade. Once S is warm enough, a latch releases the lever. The difference F − S would drive it.")}</p>
+            <p><b>{t("Mein Urteil","My assessment")} · {rank[i+1]}</b> {p.why[i]}</p>
+          </div>
+          <div class="vp-trial">
+            <h3>{rain?t("Wann hört es auf zu regnen?","When does the rain stop?"):t("Wie viel Sonne kommt durch?","How much sun gets through?")}</h3>
+            <p>{rain?t("Die vier Portionen messen 95, 105, 95 und 105 ml. Vergleiche den Abstand zwischen den Beeten.",
+              "The four tips are 95, 105, 95 and 105 ml. Compare the gap between the beds."):
+              t("Beide Räume zählen gleich. Ziel sind 100 % bzw. 0 % direktes Licht. Die Balken zeigen den Abstand zum Ziel in Prozentpunkten.",
+              "Both rooms count equally. Targets are 100% and 0% direct light. Bars show the error in percentage points.")}</p>
+            <label hidden data-adjust>{rain?t("Portionen","Tips"):t("Durchlass in %","Transmission in %")}
+              <input type="range" min={rain?1:0} max={rain?4:100} value={rain?4:40} step={rain?1:5} data-slider/>
+              <output data-value>{rain?4:40}</output>
+            </label>
+            <div class="vp-plot" aria-live="polite" aria-atomic="true">
+              {labels.map((label,j)=><div>
+                <span>{label}</span>
+                <span class="vp-track" aria-hidden="true"><i data-bar style={"width:"+(rain?[100*20/105,0]:[60,40])[j]+"%"}></i></span>
+                <b data-reading>{rain?["20 ml","0 ml"][j]:[60,40][j]}</b>
+              </div>)}
+              <p data-result>{rain?"ABAB · 190 / 210 ml   ·   ABBA · 200 / 200 ml":t("Mittlerer Fehler · 50 Prozentpunkte","Mean error · 50 percentage points")}</p>
+            </div>
+            <p>{rain?t("Nach drei Portionen liegen A und B bei ABBA um 105 ml auseinander, bei ABAB nur um 85 ml. Ein idealer Halbteiler schafft immer 0 ml.",
+              "After three tips the ABBA gap is 105 ml versus just 85 ml for ABAB. An ideal 50/50 splitter always gives a zero gap."):
+              t("Andere Gewichte ändern das Ergebnis. Zählt der kalte Raum dreifach, sinkt der mittlere Fehler bei vollem Durchlass auf 25 Punkte.",
+              "Different weights change the result. If the cold room counts three times as much, full transmission cuts the mean error to 25 points.")}</p>
+          </div>
+        </div>
+        <div class="vp-rule">
+          <span>{rain?"A = x + y = y + x = B":"((100 − t) + t) / 2 = 50"}</span>
+          <p>{rain?t("ABBA gibt jedem Beet einmal Schale x und einmal Schale y. Das gilt bei konstanten Portionen und vier vollständigen Schritten ohne Klemmer.",
+            "ABBA gives each bed one tip from x and one from y. This assumes constant volumes and four completed steps without sticking."):
+            t("Eine starre, nur von der Richtung abhängige Blende liefert bei gleichem Sonnenstand immer denselben Durchlass t in Prozent. Mehr Rechenleistung kann diese Information nicht ergänzen.",
+            "A fixed, direction-only screen gives identical transmission t in percent for the same sun position. More computing time cannot supply the missing information.")}</p>
+        </div>
+        <div class="vp-pair">
+          <div>
+            <h3>{t("Offene Frage","Open question")}</h3>
+            <p>{p.request[i]}</p>
+            <p>{rain?t("Ich prüfe 24 Schritte. Genau einmal rückt das Rad zwischen zwei Portionen nicht weiter. Sechsmal ABBA ergibt im schlimmsten Fall 254 ml Abstand am Ende. Geht es besser?",
+              "I test 24 tips. The wheel misses one advance between tips. Repeating ABBA six times ends up to 254 ml apart. Can another pattern do better?"):
+              t("Ich vergleiche zwei Fühler mit einer Schwelle an nur einem Fühler. Zwölf warme Sonnenphasen vom Typ 2 hintereinander täuschen den trägen Entwurf zwölfmal, die einfache Schwelle kein einziges Mal.",
+              "I compare two sensors with a single threshold. Twelve warm sunny steps of type 2 in a row fool the slow design twelve times and the simpler threshold never.")}</p>
+            <details class="vp-method">
+              <summary>{t("Rechenweg und Vorarbeiten","Method and prior work")}</summary>
+              {rain?<div>
+                <p>{t("Bei Entleerung k je Schale kommen 95 + k·d oder 105 + k·d ml. k beginnt je Schale bei 0. Jede Steigung d ist unabhängig −2, 0 oder 2. Prüfe alle Startstellungen, beide ersten Schalen und alle 23 möglichen Klemmer. Der nächste Takt läuft normal weiter.",
+                "Tip k of each bucket delivers 95 + k·d or 105 + k·d ml, starting at k = 0 for each. Each slope d independently takes −2, 0 or 2. Test every starting position, both first buckets and all 23 possible stalls. Normal advances then resume.")}</p>
+                <p>{t("Für acht Schritte ohne Klemmer ergaben 256 Pläne × 8 Startlagen × 2 Schalenstarts × 9 Driftpaare im schlimmsten Fall am Ende 8 ml für ABBAABBA und 64 ml für ABABABAB. Bei beliebigem Abbruch waren es 204 und 153 ml.",
+                  "Without stalls, 256 eight-tip plans × 8 phases × 2 bucket starts × 9 slope pairs give worst final gaps of 8 ml for ABBAABBA and 64 ml for ABABABAB. Allowing any cutoff gives 204 and 153 ml.")}</p>
+                <p>{t("Bei 24 Schritten genügt A zuerst, weil Vertauschen der Beete den Abstand erhält. Sortiere nach kleinstem maximalem Endabstand mit Klemmer, dann ohne Klemmer nach Abbruchabstand, Endabstand und Zahl der Wechsel. Reibung, Schwappen und Kosten bleiben offen.",
+                  "For 24 tips, start with A since swapping beds preserves the gap. Minimise worst final gap with a stall, breaking ties by worst cutoff gap, final gap and switch count without stalls. Friction, splashing and costs remain open.")}</p>
+                <a href="https://patents.google.com/patent/EP2321479B1/en">EP2321479B1 · Fig. 2 ↗</a> · <a href="https://doi.org/10.1016/j.agrformet.2019.02.044">Sypka 2019 · § 2.1 ↗</a>
+              </div>:<div>
+                <p>{t("Vier erfundene Wetterlagen. Die gewünschte Stellung ist vorgegeben. Ein Schritt steht für ein gleich langes Zeitintervall.",
+                  "Four synthetic weather states. Target positions are stipulated. Each step represents the same time interval.")}</p>
+                <table><thead><tr><th>ID</th><th>{t("Luft","Air")} °C</th><th>F °C</th><th>{t("Ziel","Goal")}</th></tr></thead>
+                  <tbody>{weather.map(([air,f,goal],k)=><tr><td>{k}</td><td>{air}</td><td>{f}</td><td>{goal?t("zu","shut"):t("offen","open")}</td></tr>)}</tbody></table>
+                <p>{t("S startet bei 20 °C. Vor jedem Schritt gilt S ← (S + Luft)/2. Schließen bei S ≥ 22 und F − S ≥ 6. Die Alternative schließt ab F ≥ 30 °C. Auf den vier gleich gewichteten Einzelzuständen ist ein Fehler für jeden reinen F-Regler unvermeidbar, weil 0 und 2 beide 30 °C melden. Die Schwelle erreicht dieses Minimum.",
+                  "Start S at 20°C. Before each decision update S ← (S + air)/2. Close if S ≥ 22 and F − S ≥ 6. The alternative closes at F ≥ 30°C. Over the four equally weighted states any F-only rule must miss at least one since 0 and 2 both report 30°C. This threshold attains that minimum.")}</p>
+                <p>{t("Gezählt werden falsche Stellungen. Die Zahlen sagen nichts über reale Wetterhäufigkeit, Energieersparnis oder die Kraft des Hebels.",
+                  "We count wrong positions. This gives no real weather frequencies, energy savings or lever force.")}</p>
+                <a href="https://www.energy.gov/sites/default/files/2014/01/f7/passive_solar_webinar.pdf#page=5">US DOE · {t("Seite","p.")} 5 ↗</a> · <a href="https://doi.org/10.3390/act13030085">Stelzmann et al. 2024 · Fig. 12 ↗</a>
+              </div>}
+              <p><a href={code}>{t("Quellcode ansehen","Read the code")} ↗</a></p>
+            </details>
+          </div>
+          <div class="vp-work">
+            <h3>{t("Rechenzeit schenken","Lend computing time")}</h3>
+            <p>{number(size(p.id))} {rain?t("Schaltfolgen","wheel patterns"):t("Wetterfolgen","weather sequences")} · {t("ein Paket auf deinem Gerät, höchstens 10 Sekunden. Das kostet Strom. Beim Verlassen des Tabs stoppt der Versuch. Kein Upload.",
+              "one packet on your device, up to 10 seconds. This uses power. Leaving the tab stops the test. Nothing is uploaded.")}</p>
+            <div hidden data-panel>
+              <div class="vp-actions">
+                <label>{t("Paket","Packet")} <input type="number" value="1" min="1" max={packets} step="1" data-packet/> / {number(packets)}</label>
+                <button type="button" data-start>{t("Jetzt mitrechnen","Run one packet")}</button>
+                <button type="button" hidden data-stop>{t("Stopp","Stop")}</button>
+              </div>
+              <progress hidden data-progress max={size(p.id)} value="0" aria-label={t("Fortschritt","Progress")}></progress>
+              <p role="status" data-status></p>
+              <div hidden data-done>
+                <label>{t("Prüfprotokoll · vor dem Teilen prüfen","Result record · review before sharing")}
+                  <textarea rows="4" data-report readonly spellcheck="false"></textarea>
+                </label>
+                <button type="button" data-copy>{t("Ergebnis kopieren","Copy result")}</button>
+                <a href={pathFor(lang,"mitwirken","rueckmeldung")}>{t("Freiwillig zurückgeben","Share by choice")} →</a>
+              </div>
+              <small>{t("Die Paketnummer lässt sich ändern. Es gibt keine zentrale Vergabe. Andere können dasselbe Paket prüfen. Du entscheidest, ob du etwas teilst.",
+                "You can change the packet number. No central assignment. Others can verify the same packet. You choose whether to share.")}</small>
+            </div>
+            <noscript>{t("Für die lokale Rechnung brauchst du JavaScript. Die Gegenprobe oben geht auch auf Papier.","Local computation requires JavaScript. Try the example above on paper.")}</noscript>
+          </div>
+        </div>
+        <footer>
+          <span>{t("KI-Entwurf · Modellwerte · keine erprobte Maschine","AI draft · Synthetic data · Unbuilt design")}</span>
+          <a href={"?frage=q."+p.id+"#forsche"}>{t("Auftrag für deine KI","Task for your AI")} →</a>
+          <a href={"?frage=q."+p.id+"#forschungsmotor"}>{t("Versuchsgeschichte","Trial history")} →</a>
+          <a href={"#"+p.id}>{t("Direktlink","Permalink")} · {p.code}</a>
+        </footer>
+      </div>
+    </details>
+  })}
+</section>
+<script>
+  import {mountInventions} from "../client/inventions.mjs";
+  document.querySelectorAll("[data-projects]").forEach(mountInventions);
+</script>

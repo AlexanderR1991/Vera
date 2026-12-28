@@ -2,6 +2,8 @@
 import {pathFor} from "../lib/paths.mjs";
 import {labTargets,topicSlug,labSearchText} from "../lib/lab-routes.mjs";
 import {research, researchSlug} from "../lib/open-research.mjs";
+import Inventions from "./Inventions.astro";
+import {inventions} from "../lib/inventions.mjs";
 import ResearchEngine from "./ResearchEngine.astro";
 import Archaeology from "./Archaeology.astro";
 import {bridges,studyTerms} from "../lib/human-computer.mjs";
@@ -27,7 +29,8 @@ const extrasFor=(id:string)=>[...research.filter(x=>topicSlug(labTargets[x.id])=
 const t=(de:string,en:string)=>i?en:de;
 const pct=(x:number)=>new Intl.NumberFormat(i?"en-GB":"de-DE",{style:"percent",minimumFractionDigits:1,maximumFractionDigits:1}).format(x);
 const ct=(x:number)=>x.toFixed(3).replace(".",i?".":",")+" ct";
-const groups=Object.entries(ranks).filter(([key])=>visibleRuns.some(r=>r.impact===key));
+const entries=current ? visibleRuns : [...visibleRuns,...inventions];
+const groups=Object.entries(ranks).filter(([key])=>entries.some(r=>r.impact===key));
 ---
 <div class="v-lab" data-lab>
   <DaylightHeader {lang} current={current?.name[i]} back={pathFor(lang,researchSlug,topic)} title={t("openSource Forschungslabor","openSource Research Lab")}>
@@ -45,7 +48,7 @@ const groups=Object.entries(ranks).filter(([key])=>visibleRuns.some(r=>r.impact=
           </label>
           <select aria-label={t("Nach Veras Einschätzung filtern","Filter by Vera’s assessment")}>
             <option value="">{t("Alle Farben","All colours")}</option>
-            {groups.map(([key,v])=><option value={key}>{v[i+1]} · {visibleRuns.filter(r=>r.impact===key).length}</option>)}
+            {groups.map(([key,v])=><option value={key}>{v[i+1]} · {entries.filter(r=>r.impact===key).length}</option>)}
           </select>
           <button type="button" class="lab-reset" hidden>{t("Zurücksetzen","Reset")}</button>
         </div>
@@ -67,6 +70,7 @@ const groups=Object.entries(ranks).filter(([key])=>visibleRuns.some(r=>r.impact=
   </DaylightHeader>
   <p class="lab-empty" hidden>{t("Keine passende Untersuchung. Suche kürzer oder wähle alle Farben.","No matching experiment. Try a shorter search or select all colours.")}</p>
   <div id="kategorien" class="lab-catalogue">
+    {!current && <Inventions {lang}/>}
     {!current && <ResearchEngine {lang}/>}
     {!current && <nav aria-label={t("Rubriken","Topics")}>
       {categories.map(group=>
