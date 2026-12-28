@@ -6,13 +6,16 @@ export function mountOrchestration(root) {
   const panels = [...root.querySelectorAll("[data-panel]")];
   const status = root.querySelector("[data-orch-status]");
   const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-  const play = root.querySelector("[data-play]");
-  let timer;
+  let timer, playing;
+  function setPlay(button,on) {
+    button.setAttribute("aria-pressed",String(on));
+    button.querySelector("span").textContent=on ? button.dataset.stop : button.dataset.label;
+  }
   function stop() {
     clearInterval(timer);
     timer = null;
-    play.setAttribute("aria-pressed","false");
-    play.querySelector("span").textContent = play.dataset.label;
+    if (playing) setPlay(playing,false);
+    playing = null;
   }
   const current = (item,active) => active ? item.setAttribute("aria-current","true") : item.removeAttribute("aria-current");
   const intercept = (link,action) => link.addEventListener("click", event => {
@@ -26,12 +29,14 @@ export function mountOrchestration(root) {
     const ink = [...panel.querySelectorAll("[data-ink]")];
     const canvas = panel.querySelector("canvas");
     const selector = panel.querySelector("[data-sector]");
+    const counter = panel.querySelector("[data-learning-value]");
     let active = 0;
     function select(index,animate=true,minute) {
       if (!notes.length) return;
       active = (index + notes.length) % notes.length;
       const note = notes[active];
       notes.forEach((item,i) => item.hidden = i!==active);
+      if (counter) counter.textContent=note.dataset.count;
       if (mode===1) {
         minute ??= ink[active].querySelector("[data-minute]").dataset.minute;
         const angle = (Number(minute)/4).toLocaleString(document.documentElement.lang);
@@ -42,7 +47,8 @@ export function mountOrchestration(root) {
       if (selector) selector.value = String(active);
       paintOrbit(canvas,mode,active,ink);
       if (animate) {
-        status.textContent = note.querySelector("h2").textContent+" · "+note.querySelector("p").textContent;
+        status.textContent = note.querySelector("h2").textContent+" · "+
+          (note.querySelector(".orch-value") ?? note.querySelector("p")).textContent;
         if (motion.matches) {
           canvas.animate([{opacity:.62},{opacity:1}],{duration:420,easing:"ease-out"});
           note.animate([{opacity:.3,transform:"translateY(4px)"},{opacity:1,transform:"none"}],{duration:230});
@@ -71,6 +77,12 @@ export function mountOrchestration(root) {
     views[mode].select(item,animate);
   }
   links.forEach((link,i)=>intercept(link,()=>show(i)));
+  for (const link of root.querySelectorAll(".orch-files a[href='#orbit-3']")) {
+    intercept(link,()=>{
+      show(3,0);
+      links[3].focus();
+    });
+  }
   function reveal() {
     const id = location.hash.slice(1);
     for (const [mode,view] of views.entries()) {
@@ -83,25 +95,29 @@ export function mountOrchestration(root) {
     show(0,0,false);
   }
   // One user-started tour. A manual selection or leaving the page always takes priority.
-  play.addEventListener("click",()=>{
-    if (timer) return stop();
-    const flow = views[0];
-    const last = flow.notes.length-1;
-    play.setAttribute("aria-pressed","true");
-    play.querySelector("span").textContent = play.dataset.stop;
-    flow.select(flow.active===last ? 0 : flow.active);
-    timer = setInterval(()=>{
-      flow.select(flow.active+1);
-      if (flow.active===last) stop();
-    },8500);
+  panels.forEach((panel,index)=>{
+    const play=panel.querySelector("[data-play]");
+    if (!play) return;
+    play.addEventListener("click",()=>{
+      if (playing===play) return stop();
+      stop();
+      const flow=views[index], last=flow.notes.length-1;
+      playing=play;
+      setPlay(play,true);
+      flow.select(flow.active===last ? 0 : flow.active);
+      timer=setInterval(()=>{
+        flow.select(flow.active+1);
+        if (flow.active===last) stop();
+      },index===3 ? 14000 : 8500);
+    });
   });
-  root.addEventListener("click",event=>{if(timer && !play.contains(event.target)) stop();},true);
-  root.addEventListener("focusin",event=>{if(timer && event.target!==play) stop();});
+  root.addEventListener("click",event=>{if(playing && !playing.contains(event.target)) stop();},true);
+  root.addEventListener("focusin",event=>{if(playing && event.target!==playing) stop();});
   document.addEventListener("visibilitychange",()=>{if(document.hidden) stop();});
   root.dataset.ready = "";
   reveal();
   window.addEventListener("hashchange",()=>{
     stop();
-    if (/^#(stage|job|folder|orbit)-\d+$/.test(location.hash)) reveal();
+    if (/^#(stage|job|folder|orbit|learn)-\d+$/.test(location.hash)) reveal();
   });
 }

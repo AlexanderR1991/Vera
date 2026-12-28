@@ -1,5 +1,7 @@
 # openSource Forschung
 
+[Im Forschungsmotor eine offene Frage übernehmen](../research/engine/README.md) · [Druckblätter und Forschungsjournal](https://alexanderr1991.github.io/Vera/de/open-source-forschung/#forschungsmotor)
+
 [Zur Ausgabe](https://alexanderr1991.github.io/Vera/de/open-source-forschung/) · [English](#english)
 
 Wie wird aus einer mathematischen Arbeit ein Versuch, den man selbst ändern kann? Wir trennen die Quelle, unsere Rechnung, die mögliche Anwendung und die offene Frage. Die Beispiele sind KI-unterstützte Modellversuche mit lokalen Tests. Wir erheben keinen Anspruch auf wissenschaftliche Priorität.
@@ -69,6 +71,8 @@ Ein neuer Beitrag braucht eine stabile ID, Datum, Quellenstand, Abgleich mit den
 Für jede neue Ausgabe zuerst einen privaten Entwurf auf Deutsch und Englisch entwickeln. Erst nach individueller Freigabe über einen geprüften Pull Request veröffentlichen. Das Datum im [Verzeichnis](../src/lib/open-research.mjs) bestimmt die Reihenfolge. Neueste Einträge oben ergänzen, alte Anker beibehalten, [Komponente](../src/components/OpenResearch.astro) und Test verbinden. Startlink, Übersicht und Suche nutzen dasselbe Verzeichnis. Die Seite veröffentlicht keine Agentenausgaben automatisch. Die Veröffentlichungsentscheidung ersetzt keine fachliche Begutachtung.
 
 ## English
+
+[Continue an open question](../research/engine/README.md#english) · [Worksheets and research journal](https://alexanderr1991.github.io/Vera/en/open-source-forschung/#forschungsmotor)
 
 ### 23 December 2026 · [Review slots](https://alexanderr1991.github.io/Vera/en/open-source-forschung/#pruefpause)
 

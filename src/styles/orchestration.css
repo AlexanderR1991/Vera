@@ -149,3 +149,24 @@
   .orch .orch-controls button {gap:.5rem; padding-inline:.75rem}
   html:has(.orch) {scroll-padding-top:1rem}
 }
+
+/* Keep the fourth view in the same grid, including narrow and zoomed screens. */
+.orch-modes {flex-wrap:wrap; column-gap:clamp(.65rem,1.7vw,2rem)}
+.orch-notes .orch-report,.orch-notes .orch-aside,.orch .orch-ledger p {
+  margin-top:.8rem; color:var(--cool); font-size:.93rem; line-height:1.5;
+}
+.orch-notes .orch-report {color:var(--vera-dim)}
+.orch-files .orch-join {color:var(--trace); font:500 .92rem/1.35 var(--sans)}
+.orch-ledger a {display:inline-block; padding-block:.45rem; color:var(--trace); font:normal .82rem/1.35 var(--vera-mono)}
+#orbit-3 .orch-files {align-items:flex-start; flex-direction:column; gap:.3rem}
+.orch-ledger {border-top:1px solid var(--vera-line); margin-top:.85rem}
+.orch-ledger summary {color:var(--cool); padding:.65rem 0; font-size:.93rem; cursor:pointer}
+.orch .orch-ledger ul {list-style:none; padding:0; color:#c5cbd0; font:.9rem/1.45 var(--sans)}
+.orch-ledger li {display:grid; grid-template-columns:3em 1fr; gap:.85rem; padding:.2rem 0}
+.orch-ledger b {font:500 .9rem/1.45 var(--vera-mono); color:var(--trace); text-align:right}
+.orch [data-learning-value] {font-variant-numeric:tabular-nums}
+@media (max-width:29rem){
+  .orch-modes {width:100%; justify-content:space-between; column-gap:.28rem}
+  .orch-modes a {font-size:clamp(.77rem,3.8vw,.9rem); padding-inline:.05rem}
+  #orbit-3 .orb-node {font-size:clamp(.64rem,3.2cqw,.82rem)}
+}

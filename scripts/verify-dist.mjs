@@ -319,7 +319,7 @@ for (const [file, lang, id] of [
  if (!header.includes(`href="/Vera/${lang}/repository/#orchestration"`))
    errors.push("Missing orchestration link at the top of "+file);
  const orbit = await readFile(join(out,lang,"repository/index.html"),"utf8");
- if (!["orchestration","stage-5","job-3","files"].every(id=>orbit.includes('id="'+id+'"')) ||
+ if (!["orchestration","stage-5","job-3","orbit-3","learn-0","learn-7","files"].every(id=>orbit.includes('id="'+id+'"')) ||
      !orbit.includes("scripts/vera-swarm.mjs") || !orbit.includes("data-tree-tiles"))
    errors.push("Incomplete static orchestration or directory tree for "+lang);
  // The local objection tool and the visitor's own question must be reachable

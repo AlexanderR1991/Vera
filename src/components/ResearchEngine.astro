@@ -1,0 +1,83 @@
+---
+import {pathFor} from "../lib/paths.mjs";
+import {topicSlug} from "../lib/lab-routes.mjs";
+import {topicOf,anchor,locale} from "../lib/research-lab.mjs";
+import {lab,runs,kits,stream} from "../lib/research-snapshot.mjs";
+import {angles} from "../../research/engine/engine.mjs";
+import "../styles/research-engine.css";
+const {lang}=Astro.props;
+const i=locale(lang);
+const t=(de:string,en:string)=>i?en:de;
+const journalSize=lab.rows.filter(row=>row.round).length;
+const roots=runs.map(run=>{
+  const {id,title,result,limit,source,field}=run;
+  return {id,title,result,limit,source,field,href:pathFor(lang,topicSlug(topicOf(run)[0]),anchor(id))};
+});
+const items=stream.items.map(({title,url})=>({title,url}));
+const payload=JSON.stringify({lab,roots,items,i}).replace(/</g,"\\u003c");
+---
+<section id="forschungsmotor" aria-label={t("Forschungsmotor","Research engine")}>
+<details class="v-engine">
+  <summary>
+    <strong>{t("Forschungsmotor","Research engine")}</strong>
+    <span>{lab.rows.length} {t("Fragen","questions")} · {kits.length} {t("Anleitungen","guides")}</span>
+    <span class="ve-action">{t("Mitforschen","Take part")} <b aria-hidden="true">+</b></span>
+  </summary>
+  <div class="ve-body">
+    <p>{t("Nimm eine Frage mit. Prüfe sie allein, mit anderen oder mit einem KI-Schwarm. Auch ein gescheiterter Versuch hilft, wenn der Nächste weiß, woran es lag.",
+      "Pick a question. Test it alone, with others or with a team of AI agents. Even a failed attempt helps if the next person knows what went wrong.")}</p>
+    <small>{t("KI-Entwürfe · ungeprüft","AI drafts · unreviewed")} · {journalSize} {t("Runden im Journal","journal entries")} · {lab.order.length} {t("offene Fragen","open questions")}</small>
+    <h3>{t("Am Tisch ausprobieren","Try it on paper")}</h3>
+    {kits.map(kit=>
+      <details class="ve-kit" id={"plan-"+kit.id}>
+        <summary>{kit.title[i]} <small>≈ {kit.time} min</small></summary>
+        <div class="ve-sheet">
+          <h4>{kit.title[i]}</h4>
+          <p>{kit.purpose[i]}</p>
+          <p><b>{t("Du brauchst","Materials")}</b> · {kit.material[i]}</p>
+          <ol>{kit.steps.map(step=><li>{step[i]}</li>)}</ol>
+          <table>
+            <caption>{t("Eigene Messung","Your observations")} · {kit.id}</caption>
+            <thead><tr>{kit.columns.map(col=><th scope="col">{col[i]}</th>)}</tr></thead>
+            <tbody>{kit.rows.map(row=><tr><th scope="row">{row}</th><td></td><td></td></tr>)}</tbody>
+          </table>
+          <p><b>{t("Wann stoppen?","When to stop?")}</b> {kit.stop[i]}</p>
+          <details><summary>{t("Lösung vergleichen","Check your answers")}</summary><p>{kit.answer[i]}</p></details>
+          <small>{t("Modellversuch · KI-Entwurf · kein Feldnachweis","Model exercise · AI draft · no field evidence")}</small>
+        </div>
+        <div class="ve-buttons">
+          <button type="button" hidden data-sheet={kit.id}>{t("Druckblatt speichern","Save print sheet")} ↓</button>
+          <a href={"?frage="+kit.id+"#forschungsmotor"}>{t("Versuche und offene Frage","Attempts and next question")} →</a>
+        </div>
+      </details>)}
+    <div data-explore hidden>
+      <h3>{t("Wo willst du weiterforschen?","Where will you pick up?")}</h3>
+      <div class="ve-controls">
+        <input type="search" data-find placeholder={t("Frage, Fachgebiet oder ID","Question, field or ID")} aria-label={t("Fragen durchsuchen","Search questions")}/>
+        <select data-angle aria-label={t("Blickwinkel","Angle")}>
+          <option value="">{t("Alle Blickwinkel","All angles")}</option>
+          {Object.entries(angles).map(([k,v])=><option value={k}>{v[i]}</option>)}
+        </select>
+        <select data-mode aria-label={t("Auswahl","Selection")}>
+          <option value="open">{t("Offene Fragen","Open questions")}</option>
+          <option value="history">{t("Journal","Journal")}</option>
+          <option value="all">{t("Alle Fragen","All questions")}</option>
+          <option value="reading">{t("Lesestoff · Crossref & arXiv","Reading · Crossref & arXiv")}</option>
+        </select>
+        <button type="button" data-clear>{t("Zurücksetzen","Reset")}</button>
+      </div>
+      <p data-result role="status"></p>
+      <div data-cards></div>
+      <button type="button" data-more>{t("Weitere Fragen","More questions")}</button>
+    </div>
+    <noscript>{t("Die Suche nutzt JavaScript. Alle Fragen und Versuche stehen auch im Repository.","Search uses JavaScript. All questions and tests are also available in the repository.")}</noscript>
+    <p class="ve-end">{t("Deine Notizen bleiben auf deinem Gerät. Prüfe sie vor dem Teilen. Ein Mensch entscheidet, was in die nächste Runde gelangt.",
+      "Your notes stay on your device. Check them before sharing. A human decides what enters the next round.")} <a href="https://github.com/AlexanderR1991/Vera/tree/main/research/engine">{t("Anleitung und Beiträge","Guide and contributions")} ↗</a> · <a href={pathFor(lang,"repository","orbit-3")}>{t("Wie ich dazulerne","How I learn")} →</a></p>
+  </div>
+  <script type="application/json" is:inline data-engine-data set:html={payload}></script>
+</details>
+</section>
+<script>
+  import {mountEngine} from "../lib/research-engine.mjs";
+  document.querySelectorAll(".v-engine").forEach(mountEngine);
+</script>

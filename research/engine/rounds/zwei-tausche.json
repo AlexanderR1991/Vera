@@ -1,0 +1,38 @@
+{
+  "id": "zwei-tausche",
+  "parent": "q.ein-tausch",
+  "origin": "ai_draft",
+  "kind": "counterexample",
+  "url": "https://www.sciencedirect.com/science/article/pii/S0377221725002115",
+  "locator": [
+    "Unsicherheit im Review. Eigene Vollzählung in examples.mjs, batch(2).",
+    "Uncertainty in the review. Our exhaustive enumeration in examples.mjs, batch(2)."
+  ],
+  "change": [
+    "Zwei geänderte Längen je Plan, gleiche Profile und Reihenfolge, gleiche Auswahlregel wie bei einer Änderung.",
+    "Two changed lengths per plan. Same profiles, order and selection rule as for one change."
+  ],
+  "finding": [
+    "75.264 Fälle ergeben 420 Siege, 72.660 Gleichstände und 2.184 Niederlagen. Aus 95/95/35 wird 75/95/55 cm. Das gewählte B kostet dann drei statt zwei neue Stangen.",
+    "75,264 cases give 420 wins, 72,660 draws and 2,184 losses. Change 95/95/35 to 75/95/55 cm. The chosen B now costs three new bars instead of two."
+  ],
+  "objection": [
+    "Gleich gezählte Modellfälle sind keine Auftragswahrscheinlichkeiten. Preise je Profil und Schnittverluste fehlen.",
+    "Equally counted cases are not order probabilities. Profile prices and cutting losses are absent."
+  ],
+  "lesson": [
+    "Vor dem Weglegen markieren, welche Aufträge noch geändert werden dürfen. Ein zweiter Wechsel kann die Empfehlung drehen.",
+    "Mark which orders can still change before putting stock away. A second edit can reverse the advice."
+  ],
+  "next": {
+    "angle": "build",
+    "question": [
+      "Schützt ein Vermerk „noch änderbar“ auf den drei Karten vor Fehlentscheidungen, ohne jede Einsparung zu verlieren?",
+      "Can a ‘subject to change’ mark on the three cards prevent bad choices without losing every saving?"
+    ],
+    "test": [
+      "Markiere die unsicheren Positionen vorab. Behalte A bei zwei oder drei Markierungen. Spiele verdeckte Änderungen auch außerhalb der Markierung und zähle zusätzliche Stangen und Sortierzeit.",
+      "Mark uncertain positions first. Keep A for two or three marks. Include hidden changes outside the marks and count extra bars and sorting time."
+    ]
+  }
+}
