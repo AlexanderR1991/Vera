@@ -20,7 +20,11 @@ jobs:
       - name: Build exhibit
         run: |
           npm ci --no-audit --ignore-scripts --no-fund
-          npm run build > /tmp/venus-build.log 2>&1 || { grep -iE "not ok|error|fail|expected|actual" /tmp/venus-build.log | cut -c1-250 | head -40; tail -50 /tmp/venus-build.log | cut -c1-300; exit 1; }
+          node scripts/scan-universal.mjs --write
+          node --test tests/*.test.mjs > /tmp/units.log 2>&1 || { grep -A28 '^not ok' /tmp/units.log | cut -c1-300; touch /tmp/unitfailure; }
+          node scripts/build-locales.mjs
+          node scripts/build-search-index.mjs
+          npm run --ignore-scripts build > /tmp/venus-build.log 2>&1 || { tail -38 /tmp/venus-build.log | cut -c1-300; exit 1; }
           python scripts/check_vera_entry.py --revision "$GITHUB_SHA"
       - name: Check keyboards, devices, maps and controls
         run: |
@@ -73,3 +77,5 @@ jobs:
                   page.close()
               browser.close()
           PY
+      - name: Require unit tests
+        run: test ! -f /tmp/unitfailure

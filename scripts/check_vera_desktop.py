@@ -144,7 +144,15 @@ window.onload=async()=>{
             && one("#run-r19 .lab-info").open,"R19 forwarded and open");
         }else{
           const exhibit=one("[data-arch]");
-          check(exhibit.dataset.ready==="1" && all(".lab-run").length===1 && one("#run-r24"),"one archaeology study");
+          check(one("#venus") && all("#venus img").length===10 && !one("[data-places]").hidden,"Venus plates");
+          one("[data-places] button:last-child").click();
+          one("#vx-alpha .vx-dots button").click();
+          check(one("#vx-maxwell").hidden && !one("#vx-alpha").hidden &&
+                one("#vx-alpha [data-reading]").textContent.startsWith("1 / 9") &&
+                one("#vx-alpha [data-window]").getAttribute("transform")==="translate(0 0)","Alpha upper left");
+          one("[data-places] button").click();
+          check(all("#vx-maxwell .void").length===4 && !one("#vx-maxwell").hidden,"Maxwell coverage");
+          check(exhibit.dataset.ready==="1" && all(".lab-run").length===1 && one("#run-r24"),"one numbered archaeology run");
           check(one("#human-computer h2").textContent==="The Human Computer","study title");
           check(!one("#giza,#hancock,#welt,#nilatlas,#fraktale"),"archived exhibits absent");
           if(w.location.hash==="#amt-1457")check(one("#amt-1457").open,"tomb direct link");
