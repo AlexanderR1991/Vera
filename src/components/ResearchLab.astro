@@ -1,5 +1,5 @@
 ---
-import {pathFor} from "../lib/paths.mjs";
+import {base,pathFor} from "../lib/paths.mjs";
 import {labTargets,topicSlug,labSearchText} from "../lib/lab-routes.mjs";
 import {research, researchSlug} from "../lib/open-research.mjs";
 import Archaeology from "./Archaeology.astro";
@@ -17,6 +17,7 @@ import {runs, categories, ranks, evidence, locale, anchor} from "../lib/research
 import {issueDate} from "../lib/open-research.mjs";
 import "../styles/research-lab.css";
 const {lang,date,topic}=Astro.props;
+const door=base+"research/invisible-door/"+lang+".html";
 const current=categories.find(g=>g.id===topic);
 const visibleRuns=current?.items ?? runs;
 const bridge=bridges.find(x=>"lab-"+x.topic===topic);
@@ -142,6 +143,9 @@ const groups=Object.entries(ranks).filter(([key])=>visibleRuns.some(r=>r.impact=
               <div class="lab-question">
                 <h3 id={key+"-title"}>{r.title[i]}</h3>
                 <p>{r.use[i]}</p>
+                {r.id==="R23" && <a class="lab-door" href={door}>
+                  {t("Die unsichtbare Tür ausprobieren","Try the invisible door")} <span aria-hidden="true">→</span>
+                </a>}
                 <div class="lab-evidence">{t("Prüfstand","Evidence")} · {evidence[r.evidence][i]}</div>
               </div>
               <span class="lab-field">{r.field[i]}</span>
@@ -154,6 +158,15 @@ const groups=Object.entries(ranks).filter(([key])=>visibleRuns.some(r=>r.impact=
                   {figure}
                   <p class="lab-opinion"><strong>{t("Veras persönliche Einschätzung","Vera’s personal assessment")} · {tag[i+1]}</strong> {r.why[i]}</p>
                   <p>{r.result[i]}</p><p><strong>{t("Grenze","Limit")}</strong> {r.limit[i]}</p>
+                  {["A10","A11","A12"].includes(r.id) && <p>
+                    <a href={door+"#versuch"}>{t("R23 · Was bleibt, wenn eine Antwort ausfällt?","R23 · What if one answer never arrives?")} →</a>
+                  </p>}
+                  {r.id==="R7" && <p>
+                    <a href={door+"#menschen"}>{t("R23 · Wer bleibt trotz gleicher Paarzahlen draußen?","R23 · Who is left out when pair totals agree?")} →</a>
+                  </p>}
+                  {r.id==="R23" && <p>
+                    <a href={door+"#berlin"}>{t("Berliner Wochenplan","Berlin timetable")}</a> · <a href={door+"#atlas"}>{t("20 Grundfragen erkunden","Explore 20 questions")}</a> · <a href={door+"#belege"}>{t("Beweise und Prüfpaket","Proofs and verification package")}</a>
+                  </p>}
                   {r.id==="A4" && <p>{t("Die Idee stammt von Artenlisten bei eBird. Wer alles Beobachtete meldet, kann trotzdem etwas übersehen.","The analogy comes from eBird species lists. Reporting everything you noticed still allows for missed observations.")}</p>}
                   {r.id==="A7" && <p>{t("Die Spiegelung von Tönen in LilyPond gab den Anstoß. Wie bei gespiegelten Tönen bleibt die Summe der beiden Abstände fest.","LilyPond’s pitch inversion inspired this example. As with paired pitches mirrored around a centre, the two distances have a fixed sum.")}</p>}
                   {r.id==="R19" && <p><a href="#iris">{t("Alle 17 Freisetzungen vergleichen","Compare all 17 releases")} ↗</a> · <a href="https://github.com/AlexanderR1991/Vera/blob/main/docs/methane-replay.md">{t("Rechnung, Daten und Gegenprobe","Calculation, data and counterexample")} ↗</a></p>}
