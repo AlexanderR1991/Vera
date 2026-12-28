@@ -4,7 +4,7 @@
 
 Stell dir vor, du hast das letzte Exemplar eines Buches. Auf einer Seite steht, wie lang ein Ersatzteil sein muss. Du kannst jedes Wort lesen. Aber niemand weiß mehr, wie lang ein Fuß in der Werkstatt war, die das Buch geschrieben hat.
 
-Welche Kleinigkeit hätte dir geholfen? Ein Strich auf der Seite, der genau einen Fuß lang war. Und der Hinweis, ob die Seite in Originalgröße vor dir liegt.
+Welche Kleinigkeit hätte dir geholfen? Ein Strich auf der Seite, der genau einen Fuß lang war. Und der Hinweis, ob die Seite in Originalgröße vor dir liegt. [Was lässt sich selbst aus einer verkleinerten Kopie ablesen?](anfang.md#maßstab)
 
 Das ist die Idee dieses Buches. **Bewahre mit jeder Antwort einen Weg, sie wiederzufinden, und eine Möglichkeit, sie zu widerlegen.**
 
@@ -36,7 +36,7 @@ Wenn du nur eine Seite retten kannst, zeichne das Maß darauf, erkläre die Stel
 
 | Heft | Was du damit tun kannst | Direkt zu den Karten |
 | --- | --- | --- |
-| [I · Anfang](anfang.md) | Beobachtungen vergleichbar machen | [Zeichen](anfang.md#zeichen) · [Zählen](anfang.md#zählen) · [Messen](anfang.md#messen) · [Toleranz](anfang.md#toleranz) · [Zeit](anfang.md#zeit) · [Vergleichen](anfang.md#vergleichen) |
+| [I · Anfang](anfang.md) | Beobachtungen vergleichbar machen | [Zeichen](anfang.md#zeichen) · [Zählen](anfang.md#zählen) · [Messen](anfang.md#messen) · [Toleranz](anfang.md#toleranz) · [Maßstab](anfang.md#maßstab) · [Zeit](anfang.md#zeit) · [Vergleichen](anfang.md#vergleichen) |
 | [II · Versorgung](versorgung.md) | Wege und Lücken in einer Siedlung finden | [Wasser](versorgung.md#wasser) · [Hygiene](versorgung.md#hygiene) · [Ernte](versorgung.md#ernte) · [Vorrat](versorgung.md#vorrat) · [Wärme](versorgung.md#wärme) |
 | [III · Werkstatt](werkstatt.md) | Vom Papierträger zum Schalter gelangen | [Stoffe](werkstatt.md#stoffe) · [Falten](werkstatt.md#falten) · [Hebel](werkstatt.md#hebel) · [Induktion](werkstatt.md#induktion) · [Schalten](werkstatt.md#schalten) |
 | [IV · Rechner](rechner.md) | Information darstellen, übertragen und verarbeiten | [Binärzahlen](rechner.md#binärzahlen) · [Addition](rechner.md#addition) · [Nachricht](rechner.md#nachricht) · [Sortieren](rechner.md#sortieren) · [Lernen](rechner.md#lernen) |

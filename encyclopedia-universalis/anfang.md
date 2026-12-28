@@ -75,6 +75,26 @@
 
 **Quelle** [JCGM · VIM 2.26, Messunsicherheit](https://jcgm.bipm.org/vim/en/2.26.html) · [JCGM 106:2012 · § 7.5, Abb. 6 und § 8.1, Überdeckungsbereiche und Entscheidungsregeln](https://www.bipm.org/documents/20126/2071204/JCGM_106_2012_E.pdf#page=25)
 
+## Maßstab
+
+**Wie liest du die wirkliche Raumgröße aus einer Kopie ab?** Der Maßstab setzt die Länge auf dem Plan zur wirklichen Länge ins Verhältnis. Ein mitkopiertes Quadrat zeigt den Maßstab in zwei Richtungen.
+
+**Probe.** Zeichne auf Karopapier einen Raum von 12 × 8 Kästchen. Zeichne daneben ein Quadrat von 2 × 2 Kästchen und beschrifte es mit „1 m × 1 m“. Zeichne beides noch einmal halb so breit und halb so hoch. Wie oft passt die waagerechte Seite des Quadrats in die Breite, die senkrechte in die Tiefe?
+
+| Plan | Raum in Kästchen | Vergleich in Kästchen | Breite × Tiefe |
+| --- | --- | --- | --- |
+| Original | 12 × 8 | 2 × 2 | 6 m × 4 m |
+| Beide Richtungen halbiert | 6 × 4 | 1 × 1 | 6 m × 4 m |
+| Nur Breite halbiert | 6 × 8 | 1 × 2 | 6 m × 4 m |
+
+**Gegenprobe.** Halbiere nun beim Original nur die Breite von Raum und Quadrat. Das Quadrat wird zum Rechteck. Wer jetzt die waagerechte Seite auch für die Tiefe benutzt, erhält 8 m. Senkrecht entsprechen weiterhin zwei Kästchen einem Meter. Acht Kästchen ergeben also 4 m.
+
+**Grenze.** Der Maßstab darf sich entlang einer Richtung nicht von Ort zu Ort ändern. Auf einem schrägen Foto kann derselbe Meter hinten kürzer erscheinen als vorn. Ein einzelnes Vergleichsquadrat reicht dann nicht.
+
+**Davor** [Messen](anfang.md#messen)
+
+**Quelle** [U.S. Geological Survey · Exploring Maps, Abschnitt „Scale“, PDF-Seite 9](https://files.eric.ed.gov/fulltext/ED409230.pdf#page=9) · [Ying Wu · Image Formation and Camera Calibration, § 1.1, Abb. 1 und Gl. 1](https://hades.mech.northwestern.edu/images/1/17/Image_Formation_and_Camera_Calibration.pdf#page=2) · Eigene Papierprobe.
+
 ## Zeit
 
 **Wie hältst du einen Zeitpunkt fest, wenn niemand eine Uhr hat?** Halte ein wiederkehrendes Ereignis und seinen Beobachtungsort zusammen fest.
