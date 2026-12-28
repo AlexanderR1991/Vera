@@ -40,7 +40,13 @@
 .vx .vx-story,.vx .vx-strips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin-top:2.4rem}
 .vx .vx-story>div{border-top:1px solid var(--hair);padding-top:1.25rem}
 .vx .vx-story a{margin-top:.55rem}
-.vx .vx-controls{gap:.65rem}
+.vx .vx-controls{gap:.65rem;align-items:stretch}
+.vx .vx-layout{display:grid;grid-template-columns:45% 1fr;align-items:center;gap:5%;border-top:1px solid var(--hair);margin-top:2rem;padding-top:2rem}
+.vx .vx-layout svg text{font-size:30px}
+.vx .vx-layout figcaption{margin-top:.7rem;text-align:center}
+.vx .vx-layout a{display:inline-flex;align-items:center;font-size:.92rem;min-height:44px;margin-top:.4rem}
+.vx .vx-planet svg g{filter:drop-shadow(0 1px 2px #321606)}
+@media(max-width:54rem){.vx .vx-layout{grid-template-columns:1fr;gap:1.55rem}}
 .vx button{background:#101820;border:1px solid #64717e;color:var(--ink);cursor:pointer;padding:.62rem .95rem;min-height:44px;border-radius:2px}
 .vx button:hover{background:#27303a}
 .vx button[aria-pressed=true]{color:var(--copper);border-color:var(--copper);background:#2b1f17}
@@ -91,7 +97,7 @@
 @media(max-width:38rem){
   .vx .vx-strips{grid-template-columns:1fr}
   .vx .vx-strips figure:last-child{width:100%}
-  .vx .vx-controls button{flex:1;padding:.55rem .35rem;min-width:7rem}
+  .vx .vx-controls button{flex:1;padding:.55rem .35rem;min-width:7rem;font-size:.72rem}
   .vx .vx-picker{gap:.75rem;font-size:.88rem}
   .vx .vx-dots{grid-template-columns:repeat(3,2rem)}
   .vx .vx-dots button{min-height:2rem}

@@ -376,6 +376,32 @@ def check_lab(read, entries):
     return errors
 
 
+def check_venus_images(live):
+    """Ensure the published radar plates and UV archive image match this build."""
+    errors = []
+    files = ["globe.webp", "hubble.png"]
+    files += [place + tail + ".webp" for place in ("alpha", "maxwell") for tail in ("", "-e", "-w", "-outer")]
+    for name in files:
+        path = f"images/venus/{name}"
+        try:
+            expected = (ROOT / "public" / path).read_bytes()
+            if live:
+                url = urljoin(SITE, path)
+                with urlopen(Request(url, headers={"Cache-Control": "no-cache"}), timeout=15) as response:
+                    if response.status != 200 or response.url != url:
+                        raise ValueError("unexpected image response")
+                    data = response.read(len(expected) + 1)
+            else:
+                data = (DIST / path).read_bytes()
+            if not data or data != expected:
+                raise ValueError("Venus image differs from the checked source")
+        except (OSError, ValueError) as error:
+            errors.append(f"{path}: {error}")
+    if not errors:
+        print("Venus: all ten radar and cloud images verified against the source")
+    return errors
+
+
 def check_landscapes(live):
     errors = []
     assets = {f"{name}.png": size for name, size in LANDSCAPES.items()}
@@ -515,6 +541,7 @@ def main():
     catalogue = json.loads((ROOT / "src/lib/lab-runs.json").read_text(encoding="utf-8"))
     errors.extend(check_lab(lambda path: read_page(path, args.live), catalogue))
     errors.extend(check_landscapes(args.live))
+    errors.extend(check_venus_images(args.live))
     errors.extend(check_vera_os(args.live, args.revision))
     if not args.live and os.getenv("GITHUB_ACTIONS") == "true":
         from check_vera_desktop import check_desktop

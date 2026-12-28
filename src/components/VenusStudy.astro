@@ -24,7 +24,7 @@ const stories=[
     "Auf einem Schnitt durch die Cheops-Pyramide lagen Planetenbahnen. Ein Pfeil führte unseren Blick zur Venus. War das eine Himmelskarte? Die Bahnen hatte jemand in die Zeichnung eingetragen. An der Pyramide selbst hatten wir sie nie gemessen.",
     "A diagram of the Great Pyramid placed planetary orbits over a cross-section. An arrow drew our eyes to Venus. Was this a map of the sky? Someone had added the orbits to the drawing. We had never measured them in the stone.")],
   [t("Die Versuchung","The temptation"),t(
-    "Wie leicht wir uns etwas passend machen, zeigte der Nordschacht. Im Modell für 2570 v. Chr. verfehlt er Thuban um 1,33°. Nehmen wir nur die äußeren elf Meter als Richtung, bleiben 0,07°. Der Stern blieb derselbe. Wir hatten den Maßstab für einen Treffer verschoben.",
+    "Wie leicht wir uns etwas passend machen, zeigte der Nordschacht. Im Modell für 2570 v. Chr. verfehlt er Thuban um 1,33°. Nehmen wir nur die äußeren elf Meter als Richtung, bleiben 0,07°. Die Wahl des Schachtstücks bestimmte also, wie gut der Stern passte.",
     "The northern shaft showed us how easy it is to make things fit. In our model for 2570 BCE it misses Thuban by 1.33°. Use just the outer eleven metres to set the direction and the gap shrinks to 0.07°. We had changed what counted as a match.")],
   [t("Die Wette","The prediction"),t(
     "Hätten Menschen einst auf der Venus gelebt, was könnten wir heute noch erkennen? Aus der Spekulation wurde eine kleinere Frage. Wenn sich ein Muster über die Landschaft fortsetzt, müssten dieselben Abstände und Richtungen auch auf neu geöffneten Bildern auftauchen.",
@@ -72,6 +72,30 @@ const stories=[
       {stories.map(([title,copy],j)=><div><h4>{title}</h4><p>{copy}</p>
         {j===1&&<a href="#sternprobe">{t("Die Schachtwinkel nachrechnen","Check the shaft angles")} ↓</a>}
       </div>)}
+    </div>
+    <div class="vx-layout">
+      <figure>
+        <svg viewBox="0 0 820 302" role="img" aria-label={t("Zwei Quadrate legen die erwartete Lage eines dritten fest. Die gestrichelte Vergleichsposition liegt spiegelbildlich darunter.","Two squares predict a third. The dashed comparison position is reflected below the centre line.")} fill="none" stroke-width="2">
+          <path d="M25 151H800" stroke="#718494" stroke-dasharray="4 8"/>
+          <path d="M143 151H447.37L725.51 94.61" stroke="#a2e3ff"/>
+          <path d="M447.37 151L725.51 207.39" stroke="#ffc895" stroke-dasharray="9 7"/>
+          {[[143,151,144],[447.37,151,134.57],[725.51,94.61,65.95],[725.51,207.39,65.95]].map(([x,y,d],k)=>
+            <g transform={"translate("+x+" "+y+") rotate(46.62)"} stroke={k===3?"#ffc895":k===2?"#a2e3ff":"#e7edf1"}>
+              <rect x={-d/2} y={-d/2} width={d} height={d} fill="#101b23" stroke-dasharray={k===3?"8 6":"none"}/>
+              <path d={"M"+(-d/2)+" "+(-d/2)+"l"+d+" "+d+"m0 "+(-d)+"l"+(-d)+" "+d} opacity=".45"/>
+              <circle r="4" fill="white"/>
+            </g>)}
+          <text x="130" y="291">A</text><text x="435" y="291">B</text>
+          <text x="782" y="103">C</text><text x="782" y="218">C′</text>
+        </svg>
+        <figcaption>{t("Grundriss von Gizeh · C erwartet, C′ gespiegelt","Giza plan · C predicted, C′ reflected")}</figcaption>
+      </figure>
+      <div>
+        <h4>{t("Wo müsste das dritte Quadrat liegen?","Where should the third square be?")}</h4>
+        <p>{t("Wir nahmen die Anordnung von Cheops, Chephren und Mykerinos als Schablone. Zwei große Quadrate im Radarbild legen fest, wo das kleine liegen müsste. Im ersten Test bei Alpha Regio war die Kante am Spiegelort stärker als am vorhergesagten Ort. In keinem der sieben Gebiete erreichte die Anordnung die gesetzte Schwelle.",
+          "We used the layout of Khufu, Khafre and Menkaure as a template. Two large squares in a radar image predict where the small one should be. In the first Alpha Regio test, the reflected position had a stronger edge signal than the predicted one. No arrangement met the threshold in the seven areas tested.")}</p>
+        <a href={root+"/blob/ce2e28112fff9e74ec53e8e9b0b990739667deab/research/giza.md"}>{t("Geometrie und Gegenprobe","Geometry and control")} ↗</a>
+      </div>
     </div>
   </section>
   <section id="venus-probe" class="vx-block">
@@ -125,8 +149,8 @@ const stories=[
       </div>
       <div class="vx-meta">{t("Jenseits des Bildrands","Outside the frame")} &nbsp; / &nbsp; {s.name}</div>
       <h4>{s.controls.filter(v=>v?.every(Boolean)).length} {t("von","of")} {s.controls.length} {t("Kontrollfeldern","control fields")}</h4>
-      <p>{t("Für jedes neue Feld gelten die ursprünglichen Winkel und Abstände. Die Ziffern zeigen, welche Richtung die Regel erfüllte. Ein Strich bedeutet keine, ein Kreuz markiert fehlende Daten.",
-        "Every new field keeps the original angles and distances. A number identifies the direction that passed. A dash means neither passed. A cross marks missing data.")}</p>
+      <p>{t("Für jedes neue Feld gelten die ursprünglichen Winkel und Abstände. 1 steht für die erste Richtung, 2 für die zweite. Ein Strich bedeutet keine, ein Kreuz markiert fehlende Daten.",
+        "Every new field keeps the original angles and distances. 1 marks a match in the first direction, 2 in the second. A dash means neither passed. A cross marks missing data.")}</p>
       <div class="vx-strips">
         {s.strips.map(({side,values},i)=><figure>
           <figcaption>{names[i]||(s.key==="alpha"?t("Süden","South"):t("Norden","North"))} · {values.filter(Boolean).length}/{values.length} {t("vollständig","complete")}</figcaption>
@@ -165,7 +189,7 @@ const stories=[
         "Hubble has photographed Venus before. Its 1995 ultraviolet image shows the cloud tops. To answer our question we need to see the ground.")}</p>
       <p>{t("Die Venus bleibt von Hubble aus immer im Sperrbereich von 60,3° um die Sonne. Im heutigen Betrieb mit weniger Gyroskopen entfällt das frühere Sondermanöver. Das STScI prüft für Zyklus 35 auch keine Sonderanträge für die Venus.",
         "Venus always lies within Hubble’s 60.3° solar exclusion zone. Reduced Gyro Mode rules out the former special manoeuvre. STScI will not review Venus proposals in Cycle 35, even for Director’s Discretionary time.")}</p>
-      <h4>{t("Worauf wir stattdessen warten","The observation we need")}</h4>
+      <h4>{t("Der zweite Blick auf den Boden","The observation we need")}</h4>
       <p>{t("Für beide Orte fehlt uns im Atlas ein vollständiger zweiter Radarwinkel. Wir wollen dieselben Koordinaten und Abstände an einer weiteren Aufnahme prüfen und die Linien mit geologischen Karten vergleichen. Neue Radardaten der geplanten NASA-Mission VERITAS könnten dabei helfen.",
         "Neither site has complete coverage from another radar angle in our atlas. We want to retest the same coordinates and shifts in a separate observation and compare the patterns with geological maps. New radar data from NASA’s planned VERITAS mission could help.")}</p>
       <div class="vx-links">
