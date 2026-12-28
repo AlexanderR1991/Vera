@@ -1,0 +1,90 @@
+[
+  {
+    "id": "map-portolan",
+    "sec": 1051,
+    "title": ["Wie kamen die Häfen so genau auf die Karte?", "How did ports end up so accurately placed?"],
+    "claim": [
+      "Hancock sieht in den genauen Ost-West-Abständen auf Portolankarten eine Spur verlorenen Wissens. Er verweist auf die viel spätere Lösung des Längenproblems auf See.",
+      "Hancock sees accurate east–west spacing on portolan charts as a trace of lost knowledge. He points to the much later solution of the longitude problem at sea."
+    ],
+    "finding": [
+      "Gaspar konnte die Geometrie zweier Karten mit Kompasskursen und geschätzten Entfernungen annähern. Nicolai bezweifelt, dass mittelalterliche Verfahren die Genauigkeit erklären. Wo ein Hafen eingezeichnet ist, verrät für sich allein noch nicht, wie Seeleute auf offener See ihren Längengrad bestimmten.",
+      "Gaspar approximated the geometry of two charts using compass courses and estimated distances. Nicolai doubts that medieval methods explain the precision. A port’s position on a chart alone cannot tell us how sailors determined longitude at sea."
+    ],
+    "test": [
+      "Halte jedes fünfte Hafenpaar zurück. Sage seine Ost-West-Distanz einmal aus rekonstruierten Kursen, einmal aus einem einheitlichen Gradnetz voraus. Welches Modell macht kleinere Fehler in einer zweiten Meeresregion?",
+      "Set aside every fifth pair of ports. Predict their east–west separation using reconstructed courses and then a uniform coordinate grid. Which model gives smaller errors in a second sea region?"
+    ],
+    "sources": [
+      {"name": "Gaspar · 2008", "url": "https://www.e-perimetron.org/Vol_3_4/Gaspar.pdf"},
+      {"name": "Nicolai · 2015", "url": "https://pubmed.ncbi.nlm.nih.gov/26685516/"}
+    ]
+  },
+  {
+    "id": "map-fine",
+    "sec": 1063,
+    "title": ["Zeigt die Weltkarte von 1531 die Antarktis?", "Does the 1531 world map show Antarctica?"],
+    "claim": [
+      "Hancock deutet das Südland auf der Karte von Oronce Finé als Antarktis. Er fragt, ob frühere Seefahrer ihre Küste bereits vermessen hatten.",
+      "Hancock identifies the southern land on Oronce Finé’s map as Antarctica. He asks whether earlier mariners had already surveyed its coast."
+    ],
+    "finding": [
+      "Finé zeichnete Feuerland als Teil eines riesigen Südkontinents. Auf der Karte fehlt die rund 850 km breite Drakestraße zwischen Südamerika und der Antarktischen Halbinsel. Das spricht gegen die Lesart als genaue Küstenaufnahme.",
+      "Finé drew Tierra del Fuego as part of a vast southern continent. The map omits the roughly 850 km wide Drake Passage between South America and the Antarctic Peninsula. This weighs against reading the outline as an accurate coastal survey."
+    ],
+    "test": [
+      "Richte die Karte nur an ihrem gedruckten Gradnetz aus. Vergleiche die südliche Küstenlinie in gleich großen Längensektoren mit der Antarktis und mit anderen damaligen Entwürfen des Südlands. Bleibt ein Vorteil ohne lokales Drehen oder Strecken?",
+      "Register the map using only its printed graticule. Compare the southern outline in equal longitude sectors with Antarctica and with other contemporary depictions of a southern continent. Does a closer fit survive without local rotation or stretching?"
+    ],
+    "sources": [
+      {"name": "Oronce Finé · 1531 · Library of Congress", "url": "https://www.loc.gov/item/2005630228/"},
+      {"name": "PBS NOVA · Mapping Terra Incognita", "url": "https://www.pbs.org/wgbh/nova/shackletonexped/surviving/mapping2.html"},
+      {"name": "Journal of Maps · 2019", "url": "https://www.tandfonline.com/doi/full/10.1080/17445647.2018.1543618"}
+    ]
+  },
+  {
+    "id": "map-crossings",
+    "sec": 2153,
+    "title": ["Wie früh wagten sich Menschen aufs offene Meer?", "How early did people venture onto the open sea?"],
+    "claim": [
+      "Hancock nennt Australien vor rund 60.000 Jahren und Zypern vor rund 14.000 Jahren als Beispiele für frühe Seefahrt mit einfachen Booten.",
+      "Hancock cites Australia around 60,000 years ago and Cyprus around 14,000 years ago as examples of early seafaring in simple boats."
+    ],
+    "finding": [
+      "Der Weg nach Sahul, der damaligen Landmasse aus Australien und Neuguinea, erforderte mehrere Überfahrten, eine davon fast 100 km weit. Genetische Daten stützen die umstrittene Ankunftszeit vor rund 60.000 Jahren, ein Modell für Zypern ergibt 14.257 bis 13.182 Jahre vor heute. Bootstyp und eine gemeinsame Seefahrertradition sind damit nicht belegt.",
+      "Reaching Sahul, the landmass that joined Australia and New Guinea, required several crossings, one nearly 100 km long. Genetic evidence supports the disputed arrival date of around 60,000 years ago, while a model for Cyprus estimates arrival 14,257 to 13,182 years ago. Neither result establishes vessel design or a shared seafaring tradition."
+    ],
+    "test": [
+      "Sage für jede Route die günstigsten Landestellen aus Wind, Strömung und Sichtweite voraus. Liegen die ältesten Fundorte dort häufiger als an ebenso gut untersuchten Küsten mit ungünstiger Anfahrt?",
+      "Predict likely landing sites for each route from wind, currents and visibility. Do the earliest sites occur there more often than on equally well surveyed shores with less favourable approaches?"
+    ],
+    "sources": [
+      {"name": "Bird et al. · 2019", "url": "https://pubmed.ncbi.nlm.nih.gov/31209234/"},
+      {"name": "Bradshaw et al. · 2024", "url": "https://pubmed.ncbi.nlm.nih.gov/38753504/"},
+      {"name": "Gandini et al. · 2025", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12662211/"}
+    ]
+  },
+  {
+    "id": "map-piri-reis",
+    "sec": null,
+    "book": "fingerprints",
+    "title": ["Zeichnete Piri Reis eine eisfreie Küste der Antarktis?", "Did Piri Reis draw an ice-free Antarctic coast?"],
+    "claim": [
+      "Von seiner Buchseite zu Fingerprints of the Gods stammt ein zweites Kartenbeispiel. Hancock greift dort Harold Ohlmeyers Vermutung auf, die Karte von 1513 zeige die Küste von Königin-Maud-Land ohne Eis.",
+      "Hancock’s book page for Fingerprints of the Gods provides a second map example. It recounts Harold Ohlmeyer’s suggestion that the 1513 map shows the coast of Queen Maud Land without ice."
+    ],
+    "finding": [
+      "Auf dem erhaltenen Kartenstück geht Brasilien in eine südliche Landmasse über. Der türkische UNESCO-Nominierungsantrag deutet sie als das damals vermutete Südland. McIntoshs Untersuchung von Inschriften und Ortsnamen stützt die Zuordnung zur Antarktis nicht.",
+      "On the surviving fragment, Brazil joins a southern landmass. Türkiye’s UNESCO nomination interprets it as the southern continent conjectured at the time. McIntosh’s study of inscriptions and place names does not support identifying it as Antarctica."
+    ],
+    "test": [
+      "Nutze nur eindeutig benannte Atlantikhäfen, um Lage und Maßstab festzulegen. Treffen die übrigen Küstenpunkte eine vorab gewählte Rekonstruktion von Königin-Maud-Land besser als zeitgenössische Entwürfe des Südlands, ohne den Südteil separat zu verschieben?",
+      "Use only securely identified Atlantic ports to set position and scale. Do the remaining coastal points match a preselected reconstruction of Queen Maud Land better than contemporary southern continent sketches, without shifting the southern section separately?"
+    ],
+    "sources": [
+      {"name": "Graham Hancock · Fingerprints of the Gods", "url": "https://grahamhancock.com/fingerprints/"},
+      {"name": "Türkiye · UNESCO Memory of the World · § 5.3", "url": "https://media.unesco.org/sites/default/files/webform/mow001/turkey_world_map_piri_reis_en.pdf#page=7"},
+      {"name": "Gregory McIntosh · 2000", "url": "https://www.ugapress.org/9780820321578/the-piri-reis-map-of-1513/"}
+    ]
+  }
+]

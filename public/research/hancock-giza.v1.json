@@ -1,0 +1,386 @@
+[
+  {
+    "id": "giza-base",
+    "sec": 2316,
+    "title": [
+      "Unterscheiden sich die Seiten nur um Bruchteile eines Zolls?",
+      "Do the sides differ by just fractions of an inch?"
+    ],
+    "claim": [
+      "Hancock beschreibt vier praktisch gleich lange Basisseiten. Auch die Ausrichtung verfehle geografisch Nord nur um drei Bogenminuten.",
+      "Hancock describes four almost equal sides and puts the deviation from true north at just three arcminutes."
+    ],
+    "finding": [
+      "Bei Petrie liegen zwischen 9.067,7 und 9.069,5 Zoll genau 1,8 Zoll oder 4,57 cm. Dorner kam auf 4,4 cm. Petries mittlere Drehung beträgt 3′43″ gegen den Uhrzeigersinn. Eine bemerkenswerte Präzision, im Gespräch etwas überzeichnet.",
+      "Petrie’s shortest and longest estimates, 9,067.7 and 9,069.5 inches, differ by 1.8 inches or 4.57 cm. Dorner found 4.4 cm. Petrie’s mean rotation is 3′43″ counterclockwise. Impressive precision, slightly overstated in the interview."
+    ],
+    "test": [
+      "Weichen Kammern und Außenkanten unterschiedlich von Nord ab? Beide im selben Vermessungsnetz vergleichen.",
+      "Do chamber axes systematically differ from reconstructed casing lines relative to north? Measure both in a single survey grid."
+    ],
+    "sources": [
+      {
+        "name": "Glen Dash · AERA",
+        "url": "https://dashfoundation.org/downloads/archaeology/as-published/AG13-2_New_Angles-lo-res.pdf#page=4"
+      },
+      {
+        "name": "Petrie · 1883 · §25",
+        "url": "https://pdfs.petrieproject.com/cu31924012038927.pdf#page=82"
+      }
+    ],
+    "more": "gz-achsen"
+  },
+  {
+    "id": "giza-mass",
+    "sec": 2344,
+    "title": [
+      "Passen sechs Millionen Tonnen in diese Form?",
+      "Can the shape accommodate six million tonnes?"
+    ],
+    "claim": [
+      "Hancock nennt rund sechs Millionen Tonnen und mehr als zwei Millionen Blöcke.",
+      "Hancock estimates roughly six million tons and over two million blocks."
+    ],
+    "finding": [
+      "Petries Maße ergeben ein äußeres Volumen von 2,595 Millionen m³. Sechs Millionen metrische Tonnen erfordern im Mittel 2,31 t/m³ über das gesamte Volumen. Die Blockzahl lässt sich so nicht bestimmen.",
+      "Petrie’s dimensions give an outer volume of about 2.595 million m³. Six million metric tonnes require 2.31 t/m³ averaged over the entire volume. That calculation alone cannot recover a block count."
+    ],
+    "test": [
+      "Wie viel Material wurde bewegt? Felskuppe und Hohlräume vom Volumen B²h/3 abziehen. Dann für jede Steinsorte Volumen und Dichte getrennt ansetzen.",
+      "How much material was moved? Subtract the bedrock core and voids from B²h/3, then estimate volume and density separately for each stone type."
+    ],
+    "sources": [
+      {
+        "name": "Petrie · 1883 · §25",
+        "url": "https://pdfs.petrieproject.com/cu31924012038927.pdf#page=82"
+      },
+      {
+        "name": "MoTA · Khufu",
+        "url": "https://egymonuments.gov.eg/en/monuments/the-great-pyramid/"
+      }
+    ],
+    "more": "gz-merer"
+  },
+  {
+    "id": "giza-workers",
+    "sec": 2470,
+    "title": [
+      "Was wissen wir über die Menschen auf der Baustelle?",
+      "What do we know about the people who built it?"
+    ],
+    "claim": [
+      "Hancock betont die Handwerkskunst. Er schließt Sklaverei für das gesamte Alte Reich aus.",
+      "Hancock stresses the builders’ craftsmanship. He rules out slavery throughout the Old Kingdom."
+    ],
+    "finding": [
+      "Karev dokumentiert Kriegsgefangene und Hinweise auf verpflichtende Arbeitsdienste im Alten Reich. Diese Formen der Unfreiheit sind zu unterscheiden. Die Versorgung von Mannschaften in Gizeh verrät wenig über die Freiheit einzelner Arbeiter.",
+      "Karev documents captives and evidence of compulsory labour service in the Old Kingdom. These were different forms of constraint. Provisioning crews at Giza alone tells us little about an individual worker’s freedom."
+    ],
+    "test": [
+      "Welche Texte belegen Dienstzeiten, Entlohnung oder die Möglichkeit zu gehen? Die Angaben müssen zur jeweiligen Mannschaft und Bauphase passen.",
+      "Which texts establish shifts, pay or the ability to leave? Evidence must refer to the specific crew and construction phase."
+    ],
+    "sources": [
+      {
+        "name": "Ella Karev · 2023",
+        "url": "https://doi.org/10.1007/978-3-031-13260-5_3"
+      },
+      {
+        "name": "AERA · Heit el-Ghurab",
+        "url": "https://aeraweb.org/royal-guard/"
+      }
+    ],
+    "more": "gz-siedlung"
+  },
+  {
+    "id": "giza-precession",
+    "sec": 2667,
+    "title": [
+      "Wie viele Jahre stecken in einem Grad?",
+      "How many years are in a degree?"
+    ],
+    "claim": [
+      "Hancock verknüpft den Maßstab mit 72 Jahren pro Grad und dem traditionellen Zyklus von 25.920 Jahren.",
+      "Hancock links the scale to 72 years per degree and a traditional 25,920-year cycle."
+    ],
+    "finding": [
+      "360 × 72 ergibt 25.920. Für die Achsenpräzession nennt die NASA näherungsweise 25.771,5 Jahre, rechnerisch 71,59 Jahre pro Grad im Mittel. Die Rate variiert. Von 72 zu 43.200 braucht man zusätzlich den Faktor 600.",
+      "360 × 72 gives 25,920. NASA approximates the axial precession cycle at 25,771.5 years, averaging 71.59 years per degree. The rate varies. Getting from 72 to 43,200 also requires a factor of 600."
+    ],
+    "test": [
+      "Wo ist der Faktor 600 unabhängig vom Bauwerk belegt? Eine datierte Rechenanweisung, die genau diese Umrechnung verlangt, wäre aussagekräftiger als weitere gerundete Zahlen.",
+      "Where is the factor of 600 documented independently of the monument? A dated instruction requiring this conversion would carry more weight than further rounded numbers."
+    ],
+    "sources": [
+      {
+        "name": "NASA · Milankovitch",
+        "url": "https://science.nasa.gov/science-research/earth-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/"
+      }
+    ],
+    "more": "sternhimmel"
+  },
+  {
+    "id": "giza-rigveda",
+    "sec": 2694,
+    "title": [
+      "43.200 oder 432.000 Silben?",
+      "43,200 or 432,000 syllables?"
+    ],
+    "claim": [
+      "Beide Transkripte geben für Hancocks Rigveda-Beispiel dieselbe Zahl wie für die Pyramide an.",
+      "Both transcripts give the same number for Hancock’s Rigveda example as for the pyramid scale."
+    ],
+    "finding": [
+      "Die traditionelle Rechnung zum Śatapatha Brāhmaṇa X.4.2.23 setzt 12.000 Verse zu 36 Silben an. Das ergibt 432.000, das Zehnfache. Es ist eine rituelle Modellrechnung. Eine Auszählung eines konkreten Textes wäre eine eigene Untersuchung.",
+      "The traditional reckoning in Śatapatha Brāhmaṇa X.4.2.23 assumes 12,000 verses of 36 syllables. That makes 432,000, ten times as many. This is a ritual calculation. Counting syllables in a particular edition would be a separate investigation."
+    ],
+    "test": [
+      "Vor dem Vergleich festlegen, ob Zehnerpotenzen erlaubt sind. Wie oft taucht dann die Ziffernfolge 432 in gleich großen Sammlungen anderer Zahlentraditionen auf?",
+      "Decide in advance whether powers of ten are allowed. How often does 432 then appear in equally sized collections from other numerical traditions?"
+    ],
+    "sources": [
+      {
+        "name": "Śatapatha Brāhmaṇa · X.4.2.23",
+        "url": "https://www.wisdomlib.org/hinduism/book/satapatha-brahmana-english/d/doc63396.html"
+      }
+    ]
+  },
+  {
+    "id": "giza-latitude",
+    "sec": 2938,
+    "title": [
+      "Liegt Cheops auf einem Drittel des Weges zum Pol?",
+      "Is Khufu one third of the way to the pole?"
+    ],
+    "claim": [
+      "Hancock hebt die Nähe zum 30. Breitengrad hervor und verbindet die Lage mit dem Erdmaß.",
+      "Hancock highlights the proximity to 30° N and links the site to Earth’s dimensions."
+    ],
+    "finding": [
+      "Der gerundete Atlaspunkt bei 29,979° N liegt rund 2,3 km südlich von 30° N. Auf dem abgeplatteten WGS-84-Ellipsoid fehlen zur Drittelstrecke des Meridians sogar rund 16,2 km. Gleiche Breitengradschritte sind verschieden lang.",
+      "At 29.979° N our rounded marker falls about 2.3 km south of 30° N. On the flattened WGS 84 ellipsoid it falls about 16.2 km short of one third of the equator-to-pole distance. Degrees of latitude vary in length."
+    ],
+    "test": [
+      "Wie oft liefern ähnlich geeignete Felsplateaus am damaligen Nil eine ebenso nahe runde Breite? Erst Zugänglichkeit und Baugrund festlegen, dann die Breiten vergleichen.",
+      "How often do similarly suitable rock plateaus by the ancient Nile fall as close to a round latitude? Define access and substrate criteria before comparing latitudes."
+    ],
+    "sources": [
+      {
+        "name": "WGS 84 · EPSG 7030",
+        "url": "https://epsg.io/7030-ellipsoid"
+      },
+      {
+        "name": "Cheops · Giza",
+        "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+      }
+    ],
+    "more": "nilatlas"
+  },
+  {
+    "id": "giza-unas",
+    "sec": 3150,
+    "title": [
+      "Ging nach Gizeh das Bauwissen verloren?",
+      "Was building expertise lost after Giza?"
+    ],
+    "claim": [
+      "Hancock liest den heutigen Zustand der Unas-Pyramide als Zeichen eines technischen Einbruchs nach der 4. Dynastie.",
+      "Hancock reads the present condition of the pyramid of Unas as a sign of technical decline after Dynasty 4."
+    ],
+    "finding": [
+      "Unas ließ die frühesten bekannten Pyramidentexte anbringen. Spätere Könige verwendeten Material aus dem aufwendig gestalteten Aufweg wieder. Größe, Erhaltungszustand und technische Fähigkeiten können sich unabhängig verändern.",
+      "Unas commissioned the earliest known Pyramid Texts. Later kings reused material from the elaborate causeway. Size, preservation and technical skill can change independently."
+    ],
+    "test": [
+      "Verlagerte sich Arbeit ins Innere? Für mehrere Dynastien das Steinvolumen mit Relief- und Schriftflächen vergleichen, jeweils bereinigt um nachweisbaren Steinraub.",
+      "Did labour shift indoors? Compare masonry volume and carved surface areas across dynasties, correcting for documented removal."
+    ],
+    "sources": [
+      {
+        "name": "MoTA · Unas",
+        "url": "https://egymonuments.gov.eg/monuments/pyramid-of-unas/"
+      }
+    ],
+    "more": "stimmen"
+  },
+  {
+    "id": "giza-rock",
+    "sec": 3416,
+    "title": [
+      "Gab es die Felskammer schon vor der Pyramide?",
+      "Did the bedrock chamber predate the pyramid?"
+    ],
+    "claim": [
+      "Hancock vermutet in der unterirdischen Kammer den ursprünglichen heiligen Ort.",
+      "Hancock suggests that the subterranean chamber was the original sacred site."
+    ],
+    "finding": [
+      "Die Kammer unter Cheops ist dokumentiert. Ihre Lage unter dem Bauwerk legt die Abfolge der Arbeiten und die frühere Nutzung noch nicht fest. Der mit Myonen entdeckte große Hohlraum liegt über der Großen Galerie.",
+      "The chamber below Khufu is documented. Its position alone cannot settle construction order or prior use. The large void detected with muons lies above the Grand Gallery."
+    ],
+    "test": [
+      "Wo schneiden jüngere Werkspuren ältere? Eine versiegelte Nutzungsschicht unter datierbarem Bauschutt wäre interessanter als die Tiefe allein.",
+      "Which tool marks cut across older ones? A sealed occupation layer under dated construction debris would tell us more than depth alone."
+    ],
+    "sources": [
+      {
+        "name": "MoTA · Khufu",
+        "url": "https://egymonuments.gov.eg/en/monuments/the-great-pyramid/"
+      },
+      {
+        "name": "Morishima et al. · 2017",
+        "url": "https://www.nature.com/articles/nature24647"
+      }
+    ],
+    "more": "gz-kammern"
+  },
+  {
+    "id": "giza-radar",
+    "sec": 3468,
+    "title": [
+      "Kann ein Satellit Wendeltreppen unter Chephren erkennen?",
+      "Can a satellite detect spirals under Khafre?"
+    ],
+    "claim": [
+      "Hancock stellt Biondis Deutung vor und schlägt eine Gegenprobe in der unterirdischen Stadt Kaymaklı vor.",
+      "Hancock presents Biondi’s interpretation and proposes a test in the underground city of Kaymaklı."
+    ],
+    "finding": [
+      "Die veröffentlichten Darstellungen belegen keine tiefen Spiralbauten. Radar an der Oberfläche und ein daraus erschlossenes dreidimensionales Bauwerk sind unterschiedliche Beweisschritte. Ein einziger bekannter Ort wäre leicht an das erwartete Ergebnis anzupassen.",
+      "The published images do not establish deep spiral structures. A radar observation at the surface and an inferred three-dimensional building are separate steps. It would be easy to tune a method to one known site."
+    ],
+    "test": [
+      "Eine unabhängige Gruppe wählt vermessene Hohlräume und leere Kontrollen in vergleichbarem Gestein. Vor Entschlüsselung der Ortsnamen Lage, Tiefe und Volumen vorhersagen. Auch Fehlalarme und verfehlte Räume zählen.",
+      "An independent team selects surveyed cavities and empty controls in similar rock. Predict position, depth and volume before revealing site identities. Count false alarms and missed rooms too."
+    ],
+    "sources": [
+      {
+        "name": "AFP · 2025",
+        "url": "https://factcheck.afp.com/doc.afp.com.42LQ7G3"
+      },
+      {
+        "name": "Morishima et al. · 2017",
+        "url": "https://www.nature.com/articles/nature24647"
+      }
+    ],
+    "more": "gz-chephren"
+  },
+  {
+    "id": "giza-belt",
+    "sec": 3613,
+    "title": [
+      "Wie einzigartig ist der Gürtel des Orion?",
+      "How distinctive is Orion’s Belt?"
+    ],
+    "claim": [
+      "Hancock verweist auf Bauvals Vergleich der drei Pyramiden mit den Gürtelsternen.",
+      "Hancock points to Bauval’s comparison of the three pyramids with the belt stars."
+    ],
+    "finding": [
+      "Veras Formvergleich für 2500 v. Chr. erlaubt Drehung, Spiegelung und freie Größe. Bei höchstens 10° Spannweite liegt Orion bis Helligkeitsklasse 2,5 auf Platz 1 von 25. Bis Klasse 4 sind 15 von 1.703 Dreiecken näher an Gizeh. Das Ergebnis hängt von der Sternliste ab.",
+      "Vera’s shape comparison for 2500 BCE allows rotation, reflection and scaling. With spans up to 10° and magnitudes up to 2.5, Orion ranks first of 25. Extending to magnitude 4 gives 15 of 1,703 triangles closer to Giza. The result depends on the star list."
+    ],
+    "test": [
+      "Vorab festlegen, ob die Orientierung am Himmel verbindlich ist und welche Sterne kulturell infrage kommen. Bleibt Orion dann vorn?",
+      "Specify in advance whether sky orientation must be preserved and which stars are culturally plausible. Does Orion still rank first?"
+    ],
+    "sources": [
+      {
+        "name": "Bauval & Hancock · The Message of the Sphinx",
+        "url": "https://grahamhancock.com/keeper-of-genesis/"
+      },
+      {
+        "name": "Petrie · 1883 · §92",
+        "url": "https://pdfs.petrieproject.com/cu31924012038927.pdf#page=164"
+      }
+    ],
+    "more": "sternhimmel"
+  },
+  {
+    "id": "mind-astrology",
+    "sec": 3852,
+    "title": [
+      "Was wäre ein fairer Test für Astrologie?",
+      "What would count as a fair test of astrology?"
+    ],
+    "claim": [
+      "Hancock wirbt dafür, Astrologie und Telepathie ernsthaft zu untersuchen.",
+      "Hancock advocates investigating astrology and telepathy."
+    ],
+    "finding": [
+      "Carlsons Doppelblindversuch prüfte eine enge Vorhersage. Astrologen ordneten Geburtshoroskope den Persönlichkeitsprofilen nicht besser zu, als unter Zufall zu erwarten war. Aussagen über Telepathie prüfte der Versuch nicht.",
+      "Carlson’s double-blind study tested a narrow prediction. Astrologers matched natal charts to personality profiles no better than expected by chance. The experiment did not test telepathy."
+    ],
+    "test": [
+      "Erst die Trefferregel festlegen. Bei drei gleich wahrscheinlichen Profilen wären unter 90 unabhängigen Zuordnungen im Mittel 30 Treffer zu erwarten. Einen zweiten Datensatz bis zur Auswertung versiegeln.",
+      "Fix the scoring rule first. With three equally likely profiles, 90 independent assignments yield an expected 30 matches by chance. Seal a second dataset until evaluation."
+    ],
+    "sources": [
+      {
+        "name": "Carlson · Nature · 1985",
+        "url": "https://www.nature.com/articles/318419a0"
+      }
+    ]
+  },
+  {
+    "id": "mind-heart",
+    "sec": 5438,
+    "title": [
+      "Wer führt den Toten zur Waage?",
+      "Who leads the dead to the scales?"
+    ],
+    "claim": [
+      "Hancock erzählt vom Wiegen des Herzens und beschreibt Maat als Begleiterin des Toten.",
+      "Hancock recounts the weighing of the heart and describes Maat as the deceased’s guide."
+    ],
+    "finding": [
+      "Auf Hunefers Papyrus führt Anubis den Verstorbenen. Die Feder auf der Waage steht für Maat. Auf Anis Papyrus betreut Anubis ebenfalls die Waage. Hancocks persönliche Deutung als moralischer Kompass bleibt eine heutige Lesart.",
+      "On Hunefer’s papyrus Anubis leads the deceased. The feather on the scales represents Maat. Anubis also attends the scales on Ani’s papyrus. Hancock’s personal moral reading is a modern interpretation."
+    ],
+    "test": [
+      "Bei weiteren Papyri getrennt erfassen, wer führt, wer wiegt und wer schreibt. Ändert sich die Rollenverteilung je nach Ort und Zeit?",
+      "Record guide, weigher and scribe separately on more papyri. Does the distribution of roles change across places and periods?"
+    ],
+    "sources": [
+      {
+        "name": "British Museum · Hunefer",
+        "url": "https://artsandculture.google.com/asset/-gFGdB-pjqRpeg"
+      },
+      {
+        "name": "British Museum · Ani",
+        "url": "https://artsandculture.google.com/asset/papyrus-from-the-book-of-the-dead-of-ani/UgHfZBaRoZAhvg?hl=en"
+      }
+    ],
+    "more": "stimmen"
+  },
+  {
+    "id": "mind-art",
+    "sec": 6905,
+    "title": [
+      "Sind Höhlenbilder Erinnerungen an Visionen?",
+      "Are cave paintings memories of visions?"
+    ],
+    "claim": [
+      "Hancock sieht in ähnlichen Motiven eine Spur schamanischer Visionen.",
+      "Hancock reads similar motifs as traces of shamanic visions."
+    ],
+    "finding": [
+      "Auch gemeinsame Eigenschaften des menschlichen Sehens können wiederkehrende Formen erklären. Hodgson entwickelt diese Alternative. Eine Ähnlichkeit allein identifiziert weder einen Bewusstseinszustand noch die soziale Rolle der Malenden.",
+      "Shared properties of human vision can also account for recurring forms. Hodgson develops this alternative. Resemblance alone identifies neither a state of consciousness nor an artist’s social role."
+    ],
+    "test": [
+      "Treten seltene Motivfolgen an Orten mit unabhängigen Ritualspuren häufiger auf? Gleich alte Vergleichsflächen mit ähnlicher Erhaltung und Beleuchtung verdeckt bewerten lassen.",
+      "Are rare sequences of motifs more common where there are independent traces of ritual? Blindly score surfaces matched for age, preservation and lighting."
+    ],
+    "sources": [
+      {
+        "name": "Hancock · Supernatural",
+        "url": "https://grahamhancock.com/supernatural/"
+      },
+      {
+        "name": "Hodgson · 2006",
+        "url": "https://doi.org/10.1017/S0959774306000023"
+      }
+    ]
+  }
+]

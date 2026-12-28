@@ -74,6 +74,18 @@ window.onload=()=>{
           check(one("[data-nl-out=geo]").textContent.includes("Ghoneim"),"former Nile branch");
           click("#nil-himmel");
           check(one(".nl-sky") && one("[data-nl-out=sky]").textContent.includes("Alnitak"),"Nile sky");
+          route("hancock");
+          check(shown("hancock") && all(".hc-entry").length===30,"Hancock records");
+          check(one(".hc-count b").textContent==="9","scale degeneracy");
+          click("[data-hc-fit=balanced]");
+          check(one(".hc-values strong").textContent.replace(",",".").includes("0.191"),"common scale");
+          const tol=one("[data-hc-width]");
+          tol.value="1";
+          tol.dispatchEvent(new w.Event("input",{bubbles:true}));
+          check(one(".hc-count b").textContent==="0","tight scale tolerance");
+          check(exhibit.scrollWidth<=exhibit.clientWidth+1,"Hancock width");
+          route("hc-world-shicras");
+          check(one("#hc-world-shicras").closest("details").open && one("#hc-world-shicras").closest(".hc-group").open,"Shicra deep link");
           route("fraktale-sarg");
           check(shown("fraktale-sarg") && !shown("zawyet") && !shown("fraktale-lilien"),"deep fractal link");
           click('#fraktale-sarg button[value="2"]');

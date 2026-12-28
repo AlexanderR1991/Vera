@@ -1,4 +1,5 @@
 import giza from "../../public/research/giza.v1.json" with {type:"json"};
+import {records as hancock} from "./hancock-cases.mjs";
 import {chapters} from "./archaeology-guide.mjs";
 import {bridges} from "./archaeology.mjs";
 import {topicSlug,experimentTopic} from "./lab-routes.mjs";
@@ -58,6 +59,14 @@ export function buildSiteSearchIndex(lang) {
   add("page",lang==="de"?"Nilatlas · Vom Delta bis Abu Simbel":"Nile atlas · From the delta to Abu Simbel",
     lang==="de"?"Fundorte, unterirdische Anlagen und den Sternhimmel erkunden. Wie oft stehen Bauachsen quer zum Nil?":"Explore sites, underground structures and the sky. How often do building axes run across the Nile?",
     route(lang,topicSlug("archaeologie"),"nilatlas"),"Ahramat Nil Tempelachsen temples pyramids Sakkara Saqqara Karnak Luxor Abydos Djoser Gizeh Giza");
+  add("page",lang==="de"?"Graham Hancock · Ein Erdmodell in Gizeh?":"Graham Hancock · A model of Earth at Giza?",
+    lang==="de"?"Höhe und Umfang der Cheopspyramide mit dem Maßstab 1 ∶ 43.200 testen.":"Test the height and perimeter of Khufu’s pyramid at a scale of 1 ∶ 43,200.",
+    route(lang,topicSlug("archaeologie"),"hancock"),"43200 Bartlett Diary CEO Polradius equator");
+  for(const entry of hancock){
+    const i=locale(lang);
+    add("page",entry.title[i],entry.finding[i],route(lang,topicSlug("archaeologie"),"hc-"+entry.id),
+      "Hancock "+entry.claim[i]+" "+(entry.book||""));
+  }
   add("page",lang==="de"?"Fraktale im alten Ägypten":"Fractals in ancient Egypt",
     lang==="de"?"Wiederholen sich die Proportionen der Pyramiden, Kammern und Sarkophage? Vier Tests mit Messdaten.":"Do the proportions of pyramids, chambers and coffers repeat? Four tests using published measurements.",
     route(lang,topicSlug("archaeologie"),"fraktale"),"Gizeh Giza Selbstähnlichkeit self-similarity Zawyet el-Aryan Dahschur Dahshur Lilien Lilies");

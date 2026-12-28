@@ -1,0 +1,75 @@
+.ak .hc-doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--edge)}
+.v-lab .ak .hc-doors a.nl-door{padding:.8rem 7%;gap:.85rem;font-size:clamp(1.43rem,2.7cqw,2rem)}
+.ak .hc-doors .nl-door svg{width:clamp(3rem,6.6cqw,4.75rem)}
+.ak .hc-doors a:only-child,.ak .hc-doors a:not([hidden]):has(+[hidden]),.ak .hc-doors [hidden]+a{grid-column:1/-1}
+.ak .ak-unit.hancock{background:radial-gradient(ellipse 75% 38rem at 88% 0,#163744,transparent),#071721;padding:clamp(1.35rem,4cqw,3rem) 5%}
+.ak .hc-heading{display:grid;grid-template-columns:1.75fr 1fr;align-items:center}
+.ak .hc-heading small,.ak .hc-ideas>small,.ak .hc-lab .hc-controls>small:first-child{color:var(--sand);letter-spacing:.07em;text-transform:uppercase}
+.v-lab .ak .hc-heading h2 em{display:block}
+.ak .hc-links{display:flex;flex-wrap:wrap;gap:.45rem 1.3rem;align-items:center;margin:.45rem 0 1rem}
+.ak .hc-links a{display:inline-flex;align-items:center;min-height:34px}
+.ak .hancock .hc-lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(1rem,3cqw,2.3rem);background:linear-gradient(145deg,#132f3d,#0b1c28);border:1px solid var(--edge);padding:clamp(.8rem,2.5cqw,2rem)}
+.ak .hc-k{color:#ffdaa3;font:400 clamp(2.4rem,5.1cqw,4.4rem)/1.25 var(--serif,Georgia,serif);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.ak .hancock :is(input,select,label){width:100%;display:block;cursor:pointer;accent-color:var(--sand)}
+.ak .hancock select,.ak .hc-buttons button{padding:.4rem .5rem;min-height:44px;background:#0a1c29;color:#d4e5e8;border:1px solid #48636d;border-radius:0;font:400 .94rem/1.35 var(--sans,Arial,sans-serif);text-transform:none;letter-spacing:normal}
+.ak .hc-buttons{display:grid;grid-template-columns:1fr 1.32fr;gap:.35rem}
+.ak .hc-buttons button[aria-pressed=true]{color:var(--sand);border-color:#f6cb90;background:#3a3129}
+.ak .hc-buttons button:hover{border-color:var(--teal)}
+.ak .hancock select{color-scheme:dark;font-size:1rem;margin-top:.25rem}
+.ak .hancock select:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+.ak .hancock label span{color:var(--sand)}
+.ak .hancock input[type=range]{height:40px;margin:0}
+.ak .hc-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:.75rem 0}
+.ak .hc-values>div{display:grid;align-content:start;gap:.3rem;border-top:2px solid var(--sand);padding-top:.6rem;font:400 .95rem/1.45 var(--sans);font-variant-numeric:tabular-nums}
+.ak .hc-values>div+div{border-color:var(--teal)}
+.ak .hc-values strong{font:400 clamp(1.55rem,3.2cqw,2.3rem)/1.15 var(--serif,Georgia,serif);color:var(--sand);white-space:nowrap;letter-spacing:-.03em}
+.ak .hc-values>div+div strong{color:var(--teal)}
+.v-lab .ak .hancock .hc-count{margin:.85rem 0 0;border-top:1px solid var(--edge);padding:.8rem 0 0}
+.ak .hancock .hc-count b{color:var(--sand);font-weight:600}
+.ak .hancock .hc-formula{background:#102b38;color:var(--teal);font:400 .94rem/1.85 var(--vera-mono,monospace);padding:1rem}
+.ak .hancock .hc-fork,.ak .hancock #hc-register,.ak .hancock .hc-ideas{margin:2.6rem 0}
+.ak .hc-fork>div{display:grid;grid-template-columns:minmax(0,1fr) 22% 26%;align-items:center;gap:.3rem;padding:.75rem 0;border-bottom:1px solid var(--edge);font:400 .95rem/1.5 var(--vera-mono,monospace)}
+.ak .hc-fork b{color:var(--teal);font-weight:400}
+.ak .hc-fork>div span:last-child{text-align:right;color:var(--sand)}
+.ak .hancock :is(.hc-group,.hc-entry,.hc-note,.hc-ideas article){border-top:1px solid var(--edge);margin:0;padding:0}
+.ak .hancock summary{cursor:pointer;padding:1rem 0;font:400 clamp(1.25rem,2.3cqw,1.65rem)/1.32 var(--serif,Georgia,serif);color:#fff3dc}
+.ak .hancock .hc-entry summary,.ak .hancock .hc-note summary{font:400 1rem/1.5 var(--sans);color:#e1e9e9}
+.ak .hancock .hc-entry summary{display:grid;grid-template-columns:auto 4.5rem minmax(0,1fr);align-items:baseline;gap:.4rem}
+.ak .hancock summary small{color:var(--teal)}
+.ak .hancock summary:hover{color:var(--teal)}
+.ak .hancock .hc-group[open]{background:#102532;padding:0 3%}
+.ak .hancock .hc-entry>section{scroll-margin-top:10rem;padding:.25rem 3% .75rem;max-width:76ch}
+.ak .hancock .hc-entry>section small{color:var(--sand);letter-spacing:.04em}
+.v-lab .ak .hc-entry p{margin:.25rem 0 1rem}
+.ak .hancock blockquote{margin:.8rem 0 1rem;padding:0 0 0 1rem;border-left:2px solid var(--teal)}
+.ak .hancock .hc-ideas article{padding:1rem 0}
+@container(max-width:780px){
+ .ak .hc-doors,.ak .hancock .hc-lab{grid-template-columns:minmax(0,1fr)}
+ .v-lab .ak .hc-doors a.nl-door{padding:.8rem 5%}
+ .ak .hancock .hc-heading{display:block;position:relative}
+ .ak .hancock .hc-globe{width:26%;position:absolute;top:2.4rem;right:0}
+ .v-lab .ak .hancock .hc-heading h2{max-width:75%;font-size:clamp(1.8rem,6.3cqw,2.45rem)}
+ .ak .hancock .hc-lab svg{max-width:30rem}
+}
+@container(max-width:480px){
+ .ak .hancock .hc-entry summary{grid-template-columns:auto 1fr;gap:.18rem .4rem}
+ .ak .hancock .hc-entry summary span{grid-column:2}
+ .ak .hc-fork>div{font-size:.8rem;grid-template-columns:1fr auto auto;gap:.6rem}
+ .ak .hancock .hc-values strong{font-size:clamp(1.05rem,5.8cqw,1.6rem)}
+ .ak .hancock .hc-values small{font-size:.69rem}
+ .ak .hancock .hc-values>div{font-size:.84rem}
+ .ak .hancock .hc-buttons button{font-size:.85rem}
+ .ak .hancock .hc-formula{font-size:.8rem}
+ .ak .hc-doors .nl-door small{font-size:.82rem}
+}
+@container(max-width:335px){
+ .ak .hancock .hc-values{grid-template-columns:minmax(0,1fr)}
+ .ak .hancock .hc-values strong{font-size:1.7rem}
+ .ak .hancock .hc-globe{display:none}
+ .v-lab .ak .hancock .hc-heading h2{max-width:none}
+}
+.ak .hancock .hc-values>div,.ak .hancock .hc-fork>div{color:#e1edf0}
+.ak .hancock .hc-values small,.ak .hancock .hc-controls>small:last-child{color:#bfd1da}
+.ak .hancock .hc-heading h2 em span{white-space:nowrap}
+.ak .hancock .hc-heading h2 em{font-size:.94em}
+.ak .hancock summary:focus-visible{outline-offset:0}

@@ -36,7 +36,8 @@ export function overview(i,base){
         </div>
       </div>
     </section>
-    <a id="archaeologie-themen" class="nl-door" href="#nilatlas" data-lab-extra>
+    <div class="hc-doors">
+    <a class="nl-door" href="#nilatlas" data-lab-extra>
       <svg viewBox="0 0 84 80" aria-hidden="true" fill="none" stroke="currentColor">
        <path opacity=".23" d="M0 17H84M0 40H84M0 63H84M19 0V80M42 0V80M65 0V80"/>
        <path stroke-width="2" d="M25 2L38 19Q28 42 45 45T49 58L60 79M38 19L50 2"/>
@@ -44,6 +45,15 @@ export function overview(i,base){
       </svg>
       <span>${t("Nilatlas","Nile atlas")}<small>${t("Vom Delta bis Abu Simbel","From the delta to Abu Simbel")}</small></span><span aria-hidden="true">→</span>
     </a>
+    <a id="archaeologie-themen" class="nl-door" href="#hancock" data-lab-extra>
+      <svg viewBox="0 0 84 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+       <g transform="rotate(23 45 37)"><circle cx="45" cy="37" r="30"/><ellipse cx="45" cy="37" rx="14" ry="30"/>
+       <ellipse cx="45" cy="37" rx="30" ry="6"/><path d="M45 2V72"/></g>
+       <path fill="#142833" stroke="#f4c888" d="M3 66L29 32 64 66 23 73ZM29 32L23 73"/>
+      </svg>
+      <span>Graham Hancock<small>${t("Ein Erdmodell in Gizeh?","A model of Earth at Giza?")}</small></span><span aria-hidden="true">→</span>
+    </a>
+    </div>
     <nav class="ak-directory" aria-label="${t("Themen","Chapters")}">
       ${chapters.map(([key,de,en,qde,qen,path])=>`<a data-lab-extra href="#${key}">
         <svg aria-hidden="true" viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="${path}"/></svg>
