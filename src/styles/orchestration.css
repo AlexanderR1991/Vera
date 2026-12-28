@@ -1,0 +1,151 @@
+.orch {
+  --trace:#ffab87; --cool:#bcdced;
+  display:grid; grid-template-columns:minmax(0, .86fr) minmax(0, 1.28fr);
+  grid-template-rows:auto 1fr auto; column-gap:3%;
+  padding:clamp(1.5rem,4vh,3rem) 2.5% 0;
+  border-bottom:1px solid var(--vera-line);
+}
+.orch [hidden] {display:none!important}
+.orch p,.orch h1,.orch h2,.orch figure,.orch ul {margin:0}
+.orch-head {grid-column:1; grid-row:1; align-self:end}
+.orch-meta,.orch .orch-overline,.orch-files,.orch-tail,.orch .orch-math,.orch .orch-value {
+  font:500 .79rem/1.5 var(--vera-mono);
+}
+.orch-meta,.orch .orch-overline {
+  display:flex; align-items:center; gap:1.2em; flex-wrap:wrap;
+  text-transform:uppercase; color:var(--trace); font-size:.72rem; letter-spacing:.13em;
+}
+.orch-meta a {color:var(--vera-dim); text-transform:none; letter-spacing:.03em}
+.orch a:hover,.orch a:focus-visible {color:white}
+.vera-site .orch h1 {
+  margin:.9rem 0 1.45rem; color:var(--vera-paper);
+  font:400 clamp(2.5rem,4.6vw,4.7rem)/1.07 var(--serif); letter-spacing:-.052em;
+}
+.orch h1 em {white-space:nowrap; font-family:inherit}
+.orch-modes {
+  display:flex; width:fit-content; max-width:100%;
+  border-bottom:1px solid #44494d; gap:clamp(.65rem,2.4vw,2.5rem);
+}
+.orch-modes a {
+  display:inline-flex; align-items:center; min-height:44px;
+  color:var(--vera-dim); font:500 clamp(.89rem,1.14vw,1.06rem)/1.2 var(--sans);
+  padding:0 .2rem; margin-bottom:-1px; border-bottom:2px solid transparent;
+}
+.orch-modes a[aria-current] {color:white; border-color:var(--trace)}
+.orch-panel {display:contents}
+.orch-notes {grid-column:1; grid-row:2; padding-top:clamp(1.4rem,3.8vh,2.5rem)}
+.orch-notes article {max-width:29rem}
+.vera-site .orch-notes h2 {
+  font:400 clamp(1.9rem,2.65vw,2.8rem)/1.12 var(--serif);
+  letter-spacing:-.034em; margin:.48rem 0 .75rem; color:var(--vera-paper);
+}
+.orch-notes p {
+  color:#c5cbd0; font:400 clamp(.98rem,1.18vw,1.16rem)/1.55 var(--sans);
+  text-wrap:pretty;
+}
+.orch .orch-value {color:var(--trace); font-size:.89rem; margin-bottom:.58rem}
+.orch .orch-math {color:var(--cool); margin-top:.76rem; font-size:.9rem}
+.orch-files {display:flex; flex-wrap:wrap; gap:.3rem 1rem; margin-top:1.15rem; color:var(--cool)}
+.orch-files a {display:inline-block; padding-block:.25rem; overflow-wrap:anywhere; color:inherit}
+.orch-controls {display:flex; gap:.6rem; margin-top:1.25rem}
+.orch-controls button,.orch-notes select {
+  display:flex; justify-content:center; align-items:center; gap:1.7rem;
+  font:500 .92rem/1 var(--sans); background:transparent; color:var(--vera-paper);
+  padding-inline:1.15rem; border:1px solid #62676a; border-radius:3rem; cursor:pointer;
+  min-height:46px; min-width:46px;
+}
+.orch-controls [data-prev] {padding:0; font-size:1.25rem}
+.orch-controls [data-next] {background:var(--vera-paper); color:#111; border-color:var(--vera-paper)}
+.orch-controls span {font-size:1.3rem}
+.orch-controls button:hover {border-color:var(--trace); color:var(--trace)}
+.orch-controls [data-next]:hover {background:var(--trace); color:#111}
+.orch-notes select {max-width:100%; min-width:11rem; margin:0 0 .8rem; background:var(--vera-panel); font:500 .89rem/1.5 var(--vera-mono)}
+.orch-roles,.orch .orch-states {margin-top:1rem}
+.orch-roles details {border-block-start:1px solid var(--vera-line)}
+.orch-roles summary {padding:.52rem .1rem; color:var(--cool); font-size:.9rem}
+.orch-roles p {font-size:.95rem; padding:0 0 .68rem}
+.orch .orch-states {
+  display:flex; flex-wrap:wrap; padding:0; list-style:none; gap:.65rem;
+  color:var(--cool); font:normal .82rem/1.5 var(--sans);
+}
+.orch-states li {border-top:2px solid var(--cool); padding-top:.35rem}
+.orch-states li:has(del) {border-color:#716c69; color:var(--vera-dim)}
+.orch .orbital {grid-column:2; grid-row:1/3; width:100%; align-self:center; min-width:0}
+.dial {
+  position:relative; isolation:isolate; width:min(100%, max(32rem, 76svh), 54rem);
+  margin:auto; aspect-ratio:1; container-type:inline-size;
+  background:radial-gradient(circle,#25303660 20%,#12191e70 39%,transparent 65%);
+}
+.dial canvas,.dial svg {display:block; position:absolute; width:100%; height:100%; inset:0; pointer-events:none}
+.orbit-lines {color:#73838e; overflow:visible}
+.orbit-lines [data-ink] {color:#9baeb9}
+.orbit-lines [data-ink].selected {color:var(--trace); filter:drop-shadow(0 0 5px #ff916b99)}
+.orb-core,.orb-node,.orb-time,.orb-hour {
+  position:absolute; transform:translate(-50%,-50%); text-align:center;
+}
+.orb-core {left:50%; top:50%; font:400 5cqw/1 var(--serif); letter-spacing:-.04em}
+.orb-core em {font:italic 6.1cqw/1 var(--serif)}
+.orb-node,.orb-hour {display:grid; place-content:center; color:#d5dde2; font:400 clamp(.81rem,2.42cqw,1.2rem)/1.28 var(--sans)}
+.orb-hour,.sector-name {font:500 clamp(.75rem,2.35cqw,1rem)/1.2 var(--vera-mono); color:var(--cool)}
+.orb-node {min-height:44px; min-width:44px; white-space:nowrap}
+.orb-node span {color:#8f9ea9; font:500 clamp(.65rem,1.83cqw,1rem)/1.45 var(--vera-mono); letter-spacing:.09em}
+.orb-node[aria-current],.orb-node[aria-current] span,.orb-node:hover span {color:var(--trace)}
+.orb-node[aria-current] {font-weight:600}
+.orb-time {width:clamp(25px,6.6cqw,44px); aspect-ratio:1; border-radius:50%}
+.orb-time:hover {box-shadow:0 0 0 1px var(--trace)}
+.orch .orbital figcaption {
+  max-width:54ch; text-align:center; text-wrap:balance; margin:.1rem auto 0;
+  font:400 .85rem/1.5 var(--sans); color:#abb4bd;
+}
+.orch-tail {
+  display:flex; gap:1rem; justify-content:space-between; grid-column:1/-1; grid-row:3;
+  color:var(--vera-dim); padding:1.5rem 0 1rem;
+}
+.orch-tail a {color:inherit; padding-block:.55rem}
+.orch-sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+.orch:not([data-ready]) {display:block}
+.orch:not([data-ready]) .orch-panel {display:grid; grid-template-columns:1fr 1fr; align-items:start}
+.orch:not([data-ready]) .orbital {grid-row:1/3; align-self:start}
+.orch:not([data-ready]) .orch-notes {grid-row:1}
+.orch:not([data-ready]) article {margin-bottom:2rem}
+@media(min-width:55.01rem){
+  .orch[data-ready] .orch-head {padding-top:clamp(.15rem,calc(35svh - 16rem),5rem)}
+  .orch[data-ready] {min-height:min(58rem,calc(100svh - 110px));scroll-margin-block-start:32px}
+}
+@media(max-width:55rem){
+  .orch,.orch:not([data-ready]) .orch-panel {display:flex; flex-direction:column; padding-inline:0; align-items:stretch}
+  .orch {padding-top:1.25rem}
+  .orch-head {align-self:stretch}
+  .orch-meta,.orch-modes {justify-content:center; margin-inline:auto}
+  .vera-site .orch h1 {margin:.55rem 0 .65rem; text-align:center; font-size:clamp(2rem,8vw,3.25rem)}
+  .orch-modes {gap:clamp(.8rem,5vw,2rem)}
+  .orch .orbital {margin-top:.65rem}
+  .dial {width:min(100%,30rem,max(19rem,61svh))}
+  .orch .orbital figcaption {font-size:.79rem; max-width:50ch}
+  .orch-notes {width:min(100%,29rem); margin-inline:auto; padding-top:1.45rem}
+  .orch .orch-overline,.orch-meta {font-size:.66rem}
+}
+@media(max-width:29rem){
+  .orb-node {font-size:clamp(.65rem,3.35cqw,.83rem)}
+  .orb-node span {font-size:.6rem}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .orch a,.orb-node span,.orbit-lines [data-ink] {transition:color .28s, border-color .28s}
+}
+.orch[data-ready] [data-hit] {pointer-events:all; cursor:pointer}
+.orch[data-ready] path[data-hit],.orch[data-ready] circle[data-hit][stroke-width] {pointer-events:stroke}
+.orch .orch-math[data-angle] {margin:.45rem 0 1rem}
+.orbit-pulse {opacity:0; stroke-dasharray:13 100; stroke-linecap:round; stroke:#ffdfbd}
+.orch-controls [data-play] {gap:.55rem; padding-inline:.9rem; color:var(--trace); border-color:#915b47}
+.orch-controls [data-play] span {font-size:.875rem}
+.orch-controls [data-play][aria-pressed=false] path:last-child,
+.orch-controls [data-play][aria-pressed=true] path:first-child {display:none}
+.orch-controls [data-play]:hover {background:#32201a}
+.orch .orb-time[aria-current] {box-shadow:0 0 0 1px #ffbf9baa}
+@media (max-width:55rem) {
+  .orch[data-ready] .orch-notes {display:flex; flex-direction:column}
+  .orch[data-ready] .orch-controls {order:-1; justify-content:center; margin:0 0 1.25rem}
+  .orch-notes select {align-self:flex-start}
+  .orch .orch-controls button {gap:.5rem; padding-inline:.75rem}
+  html:has(.orch) {scroll-padding-top:1rem}
+}
