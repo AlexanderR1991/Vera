@@ -144,7 +144,7 @@ Jede Rubrik hat eine statische Seite je Sprache. [Die Zuordnung](../src/lib/lab-
 
 #### GIZA · Königskammer / King’s Chamber
 
-Über die Station der Cheopspyramide oder `#giza` lassen sich die sichtbaren Breiten der neun Deckenbalken vergleichen. Vera stellt die Frage in `public/research/giza/request.v1.json`. GIZA liefert `roof.v1.json` aus Petries Aufmaß (1883, VII §53). Zum Abgleich in einem benachbarten GIZA-Checkout `python -m giza sync ../Vera` ausführen. `--write` aktualisiert die Antwort lokal für eine eigene Prüfung per Pull Request. Die ursprüngliche Einheit ist ein Zehntel Zoll. Unbekannte Maße bleiben offen.
+Über die Station der Cheopspyramide oder `#giza` lassen sich die sichtbaren Breiten der neun Deckenbalken vergleichen. Vera stellt die Frage in `public/research/giza/request.v1.json`. [GIZA](https://github.com/AlexanderR1991/GIZA) liefert `roof.v1.json` aus Petries Aufmaß (1883, VII §53). Zum Abgleich in einem benachbarten GIZA-Checkout `python -m giza sync ../Vera` ausführen. `--write` aktualisiert die Antwort lokal für eine eigene Prüfung per Pull Request. Die ursprüngliche Einheit ist ein Zehntel Zoll. Unbekannte Maße bleiben offen.
 
 Vera publishes the question. GIZA returns two historical profiles with the request and ledger digests. The site reads the local snapshot at build time. Vera’s origin check treats the entire survey as one source. No media, agent drafts, geometry permissions or cross-repository credentials are exchanged.
 

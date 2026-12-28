@@ -59,6 +59,7 @@ for(const lang of ["de","en"])test("GIZA can be found from Khufu and read withou
   assert.equal(panel.match(/scope="row"/g)?.length,9);
   assert.ok(panel.includes(lang==="de"?"+7,62 mm":"+7.62 mm"));
   assert.ok(panel.includes(lang==="de"?"Quellenprüfung":"source check"));
+  assert.ok(panel.includes('href="https://github.com/AlexanderR1991/GIZA"'));
   for(const doc of ["roof","request"])assert.ok(panel.includes("/Vera/research/giza/"+doc+".v1.json"));
   const item=buildSiteSearchIndex(lang).entries.find(e=>e.href.endsWith("/archaeologie/#giza"));
   assert.ok(item?.search.includes("Petrie"));
