@@ -1,3 +1,4 @@
+import {renderNile,mountNile} from "./nile-atlas.mjs";
 import {overview,mountGuide} from "./archaeology-guide.mjs";
 import {renderFractals,mountFractals} from "./fractal-view.mjs";
 import {renderSky,mountSky} from "./giza-sky-view.mjs";
@@ -119,6 +120,7 @@ function tetra(i,deg){
 function opening(i,base){
  const t=(de,en)=>i?en:de;
  return `${overview(i,base)}
+ ${renderNile(i,base)}
  ${renderFractals(i,base)}
  ${renderSky(i,base)}
  ${renderGiza(i,base)}
@@ -362,6 +364,7 @@ export function mountArchaeology(root){
  const one=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)];
  const i=Number(root.dataset.arch==="en"),c=one("[data-desert]");
  const unmountGuide=mountGuide(root);
+ const unmountNile=mountNile(root,i);
  const unmountFractals=mountFractals(root,i);
  mountSky(root,i);
  const unmountGiza=mountGiza(root,i);
@@ -410,5 +413,5 @@ export function mountArchaeology(root){
  const observer=typeof ResizeObserver==="function"?new ResizeObserver(paint):null;
  if(observer)observer.observe(c);
  paint();
- return ()=>{unmountGuide();unmountFractals?.();unmountGiza();observer?.disconnect();window.removeEventListener("hashchange",sync)};
+ return ()=>{unmountGuide();unmountNile?.();unmountFractals?.();unmountGiza();observer?.disconnect();window.removeEventListener("hashchange",sync)};
 }

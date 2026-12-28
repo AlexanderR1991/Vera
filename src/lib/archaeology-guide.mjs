@@ -36,7 +36,15 @@ export function overview(i,base){
         </div>
       </div>
     </section>
-    <nav id="archaeologie-themen" class="ak-directory" aria-label="${t("Themen","Chapters")}">
+    <a id="archaeologie-themen" class="nl-door" href="#nilatlas" data-lab-extra>
+      <svg viewBox="0 0 84 80" aria-hidden="true" fill="none" stroke="currentColor">
+       <path opacity=".23" d="M0 17H84M0 40H84M0 63H84M19 0V80M42 0V80M65 0V80"/>
+       <path stroke-width="2" d="M25 2L38 19Q28 42 45 45T49 58L60 79M38 19L50 2"/>
+       <g fill="#f3c88a" stroke="#132931" stroke-width="2"><circle cx="38" cy="19" r="5"/><circle cx="37" cy="41" r="4"/><circle cx="48" cy="58" r="4"/></g>
+      </svg>
+      <span>${t("Nilatlas","Nile atlas")}<small>${t("Vom Delta bis Abu Simbel","From the delta to Abu Simbel")}</small></span><span aria-hidden="true">→</span>
+    </a>
+    <nav class="ak-directory" aria-label="${t("Themen","Chapters")}">
       ${chapters.map(([key,de,en,qde,qen,path])=>`<a data-lab-extra href="#${key}">
         <svg aria-hidden="true" viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="${path}"/></svg>
         <span>${t(de,en)}<small>${t(qde,qen)}</small></span><span aria-hidden="true">→</span>
