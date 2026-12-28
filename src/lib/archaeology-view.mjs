@@ -358,7 +358,7 @@ function desert(c,w,h,mode,en){
 export function renderArchaeology(lang,link,base=""){
  const i=Number(lang==="en");
  return opening(i,base)+voices(i)+world(i,link)+theories(i)+
-   `<div class="ak-return" hidden><a href="#archaeologie-themen">← ${i?"All chapters":"Zur Themenübersicht"}</a></div>`;
+   `<div class="ak-return" hidden><a href="#archaeologie-themen">← ${i?"Back to map":"Zur Weltkarte"}</a></div>`;
 }
 
 export function mountArchaeology(root){

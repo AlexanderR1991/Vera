@@ -84,7 +84,8 @@ export function mountCatalogue(lab) {
       clearFilters();
       options.open=false;
     }
-    revealLabTarget(lab,target,clearFilters);
+    // A site fragment selects the floating reading while the globe stays in view.
+    revealLabTarget(lab,target?.closest("[data-arch-overview]")||target,clearFilters);
   }
   options.addEventListener("toggle", () => {
     if (!options.open && filtering) clearFilters();

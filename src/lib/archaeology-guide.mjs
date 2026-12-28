@@ -1,3 +1,5 @@
+import {earthView} from "./earth-view.mjs";
+import {mountEarth} from "./earth-control.mjs";
 // Keep links usable as ordinary document fragments, including without JavaScript.
 export const chapters=[
   ["fraktale","Fraktale","Fractals","Wiederholt sich die Form?","Does the shape repeat?",
@@ -21,9 +23,10 @@ export const chapters=[
 export function overview(i,base){
   const t=(de,en)=>i?en:de;
   const url=base+"research/zawyet/viewer.html?lang="+(i?"en":"de");
-  const label=t("Zur Themenübersicht","All chapters");
-  return `<div data-arch-overview>
-    <section id="zawyet" class="ak-cover" data-lab-extra>
+  const label=t("Zur Weltkarte","Back to map");
+  return `${earthView(i,base,chapters)}
+  <div class="ak-return" hidden><a href="#archaeologie-themen">← ${label}</a><a href="#fragen">${t("Fragen","Questions")} ↓</a></div>
+    <section id="zawyet" class="ak-unit ak-cover">
       <img src="${base}research/zawyet/poster.webp" alt="" width="1450" height="906">
       <div>
         <small>${t("Ägypten · 3D-Rekonstruktion","Egypt · 3D reconstruction")}</small>
@@ -36,32 +39,6 @@ export function overview(i,base){
         </div>
       </div>
     </section>
-    <div class="hc-doors">
-    <a class="nl-door" href="#nilatlas" data-lab-extra>
-      <svg viewBox="0 0 84 80" aria-hidden="true" fill="none" stroke="currentColor">
-       <path opacity=".23" d="M0 17H84M0 40H84M0 63H84M19 0V80M42 0V80M65 0V80"/>
-       <path stroke-width="2" d="M25 2L38 19Q28 42 45 45T49 58L60 79M38 19L50 2"/>
-       <g fill="#f3c88a" stroke="#132931" stroke-width="2"><circle cx="38" cy="19" r="5"/><circle cx="37" cy="41" r="4"/><circle cx="48" cy="58" r="4"/></g>
-      </svg>
-      <span>${t("Nilatlas","Nile atlas")}<small>${t("Vom Delta bis Abu Simbel","From the delta to Abu Simbel")}</small></span><span aria-hidden="true">→</span>
-    </a>
-    <a id="archaeologie-themen" class="nl-door" href="#hancock" data-lab-extra>
-      <svg viewBox="0 0 84 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
-       <g transform="rotate(23 45 37)"><circle cx="45" cy="37" r="30"/><ellipse cx="45" cy="37" rx="14" ry="30"/>
-       <ellipse cx="45" cy="37" rx="30" ry="6"/><path d="M45 2V72"/></g>
-       <path fill="#142833" stroke="#f4c888" d="M3 66L29 32 64 66 23 73ZM29 32L23 73"/>
-      </svg>
-      <span>Graham Hancock<small>${t("Ein Erdmodell in Gizeh?","A model of Earth at Giza?")}</small></span><span aria-hidden="true">→</span>
-    </a>
-    </div>
-    <nav class="ak-directory" aria-label="${t("Themen","Chapters")}">
-      ${chapters.map(([key,de,en,qde,qen,path])=>`<a data-lab-extra href="#${key}">
-        <svg aria-hidden="true" viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="${path}"/></svg>
-        <span>${t(de,en)}<small>${t(qde,qen)}</small></span><span aria-hidden="true">→</span>
-      </a>`).join("")}
-    </nav>
-  </div>
-  <div class="ak-return" hidden><a href="#archaeologie-themen">← ${label}</a><a href="#fragen">${t("Fragen","Questions")} ↓</a></div>
   <dialog class="ak-viewer" aria-label="${t("3D-Modell von Zawyet el-Aryan","3D model of Zawyet el-Aryan")}">
     <div><a target="_blank" rel="noopener">${t("Eigener Tab","New tab")} ↗</a><button type="button" autofocus>${t("Schließen","Close")} ×</button></div>
   </dialog>`;
@@ -72,15 +49,28 @@ export function mountGuide(root){
   const bars=root.querySelectorAll(".ak-return");
   const panels=[...root.querySelectorAll(":scope > .ak-unit")];
   const dialog=root.querySelector(".ak-viewer");
+  const group=root.closest(".lab-detail");
+  let back="#archaeologie-themen";
   const route=()=>{
     const target=document.getElementById(location.hash.slice(1));
     const active=panels.find(el=>el.contains(target));
+    const questions=group?.contains(target)&&!!target.closest("#fragen,.lab-run");
+    if(overview.contains(target))back=location.hash;
+    if(!location.hash)back="#archaeologie-themen";
     for(const a of document.querySelectorAll(".vera-languages a")){
-      a.hash=root.contains(target)?target.id:"";
+      a.hash=root.contains(target)||questions?target.id:"";
     }
     for(const el of panels)el.hidden=el!==active;
-    overview.hidden=!!active;
-    for(const bar of bars)bar.hidden=!active;
+    overview.hidden=!!active||!!questions;
+    if(group){
+      group.classList.toggle("archive-questions",!!questions);
+      group.classList.toggle("archive-map",!overview.hidden);
+    }
+    for(const [index,bar] of bars.entries()){
+      bar.hidden=!active&&(!questions||index!==0);
+      bar.querySelector("a").hash=back;
+      if(index===0)bar.lastElementChild.hidden=!!questions;
+    }
     if(active){
       for(let el=target;el!==active;el=el.parentElement){
         if(el.tagName==="DETAILS")el.open=true;
@@ -92,14 +82,9 @@ export function mountGuide(root){
   route();
   window.addEventListener("hashchange",route,true);
 
-  // A fresh query should show the matching links, even from inside a chapter.
-  const filters=root.closest("[data-lab]")?.querySelector(".lab-filters");
-  function browse(){
-    if(!overview.hidden)return;
-    history.replaceState(history.state,"","#archaeologie-themen");
-    route();
-  }
-  filters?.addEventListener("input",browse);
+  const remember=()=>{back=location.hash};
+  overview.addEventListener("earthselection",remember);
+  const unmountEarth=mountEarth(overview);
   const close=()=>dialog.close();
   const receive=e=>{
     if(dialog.open && e.origin===location.origin && e.source===dialog.querySelector("iframe")?.contentWindow &&
@@ -124,7 +109,8 @@ export function mountGuide(root){
     }
   }
   return ()=>{
-    filters?.removeEventListener("input",browse);
+    overview.removeEventListener("earthselection",remember);
+    unmountEarth();
     window.removeEventListener("message",receive);
     window.removeEventListener("hashchange",route,true);
   };

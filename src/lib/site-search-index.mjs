@@ -1,3 +1,4 @@
+import {atlasSites} from "./earth-sites.mjs";
 import giza from "../../public/research/giza.v1.json" with {type:"json"};
 import {records as hancock} from "./hancock-cases.mjs";
 import {chapters} from "./archaeology-guide.mjs";
@@ -52,6 +53,11 @@ export function buildSiteSearchIndex(lang) {
     const i=locale(lang);
     add("page",g.name[i],g.items[0].title[i],route(lang,topicSlug(g.id)),
       g.id==="lab-archaeologie" ? "Gizeh Giza Seked Orion Harappa Chankillo Budj Bim" : "");
+  }
+  for(const site of atlasSites){
+    const i=locale(lang);
+    add("page",site.name[i],site.question[i],route(lang,topicSlug("archaeologie"),"ort-"+site.id),
+      [site.era[i],site.known[i],i?"Archaeology":"Archäologie"].join(" "));
   }
   add("page",lang==="de"?"Zawyet el-Aryan in 3D":"Zawyet el-Aryan in 3D",
     lang==="de"?"Die Grube der unvollendeten Nordpyramide und die ovale Granitwanne im Modell erkunden.":"Explore a reconstruction of the unfinished northern pyramid’s pit and oval granite vat.",

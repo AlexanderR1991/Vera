@@ -11,7 +11,9 @@ test("The guide points to eight static, indexed chapters and loads no 3D scene o
   for(const lang of ["de","en"]){
     const html=renderArchaeology(lang,()=>"/","/Vera/");
     const links=buildSiteSearchIndex(lang).entries.map(x=>x.href);
-    const guide=html.split('id="archaeologie-themen"')[1].split('</nav>')[0];
+    assert.ok(html.includes('id="archaeologie-themen" data-arch-overview'));
+    assert.ok(html.includes('href="#karte-nil"')&&html.includes('href="#zawyet"'));
+    const guide=html.split('<nav class="ak-directory"')[1].split('</nav>')[0];
     assert.equal((guide.match(/<a /g)||[]).length,8);
     for(const [id] of chapters){
       assert.ok(guide.includes('href="#'+id+'"'));

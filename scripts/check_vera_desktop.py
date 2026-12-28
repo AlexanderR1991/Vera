@@ -60,8 +60,22 @@ window.onload=()=>{
             w.dispatchEvent(new w.Event("hashchange"));
           };
           const shown=id=>!one("#"+id).closest("[hidden]");
-          if(!w.location.hash)check(!one(".ak-unit:not([hidden])") && shown("zawyet"),"compact entry");
+          const globe=one(".earth-mounted"), selected=()=>globe.dataset.selected;
+          if(!w.location.hash)check(!one(".ak-unit:not([hidden])") && !shown("zawyet")
+            && globe.clientHeight>400 && !one(".lab-grid").offsetHeight,"map only");
           check(!one(".ak-viewer iframe") && all(".ak-directory a").length===8,"on-demand scene");
+          route("karte-nil");
+          check(selected()==="khufu" && shown("ort-khufu") && all("[data-location][data-theme=nile]").length===26,"Nile zoom");
+          route("ort-rapa-nui");
+          check(selected()==="rapa-nui" && !shown("ort-khufu") && shown("ort-rapa-nui"),"Pacific station");
+          click("[data-theme-filter=nile]");
+          check(all("[data-place]:not([hidden])").length===26,"Nile place filter");
+          click("[data-theme-filter=all]");
+          check(all("[data-place]:not([hidden])").length>=64,"global place filter");
+          route("fragen");
+          check(globe.hidden && one(".lab-grid").offsetHeight>0 && one(".ak-return a").hash==="#ort-rapa-nui","questions from globe");
+          route("zawyet");
+          check(shown("zawyet") && globe.hidden && all("#zawyet a[data-visit]").length===2,"3D entry");
           route("nilatlas");
           check(shown("nilatlas") && one(".nl-ready") && all("[data-nl=siteId] option").length===26,"Nile sites");
           check(one("[data-nl-out=site]").textContent.includes("28 m"),"Djoser shaft");
@@ -74,6 +88,8 @@ window.onload=()=>{
           check(one("[data-nl-out=geo]").textContent.includes("Ghoneim"),"former Nile branch");
           click("#nil-himmel");
           check(one(".nl-sky") && one("[data-nl-out=sky]").textContent.includes("Alnitak"),"Nile sky");
+          route("nilort-abu");
+          check(one("[data-nl=siteId]").value==="abu","site-specific link from globe");
           route("hancock");
           check(shown("hancock") && all(".hc-entry").length===30,"Hancock records");
           check(one(".hc-count b").textContent==="9","scale degeneracy");
@@ -93,7 +109,8 @@ window.onload=()=>{
           route("find-ybc");
           check(shown("find-ybc") && one("#find-ybc").closest("details").open,"atlas source");
           route("archaeologie-themen");
-          check(shown("zawyet") && !one(".ak-unit:not([hidden])"),"back to guide");
+          check(!shown("zawyet") && !one(".ak-unit:not([hidden])") && !globe.hidden
+            && !one(".lab-grid").offsetHeight && selected()==="nil","back to globe");
           route("spuren");
           const plot=q=>one("[data-gz-plot="+q+"] strong").textContent.replaceAll(",",".");
           check(plot("radar").includes("0.955"),"radar baseline");
@@ -180,6 +197,9 @@ window.onload=()=>{
         continue;
       }
       if(frame.hasAttribute("data-home")){
+        const labLink=one("a.home-research");
+        check(labLink && labLink.href===new URL("open-source-forschung/",doc.URL).href
+          && !one(".home-research a") && labLink.scrollWidth<=labLink.clientWidth+1,"one direct lab link");
         const strip=one("[data-unity-strip]");
         check(strip.offsetHeight>=44 && strip.offsetHeight<=94,"narrow homepage strip");
         check(strip.scrollWidth<=strip.clientWidth+2 && !one("[data-space]"),"strip fits");
