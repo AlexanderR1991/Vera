@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {accounts,shipment} from "../src/lib/human-ledger.mjs";
-import {compareSky} from "../src/lib/human-sky.mjs";
+import {compareSky,scanSky} from "../src/lib/human-sky.mjs";
 import {tombs,chapters,bridges,sources} from "../src/lib/human-computer.mjs";
 import {buildSiteSearchIndex} from "../src/lib/site-search-index.mjs";
 import {categories} from "../src/lib/research-lab.mjs";
@@ -46,7 +46,17 @@ test("Only The Human Computer in archaeology, with both languages and a preserve
   for(const lang of ["de","en"]){
     const base="/Vera/"+lang+"/open-source-forschung/archaeologie/#";
     const links=buildSiteSearchIndex(lang).entries.map(x=>x.href).filter(h=>h.startsWith(base)).map(h=>h.slice(base.length));
-    const wanted=["human-computer","run-r24","papyrus-h","sternprobe","lesarten",...chapters.map(x=>x.id),...tombs.map(x=>"amt-"+x.name.split(" ")[1])];
+    const wanted=["human-computer","run-r24","papyrus-h","sternprobe","datierung","lesarten",...chapters.map(x=>x.id),...tombs.map(x=>"amt-"+x.name.split(" ")[1])];
     assert.deepEqual(links.sort(),wanted.sort());
   }
+});
+
+test("Changing the northern segment shifts the fit, not the southern separation",()=>{
+  const a=scanSky(32.6),b=scanSky(31.2);
+  assert.deepEqual(a.best.map(x=>x.year),[2492,2333,2359,2381]);
+  assert.deepEqual([a.joint.year,b.joint.year,a.withinHalf,b.withinHalf],[2407,2503,34,28]);
+  assert.deepEqual([a,b].map(x=>+x.joint.error.toFixed(2)),[.42,.44]);
+  assert.ok(a.minimumPair>21.18 && a.maximumPair<21.27);
+  assert.ok(a.minimumPair-a.shaftPair>15);
+  assert.equal(a.minimumPair,b.minimumPair);
 });

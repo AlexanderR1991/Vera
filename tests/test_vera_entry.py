@@ -159,7 +159,7 @@ class ResearchLabTests(unittest.TestCase):
                       'href="#run-r19"', 'data-project="seal"', 'data-grade="blue"', 'data-lab-topic="lab-klima"',
                       'data-rule="0"', 'data-sector="7"', 'data-verdict="early"', 'data-trace', 'href="#iris"',
                       'id="hc-period"', 'id="hc-swap"', 'href="#lesarten"', 'id="amt-4513"', LEDGER,
-                      'id="sternprobe"', 'id="pair-logik"', 'href="BASEklima/#run-r19"', 'href="BASEarchaeologie/"'):
+                      'id="sternprobe"', 'href="#datierung"', 'id="pair-logik"', 'href="BASEklima/#run-r19"', 'href="BASEarchaeologie/"'):
             with self.subTest(token=token):
                 changed = {k: v.replace(token, "") for k, v in html.items()}
                 self.assertEqual({e[:2] for e in verify(changed)}, {"de", "en"})

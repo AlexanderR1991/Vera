@@ -17,7 +17,7 @@ FEEDBACK = REPOSITORY + "/issues/new?template=kritik.yml"
 ENTRIES = {"de": "vera-fragen", "en": "ask-vera"}
 
 
-STUDY = {"human-computer", "papyrus-h", "grabamt", "lesarten", "sternprobe", "prozessor", "himmel", "pruefplan"}
+STUDY = {"human-computer", "papyrus-h", "grabamt", "lesarten", "sternprobe", "datierung", "prozessor", "himmel", "pruefplan"}
 LEDGER = "https://aeraweb.org/wp-content/uploads/2024/09/AERAgram23_1-2.pdf#page=21"
 EARTH_PHOTOS = ("upsala", "elbe", "sandy-cay")
 AURORA = "iss043-e-86375"

@@ -17,7 +17,7 @@ const degrees=(n:number)=>fmt(Number(n.toFixed(2)),i)+"°";
 const nav=[
   ["papyrus-h",t("Nachrechnen","Recalculate")],["grabamt",t("Gräber","Tombs")],
   ["lesarten",t("Hieroglyphen","Hieroglyphs")],["prozessor",t("Cheops","Khufu")],
-  ["sternprobe",t("Sterne","Stars")],["pruefplan",t("Prüfplan","Protocol")]
+  ["sternprobe",t("Sterne","Stars")],["datierung",t("Datierung","Dating")],["pruefplan",t("Prüfplan","Protocol")]
 ];
 const words=[
   ["jmj-r",t("Vorsteher oder Aufseher. Der Titel zeigt Verantwortung an. Die konkrete Tätigkeit ergibt sich erst aus dem Zusammenhang.","Overseer or supervisor. The title indicates responsibility. The actual work depends on context.")],
@@ -120,8 +120,36 @@ const words=[
       </tr>)}</tbody>
     </table></div>
     <p class="thc-note">{t("Min. ist der kleinste Abstand im Lauf eines Sterntags für jeden Stern einzeln. Gleichzeitig gilt für den Moment, in dem Alnitak am höchsten steht. Sirius verfehlt seine Richtung dann um rund 20°. Die symbolische Deutung braucht keine Gleichzeitigkeit.","Min. is each star’s smallest offset over a sidereal day. Together is the instant Alnitak reaches its highest point. Sirius then misses its direction by around 20°. A symbolic interpretation need not require simultaneity.")}</p>
+    <div id="datierung">
+      <h4>{t("Kann der Himmel das Baujahr verraten?","Can the sky date construction?")}</h4>
+      <p>{t("Wir prüfen 1.001 Modelljahre von 3000 bis 2000 v. Chr. Für einen einzigen Moment genügen schon zwei Sterne als Gegenprobe. Die Südrichtungen liegen im Modell 5,39° auseinander, Alnitak und Sirius über den ganzen Zeitraum rund 21,2°. Die Erddrehung verschiebt beide Sterne gemeinsam. Sie kann diese Lücke nicht schließen.","We test 1,001 model years from 3000 to 2000 BCE. Two stars suffice to test a single instant. The model southern axes are 5.39° apart, while Alnitak and Sirius stay about 21.2° apart throughout. Earth’s rotation moves both stars together. It cannot close this gap.")}</p>
+      <svg viewBox="0 0 360 128" width="100%" style="max-width:37rem" role="img" aria-label={t("Zwei Winkel im selben Maßstab. Sternabstand 21,2 Grad, Schachtabstand 5,39 Grad.","Two angles on one scale. Stars 21.2 degrees apart, shaft directions 5.39 degrees apart.")}>
+        {[[21.2,38,"#b7dcec"],[5.3922,99,"#edc18a"]].map(([a,y,color])=><g transform={"translate(12 "+y+")"} stroke={String(color)} fill="none">
+          <path d={"M160 "+(-160*Math.tan(Number(a)*Math.PI/360))+"L0 0L160 "+(160*Math.tan(Number(a)*Math.PI/360))} stroke-width="1.5"/>
+          <text x="179" y="5" stroke="none" fill={String(color)} font-size="14">{Number(y)===38?t("Sterne","Stars"):t("Schächte","Shafts")} · {degrees(Number(a))}</text>
+        </g>)}
+      </svg>
+      <p>{t("Erlauben wir jedem Stern eine eigene Uhrzeit, finden wir für Alnitak die beste Annäherung 2492, für Thuban 2333, für Sirius 2359 und für Kochab 2381 v. Chr. Diese Einzelwerte widersprechen einer eindeutigen Datierung. Deshalb testen wir auch, wann die größte der vier Abweichungen am kleinsten ist.","Allowing each star its own time gives the closest matches for Alnitak in 2492, Thuban in 2333, Sirius in 2359 and Kochab in 2381 BCE. These separate fits do not give one date. We also ask which year minimises the largest of the four errors.")}</p>
+      <div class="thc-books"><table>
+        <caption>{t("Gleiche Sterne, andere Messstrecke","Same stars, different measured segment")}</caption>
+        <thead><tr>{[t("Oben N","Upper N"),t("Jahr v. Chr.","Year BCE"),t("Größter Fehler","Max. error"),t("Jahre ≤ 0,5°","Years ≤ 0.5°")].map(x=><th scope="col">{x}</th>)}</tr></thead>
+        <tbody>
+          <tr><th scope="row">{degrees(32.6)}</th><td>2407</td><td>{degrees(.41517)}</td><td>34</td></tr>
+          <tr><th scope="row">{degrees(31.2)}</th><td>2503</td><td>{degrees(.44428)}</td><td>28</td></tr>
+        </tbody>
+      </table></div>
+      <p class="thc-note">{t("Die letzte Spalte zählt die Jahre, in denen alle vier Einzelabweichungen höchstens ein halbes Grad betragen. Das ist eine gewählte Toleranz. Der Wechsel zwischen zwei vermessenen Abschnitten verschiebt die beste Näherung um 96 Jahre. Keines dieser Jahre datiert den Bau.","The last column counts years in which all four individual offsets are at most half a degree. This tolerance is a choice. Changing between two surveyed sections shifts the best fit by 96 years. Neither year dates construction.")}</p>
+      <h4>{t("Was hätte man empfangen können?","What could people have received?")}</h4>
+      <p>{t("Draußen lässt sich ein wiederkehrender Sterndurchgang als Zeitsignal beobachten. Ein Mensch könnte es per Ruf oder Notiz weitergeben. Am Bau wäre ein Lichtempfänger eine andere Hypothese. Sie braucht einen Weg für das Licht, eine messbare Veränderung und eine Regel zum Ablesen. Ein gerader Strahl aus dem Stern bis in die Kammer scheitert an der Schachtgeometrie.","Outdoors, a recurring stellar transit can be observed as a time signal. A person could pass it along by voice or in writing. A built-in light receiver would require a light path, a measurable change and a rule for reading it. The geometry rules out a straight ray from the star into the chamber.")}</p>
+      <div class="thc-cite">
+        <a href="https://gizamedia.rc.fas.harvard.edu/documents/trimble_mio_10_1964.pdf#page=2">V. Trimble · Orion, 1964 ↗</a>
+        <a href="https://www.nature.com/articles/35042510">K. Spence · Nature, 2000 ↗</a>
+        <a href="https://www.nature.com/articles/35089140">Nature · 2001 ↗</a>
+        <a href="https://github.com/AlexanderR1991/Vera/blob/main/src/lib/human-sky.mjs">scanSky ↗</a>
+      </div>
+    </div>
     <details id="sternmethode"><summary>{t("Wie empfindlich ist das Ergebnis?","How sensitive is the result?")}</summary>
-      <p>{t("Für Thuban sinkt der kleinste Abstand von 1,33° auf 0,07°, wenn wir oben im Norden die äußeren elf Meter mit 31,2° wählen. Unten im Norden ist schon die Neigung um etwa 2° unsicher. Für 2500 v. Chr. statt 2570 v. Chr. sinkt Alnitaks Abstand von 0,38° auf 0,04°. Die Nachkommastellen beschreiben das Modell. Sie geben keine Messgenauigkeit an.","For Thuban the minimum offset falls from 1.33° to 0.07° if we take the outer eleven metres of the upper north shaft at 31.2°. The lower northern slope itself is uncertain by about 2°. Using 2500 rather than 2570 BCE reduces Alnitak’s offset from 0.38° to 0.04°. Decimal places describe model output, not measurement precision.")}</p>
+      <p>{t("Für Thuban sinkt der kleinste Abstand von 1,33° auf 0,07°, wenn wir oben im Norden die äußeren elf Meter mit 31,2° wählen. Unten im Norden variieren lokale Messwerte von 33,3° bis 40,1°. Die 39,12° sind eine Modellannahme. Für 2500 v. Chr. statt 2570 v. Chr. sinkt Alnitaks Abstand von 0,38° auf 0,04°. Die Nachkommastellen beschreiben das Modell. Sie geben keine Messgenauigkeit an.","For Thuban the minimum offset falls from 1.33° to 0.07° if we take the outer eleven metres of the upper north shaft at 31.2°. Lower northern measurements vary locally from 33.3° to 40.1°. The 39.12° slope is a model assumption. Using 2500 rather than 2570 BCE reduces Alnitak’s offset from 0.38° to 0.04°. Decimal places describe model output, not measurement precision.")}</p>
       <p>{t("HYG-Sternpositionen mit linearer Raumbewegung und Präzession nach Vondrák et al. Wir vergleichen die Deklinationen und zur gemeinsamen Zeit den räumlichen Winkel. Ohne Atmosphäre, Tageslicht und freie Sicht. Eine zeitgenössische Zuordnung der vier Sterne zu den vier Schächten fehlt.","HYG positions with linear space motion and precession after Vondrák et al. We compare declinations and, at the common time, angular separation in space. Atmosphere, daylight and obstructions are omitted. No contemporary assignment of the four stars to these shafts has been established.")}</p>
       <div class="thc-cite">
         {shaftLinks.map((url,j)=><a href={url}>Upuaut · {paths[j]} ↗</a>)}

@@ -18,7 +18,7 @@ for (const lang of ["de", "en"]) {
         // terms. Giving it the full page would also match unrelated exercises.
         if (fragment) {
           if (!/^[a-z0-9-]+$/.test(fragment) ||
-              !new RegExp(`<section\\b[^>]*\\sid=["']${fragment}["']`, "i").test(html)) {
+              !new RegExp(`<(?:section|article|details)\\b[^>]*\\sid=["']${fragment}["']`, "i").test(html)) {
             throw new Error("Missing indexed section " + item.href);
           }
           continue;

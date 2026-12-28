@@ -21,6 +21,11 @@
 .thc :is(th,td){font-weight:400;text-align:right;padding:.55rem 2%;border-bottom:1px solid #ccbeaa}
 .thc th:first-child{text-align:left;padding-left:3%}
 .thc tr>*:last-child{color:#963222;padding-right:3%;font-weight:600}
+#datierung{margin-top:2rem}
+#datierung svg{display:block;margin:1.6rem 0}
+#sternprobe table{line-height:1.3}
+#sternprobe th{hyphens:auto}
+#sternprobe .thc-books tr>*:last-child{color:#523d29}
 .thc #papyrus-h tbody tr:last-child>*{border-top:2px solid #776551;font-weight:650}
 .v-lab .thc section .thc-note,.v-lab .thc .thc-limit,.thc dd{color:var(--slate)}
 .v-lab .thc .thc-note{font-size:.92rem}

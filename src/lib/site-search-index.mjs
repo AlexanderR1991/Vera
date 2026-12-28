@@ -64,6 +64,7 @@ export function buildSiteSearchIndex(lang) {
     study("papyrus-h","Papyrus H",i?"Compare two accounts of provisions.":"Zwei Abrechnungen im Vergleich.","Wadi el-Jarf");
     study("lesarten",i?"Reading hieroglyphs":"Hieroglyphen lesen","G 1457 · jmj-r Axt-xwfw");
     study("sternprobe",i?"Four stars at the same time?":"Vier Sterne zur selben Zeit?","Alnitak · Thuban · Sirius · Kochab","Orion Präzession precession");
+    study("datierung",i?"Can the sky date construction?":"Kann der Himmel das Baujahr verraten?",i?"Test reception and timing across 1,001 years.":"Empfang und Datierung über 1.001 Jahre prüfen.","Sternenhimmel");
     for(const x of tombs) study("amt-"+x.name.split(" ")[1],x.name,x.body[i]);
     for(const x of chapters) study(x.id,x.q[i],x.data[i],x.label[i]);
   }
