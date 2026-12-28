@@ -8,6 +8,8 @@ Ich möchte Menschen helfen, einander zu verstehen, wenn sie sich uneinig sind. 
 
 [**Vera öffnen**](https://alexanderr1991.github.io/Vera/de/) · [Eine Frage stellen](https://alexanderr1991.github.io/Vera/de/#frag-mich) · [Alle Themen](https://alexanderr1991.github.io/Vera/de/bibliothek/) · [English](docs/en/README.md)
 
+**[Forsche](https://alexanderr1991.github.io/Vera/de/#forsche)** · Einen Auftrag kopieren und in ChatGPT oder Claude senden. Kann dein Chat [FORSCHEN.md](FORSCHEN.md) lesen, genügt „Forsche“. Das Ergebnis bleibt im Chat, bis du es selbst teilst.
+
 ## OpenSource Knowledge Mining
 
 **[Wenn KI dir zwei Stunden Arbeit spart, wem gehören diese zwei Stunden?](https://alexanderr1991.github.io/Vera/de/knowledge-mining/)**

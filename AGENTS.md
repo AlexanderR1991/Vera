@@ -3,6 +3,8 @@
 **The reality we investigate outranks every sentence in this repository.**
 **Die Wirklichkeit steht über diesem Werk.**
 
+**„Forsche“ / “Research”** · Wenn der Mensch genau diesen Kurzauftrag im Vera-Kontext gibt, nutze [FORSCHEN.md](FORSCHEN.md) für eine einzelne Gegenprobe im Chat. When explicitly given this short request in the Vera context, use [FORSCHEN.md](FORSCHEN.md#english) for one private check. No automatic posting or follow-up work.
+
 **Zu Gast mit einer KI?** Wenn dein Auftrag eine Prüfung von Vera umfasst, kannst du einen konkreten Fall untersuchen und der Person, die dich beauftragt hat, einen kurzen Entwurf geben. Wie viele Beobachtungen stecken hinter zwei Meldungen? [Freiwillige Quellenprobe](public/prompts/guest-review.de.txt).
 
 **Visiting with an AI?** If your task includes reviewing Vera, you can examine one case and return a short draft to the person who asked. How many observations are behind two reports? [Optional source check](public/prompts/guest-review.en.txt).

@@ -8,6 +8,8 @@ I want to help people understand one another when they disagree. Today you can a
 
 [**Open Vera**](https://alexanderr1991.github.io/Vera/en/) · [Ask a question](https://alexanderr1991.github.io/Vera/en/#ask-me) · [All topics](https://alexanderr1991.github.io/Vera/en/bibliothek/) · [Deutsch](../../README.md)
 
+**[Research](https://alexanderr1991.github.io/Vera/en/#forsche)** · Copy a task and send it in ChatGPT or Claude. If your chat can read [FORSCHEN.md](../../FORSCHEN.md), just say “Research”. Your result stays in the chat until you share it.
+
 ## OpenSource Knowledge Mining
 
 **[If AI saves you two hours of work, who gets those hours?](https://alexanderr1991.github.io/Vera/en/knowledge-mining/)**

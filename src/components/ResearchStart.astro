@@ -1,0 +1,71 @@
+---
+import {lab} from "../lib/research-snapshot.mjs";
+import {absoluteFor} from "../lib/paths.mjs";
+import {researchSlug} from "../lib/open-research.mjs";
+import {researchCards} from "../lib/research-start.mjs";
+const {lang, compact = false} = Astro.props;
+const t = (de:string,en:string) => lang === "en" ? en : de;
+const cards = researchCards(lab,lang);
+const instructions = "https://github.com/AlexanderR1991/Vera/blob/main/FORSCHEN.md";
+---
+<div class:list={["quick-research", {compact}]} id="forsche" data-quick-research
+  data-language={lang} data-cases={JSON.stringify(cards)}
+  data-lab-url={absoluteFor(lang,researchSlug)} data-feedback-url={absoluteFor(lang,"mitwirken","rueckmeldung")}>
+  <a data-plain href={instructions}>{t("Forsche · Auftrag lesen","Research · Read the task")} ↗</a>
+  <div class="quick-line" hidden data-controls>
+    <button type="button" class="quick-copy" data-run aria-describedby="quick-hint">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="7" y="7" width="10" height="11" rx="2"/><path d="M12 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/>
+      </svg>
+      {t("Forsche","Research")}
+    </button>
+    <span id="quick-hint" data-hint>{t("Auftrag für ChatGPT oder Claude kopieren","Copy a task for ChatGPT or Claude")}</span>
+    <button type="button" data-expand aria-controls="quick-review" aria-expanded="false">{t("Mehr","More")}</button>
+  </div>
+  <div role="status" aria-live="polite" data-status></div>
+  <div data-chats hidden>
+    <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a>
+    <a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Claude ↗</a>
+  </div>
+  <div id="quick-review" hidden>
+    <label for="quick-text">{t("Dein Auftrag","Your task")} · <span data-id></span></label>
+    <textarea id="quick-text" rows="8" readonly spellcheck="false"></textarea>
+    <div class="quick-options">
+      <button type="button" data-next>{t("Andere Aufgabe","Another task")}</button>
+      <a data-background href={instructions}>{t("Versuch ansehen","View experiment")} →</a>
+    </div>
+    <p>{t("Eine Runde nutzt dein eigenes KI-Kontingent. Vera erhält weder Credits noch Chatverlauf. Nur du kannst nach der Prüfung einen neuen Einwand teilen.",
+      "One round uses your own AI allowance. Vera receives no credits or chat history. Only you can share a new objection after checking it.")}</p>
+    <a href={absoluteFor(lang,"mitwirken","rueckmeldung")}>{t("Rückmeldung vorbereiten","Prepare feedback")} →</a>
+  </div>
+</div>
+<script>
+  import {mountResearchStart} from "../client/research-start.mjs";
+  document.querySelectorAll("[data-quick-research]").forEach(mountResearchStart);
+</script>
+<style>
+  .quick-research{scroll-margin-top:7rem;max-width:100%;padding:.85rem 0;border-bottom:1px solid #394b55;
+    color:var(--vera-ice);font:500 .9rem/1.45 var(--sans);text-align:left;overflow-wrap:anywhere}
+  .quick-research.compact{width:min(100%,32rem);margin:0;padding:.65rem .8rem;
+    background:#101a22;border:1px solid #394b55;border-top:0;font-size:.83rem}
+  .quick-research [hidden]{display:none!important}
+  .quick-line,.quick-options,[data-chats]{display:flex;align-items:center;gap:.45rem 1rem;flex-wrap:wrap}
+  #quick-hint{flex:1 1 8rem;min-width:0}
+  .quick-research button,.quick-research a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+    gap:.5rem;padding:.3rem 0;max-width:100%;background:transparent;border:0;color:var(--vera-ice);font:inherit;
+    cursor:pointer;text-decoration:underline;text-underline-offset:.18em}
+  .quick-research .quick-copy{padding:.5rem 1rem;border-radius:4rem;background:#abe4ef;color:#0b1921;
+    font:600 1rem/1.15 var(--sans);text-decoration:none}
+  .quick-research .quick-copy:hover{background:#e2fcff}
+  .quick-research [data-expand]{min-width:44px;margin-left:auto}
+  .quick-research :is(a,button,textarea):focus-visible{outline:2px solid var(--vera-signal);outline-offset:3px}
+  .quick-research [data-status]:not(:empty){padding-top:.6rem;color:var(--vera-paper)}
+  #quick-review{margin:.65rem 0 0;padding-top:.8rem;border-top:1px solid #394b55;max-width:44rem}
+  #quick-review p{margin:.5rem 0;color:var(--vera-paper);font:normal .88rem/1.5 var(--sans)}
+  #quick-text{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding:.75rem;
+    margin-top:.4rem;border:1px solid #536a74;border-radius:5px;color:#edf6fb;background:#0a1015;
+    font:normal 1rem/1.45 var(--sans);resize:vertical}
+  @media(max-width:58rem){.quick-research.compact{width:min(100%,26rem);margin-inline:auto}}
+  @media(max-width:30rem){.quick-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45rem}
+    #quick-hint{grid-column:1/-1;grid-row:2}.quick-research [data-expand]{padding-inline:.4rem}}
+</style>

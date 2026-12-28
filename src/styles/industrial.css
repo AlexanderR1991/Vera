@@ -85,7 +85,7 @@ a:hover { color: var(--gold-bright); }
   font:italic 400 clamp(1.24rem,2.1vw,2rem)/1.22 var(--serif);
   letter-spacing:-.02em;
 }
-.home-research+.home-paper{margin-top:.75rem}
+.home-research+.quick-research+.home-paper{margin-top:.75rem}
 .home-paper {
   display:grid;
   grid-template-columns:clamp(2.6rem,4vw,3.6rem) minmax(0,1fr) auto;

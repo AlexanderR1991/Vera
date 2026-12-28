@@ -1,4 +1,5 @@
 ---
+import ResearchStart from "./ResearchStart.astro";
 import {pathFor} from "../lib/paths.mjs";
 import {topicSlug} from "../lib/lab-routes.mjs";
 import {topicOf,anchor,locale} from "../lib/research-lab.mjs";
@@ -16,6 +17,7 @@ const roots=runs.map(run=>{
 const items=stream.items.map(({title,url})=>({title,url}));
 const payload=JSON.stringify({lab,roots,items,i}).replace(/</g,"\\u003c");
 ---
+<ResearchStart {lang} />
 <section id="forschungsmotor" aria-label={t("Forschungsmotor","Research engine")}>
 <details class="v-engine">
   <summary>
