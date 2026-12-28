@@ -1,0 +1,106 @@
+/* Venus · scope the exhibit away from the Giza study and the catalogue. */
+.v-lab .vx{
+  --copper:#ffc895;--ink:#f3f5f6;--ash:#bac7cf;--hair:#394148;
+  color:var(--ink);font:400 1rem/1.6 var(--sans);background:#070b0e;
+  scroll-margin-top:5.5rem;overflow-wrap:anywhere;isolation:isolate
+}
+.vx *, .vx *::before,.vx *::after{box-sizing:border-box}
+.vx :is(section,.vx-site){scroll-margin-top:6rem}
+.v-lab .vx :is(h2,h3,h4){color:var(--ink);font:400 clamp(2.2rem,4vw,3.8rem)/1.07 var(--serif);letter-spacing:-.036em;text-wrap:balance}
+.v-lab .vx h4{font-size:clamp(1.5rem,2.25vw,2.2rem);letter-spacing:-.021em}
+.v-lab .vx p{font:400 1rem/1.58 var(--sans);color:#d1d8dd;max-width:70ch;text-wrap:pretty}
+.v-lab .vx :is(h3,h4,p)+p{margin-top:.95rem}
+.vx figure{margin:0;position:relative}
+.vx img,.vx svg{display:block;width:100%;height:auto}
+.vx figcaption,.vx .vx-meta,.vx .vx-note,.vx button,.vx .vx-links,.vx .vx-table,.vx .vx-picker strong{
+  color:var(--ash);font:400 .78rem/1.5 var(--vera-mono);font-variant-numeric:tabular-nums
+}
+.vx .vx-meta{font-size:.77rem;letter-spacing:.11em;text-transform:uppercase;color:var(--copper);margin-bottom:1.15rem}
+.vx .vx-meta i{display:inline-block;width:.58rem;height:.58rem;border:1px solid currentColor;border-radius:50%;margin-right:.48rem}
+.vx .vx-hero,.vx .vx-hubble,.vx .vx-demo{display:grid;grid-template-columns:46% minmax(0,1fr);align-items:center}
+.vx .vx-hero{background:radial-gradient(ellipse at 71% 44%,#4b281c55,transparent 56%),#06090c;position:relative}
+.vx .vx-intro{padding:clamp(1rem,4vw,3.6rem) 0 clamp(1rem,4vw,3.6rem) clamp(1.2rem,4vw,3.6rem);z-index:1}
+.v-lab .vx .vx-intro h2{font-size:clamp(3.2rem,7.3vw,6.65rem);letter-spacing:-.05em;line-height:.98}
+.v-lab .vx .vx-intro p{font-size:clamp(1rem,1.44vw,1.24rem);margin-top:1.65rem;max-width:35ch}
+.vx .vx-planet{aspect-ratio:1;align-self:center;margin-bottom:1.8rem;color:#fcfdff}
+.vx .vx-planet img{width:83.3333%;position:absolute;inset:8.3333%;filter:drop-shadow(0 0 16px #fc843524)}
+.vx .vx-planet svg{position:absolute;inset:0}
+.vx svg text{font:18px var(--vera-mono);fill:white;stroke:#030709;stroke-width:4;paint-order:stroke}
+.vx .vx-planet figcaption{position:absolute;top:98%;text-align:center;width:100%;font-size:.68rem}
+.vx .vx-links,.vx .vx-controls{display:flex;align-items:center;gap:.45rem 1.4rem;flex-wrap:wrap;margin-top:1.55rem}
+.vx .vx-links a,.vx .vx-story a{display:inline-flex;align-items:center;min-height:44px;font:500 .9rem/1.35 var(--sans)}
+.v-lab .vx a:hover{text-decoration:underline;text-underline-offset:.2em;color:white}
+.v-lab .vx a.vx-cta{padding:.75rem 1.12rem;background:var(--copper);color:#24190e;border-radius:2px}
+.v-lab .vx a.vx-cta:hover{background:#ffdfb9}
+.vx :is(button,a):focus-visible{outline:2px solid white;outline-offset:3px}
+.vx .vx-verdict{display:flex;align-items:center;gap:1.4rem 6%;border-top:1px solid #795844;padding:1.75rem clamp(1.2rem,4vw,3.6rem);background:linear-gradient(100deg,#241a14,#0e1216)}
+.vx .vx-verdict strong{white-space:nowrap;font:400 clamp(3rem,5vw,5rem)/1 var(--serif);color:var(--copper)}
+.vx .vx-verdict strong span{font-size:.62em;color:var(--ink)}
+.vx .vx-block,.vx .vx-end{padding:clamp(2rem,5.5vw,5rem) clamp(1.2rem,4vw,3.6rem);border-top:1px solid var(--hair)}
+.vx .vx-story,.vx .vx-strips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin-top:2.4rem}
+.vx .vx-story>div{border-top:1px solid var(--hair);padding-top:1.25rem}
+.vx .vx-story a{margin-top:.55rem}
+.vx .vx-controls{gap:.65rem;align-items:stretch}
+.vx .vx-layout{display:grid;grid-template-columns:45% 1fr;align-items:center;gap:5%;border-top:1px solid var(--hair);margin-top:2rem;padding-top:2rem}
+.vx .vx-layout svg text{font-size:30px}
+.vx .vx-layout figcaption{margin-top:.7rem;text-align:center}
+.vx .vx-layout a{display:inline-flex;align-items:center;font-size:.92rem;min-height:44px;margin-top:.4rem}
+.vx .vx-planet svg g{filter:drop-shadow(0 1px 2px #321606)}
+@media(max-width:54rem){.vx .vx-layout{grid-template-columns:1fr;gap:1.55rem}}
+.vx button{background:#101820;border:1px solid #64717e;color:var(--ink);cursor:pointer;padding:.62rem .95rem;min-height:44px;border-radius:2px}
+.vx button:hover{background:#27303a}
+.vx button[aria-pressed=true]{color:var(--copper);border-color:var(--copper);background:#2b1f17}
+.vx .vx-demo{gap:5%;grid-template-columns:minmax(0,45%) minmax(0,1fr);margin:2rem 0 3.4rem}
+.vx .vx-image,.vx .vx-strip{position:relative}
+.vx .vx-image svg{position:absolute;inset:0}
+.vx .vx-image svg text{font-size:14px}
+.vx .vx-demo figcaption,.vx .vx-hubble figcaption{padding-top:.75rem}
+.vx .vx-picker{display:flex;align-items:center;gap:1.3rem;font-size:.95rem;line-height:1.4;margin:1.25rem 0;max-width:26rem}
+.vx .vx-picker strong{display:block;color:white;margin-top:.7rem}
+.vx .vx-dots{display:grid;grid-template-columns:repeat(3,2.5rem);gap:4px;flex-shrink:0}
+.vx .vx-dots button{padding:0;min-height:2.5rem;display:grid;place-items:center}
+.vx .vx-dots button::after{content:"";width:.44rem;height:.44rem;background:currentColor;border-radius:50%}
+.vx .vx-table>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem .75rem;padding:.55rem 0;border-top:1px solid var(--hair);color:var(--copper)}
+.vx .vx-table>div+div{color:#98eaff}
+.vx [data-coeff]{white-space:pre-wrap;word-spacing:.05rem;letter-spacing:-.025em}
+.v-lab .vx p.vx-note{font-size:.85rem;line-height:1.53;color:var(--ash);margin-top:1rem}
+.vx .vx-strips{margin-top:1.5rem;grid-template-columns:1fr 1fr;gap:1.1rem}
+.vx .vx-strips figure:last-child{grid-column:1/-1;width:calc(50% - .55rem);justify-self:center}
+.vx .vx-strips figcaption{margin-bottom:.55rem}
+.vx .vx-strip>div{display:grid;position:absolute;inset:0;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr}
+.vx .vx-strip span{display:grid;place-items:center;box-shadow:inset 0 0 0 .5px #fff9}
+.vx .vx-strip b{display:grid;place-items:center;min-width:1.6rem;min-height:1.6rem;font:500 .9rem var(--vera-mono);background:#03080cd9;color:white;border-radius:50%}
+.vx .vx-strip .partial b{background:#ffe0b9;color:#161616}
+.vx .vx-strip .void{background:repeating-linear-gradient(135deg,#10253188 0 4px,#435663aa 4px 5px)}
+.vx .vx-hubble{background:black;grid-template-columns:32% minmax(0,1fr);gap:7%}
+.v-lab .vx .vx-hubble h4{margin-top:1.6rem}
+.vx .vx-end{background:#0d141a}
+.vx .vx-end p.vx-note{max-width:90ch;margin-top:1.6rem}
+.lab-label .vx-teaser{display:block;margin-top:.25rem;font:400 .8rem/1.35 var(--sans);letter-spacing:.01em;color:#ffca9b}
+@media(max-width:62rem){
+  .vx .vx-story{gap:1.2rem}
+  .vx .vx-planet figcaption{font-size:.64rem}
+  .vx .vx-meta{font-size:.7rem}
+}
+@media(max-width:54rem){
+  .vx .vx-hero,.vx .vx-demo,.vx .vx-hubble,.vx .vx-story{grid-template-columns:1fr;gap:1.6rem}
+  .vx .vx-intro{padding:2rem 1.2rem 0}
+  .v-lab .vx .vx-intro h2{font-size:clamp(3.35rem,12vw,5.1rem)}
+  .v-lab .vx .vx-intro p{margin-top:1.1rem}
+  .vx .vx-planet{width:min(100%,29rem);justify-self:center;margin-bottom:2.8rem}
+  .vx .vx-verdict{display:grid;gap:.8rem}
+  .vx .vx-demo figure{width:min(100%,27rem)}
+  .vx .vx-hubble figure{width:min(80%,16rem);justify-self:center}
+  .vx .vx-table>div{flex-direction:column;align-items:start}
+  .vx .vx-links{gap:.35rem 1rem}
+}
+@media(max-width:38rem){
+  .vx .vx-strips{grid-template-columns:1fr}
+  .vx .vx-strips figure:last-child{width:100%}
+  .vx .vx-controls button{flex:1;padding:.55rem .35rem;min-width:7rem;font-size:.72rem}
+  .vx .vx-picker{gap:.75rem;font-size:.88rem}
+  .vx .vx-dots{grid-template-columns:repeat(3,2rem)}
+  .vx .vx-dots button{min-height:2rem}
+  .vx .vx-table{font-size:clamp(.65rem,2.8vw,.78rem)}
+  .vx .vx-planet svg text{font-size:21px}
+}

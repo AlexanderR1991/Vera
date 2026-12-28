@@ -32,7 +32,7 @@ test("Four fixed directions · separate minima are not a simultaneous fix",()=>{
   assert.equal(+compareSky(2570,31.2)[1].minimum.toFixed(2),.07);
   assert.equal(+compareSky(2500)[0].minimum.toFixed(2),.04);
 });
-test("Only The Human Computer in archaeology, with both languages and a preserved offline archive",()=>{
+test("Venus and The Human Computer in archaeology, with both languages and a preserved offline archive",()=>{
   const active=categories.find(g=>g.id==="lab-archaeologie");
   assert.deepEqual(active.items.map(r=>r.id),["R24"]);
   assert.deepEqual(archived.map(r=>r.id),["R20","R21","R22"]);
@@ -46,7 +46,7 @@ test("Only The Human Computer in archaeology, with both languages and a preserve
   for(const lang of ["de","en"]){
     const base="/Vera/"+lang+"/open-source-forschung/archaeologie/#";
     const links=buildSiteSearchIndex(lang).entries.map(x=>x.href).filter(h=>h.startsWith(base)).map(h=>h.slice(base.length));
-    const wanted=["human-computer","run-r24","papyrus-h","sternprobe","datierung","lesarten",...chapters.map(x=>x.id),...tombs.map(x=>"amt-"+x.name.split(" ")[1])];
+    const wanted=["venus","venus-probe","venus-hubble","human-computer","run-r24","papyrus-h","sternprobe","datierung","lesarten",...chapters.map(x=>x.id),...tombs.map(x=>"amt-"+x.name.split(" ")[1])];
     assert.deepEqual(links.sort(),wanted.sort());
   }
 });

@@ -17,7 +17,7 @@ FEEDBACK = REPOSITORY + "/issues/new?template=kritik.yml"
 ENTRIES = {"de": "vera-fragen", "en": "ask-vera"}
 
 
-STUDY = {"human-computer", "papyrus-h", "grabamt", "lesarten", "sternprobe", "datierung", "prozessor", "himmel", "pruefplan"}
+STUDY = {"venus", "venus-probe", "venus-hubble", "human-computer", "papyrus-h", "grabamt", "lesarten", "sternprobe", "datierung", "prozessor", "himmel", "pruefplan"}
 LEDGER = "https://aeraweb.org/wp-content/uploads/2024/09/AERAgram23_1-2.pdf#page=21"
 EARTH_PHOTOS = ("upsala", "elbe", "sandy-cay")
 AURORA = "iss043-e-86375"
@@ -334,9 +334,9 @@ def check_lab(read, entries):
                 required = {url + "#" + key for key in STUDY - {"human-computer", "himmel"}} | {LEDGER}
                 if (not controls <= page.ids or page.duplicates & controls or page.ids & legacy
                         or not required <= links):
-                    errors.append(f"{path}: incomplete Human Computer study or retired chapter present")
+                    errors.append(f"{path}: incomplete Venus or Human Computer study or retired chapter present")
                 else:
-                    print(f"{path}{slug}: The Human Computer, tombs, ledger, shafts and links verified")
+                    print(f"{path}{slug}: Venus, radar controls, Hubble, The Human Computer, tombs, ledger, shafts and links verified")
             elif ("querfrage" not in page.ids or "pair-" + slug not in pages["archaeologie"].ids):
                 errors.append(f"{path}{slug}: missing cross-topic question")
         if set(runs) != set(expected):
@@ -373,6 +373,32 @@ def check_lab(read, entries):
         if not errors:
             print(f"{path}: {len(topics)} linked pages, {len(demos)} demos, {len(runs)} graded entries, "
                   f"{days} days, methane, harbour, six bridges and archaeology controls verified")
+    return errors
+
+
+def check_venus_images(live):
+    """Ensure the published radar plates and UV archive image match this build."""
+    errors = []
+    files = ["globe.webp", "hubble.png"]
+    files += [place + tail + ".webp" for place in ("alpha", "maxwell") for tail in ("", "-e", "-w", "-outer")]
+    for name in files:
+        path = f"images/venus/{name}"
+        try:
+            expected = (ROOT / "public" / path).read_bytes()
+            if live:
+                url = urljoin(SITE, path)
+                with urlopen(Request(url, headers={"Cache-Control": "no-cache"}), timeout=15) as response:
+                    if response.status != 200 or response.url != url:
+                        raise ValueError("unexpected image response")
+                    data = response.read(len(expected) + 1)
+            else:
+                data = (DIST / path).read_bytes()
+            if not data or data != expected:
+                raise ValueError("Venus image differs from the checked source")
+        except (OSError, ValueError) as error:
+            errors.append(f"{path}: {error}")
+    if not errors:
+        print("Venus: all ten radar and cloud images verified against the source")
     return errors
 
 
@@ -515,6 +541,7 @@ def main():
     catalogue = json.loads((ROOT / "src/lib/lab-runs.json").read_text(encoding="utf-8"))
     errors.extend(check_lab(lambda path: read_page(path, args.live), catalogue))
     errors.extend(check_landscapes(args.live))
+    errors.extend(check_venus_images(args.live))
     errors.extend(check_vera_os(args.live, args.revision))
     if not args.live and os.getenv("GITHUB_ACTIONS") == "true":
         from check_vera_desktop import check_desktop
