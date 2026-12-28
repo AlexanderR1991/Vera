@@ -49,6 +49,9 @@ export function buildSiteSearchIndex(lang) {
     add("page", title, pageDescriptions[slug] ?? (lang === "de" ? "Veröffentlichte Projektseite" : "Published project page"),
       route(lang, slug), slug.replace(/-/g, " ") + (slug === "index" ? " WIRKLICH REALLY" : ""));
   }
+  add("page",lang==="de"?"Forschungsmotor":"Research engine",
+    lang==="de"?"Fragen, Gegenproben und Anleitungen zum Mitforschen.":"Questions, counterexamples and practical guides.",
+    route(lang,researchSlug,"forschungsmotor"),"KI-Schwarm Reststück Bus Aufzug Journal Crossref arXiv experiment offcuts access");
   for (const g of categories){
     const i=locale(lang);
     add("page",g.name[i],g.items[0].title[i],route(lang,topicSlug(g.id)),

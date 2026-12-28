@@ -1,0 +1,186 @@
+[
+  {
+    "id": "q.zwei-tausche",
+    "title": [
+      "Welcher Rest darf bleiben?",
+      "Which offcut should stay?"
+    ],
+    "time": 15,
+    "purpose": [
+      "Vor der Schicht prüfen, wann sich das Reservieren eines Reststücks lohnt.",
+      "Before a shift, test when reserving an offcut helps."
+    ],
+    "material": [
+      "Papier, Stift, Lineal. Zeichne zwei Reste A 80 und B 40 mm sowie zwei neue A-Streifen und einen neuen B-Streifen zu je 100 mm. 1 mm steht für 1 cm.",
+      "Paper, pen and ruler. Draw two offcuts A 80 and B 40 mm, two new A strips and one new B strip, each new strip 100 mm. Each mm stands for one cm."
+    ],
+    "steps": [
+      [
+        "Schreibe drei Aufträge auf einzelne Zettel. A 95, A 95 und B 35 cm. Decke die späteren Änderungen in der Tabelle ab.",
+        "Write three order slips. A 95, A 95 and B 35 cm. Cover the later changes in the table."
+      ],
+      [
+        "Ein Fach ist frei. Links bleibt immer A. Rechts spiele beide Möglichkeiten vorab durch. Behalte B nur, wenn du so weniger neue Stangen brauchst. Lege die Wahl fest.",
+        "There is one slot. On the left always keep A. On the right simulate both choices first. Keep B only if it opens fewer bars. Lock the choice."
+      ],
+      [
+        "Decke eine Zeile auf. Arbeite in Reihenfolge A, A, B. Streiche die Länge am kürzesten passenden Rest desselben Profils ab. Falls keiner passt, öffne eine neue Stange. Alle neuen Reste bleiben bis Serienende. Keine Schnittfuge.",
+        "Reveal one row. Process A, A, B in order. Cross off the length on the shortest fitting piece of that profile or open a new bar. Keep all new remainders until the batch ends. Ignore kerf."
+      ],
+      [
+        "Zähle neu begonnene Streifen links und rechts. Beginne jede Zeile mit frischen Zeichnungen und derselben ursprünglichen Wahl. Prüfe danach die Lösung.",
+        "Count new strips on each side. Reset drawings for each row and retain the original choice. Then check the answer."
+      ]
+    ],
+    "columns": [
+      [
+        "Tatsächlich · cm",
+        "Actual · cm"
+      ],
+      [
+        "Immer A",
+        "Keep A"
+      ],
+      [
+        "Geplant",
+        "Planned"
+      ]
+    ],
+    "rows": [
+      "95 / 95 / 35",
+      "75 / 95 / 35",
+      "75 / 95 / 55"
+    ],
+    "answer": [
+      "Neue Stangen links / rechts je Zeile ergeben 3 / 2, 2 / 2, 2 / 3. Im letzten Fall passt der erste Auftrag auf den verworfenen A-Rest.",
+      "New bars left / right by row are 3 / 2, 2 / 2, 2 / 3. In the last case the first job fits the discarded A offcut."
+    ],
+    "stop": [
+      "Wiederhole mit verdeckten Änderungskarten und markiere vorher unsichere Maße. Nur weiterprüfen, wenn in Summe weniger Stangen gebraucht werden und kein Fall schlechter wird. Bei Mehrbedarf abbrechen. Papiermodell, keine Freigabe für die Fertigung.",
+      "Repeat with hidden changes and mark uncertain dimensions first. Continue only if fewer bars are used overall and no case gets worse. Stop at any increase. Paper model only, no production approval."
+    ]
+  },
+  {
+    "id": "q.anschluss",
+    "title": [
+      "Kommt man wirklich bis zum Saal?",
+      "Can you reach the hall?"
+    ],
+    "time": 10,
+    "purpose": [
+      "Ein Einladungsteam prüft, ob die Auskünfte über zwei Etagen zusammenpassen.",
+      "An invitation team checks whether information about two floors fits together."
+    ],
+    "material": [
+      "Vier Zettel für Eingang, Aufzug L, Aufzug R und Saal. Vier Papierstreifen, Stift, ein Stück Faden.",
+      "Four notes for entrance, lift L, lift R and hall. Four paper strips, pen and a piece of thread."
+    ],
+    "steps": [
+      [
+        "Lege Eingang links, L und R übereinander in die Mitte und Saal rechts. Die Aufzüge haben keine Verbindung zueinander.",
+        "Place the entrance on the left, L and R one above the other in the middle and the hall on the right. The lifts do not connect to each other."
+      ],
+      [
+        "Nummeriere die Streifen. 1 verbindet Eingang und L, 2 Eingang und R, 3 L und Saal, 4 R und Saal. Lege bei jeder Ziffer 1 den jeweiligen Streifen aus, bei 0 lasse ihn weg.",
+        "Number the strips. 1 links entrance and L, 2 entrance and R, 3 L and hall, 4 R and hall. For each digit 1 place its strip. Omit it for 0."
+      ],
+      [
+        "Prüfe zuerst getrennt, ob am Eingang und am Saal je ein Streifen liegt. Notiere dann, ob du den Faden ohne Sprung über denselben Aufzug vom Eingang bis zum Saal legen kannst.",
+        "First check for a strip at both the entrance and the hall. Then try to lay the thread continuously from the entrance through one lift to the hall."
+      ],
+      [
+        "Spiele alle vier Zeilen. Markiere jedes Ja ohne vollständigen Weg. Tausche anschließend eine Verbindung und wiederhole den Vergleich.",
+        "Play all four rows. Mark each yes without a complete route. Then change one link and repeat the comparison."
+      ]
+    ],
+    "columns": [
+      [
+        "Streifen 1–4",
+        "Strips 1–4"
+      ],
+      [
+        "Beide Seiten?",
+        "Both sides?"
+      ],
+      [
+        "Weg über?",
+        "Via which lift?"
+      ]
+    ],
+    "rows": [
+      "1010",
+      "1001",
+      "0110",
+      "0101"
+    ],
+    "answer": [
+      "Die Einzelprüfung sagt viermal Ja. Der Faden führt über L, dann zweimal gar nicht, zuletzt über R. Nur ein vollständiger Weg zählt.",
+      "Separate checks say yes four times. The thread runs through L, fails twice, then runs through R. Only a complete route counts."
+    ],
+    "stop": [
+      "Ziel sind null falsche Zusagen bei Erhalt beider möglichen Wege. Bei unklarer Verbindung „ungeprüft“ eintragen. Das Modell belegt keine Zugänglichkeit vor Ort.",
+      "Aim for zero false promises while retaining both valid routes. Mark uncertain links ‘unchecked’. This model cannot certify real-world accessibility."
+    ]
+  },
+  {
+    "id": "q.busuhr",
+    "title": [
+      "Wie frisch ist der Punkt auf der Karte?",
+      "How fresh is the dot on the map?"
+    ],
+    "time": 8,
+    "purpose": [
+      "Ein Team für Fahrgastinformation prüft eine Anzeige, bevor eine alte Nachricht eine neue verdrängt.",
+      "A passenger information team tests a display for old messages displacing newer ones."
+    ],
+    "material": [
+      "Zwei Papierkarten derselben Fahrt, ein Blatt, ein Stift. Markiere zwei unterschiedliche Orte X und Y.",
+      "Two paper cards for the same trip, a sheet and pen. Mark two different places X and Y."
+    ],
+    "steps": [
+      [
+        "Schreibe auf X „gemessen 12:00:00“, auf Y „gemessen 12:01:40“. Halte die Anzeigezeit auf 12:02:00 fest. Beide Uhren gehen gleich.",
+        "Write ‘measured 12:00:00’ on X and ‘measured 12:01:40’ on Y. Freeze display time at 12:02:00. Assume synchronised clocks."
+      ],
+      [
+        "Spiele X vor Y aus und dann Y vor X. Beginne jede Zeile mit leerer Anzeige. Links gewinnt die zuletzt eingetroffene Karte, rechts die neueste Messung.",
+        "Play X then Y, then Y then X. Start each row with a blank display. Left keeps the last arrival, right the latest measurement."
+      ],
+      [
+        "Ziehe die jeweilige Messzeit von der Anzeigezeit ab. Kreise Alter über 90 Sekunden ein. Diese Grenze ist für den Versuch der GTFS-Empfehlung entlehnt.",
+        "Subtract measurement time from display time. Circle ages over 90 seconds. This trial borrows that threshold from GTFS guidance."
+      ],
+      [
+        "Verdecke beide Messzeiten. Trage ein, was du jetzt über das Alter sagen kannst, auch wenn gerade eine Nachricht eingetroffen ist.",
+        "Hide both timestamps. Record what you can say about age now, even if a message just arrived."
+      ]
+    ],
+    "columns": [
+      [
+        "Eingang",
+        "Arrival"
+      ],
+      [
+        "Empfangsregel",
+        "By receipt"
+      ],
+      [
+        "Messzeitregel",
+        "By measurement"
+      ]
+    ],
+    "rows": [
+      "X → Y",
+      "Y → X",
+      "? → ?"
+    ],
+    "answer": [
+      "Alter in Sekunden links / rechts ergibt 20 / 20 und 120 / 20. Ohne Messzeiten bleibt beides unbekannt.",
+      "Ages in seconds left / right are 20 / 20 and 120 / 20. With no measurement times both ages are unknown."
+    ],
+    "stop": [
+      "Eine gute Anzeige bewahrt beide frischen Fälle und verspricht bei fehlender Zeit keine Aktualität. Bei ungleichen Uhren den Test stoppen und die Abweichung zuerst prüfen. Keine echten Fahrgastdaten verwenden.",
+      "A good display preserves both fresh readings and makes no freshness claim with missing times. Stop for mismatched clocks and check the offset first. Use no passenger data."
+    ]
+  }
+]

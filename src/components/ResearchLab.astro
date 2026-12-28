@@ -2,6 +2,7 @@
 import {pathFor} from "../lib/paths.mjs";
 import {labTargets,topicSlug,labSearchText} from "../lib/lab-routes.mjs";
 import {research, researchSlug} from "../lib/open-research.mjs";
+import ResearchEngine from "./ResearchEngine.astro";
 import Archaeology from "./Archaeology.astro";
 import giza from "../../public/research/giza.v1.json" with {type:"json"};
 import {atlasSites} from "../lib/earth-sites.mjs";
@@ -67,6 +68,7 @@ const groups=Object.entries(ranks).filter(([key])=>visibleRuns.some(r=>r.impact=
     </details>
   </DaylightHeader>
   <p class="lab-empty" hidden>{t("Keine passende Untersuchung. Suche kürzer oder wähle alle Farben.","No matching experiment. Try a shorter search or select all colours.")}</p>
+  {!current && <ResearchEngine {lang}/>}
   <div id="kategorien" class="lab-catalogue">
     {!current && <nav aria-label={t("Rubriken","Topics")}>
       {categories.map(group=>
@@ -158,6 +160,7 @@ const groups=Object.entries(ranks).filter(([key])=>visibleRuns.some(r=>r.impact=
                   {r.id==="A7" && <p>{t("Die Spiegelung von Tönen in LilyPond gab den Anstoß. Wie bei gespiegelten Tönen bleibt die Summe der beiden Abstände fest.","LilyPond’s pitch inversion inspired this example. As with paired pitches mirrored around a centre, the two distances have a fixed sum.")}</p>}
                   {r.id==="R19" && <p><a href="#iris">{t("Alle 17 Freisetzungen vergleichen","Compare all 17 releases")} ↗</a> · <a href="https://github.com/AlexanderR1991/Vera/blob/main/docs/methane-replay.md">{t("Rechnung, Daten und Gegenprobe","Calculation, data and counterexample")} ↗</a></p>}
                   <footer><time datetime={r.date}>{issueDate(r.date,lang)}</time>
+                    <a href={pathFor(lang,researchSlug)+"?frage="+r.id+"#forschungsmotor"}>{t("Weiterforschen","Explore follow-ups")} →</a>
                     <a referrerpolicy="no-referrer" href={r.source}>{r.credit} ↗︎</a><a href={"#"+key}>{t("Direktlink","Permalink")} · {r.id}</a>
                   </footer>
                 </div>

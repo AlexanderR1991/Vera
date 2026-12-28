@@ -1,0 +1,38 @@
+{
+  "id": "anschluss",
+  "parent": "A4.refute",
+  "origin": "ai_draft",
+  "kind": "counterexample",
+  "url": "https://gtfs.org/documentation/schedule/reference/#pathwaystxt",
+  "locator": [
+    "GTFS Schedule, pathways.txt, Knoten und Strecken. Eigenes Wegenetz in examples.mjs, paths().",
+    "GTFS Schedule, pathways.txt, nodes and edges. Our own network in examples.mjs, paths()."
+  ],
+  "change": [
+    "Zwei getrennte Aufzüge L und R. Vier mögliche Verbindungen in Reihenfolge Eingang–L, Eingang–R, L–Saal, R–Saal. Keine Querverbindung.",
+    "Two separate lifts L and R. Four possible links in order entrance–L, entrance–R, L–hall, R–hall. No cross-link."
+  ],
+  "finding": [
+    "In 9 von 16 Plänen gibt es je Etage einen Anschluss. Nur 7 haben eine durchgehende Verbindung. Bei 0110 und 1001 verweisen die Etagen auf verschiedene Aufzüge.",
+    "9 of 16 plans have a link on each floor. Only 7 form a continuous path. In 0110 and 1001 the floors lead to different lifts."
+  ],
+  "objection": [
+    "Ein Strich auf Papier bestätigt weder reale Zugänglichkeit noch einen funktionierenden Aufzug.",
+    "A line on paper cannot confirm actual accessibility or a working lift."
+  ],
+  "lesson": [
+    "Bei Übergaben die gemeinsame Kennung beider Teilwege prüfen. Getrennte Häkchen genügen nicht.",
+    "Check that both legs share a handoff ID. Separate ticks are insufficient."
+  ],
+  "next": {
+    "angle": "transfer",
+    "question": [
+      "Verhindert dieselbe Übergabekennung auch eine unerfüllbare Abholung zwischen Ausleihe und Depot?",
+      "Can matching handoff IDs also prevent an impossible pickup between a lending desk and a depot?"
+    ],
+    "test": [
+      "Ersetze beide Aufzüge durch zwei Zeitfenster. Vergleiche getrennte Zusagen mit einem gemeinsamen Zeitfenster, dann berücksichtige die Wegzeit.",
+      "Replace lifts with two time slots. Compare separate promises with one shared time slot, then include travel time."
+    ]
+  }
+}

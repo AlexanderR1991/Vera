@@ -1,0 +1,38 @@
+{
+  "id": "regalfach",
+  "parent": "R1.refute",
+  "origin": "ai_draft",
+  "kind": "counterexample",
+  "url": "https://www.sciencedirect.com/science/article/pii/S0377221725002115",
+  "locator": [
+    "Review zu nutzbaren Resten, Highlights über Datenunsicherheit. Eigener Fall in examples.mjs, bars().",
+    "Usable leftovers review, highlights on data uncertainty. Our own case in examples.mjs, bars()."
+  ],
+  "change": [
+    "Statt der Häufigkeit zählt jetzt, ob ein Rest tatsächlich passt. Ein Platz vor der Serie, danach alle Reste nutzbar. Neue Stangen 100 cm, keine Schnittfuge.",
+    "Compare actual fit against frequency. One slot before the batch, then keep all remainders. New bars are 100 cm with zero kerf."
+  ],
+  "finding": [
+    "Zwei Aufträge A 90 cm und einer B 35 cm. Mit A 80 cm braucht man drei neue Stangen, mit B 40 cm zwei.",
+    "Two A orders of 90 cm and one B order of 35 cm. Keeping A 80 cm needs three new bars, keeping B 40 cm needs two."
+  ],
+  "objection": [
+    "Ein passender Einzelfall sagt nichts über wechselnde Aufträge, Kosten oder Abfall.",
+    "One favourable case tells us nothing about changing orders, cost or waste."
+  ],
+  "lesson": [
+    "Prüfe für das häufigste Profil zuerst, ob wenigstens ein Auftrag wirklich auf den Rest passt.",
+    "For the most frequent profile, check first whether any job actually fits the offcut."
+  ],
+  "next": {
+    "angle": "signal",
+    "question": [
+      "Wann schadet die Vorauswahl gegenüber dem längsten Rest, wenn genau eine Länge kippt?",
+      "When does planning ahead lose to the longest offcut if exactly one length changes?"
+    ],
+    "test": [
+      "Spiele alle Dreierpläne A, A, B mit 25 bis 95 cm in 10er-Schritten. Behalte bei Gleichstand A. Ändere nach der Wahl eine Länge.",
+      "Enumerate A, A, B triples from 25 to 95 cm in steps of 10. Keep A on ties. Change one length after choosing."
+    ]
+  }
+}

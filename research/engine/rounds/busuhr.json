@@ -1,0 +1,38 @@
+{
+  "id": "busuhr",
+  "parent": "A3.refute",
+  "origin": "ai_draft",
+  "kind": "counterexample",
+  "url": "https://gtfs.org/documentation/realtime/realtime-best-practices/",
+  "locator": [
+    "GTFS Realtime, Feed Publishing & General Practices, Beispiel mit 90 Sekunden. Eigene Zeiten in examples.mjs, bus().",
+    "GTFS Realtime, Feed Publishing & General Practices, 90-second example. Our times in examples.mjs, bus()."
+  ],
+  "change": [
+    "Zwei Messungen derselben Fahrt treffen in beiden möglichen Reihenfolgen ein. Anzeige um 12:02:00, beide Uhren gehen gleich.",
+    "Two readings for the same trip arrive in both possible orders. Display at 12:02:00 with synchronised clocks."
+  ],
+  "finding": [
+    "Bei Empfang der älteren Nachricht zuletzt zeigt die Empfangsregel eine 120 Sekunden alte Position statt der 20 Sekunden alten. Die Messzeitregel zeigt in beiden Folgen die jüngere.",
+    "If the older message arrives last, receipt order shows a 120-second-old position instead of the 20-second-old one. Measurement order keeps the newer one in both cases."
+  ],
+  "objection": [
+    "Ohne verlässliche Messzeit kann auch die zweite Regel falsch liegen. Die 90 Sekunden sind eine Empfehlung zur Datenpflege.",
+    "Without trustworthy measurement times the second rule can fail too. The 90 seconds are a data quality recommendation."
+  ],
+  "lesson": [
+    "Trenne Messzeit, Eingang und Anzeige. Ein frisch veröffentlichter Datensatz kann eine alte Position enthalten.",
+    "Separate measurement, arrival and display. A newly published feed can contain an old position."
+  ],
+  "next": {
+    "angle": "people",
+    "question": [
+      "Verstehen Wartende „Alter unbekannt“ besser als einen verblassten Punkt, wenn der Messzeitpunkt fehlt?",
+      "Do waiting passengers understand ‘age unknown’ better than a faded dot when the measurement time is missing?"
+    ],
+    "test": [
+      "Zeige zwei Papierkarten in wechselnder Reihenfolge und Graustufen. Zähle falsche Aussagen über Aktualität sowie unnötig verworfene frische Werte.",
+      "Alternate two paper cards in greyscale. Count false freshness claims as well as fresh readings wrongly discarded."
+    ]
+  }
+}

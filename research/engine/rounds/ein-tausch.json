@@ -1,0 +1,38 @@
+{
+  "id": "ein-tausch",
+  "parent": "q.regalfach",
+  "origin": "ai_draft",
+  "kind": "model",
+  "url": "https://www.sciencedirect.com/science/article/pii/S0377221725002115",
+  "locator": [
+    "Datenunsicherheit als Anstoß. Eigenes Raster in examples.mjs, batch(1).",
+    "Data uncertainty as motivation. Our grid in examples.mjs, batch(1)."
+  ],
+  "change": [
+    "Beide Möglichkeiten vorab durchspielen, jeweils den kürzesten passenden Rest zuerst verbrauchen. Nur bei weniger neuen Stangen B wählen. Dann die Wahl einfrieren.",
+    "Simulate both options using the shortest fitting offcut first. Pick B only if it uses fewer new bars. Freeze that choice."
+  ],
+  "finding": [
+    "B gewinnt im Plan bei 30 von 512 Tripeln. Nach genau einer Änderung ergeben sich gegenüber A 86 Siege, 10.666 Gleichstände und keine Niederlage.",
+    "B wins on 30 of 512 planned triples. After one edit there are 86 wins, 10,666 draws and no losses against A."
+  ],
+  "objection": [
+    "Die Zählung gewichtet jede Änderung gleich. Der geringe Vorteil kann schon am Planungsaufwand scheitern.",
+    "The count weights each edit equally. Planning time alone could erase the small gain."
+  ],
+  "lesson": [
+    "Brich eine scheinbar robuste Regel zuerst mit zwei gleichzeitig geänderten Eingaben.",
+    "Challenge an apparently robust rule by changing two inputs together."
+  ],
+  "next": {
+    "angle": "refute",
+    "question": [
+      "Kann allein ein zweiter Längenwechsel die Materialbilanz der Vorauswahl umkehren?",
+      "Can just one more changed length reverse the material balance of planning ahead?"
+    ],
+    "test": [
+      "Lass zwei der drei Längen auf andere Rasterwerte springen. Zähle Siege und Niederlagen gegen A getrennt.",
+      "Change exactly two lengths to different grid values. Count wins and losses against A separately."
+    ]
+  }
+}

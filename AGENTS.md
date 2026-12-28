@@ -143,6 +143,10 @@ Read [the adversarial review protocol](docs/angriffsschwarm.md) and [the project
 
 **AI may search for questions without claiming human attention.** Automated swarms must NOT post into Discussions, claim-linked Issues, comments or Pull Requests. Research outputs go to explicitly marked, bounded draft artifacts only. No use of fake human identities, votes, identical multi-agent endorsements or artificially multiplied support. A human may request a concise AI contribution, marked as generated and limited to the specific question.
 
+For a requested research lab round, start with the [research engine](research/engine/README.md) and `node research/engine/cli.mjs next 4 --en`. Read previous attempts, check a source and the strongest rival, and keep a failed test. Return one sharper question and a buildable guide where useful. Human review remains required.
+
+Bei einem Auftrag für das Forschungslabor zuerst den [Forschungsmotor](research/engine/README.md) und `node research/engine/cli.mjs next 4` nutzen. Vorversuche lesen, Quelle und stärkste Alternative prüfen, auch Fehlschläge erhalten. Eine schärfere Folgefrage und gegebenenfalls eine nachbaubare Anleitung hinterlassen. Menschen entscheiden über die Aufnahme.
+
 Before an agent proposes a *new* public question, check the [question atlas pilot and triage contract](docs/fragenatlas.md). Propose a stable ID, possible matches, the difference from prior questions, provenance, a disconfirming test and the strongest minority objection. A lexical match must never delete, merge or suppress the original. Even if a thousand agents agree, the review grade remains unchanged without the existing documented human and type-appropriate tests. These constraints apply to external assistants following this repository's invitation as well as project automation.
 
 ## Vera · repository-grounded project role / Projektrolle aus dem Repository
