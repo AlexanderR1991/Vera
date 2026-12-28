@@ -113,6 +113,7 @@ export function renderTwin(i,base){
       <p>${t("GIZA soll ein begehbarer digitaler Zwilling werden. Der erste Versuch zeigt, wie weit eine historische Quelle trägt. Für die nächsten Schritte sollen Agenten Texte, Fotos und Videos lokal erfassen, jede Beobachtung zur Fundstelle zurückverfolgen und nach Gegenbelegen suchen. Menschen entscheiden, was ins Modell gelangt.",
         "GIZA aims to become a walkable digital twin. This pilot tests the limits of one historical source. Next, agents would catalogue texts, photographs and videos locally, trace each observation back to its source and seek contradictory evidence. People decide what enters the model.")}</p>
       <div class="tw-links">
+        <a href="https://github.com/AlexanderR1991/GIZA" target="_blank" rel="noopener noreferrer">${t("GIZA auf GitHub","GIZA on GitHub")} ↗</a>
         <a href="${report.source.url}" target="_blank" rel="noopener noreferrer">Petrie · 1883 · VII §53 · ${t("S.","pp.")} 81–82 ↗</a>
         <a href="${base}research/giza/roof.v1.json" download>${t("Messbericht","Survey report")} · JSON ↓</a>
         <a href="${base}research/giza/request.v1.json" download>${t("Veras Forschungsfrage","Vera’s research question")} · JSON ↓</a>
