@@ -251,6 +251,8 @@ window.onload=()=>{
         continue;
       }
       if(frame.hasAttribute("data-home")){
+        const inside=one("a.inside-link");
+        check(inside && inside.href===new URL("repository/#orbit-3",doc.URL).href,"home button opens research tab");
         const labLink=one("a.home-research");
         check(labLink && labLink.href===new URL("open-source-forschung/",doc.URL).href
           && !one(".home-research a") && labLink.scrollWidth<=labLink.clientWidth+1,"one direct lab link");
