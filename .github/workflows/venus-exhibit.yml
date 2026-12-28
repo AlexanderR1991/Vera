@@ -22,3 +22,16 @@ jobs:
           node research/engine/cli.mjs next 4
           node research/engine/cli.mjs next 4 --en
           node research/engine/cli.mjs check
+      - name: Project the radar images
+        run: |
+          npm ci --no-audit --ignore-scripts --no-fund
+          node scripts/venus-figures.mjs
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import crypto from 'node:crypto';
+          for (const file of fs.readdirSync("public/images/venus").filter(v=>v.endsWith(".webp"))){
+            const buf=fs.readFileSync('public/images/venus/'+file);
+            console.log("DATAFILE",file,buf.length,crypto.createHash('sha256').update(buf).digest('hex'));
+            for(const line of buf.toString('base64').match(/.{1,4096}/g)) console.log("PART",file,line);
+          }
+          JS
