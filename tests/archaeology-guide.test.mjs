@@ -31,7 +31,7 @@ test("The reconstruction ships with its local geometry, four textures and a stat
   const html=read("viewer.html").toString();
   assert.ok(html.includes('id="wanne"')&&html.includes('src="./poster.webp"'));
   for(const file of ["style.css","viewer.js"])assert.ok(read(file).length&&html.includes('"./'+file+'"'));
-  for(const file of ["poster","granite","limestone","sand","rock"]){
+  for(const file of ["poster","stairs","vat","floor","section","plateau","lid","granite","limestone","sand","rock"]){
     assert.equal(read(file+".webp").toString("ascii",8,12),"WEBP");
   }
   assert.ok(gunzipSync(read("mesh.bin")).length>0);

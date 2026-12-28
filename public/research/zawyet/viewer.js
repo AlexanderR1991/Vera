@@ -47,6 +47,10 @@ const poses=[
   [[106,43,32],[3.4,46,9],27],
   [[81,26,110],[.4,47,10],27]
 ];
+// These views are renders of the same model. Only request the selected view
+// when WebGL is unavailable. The overhead view doubles as the gallery cover.
+const stills=["poster","stairs","vat","floor","section","plateau"];
+let gallery=false;
 const presets=poses.map((pose,i)=>[...captions[i],...pose]);
 // Mesh manifest [group, vertex count, index count] and material palette [texture, RGB tint, roughness].
 const data=[[[1, 219219, 1279074],
@@ -349,6 +353,16 @@ function show(i){
  $('#num').textContent='0'+(i+1)+'   /   '+metric;$('#caption').textContent=cap;$('#blurb').textContent=desc;
  document.querySelectorAll('nav button').forEach((a,j)=>a.setAttribute('aria-pressed',j===i));
  $('#sunPane').hidden=true;$('#light').setAttribute('aria-pressed',false);
+ if(gallery){
+   const poster=$('#poster');
+   const lid=i===2&&closed;
+   poster.alt=cap+(lid?t(" mit Deckel"," with lid"):"");
+   poster.classList.toggle("wide",i>=4);
+   poster.src="./"+(lid?"lid":stills[i])+".webp";
+   $('#num').textContent=t("Bildansicht","Still view")+" · "+metric;
+   $('#extras').hidden=i!==2;
+   return;
+ }
  update(prev!==cut)
 }
 
@@ -436,7 +450,7 @@ $('#time').oninput=e=>{sun=[+e.target.value/100,-.175,1.];update(true)};
 $('#switch').onclick=e=>{
   if(measure)setRuler(false);
   closed=!closed;
-  if(current!==2)show(2);
+  if(current!==2||gallery)show(2);
   e.currentTarget.textContent=closed?t("Deckel abheben","Lift lid"):t("Deckel schließen","Close lid");
   e.currentTarget.setAttribute('aria-pressed',String(closed));
   update(true);
@@ -510,8 +524,9 @@ addEventListener('keydown',e=>{
     }
     return;
   }
-  if(!ready||e.target.tagName==='INPUT')return;
-  if(/^[1-6]$/.test(e.key))show(+e.key-1);
+  if(e.target.tagName==='INPUT')return;
+  if((ready||gallery)&&/^[1-6]$/.test(e.key))show(+e.key-1);
+  if(!ready)return;
   if(e.key.toLowerCase()==='r')show(current);
   if(e.key==='+')zoom(.84);
   if(e.key==='-')zoom(1.2);
@@ -530,16 +545,24 @@ addEventListener('keydown',e=>{
   }
 });
 addEventListener('resize',()=>{if(cursor)moveCursor(0,0);resize()});
-addEventListener('hashchange',()=>{if(ready)show(location.hash==='#wanne'?2:0)});
+addEventListener('hashchange',()=>{if(ready||gallery)show(location.hash==='#wanne'?2:0)});
 
 function fallback(){
+  if(gallery)return;
+  const last=ready?current:location.hash==="#wanne"?2:0;
   ready=false;
+  gallery=true;
   if(measure)setRuler(false);
-  for(const a of ['#tools','.bottom','#compass'])$(a).hidden=true;
-  $('#poster').hidden=false;
-  $('#status').hidden=false;
-  $('#status').textContent=t("3D ist nicht verfügbar. Prüfe WebGL 2 und die Verbindung. Das Bild und die Quellen bleiben verfügbar.",
-    "3D is unavailable. Check WebGL 2 and your connection. You can still view the image and sources.");
+  document.body.classList.add("stills");
+  for(const a of ['#tools','#compass','#man','#status','#v'])$(a).hidden=true;
+  for(const a of ['#poster','.bottom','#still-info'])$(a).hidden=false;
+  const poster=$('#poster');
+  poster.onload=()=>{$('#status').hidden=true};
+  poster.onerror=()=>{
+    $('#status').textContent=t("Bild nicht geladen. Wähle eine andere Ansicht.","Image unavailable. Try another view.");
+    $('#status').hidden=false;
+  };
+  show(last);
 }
 v.addEventListener('webglcontextlost',fallback);
 init().catch(fallback);
