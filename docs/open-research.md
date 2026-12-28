@@ -142,6 +142,12 @@ Categories follow the German field names. New fields appear under Other topics u
 
 Jede Rubrik hat eine statische Seite je Sprache. [Die Zuordnung](../src/lib/lab-routes.mjs) bewahrt die bisherigen Fragmente. Für alte Verweise steht auf der Übersicht ohne JavaScript ein anklickbares Ziel bereit. Die Farbe eines Versuchs bewertet weiter nur seinen möglichen Nutzen. Die sechs offenen Querfragen liegen getrennt vom Versuchsarchiv.
 
+#### GIZA · Königskammer / King’s Chamber
+
+Über die Station der Cheopspyramide oder `#giza` lassen sich die sichtbaren Breiten der neun Deckenbalken vergleichen. Vera stellt die Frage in `public/research/giza/request.v1.json`. GIZA liefert `roof.v1.json` aus Petries Aufmaß (1883, VII §53). Zum Abgleich in einem benachbarten GIZA-Checkout `python -m giza sync ../Vera` ausführen. `--write` aktualisiert die Antwort lokal für eine eigene Prüfung per Pull Request. Die ursprüngliche Einheit ist ein Zehntel Zoll. Unbekannte Maße bleiben offen.
+
+Vera publishes the question. GIZA returns two historical profiles with the request and ledger digests. The site reads the local snapshot at build time. Vera’s origin check treats the entire survey as one source. No media, agent drafts, geometry permissions or cross-repository credentials are exchanged.
+
 #### Weltkarte / World map
 
 Der [Globus](https://alexanderr1991.github.io/Vera/de/open-source-forschung/archaeologie/) öffnet die Fragen an ihrem Ort. Auf der Kugel drehen, mit zwei Fingern oder dem Mausrad zoomen. Mit der Tastatur funktionieren Pfeile, Plus, Minus und Pos1. Über **Orte** sind auch verdeckte Punkte erreichbar. Ein Plus am Namen öffnet eine Gruppe. **Themen** enthält die bisherigen Kapitel, das Modell und die Liste der Laborfragen. Ohne JavaScript bleiben Verweise und Befunde im Dokument lesbar.

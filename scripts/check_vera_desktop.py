@@ -66,6 +66,13 @@ window.onload=()=>{
           check(!one(".ak-viewer iframe") && all(".ak-directory a").length===8,"on-demand scene");
           route("karte-nil");
           check(selected()==="khufu" && shown("ort-khufu") && all("[data-location][data-theme=nile]").length===26,"Nile zoom");
+          route("giza");
+          check(shown("giza") && all("[data-twin-beam]").length===9,"GIZA profiles");
+          click('[data-twin-beam="1"]');
+          check(one("[data-twin-edge]") && all('[data-twin-interval="1"][data-active=true]').length===2,"edge beam");
+          click('[data-twin-beam="2"]');
+          check(one("[data-twin-reading]").textContent.replaceAll(",",".").includes("7.62 mm") &&
+            !one("[data-twin-edge]") && exhibit.scrollWidth<=exhibit.clientWidth+1,"GIZA width difference");
           route("ort-rapa-nui");
           check(selected()==="rapa-nui" && !shown("ort-khufu") && shown("ort-rapa-nui"),"Pacific station");
           click("[data-theme-filter=nile]");

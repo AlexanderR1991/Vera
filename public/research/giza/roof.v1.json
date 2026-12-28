@@ -1,0 +1,144 @@
+{
+  "beams": [
+    {
+      "delta": -46,
+      "edge": true,
+      "id": "eg.giza.khufu.kc.roof.b01",
+      "north": 224,
+      "number": 1,
+      "south": 178
+    },
+    {
+      "delta": 3,
+      "edge": false,
+      "id": "eg.giza.khufu.kc.roof.b02",
+      "north": 455,
+      "number": 2,
+      "south": 458
+    },
+    {
+      "delta": 5,
+      "edge": false,
+      "id": "eg.giza.khufu.kc.roof.b03",
+      "north": 525,
+      "number": 3,
+      "south": 530
+    },
+    {
+      "delta": 19,
+      "edge": false,
+      "id": "eg.giza.khufu.kc.roof.b04",
+      "north": 491,
+      "number": 4,
+      "south": 510
+    },
+    {
+      "delta": 15,
+      "edge": false,
+      "id": "eg.giza.khufu.kc.roof.b05",
+      "north": 539,
+      "number": 5,
+      "south": 554
+    },
+    {
+      "delta": 10,
+      "edge": false,
+      "id": "eg.giza.khufu.kc.roof.b06",
+      "north": 448,
+      "number": 6,
+      "south": 458
+    },
+    {
+      "delta": 12,
+      "edge": false,
+      "id": "eg.giza.khufu.kc.roof.b07",
+      "north": 581,
+      "number": 7,
+      "south": 593
+    },
+    {
+      "delta": -19,
+      "edge": false,
+      "id": "eg.giza.khufu.kc.roof.b08",
+      "north": 627,
+      "number": 8,
+      "south": 608
+    },
+    {
+      "delta": 1,
+      "edge": true,
+      "id": "eg.giza.khufu.kc.roof.b09",
+      "north": 233,
+      "number": 9,
+      "south": 234
+    }
+  ],
+  "edge_overhangs": null,
+  "epoch": "published_1883",
+  "frame": "local_east_visible_edge_to_west",
+  "generator": "0.1.0",
+  "geometry_authority": false,
+  "ledger_sha256": "1045c17e73fd6ad5be4af34d067a87e83aeb4979fb7b030d4cab97d2299e03ed",
+  "mm_per_tick": "2.54",
+  "open_readings": [
+    {
+      "column": "Skew",
+      "joint": 4,
+      "reading": "unclear_decimal_mark",
+      "status": "open"
+    }
+  ],
+  "profile_separation": null,
+  "request": "VERA-KHUFU-001",
+  "request_sha256": "16df03367eeee4cce867bb22f4b94f40d0c19684f10a3eb6aeb04703e04571d0",
+  "schema": "giza.profiles/v1",
+  "scope": "eg.giza.khufu.kc.roof",
+  "skew_south_minus_north": [
+    -46,
+    -43,
+    -38,
+    -19,
+    -4,
+    6,
+    18,
+    -1
+  ],
+  "solid": null,
+  "source": {
+    "family": "petrie-survey",
+    "id": "petrie-1883",
+    "locator": "Chapter VII, §53, pp. 81–82, roof table, E. to W.",
+    "url": "https://pdfs.petrieproject.com/cu31924012038927.pdf#page=120"
+  },
+  "stations": {
+    "north": [
+      0,
+      224,
+      679,
+      1204,
+      1695,
+      2234,
+      2682,
+      3263,
+      3890,
+      4123
+    ],
+    "south": [
+      0,
+      178,
+      636,
+      1166,
+      1676,
+      2230,
+      2688,
+      3281,
+      3889,
+      4123
+    ]
+  },
+  "status": "historical_transcription",
+  "uncertainty": null,
+  "unit": "0.1 British imperial inch",
+  "validation": "one_source_arithmetic_only",
+  "world_transform": null
+}

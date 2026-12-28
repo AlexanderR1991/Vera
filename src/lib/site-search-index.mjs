@@ -59,6 +59,9 @@ export function buildSiteSearchIndex(lang) {
     add("page",site.name[i],site.question[i],route(lang,topicSlug("archaeologie"),"ort-"+site.id),
       [site.era[i],site.known[i],i?"Archaeology":"Archäologie"].join(" "));
   }
+  add("page",lang==="de"?"GIZA · Königskammer":"GIZA · King’s Chamber",
+    lang==="de"?"Neun Deckenbalken der Cheopspyramide im direkten Vergleich. Wie weit trägt Petries Aufmaß?":"Compare the nine roof beams of Khufu’s pyramid. How much does Petrie’s survey tell us?",
+    route(lang,topicSlug("archaeologie"),"giza"),"Gizeh digitaler Zwilling digital twin Petrie 1883 Messlinien roof beams");
   add("page",lang==="de"?"Zawyet el-Aryan in 3D":"Zawyet el-Aryan in 3D",
     lang==="de"?"Die Grube der unvollendeten Nordpyramide und die ovale Granitwanne im Modell erkunden.":"Explore a reconstruction of the unfinished northern pyramid’s pit and oval granite vat.",
     route(lang,topicSlug("archaeologie"),"zawyet"),"Zawiyet Zawjet el-Arjan Barsanti 1905 Rekonstruktion Ausgrabung Wanne excavation reconstruction");
