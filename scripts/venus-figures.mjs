@@ -1,16 +1,15 @@
 // Re-render the geography for this edition. Run with Node 22 + sharp from the site lockfile.
 // Display images only. Numerical analysis uses the raw, georeferenced FMAP strips.
 import sharp from "sharp";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile, readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 const revision="f3ddab73b7b563f23cc33cea6e6ed0f74f096619";
-const root="https://raw.githubusercontent.com/AlexanderR1991/VENUS/"+revision+"/";
+const root=process.argv[2];
+if(!root) throw Error("Supply the local VENUS checkout for "+revision);
 const out="public/images/venus";
 await mkdir(out,{recursive:true});
 async function fetchFile(file){
-  const res=await fetch(root+file,{signal:AbortSignal.timeout(60000)});
-  if(!res.ok)throw Error(file+" "+res.status);
-  return Buffer.from(await res.arrayBuffer());
+  return readFile(root+"/"+file);
 }
 async function pixels(path){
   return sharp(await fetchFile(path)).greyscale().raw().toBuffer({resolveWithObject:true});

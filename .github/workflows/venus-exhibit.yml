@@ -22,10 +22,16 @@ jobs:
           node research/engine/cli.mjs next 4
           node research/engine/cli.mjs next 4 --en
           node research/engine/cli.mjs check
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: AlexanderR1991/VENUS
+          persist-credentials: false
+          ref: f3ddab73b7b563f23cc33cea6e6ed0f74f096619
+          path: .atlas-snapshot
       - name: Project the radar images
         run: |
           npm ci --no-audit --ignore-scripts --no-fund
-          node scripts/venus-figures.mjs
+          node scripts/venus-figures.mjs .atlas-snapshot
           node --input-type=module <<'JS'
           import fs from 'node:fs';
           import crypto from 'node:crypto';
