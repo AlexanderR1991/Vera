@@ -1,0 +1,39 @@
+---
+import {pathFor} from "../lib/paths.mjs";
+const {lang} = Astro.props;
+---
+<a class="inside-link" href={pathFor(lang, "repository", "orchestration")}>
+  <svg width="26" height="26" viewBox="-16 -16 32 32" fill="none" stroke="currentColor" aria-hidden="true">
+    {[0,60,120].map(angle => <ellipse rx="14" ry="5" transform={`rotate(${angle})`} />)}
+    <circle r="2" fill="currentColor"/>
+  </svg>
+  {lang==="de" ? "So arbeitet Vera" : "How Vera works"}
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+    <path d="M2 8h12m-5-5 5 5-5 5"/>
+  </svg>
+</a>
+<style>
+  .inside-link {
+    position:absolute; left:clamp(6.6rem,9vw,8.5rem); top:50%; transform:translateY(-50%);
+    display:inline-flex; gap:.6rem; min-height:44px; align-items:center;
+    padding:0 .92rem 0 .65rem; border-radius:3rem;
+    color:var(--vera-paper); font:500 .84rem/1.2 var(--sans); white-space:nowrap;
+    background:linear-gradient(108deg,#ff99741d,transparent 85%); border:1px solid #795445;
+  }
+  .inside-link svg {color:var(--vera-signal)}
+  .inside-link:is(:hover,:focus-visible) {background:#281c17; border-color:var(--vera-signal)}
+  @media(prefers-reduced-motion:no-preference) {
+    .inside-link svg:first-child {transition:transform .55s ease}
+    .inside-link:is(:hover,:focus-visible) svg:first-child {transform:rotate(90deg)}
+  }
+  @media(min-width:65rem) and (max-width:73rem) {
+    .inside-link {left:6.25rem; gap:.4rem; padding-inline:.55rem; font-size:.8rem}
+    .inside-link svg:last-child {display:none}
+  }
+  @media(max-width:39rem) {
+    .inside-link {
+      position:static; transform:none; grid-column:1/-1; grid-row:2; justify-self:center;
+      margin-bottom:.55rem; padding-inline:1rem;
+    }
+  }
+</style>

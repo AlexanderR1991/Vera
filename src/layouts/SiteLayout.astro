@@ -3,6 +3,7 @@ import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
 import {shelfFor} from "../lib/sections.mjs";
 import {ui,navigation} from "../lib/ui.mjs";
+import OrchestrationLink from "../components/OrchestrationLink.astro";
 import ProjectTimeline from "../components/ProjectTimeline.astro";
 import SiteSearch from "../components/SiteSearch.astro";
 import DiscussionWidget from "../components/DiscussionWidget.astro";
@@ -76,6 +77,7 @@ const jsRevision=assetRevision("site.js");
       </svg>
       <span class="brand__name">{t.name}</span>
     </a>
+    {home && <OrchestrationLink {lang} />}
     {[false,true].map(compact=>{
       const Navigation=compact?"details":"div";
       return <Navigation class={compact?"vera-menu":"vera-menu-wide"} name={compact?"vera-header-panel":undefined}>
