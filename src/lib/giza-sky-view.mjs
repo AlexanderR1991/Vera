@@ -162,7 +162,7 @@ function methods(i,base){
 export function renderSky(i,base="/"){
   const t=label(i),m=evidence(),initial=m.orion[0];
   return `<section id="sternhimmel" class="ak-unit sky-lab" data-sky>
-  <small>01　/　${t("Gizeh · Der Sternenhimmel","Giza · The night sky")}</small>
+  <small>${t("Gizeh · Der Sternenhimmel","Giza · The night sky")}</small>
   <h2>${t("Ein Schacht. Ein Stern.<br><em>Ein Zufall?</em>","One shaft. One star.<br><em>A coincidence?</em>")}</h2>
   <p class="lead">${t("Im Jahr 2500 v. Chr. steigt Alnitak über Gizeh bis auf 44,96°. Ein Abschnitt des Südschachts der Königskammer steigt mit 45°. Vier Hundertstel Grad trennen die beiden Zahlen. Was passiert, wenn du fünfzig Jahre zurückgehst?","In 2500 BCE Alnitak rises to 44.96° over Giza. A section of the King’s Chamber south shaft rises at 45°. The numbers differ by four hundredths of a degree. What happens if you go back fifty years?")}</p>
   <p>${t("Der Schacht knickt mehrfach ab. Wir prüfen die gedachte Verlängerung eines Abschnitts. Die Genauigkeit, mit der man ihn gebaut hat, lässt sich an dieser Differenz nicht ablesen.","The shaft bends several times. We test an imaginary extension of one section. The difference alone cannot tell us the builders’ precision.")}</p>

@@ -1,4 +1,5 @@
 import giza from "../../public/research/giza.v1.json" with {type:"json"};
+import {chapters} from "./archaeology-guide.mjs";
 import {bridges} from "./archaeology.mjs";
 import {topicSlug,experimentTopic} from "./lab-routes.mjs";
 import {categories,runs,anchor,locale,topicOf} from "./research-lab.mjs";
@@ -51,9 +52,27 @@ export function buildSiteSearchIndex(lang) {
     add("page",g.name[i],g.items[0].title[i],route(lang,topicSlug(g.id)),
       g.id==="lab-archaeologie" ? "Gizeh Giza Seked Orion Harappa Chankillo Budj Bim" : "");
   }
+  add("page",lang==="de"?"Zawyet el-Aryan in 3D":"Zawyet el-Aryan in 3D",
+    lang==="de"?"Die Grube der unvollendeten Nordpyramide und die ovale Granitwanne im Modell erkunden.":"Explore a reconstruction of the unfinished northern pyramid’s pit and oval granite vat.",
+    route(lang,topicSlug("archaeologie"),"zawyet"),"Zawiyet Zawjet el-Arjan Barsanti 1905 Rekonstruktion Ausgrabung Wanne excavation reconstruction");
+  add("page",lang==="de"?"Fraktale im alten Ägypten":"Fractals in ancient Egypt",
+    lang==="de"?"Wiederholen sich die Proportionen der Pyramiden, Kammern und Sarkophage? Vier Tests mit Messdaten.":"Do the proportions of pyramids, chambers and coffers repeat? Four tests using published measurements.",
+    route(lang,topicSlug("archaeologie"),"fraktale"),"Gizeh Giza Selbstähnlichkeit self-similarity Zawyet el-Aryan Dahschur Dahshur Lilien Lilies");
   add("page",lang==="de"?"Gizeh · Zeigen die Schächte auf Orion?":"Giza · Do the shafts point to Orion?",
     lang==="de"?"Sternhimmel, Schachtwinkel und Grundriss mit anderen Bauplänen vergleichen.":"Compare the night sky, shaft angles and pyramid centres against other designs.",
     route(lang,topicSlug("archaeologie"),"sternhimmel"),"Alnitak Alnilam Mintaka Sirius Kochab Thuban Präzession precession");
+  const terms={
+    spuren:"Bodenradar Radar Sonnenwende Solstice Nordachsen North",
+    befunde:"Giza Gizeh Scans Hohlräume Void ScanPyramids",
+    gizeh:"Seked Cheops Khufu π phi 22/7 goldener Schnitt golden ratio",
+    stimmen:"Merer Hatschepsut Hatshepsut Hieroglyphen hieroglyphs Pepi",
+    welt:"Harappa Indus Chankillo Budj Bim Peru Stonehenge",
+    thesen:"Silizium Silicon Tetraeder Tetrahedron Startrampe Raumkapsel Launch ramp"
+  };
+  for(const [id,de,en,qde,qen] of chapters){
+    if(terms[id])add("page",lang==="de"?"Archäologie · "+de:"Archaeology · "+en,
+      lang==="de"?qde:qen,route(lang,topicSlug("archaeologie"),id),terms[id]);
+  }
   for (const c of giza.cases){
     const i=locale(lang);
     add("page",c.q[i],c.fact[i],route(lang,topicSlug("archaeologie"),"gz-"+c.id),

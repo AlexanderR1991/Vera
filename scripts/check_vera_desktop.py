@@ -55,6 +55,22 @@ window.onload=()=>{
           check(one("[data-desert]").width>0 && one("[data-desert]").height>0,"landscape");
           check(all("[data-gz-case]").length>=26 && !one("#laufzeit").hidden,"Giza records");
           if(w.location.hash==="#gz-nw9")check(one("#gz-nw9 details").open,"Giza direct link");
+          const route=id=>{
+            w.history.replaceState(null,"","#"+id);
+            w.dispatchEvent(new w.Event("hashchange"));
+          };
+          const shown=id=>!one("#"+id).closest("[hidden]");
+          if(!w.location.hash)check(!one(".ak-unit:not([hidden])") && shown("zawyet"),"compact entry");
+          check(!one(".ak-viewer iframe") && all(".ak-directory a").length===8,"on-demand scene");
+          route("fraktale-sarg");
+          check(shown("fraktale-sarg") && !shown("zawyet") && !shown("fraktale-lilien"),"deep fractal link");
+          click('#fraktale-sarg button[value="2"]');
+          check(one("#fraktale-sarg .fx-stage").textContent.includes("Zawyet"),"vat comparison");
+          route("find-ybc");
+          check(shown("find-ybc") && one("#find-ybc").closest("details").open,"atlas source");
+          route("archaeologie-themen");
+          check(shown("zawyet") && !one(".ak-unit:not([hidden])"),"back to guide");
+          route("spuren");
           const plot=q=>one("[data-gz-plot="+q+"] strong").textContent.replaceAll(",",".");
           check(plot("radar").includes("0.955"),"radar baseline");
           click('[data-gz-e="2.25"]');
@@ -72,6 +88,7 @@ window.onload=()=>{
             one(q).value=value;
             one(q).dispatchEvent(new w.Event(event));
           };
+          route("sternhimmel");
           const skyText=q=>one(q).textContent.replaceAll(",",".");
           check(one("#sky-pick").options.length===92 && all("[data-sky-star]").length===3,"sky loaded");
           check(skyText("[data-sky-result]").includes("0.041°") && skyText("[data-sky-plan] strong")==="1 / 25","sky reference epoch");
@@ -101,6 +118,7 @@ window.onload=()=>{
           click("[data-sky-reset]");
           check(one("#sky-year").value==="2500" && one("#sky-angle").value==="45" &&
             !one("#sky-alt").checked && skyText("[data-sky-comparison]").includes("779 / 3600"),"restore sky");
+          route("befunde");
           setGiza("#gz-access","export");
           check(!one("#gz-kohle").hidden && one("#gz-nw9").hidden,"data access filter");
           setGiza("#gz-group","inside");
@@ -114,16 +132,19 @@ window.onload=()=>{
           for(const d of all(".gz-card"))d.open=true;
           check(exhibit.scrollWidth<=exhibit.clientWidth+1,"open Giza records width");
           for(const d of all(".gz-card"))d.open=false;
+          route("gizeh");
           click('[data-finger="21"]');
           check(one("#seked").value==="21" && one("[data-geometry]").textContent.includes("420"),"Giza slope");
           click('[data-finger="22"]');
           check(one("[data-geometry]").textContent.includes("440"),"Giza reset");
+          route("thesen");
           for(const [selector,output,value] of [["#turn-si","[data-tetra]",33],["#alpha","[data-angle]",10]]){
             const before=one(output).innerHTML;
             one(selector).value=String(value);
             one(selector).dispatchEvent(new w.Event("input"));
             check(one(output).innerHTML!==before,selector+" response");
           }
+          route("welt");
           click('[data-weight="16"]');
           check(one("[data-weigh]").textContent.includes("16 ×"),"Indus prediction");
           click('[data-compare="klima"]');
