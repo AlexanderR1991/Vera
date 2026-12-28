@@ -62,6 +62,18 @@ window.onload=()=>{
           const shown=id=>!one("#"+id).closest("[hidden]");
           if(!w.location.hash)check(!one(".ak-unit:not([hidden])") && shown("zawyet"),"compact entry");
           check(!one(".ak-viewer iframe") && all(".ak-directory a").length===8,"on-demand scene");
+          route("nilatlas");
+          check(shown("nilatlas") && one(".nl-ready") && all("[data-nl=siteId] option").length===26,"Nile sites");
+          check(one("[data-nl-out=site]").textContent.includes("28 m"),"Djoser shaft");
+          click("#nil-achsen");
+          check(one("[data-nl-out=axis]").textContent.includes("21 / 93"),"Nile axes");
+          click("[data-nl=exclude]");
+          check(one("[data-nl-out=axis]").textContent.includes("6 / 35"),"Nile without Luxor");
+          check(exhibit.scrollWidth<=exhibit.clientWidth+1,"Nile width");
+          click("#nil-fluss");
+          check(one("[data-nl-out=geo]").textContent.includes("Ghoneim"),"former Nile branch");
+          click("#nil-himmel");
+          check(one(".nl-sky") && one("[data-nl-out=sky]").textContent.includes("Alnitak"),"Nile sky");
           route("fraktale-sarg");
           check(shown("fraktale-sarg") && !shown("zawyet") && !shown("fraktale-lilien"),"deep fractal link");
           click('#fraktale-sarg button[value="2"]');

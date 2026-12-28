@@ -60,7 +60,8 @@ const cp=Math.cos(latitude*rad),sp=Math.sin(latitude*rad);
 export function direction(h,az){
   return deg*Math.asin(clamp(sp*Math.sin(h*rad)+cp*Math.cos(h*rad)*Math.cos(az*rad)));
 }
-export function horizontal(star,clock){
+export function horizontal(star,clock,observer=latitude){
+  const cp=Math.cos(observer*rad),sp=Math.sin(observer*rad);
   const hour=(clock-star.phase)*rad, d=star.dec*rad;
   const s=Math.sin(d), c=Math.cos(d), meridian=c*Math.cos(hour);
   const east=-c*Math.sin(hour),north=cp*s-sp*meridian,up=sp*s+cp*meridian;

@@ -55,6 +55,9 @@ export function buildSiteSearchIndex(lang) {
   add("page",lang==="de"?"Zawyet el-Aryan in 3D":"Zawyet el-Aryan in 3D",
     lang==="de"?"Die Grube der unvollendeten Nordpyramide und die ovale Granitwanne im Modell erkunden.":"Explore a reconstruction of the unfinished northern pyramid’s pit and oval granite vat.",
     route(lang,topicSlug("archaeologie"),"zawyet"),"Zawiyet Zawjet el-Arjan Barsanti 1905 Rekonstruktion Ausgrabung Wanne excavation reconstruction");
+  add("page",lang==="de"?"Nilatlas · Vom Delta bis Abu Simbel":"Nile atlas · From the delta to Abu Simbel",
+    lang==="de"?"Fundorte, unterirdische Anlagen und den Sternhimmel erkunden. Wie oft stehen Bauachsen quer zum Nil?":"Explore sites, underground structures and the sky. How often do building axes run across the Nile?",
+    route(lang,topicSlug("archaeologie"),"nilatlas"),"Ahramat Nil Tempelachsen temples pyramids Sakkara Saqqara Karnak Luxor Abydos Djoser Gizeh Giza");
   add("page",lang==="de"?"Fraktale im alten Ägypten":"Fractals in ancient Egypt",
     lang==="de"?"Wiederholen sich die Proportionen der Pyramiden, Kammern und Sarkophage? Vier Tests mit Messdaten.":"Do the proportions of pyramids, chambers and coffers repeat? Four tests using published measurements.",
     route(lang,topicSlug("archaeologie"),"fraktale"),"Gizeh Giza Selbstähnlichkeit self-similarity Zawyet el-Aryan Dahschur Dahshur Lilien Lilies");
