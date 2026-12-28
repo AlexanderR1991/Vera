@@ -105,7 +105,13 @@ class ResearchLabTests(unittest.TestCase):
         legacy = "".join(f'<a id="{key}" href="BASE{k}/#{key}">Open</a>'
                          for k, keys in demos.items() for key in keys)
         header = '<header id="ausgabe"><h1>Lab</h1><p id="ideas">IDEAS</p></header>'
-        html = {"": (f'<div data-lab>{header}<div id="kategorien">'
+        projects = "".join(
+            f'<details id="{key}" data-machine="{key}" data-grade="{grade}">'
+            '<input data-slider><input data-packet><button data-start></button><button data-stop></button>'
+            f'<textarea data-report></textarea><a href="?frage=q.{key}#forsche">AI</a>'
+            f'<a href="?frage=q.{key}#forschungsmotor">Journal</a></details>'
+            for key, grade in (("regenwaage", "blue"), ("sonnenfenster", "green")))
+        html = {"": (f'<div data-lab>{header}<div id="kategorien"><section id="projekte">{projects}</section>'
                      f'<img src="{SITE}images/forschung/iss043-e-86375.jpg">{links}{legacy}'
                      '<a id="run-r19" href="BASEklima/#run-r19">R19</a></div></div>')}
         content = {k: "".join(f'<details data-lab-extra><summary>Test</summary>'
@@ -152,7 +158,8 @@ class ResearchLabTests(unittest.TestCase):
             return check_lab(read, [{"id": "R19", "impact": "blue"}])
 
         self.assertEqual(verify(html), [])
-        for token in ("Peace between", "light-lab-klima", "iss043-e-86375.jpg", "harbour.png",
+        for token in ('data-machine="regenwaage"', 'data-grade="green"', "data-stop", "?frage=q.sonnenfenster#forsche",
+                      "Peace between", "light-lab-klima", "iss043-e-86375.jpg", "harbour.png",
                       "IDEAS", 'id="tageslicht"', 'id="wege"', 'data-lat="69"', 'data-year-start="2026-12-25"',
                       'data-calendar="365"', 'data-tips', 'max="364"', 'id="klimaschutz"', 'id="hafenstadt"',
                       'data-view="elbe"', 'aria-label="Profile"', "upsala.jpg", "elbe.jpg", "sandy-cay.jpg",

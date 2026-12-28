@@ -22,12 +22,14 @@ HARNESS = r"""<!doctype html><meta charset="utf-8">
 <iframe data-orbit-test width="320" height="740" src="de/repository/#orbit-3"></iframe>
 <iframe data-orbit-test width="1366" height="850" src="en/repository/#learn-0"></iframe>
 <iframe data-lab-test="index" width="320" height="700" src="de/open-source-forschung/?ansicht=history#forschungsmotor"></iframe>
+<iframe data-lab-test="machine" width="1366" height="850" src="en/open-source-forschung/#sonnenfenster"></iframe>
+<iframe data-lab-test="task" width="390" height="800" src="de/open-source-forschung/?frage=q.regenwaage#forsche"></iframe>
 <iframe data-lab-test="exhibit" width="390" height="810" src="en/open-source-forschung/archaeologie/#amt-1457"></iframe>
 <iframe data-lab-test="exhibit" width="1366" height="850" src="de/open-source-forschung/archaeologie/"></iframe>
 <iframe data-lab-test="exhibit" width="320" height="730" src="de/open-source-forschung/archaeologie/"></iframe>
 <iframe data-lab-test="legacy" width="390" height="810" src="de/open-source-forschung/#run-r19"></iframe>
 <script>
-window.onload=()=>{
+window.onload=async()=>{
   const results=[];
   try {
     for(const frame of document.querySelectorAll("iframe")){
@@ -84,7 +86,38 @@ window.onload=()=>{
       }
       if(frame.hasAttribute("data-lab-test")){
         const mode=frame.dataset.labTest;
-        if(mode==="index"){
+        if(mode==="index" || mode==="machine"){
+          const sun=mode==="machine", id=sun?"sonnenfenster":"regenwaage";
+          const card=one("#"+id), get=q=>card.querySelector(q);
+          if(sun)check(card.open,"open machine by hash");
+          else get("summary").click();
+          get(".vp-method").open=true;
+          check(card.open && !get("[data-panel]").hidden && get("[data-done]").hidden,"manual entry only");
+          const slider=get("[data-slider]");
+          slider.value=sun?"15":"3";
+          slider.dispatchEvent(new w.Event("input"));
+          check(get("[data-reading]").textContent===(sun?"85":"85 ml"),"change one assumption");
+          get("[data-packet]").value=sun?"1":"820";
+          get("[data-start]").click();
+          check(!get("[data-stop]").hidden,"stop available");
+          get("[data-stop]").click();
+          check(get("[data-done]").hidden && !get("[data-start]").hidden,"abort without partial result");
+          get("[data-start]").click();
+          for(let i=0;i<30 && get("[data-done]").hidden;i++)await new Promise(resolve=>setTimeout(resolve,40));
+          check(!get("[data-done]").hidden,"complete packet");
+          const packet=JSON.parse(get("[data-report]").value);
+          check(packet.id===id && (sun?packet.losses===3:packet.best.jam===254),"replay machine packet");
+          check(card.scrollWidth<=card.clientWidth+1,"machine width");
+          get("summary").click();
+        }
+        if(mode==="task"){
+          check(!one("#quick-review").hidden && one("#quick-text").value.includes("q.regenwaage"),"pinned research task");
+        }else if(mode==="machine"){
+          const select=one(".lab-filters select");
+          select.value=one("#sonnenfenster").dataset.grade;
+          select.dispatchEvent(new w.Event("change"));
+          check(!one("#sonnenfenster").hidden,"machine grade filter");
+        }else if(mode==="index"){
           check(all("a[data-lab-topic]").length===7 && !one("details[data-lab-topic]"),"seven topic links");
           click(".lab-options > summary");
           const search=one(".lab-search input");
@@ -401,7 +434,7 @@ def check_desktop():
             server.shutdown()
         if result.returncode or 'data-result="ok"' not in result.stdout:
             raise RuntimeError("Desktop browser test failed "+result.stdout[:350]+" "+result.stderr[-500:])
-        print("Desktop browser test OK · research orbit DE 320px / EN 1366px, journal deep link, lab links 320px, legacy redirect, archaeology DE 320/1366px and EN 390px, Human Computer accounts, title evidence and four shafts · DE 1366px / EN 390px / DE 320px · narrow home strip, unity, enlarged type, missing profile, coverage table, desktop timeline, data analysis, undo, spatial room, required time, focus, editable notes, Humanity, blueprint, angles, downloads, dock, windows, orbit, files, console, themes, dialog, thread")
+        print("Desktop browser test OK · machine packets, stop, sliders DE 320px / EN 1366px, pinned prompt DE 390px · research orbit DE 320px / EN 1366px, journal deep link, lab links 320px, legacy redirect, archaeology DE 320/1366px and EN 390px, Human Computer accounts, title evidence and four shafts · DE 1366px / EN 390px / DE 320px · narrow home strip, unity, enlarged type, missing profile, coverage table, desktop timeline, data analysis, undo, spatial room, required time, focus, editable notes, Humanity, blueprint, angles, downloads, dock, windows, orbit, files, console, themes, dialog, thread")
 
 
 if __name__ == "__main__":

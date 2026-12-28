@@ -40,6 +40,7 @@ class EntryPage(Page):
         self.lab_open = []
         self.lab_demos = {}
         self.lab_runs = {}
+        self.machines = {}
         self.light_stops = set()
         self.motto = []
         self.ideas = []
@@ -131,6 +132,14 @@ class EntryPage(Page):
         if tag == "section" and re.fullmatch(r"run-[ar][0-9]+", props.get("id", "")):
             topic = next((p["data-lab-topic"] for t, p in reversed(self.ancestors) if "data-lab-topic" in p), None)
             self.lab_runs[props["id"]] = (topic, props.get("data-grade"))
+        if tag == "details" and props.get("data-machine") and props.get("id") == props["data-machine"]:
+            self.machines[props["id"]] = (props.get("data-grade"), set())
+        if tag in {"input", "button", "textarea"}:
+            for _, parent in reversed(self.ancestors):
+                machine = parent.get("data-machine")
+                if machine in self.machines:
+                    self.machines[machine][1].update(props)
+                    break
         if any(p.get("id") == "iris" and "data-iris" in p for _, p in self.ancestors):
             if tag == "g" and "data-sector" in props:
                 self.iris_sectors.append((props["data-sector"], props.get("data-verdict")))
@@ -278,6 +287,18 @@ def check_lab(read, entries):
                 or list(index.lab_links) != ["lab-" + k for k in topics]
                 or index.duplicates & (index.lab_topics | set(expected) | set(demos))):
             errors.append(f"{path}: expected a header and seven distinct links without inline topics")
+        controls = {"data-slider", "data-packet", "data-start", "data-stop", "data-report"}
+        machine_links = {urljoin(index.canonical or SITE, link) for tag, link in index.refs if tag == "a"}
+        colours = {"orange", "violet", "blue", "green", "white", "gray"}
+        for machine in ("regenwaage", "sonnenfenster"):
+            grade, found = index.machines.get(machine, (None, set()))
+            routes = {urljoin(SITE, path + "?frage=q." + machine + "#" + section)
+                      for section in ("forsche", "forschungsmotor")}
+            if (machine in index.duplicates or grade not in colours or not controls <= found
+                    or not routes <= machine_links or "projekte" not in index.ids):
+                errors.append(f"{path}: missing machine, grade, controls or task links for {machine}")
+            else:
+                print(f"{path}: {machine} · {grade} · local controls, AI task and journal verified")
         if " ".join(" ".join(index.ideas).split()) != LAB_TITLE[lang]:
             errors.append(f"{path}: wrong header message")
         lights = {(key, colour) for key, colour in index.light_stops if key in {"light-" + t for t in index.lab_topics}}
