@@ -78,6 +78,6 @@ test("Both editions include a static map, sources, downloads and a searchable ad
     assert.match(html,/data-nl-pin="abu"/);
     assert.doesNotMatch(html,/NaN|undefined|Infinity/);
     for(const layer of ["sites","temples","landscape"])assert.ok(html.includes("/Vera/research/nile-"+layer+".v1.json"));
-    assert.ok(buildSiteSearchIndex(lang).entries.some(x=>x.href.endsWith("archaeologie/#nilatlas")));
+    assert.ok(!buildSiteSearchIndex(lang).entries.some(x=>x.href.endsWith("archaeologie/#nilatlas")));
   }
 });

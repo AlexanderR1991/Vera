@@ -37,7 +37,7 @@ test("Stable, sourced records in both languages and direct links from the site s
         assert.ok(s.ref && out.includes(s.url.replaceAll("&","&amp;")));
       }
       assert.ok(out.includes('<section id="gz-'+c.id+'"'));
-      assert.ok(entries.some(e=>e.href.endsWith("/"+lang+"/open-source-forschung/archaeologie/#gz-"+c.id)));
+      assert.ok(!entries.some(e=>e.href.endsWith("/"+lang+"/open-source-forschung/archaeologie/#gz-"+c.id)));
     }
   }
 });

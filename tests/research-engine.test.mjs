@@ -23,9 +23,9 @@ const lab=assemble(runs,decks,rounds);
 const trial=rounds.find(r=>r.id==="regalfach");
 
 test("six distinct prompts per original run, a test in each language and a stable address",()=>{
-  const ids=[...Array.from({length:16},(_,i)=>"A"+(i+1)),...Array.from({length:22},(_,i)=>"R"+(i+1))];
+  const ids=[...Array.from({length:16},(_,i)=>"A"+(i+1)),...Array.from({length:19},(_,i)=>"R"+(i+1)),"R24"];
   const seeds=lab.rows.filter(r=>!r.round && ids.includes(r.root) && !r.id.endsWith(".start"));
-  assert.equal(seeds.length,228);
+  assert.equal(seeds.length,216);
   for(const id of ids) for(const key of slots) assert.ok(seeds.some(r=>r.id===id+"."+key));
   for(const i of [0,1]) for(const key of ["question","test"])
     assert.equal(new Set(seeds.map(r=>r[key][i].toLowerCase())).size,seeds.length);

@@ -6,7 +6,7 @@ import {chapters} from "../src/lib/archaeology-guide.mjs";
 import {renderArchaeology} from "../src/lib/archaeology-view.mjs";
 import {buildSiteSearchIndex} from "../src/lib/site-search-index.mjs";
 
-test("The guide points to eight static, indexed chapters and loads no 3D scene on entry",()=>{
+test("The guide points to eight archived chapters outside the site index and loads no 3D scene on entry",()=>{
   assert.equal(new Set(chapters.map(c=>c[0])).size,8);
   for(const lang of ["de","en"]){
     const html=renderArchaeology(lang,()=>"/","/Vera/");
@@ -17,11 +17,11 @@ test("The guide points to eight static, indexed chapters and loads no 3D scene o
     assert.equal((guide.match(/<a /g)||[]).length,8);
     for(const [id] of chapters){
       assert.ok(guide.includes('href="#'+id+'"'));
-      assert.ok(links.includes('/Vera/'+lang+'/open-source-forschung/archaeologie/#'+id));
+      assert.ok(!links.includes('/Vera/'+lang+'/open-source-forschung/archaeologie/#'+id));
       assert.match(html,new RegExp('<section [^>]*id="'+id+'"'));
     }
     const model='/Vera/research/zawyet/viewer.html?lang='+lang;
-    assert.ok(links.some(link=>link.endsWith("archaeologie/#zawyet")));
+    assert.ok(!links.some(link=>link.endsWith("archaeologie/#zawyet")));
     assert.ok(html.includes('href="'+model+'"'));
     assert.equal(html.split('href="'+model+'#wanne"').length-1,2);
     assert.doesNotMatch(html,/<iframe|mesh\.bin|viewer\.js/);

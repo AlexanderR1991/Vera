@@ -79,7 +79,7 @@ test("Book cases never receive video timestamps. All claims, tests and sources a
     const urls=buildSiteSearchIndex(lang).entries.map(e=>e.href);
     for(const id of ["hancock",...records.map(c=>"hc-"+c.id)]){
       assert.match(html,new RegExp('<section [^>]*id="'+id+'"'));
-      assert.ok(urls.some(u=>u.endsWith("archaeologie/#"+id)));
+      assert.ok(!urls.some(u=>u.endsWith("archaeologie/#"+id)));
     }
     for(const c of records.filter(r=>r.sec))assert.ok(html.includes(video(c.sec).replace("&","&amp;")));
   }

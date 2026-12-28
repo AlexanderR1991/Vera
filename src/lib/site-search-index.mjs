@@ -1,8 +1,4 @@
-import {atlasSites} from "./earth-sites.mjs";
-import giza from "../../public/research/giza.v1.json" with {type:"json"};
-import {records as hancock} from "./hancock-cases.mjs";
-import {chapters} from "./archaeology-guide.mjs";
-import {bridges} from "./archaeology.mjs";
+import {bridges,chapters,studyTerms,tombs} from "./human-computer.mjs";
 import {topicSlug,experimentTopic} from "./lab-routes.mjs";
 import {categories,runs,anchor,locale,topicOf} from "./research-lab.mjs";
 import {research,researchSlug} from "./open-research.mjs";
@@ -58,52 +54,18 @@ export function buildSiteSearchIndex(lang) {
   for (const g of categories){
     const i=locale(lang);
     add("page",g.name[i],g.items[0].title[i],route(lang,topicSlug(g.id)),
-      g.id==="lab-archaeologie" ? "Gizeh Giza Seked Orion Harappa Chankillo Budj Bim" : "");
+      g.id==="lab-archaeologie" ? studyTerms(i) : "");
   }
-  for(const site of atlasSites){
+  {
     const i=locale(lang);
-    add("page",site.name[i],site.question[i],route(lang,topicSlug("archaeologie"),"ort-"+site.id),
-      [site.era[i],site.known[i],i?"Archaeology":"Archäologie"].join(" "));
-  }
-  add("page",lang==="de"?"GIZA · Königskammer":"GIZA · King’s Chamber",
-    lang==="de"?"Neun Deckenbalken der Cheopspyramide im direkten Vergleich. Wie weit trägt Petries Aufmaß?":"Compare the nine roof beams of Khufu’s pyramid. How much does Petrie’s survey tell us?",
-    route(lang,topicSlug("archaeologie"),"giza"),"Gizeh digitaler Zwilling digital twin Petrie 1883 Messlinien roof beams");
-  add("page",lang==="de"?"Zawyet el-Aryan in 3D":"Zawyet el-Aryan in 3D",
-    lang==="de"?"Die Grube der unvollendeten Nordpyramide und die ovale Granitwanne im Modell erkunden.":"Explore a reconstruction of the unfinished northern pyramid’s pit and oval granite vat.",
-    route(lang,topicSlug("archaeologie"),"zawyet"),"Zawiyet Zawjet el-Arjan Barsanti 1905 Rekonstruktion Ausgrabung Wanne excavation reconstruction");
-  add("page",lang==="de"?"Nilatlas · Vom Delta bis Abu Simbel":"Nile atlas · From the delta to Abu Simbel",
-    lang==="de"?"Fundorte, unterirdische Anlagen und den Sternhimmel erkunden. Wie oft stehen Bauachsen quer zum Nil?":"Explore sites, underground structures and the sky. How often do building axes run across the Nile?",
-    route(lang,topicSlug("archaeologie"),"nilatlas"),"Ahramat Nil Tempelachsen temples pyramids Sakkara Saqqara Karnak Luxor Abydos Djoser Gizeh Giza");
-  add("page",lang==="de"?"Graham Hancock · Ein Erdmodell in Gizeh?":"Graham Hancock · A model of Earth at Giza?",
-    lang==="de"?"Höhe und Umfang der Cheopspyramide mit dem Maßstab 1 ∶ 43.200 testen.":"Test the height and perimeter of Khufu’s pyramid at a scale of 1 ∶ 43,200.",
-    route(lang,topicSlug("archaeologie"),"hancock"),"43200 Bartlett Diary CEO Polradius equator");
-  for(const entry of hancock){
-    const i=locale(lang);
-    add("page",entry.title[i],entry.finding[i],route(lang,topicSlug("archaeologie"),"hc-"+entry.id),
-      "Hancock "+entry.claim[i]+" "+(entry.book||""));
-  }
-  add("page",lang==="de"?"Fraktale im alten Ägypten":"Fractals in ancient Egypt",
-    lang==="de"?"Wiederholen sich die Proportionen der Pyramiden, Kammern und Sarkophage? Vier Tests mit Messdaten.":"Do the proportions of pyramids, chambers and coffers repeat? Four tests using published measurements.",
-    route(lang,topicSlug("archaeologie"),"fraktale"),"Gizeh Giza Selbstähnlichkeit self-similarity Zawyet el-Aryan Dahschur Dahshur Lilien Lilies");
-  add("page",lang==="de"?"Gizeh · Zeigen die Schächte auf Orion?":"Giza · Do the shafts point to Orion?",
-    lang==="de"?"Sternhimmel, Schachtwinkel und Grundriss mit anderen Bauplänen vergleichen.":"Compare the night sky, shaft angles and pyramid centres against other designs.",
-    route(lang,topicSlug("archaeologie"),"sternhimmel"),"Alnitak Alnilam Mintaka Sirius Kochab Thuban Präzession precession");
-  const terms={
-    spuren:"Bodenradar Radar Sonnenwende Solstice Nordachsen North",
-    befunde:"Giza Gizeh Scans Hohlräume Void ScanPyramids",
-    gizeh:"Seked Cheops Khufu π phi 22/7 goldener Schnitt golden ratio",
-    stimmen:"Merer Hatschepsut Hatshepsut Hieroglyphen hieroglyphs Pepi",
-    welt:"Harappa Indus Chankillo Budj Bim Peru Stonehenge",
-    thesen:"Silizium Silicon Tetraeder Tetrahedron Startrampe Raumkapsel Launch ramp"
-  };
-  for(const [id,de,en,qde,qen] of chapters){
-    if(terms[id])add("page",lang==="de"?"Archäologie · "+de:"Archaeology · "+en,
-      lang==="de"?qde:qen,route(lang,topicSlug("archaeologie"),id),terms[id]);
-  }
-  for (const c of giza.cases){
-    const i=locale(lang);
-    add("page",c.q[i],c.fact[i],route(lang,topicSlug("archaeologie"),"gz-"+c.id),
-      [i?"Giza":"Gizeh",c.id,giza.groups[c.group][i],giza.access[c.access][i]].join(" "));
+    const study=(key,title,description,extra="")=>add("page",title,description,
+      route(lang,topicSlug("archaeologie"),key),extra);
+    study("human-computer","The Human Computer",i?"Could a society compute together?":"Konnte eine Gesellschaft gemeinsam rechnen?",studyTerms(i));
+    study("papyrus-h","Papyrus H",i?"Compare two accounts of provisions.":"Zwei Abrechnungen im Vergleich.","Wadi el-Jarf");
+    study("lesarten",i?"Reading hieroglyphs":"Hieroglyphen lesen","G 1457 · jmj-r Axt-xwfw");
+    study("sternprobe",i?"Four stars at the same time?":"Vier Sterne zur selben Zeit?","Alnitak · Thuban · Sirius · Kochab","Orion Präzession precession");
+    for(const x of tombs) study("amt-"+x.name.split(" ")[1],x.name,x.body[i]);
+    for(const x of chapters) study(x.id,x.q[i],x.data[i],x.label[i]);
   }
   for (const b of bridges){
     const i=locale(lang);
