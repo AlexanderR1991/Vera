@@ -118,9 +118,12 @@ function tetra(i,deg){
  <g text-anchor="middle" font-size="12" font-family="monospace" fill="#e1d8ce"><text x="96" y="183">4 ${i?"vertices":"Ecken"}</text><text x="290" y="183">5 ${i?"vertices":"Ecken"}</text></g></svg>`;
 }
 
+import {renderTwin,mountTwin} from "./giza-twin.mjs";
+
 function opening(i,base){
  const t=(de,en)=>i?en:de;
  return `${overview(i,base)}
+ ${renderTwin(i,base)}
  ${renderNile(i,base)}
  ${renderHancock(i,base)}
  ${renderFractals(i,base)}
@@ -367,6 +370,7 @@ export function mountArchaeology(root){
  const one=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)];
  const i=Number(root.dataset.arch==="en"),c=one("[data-desert]");
  const unmountGuide=mountGuide(root);
+ const unmountTwin=mountTwin(root,i);
  const unmountNile=mountNile(root,i);
  const unmountHancock=mountHancock(root,i);
  const unmountFractals=mountFractals(root,i);
@@ -417,5 +421,5 @@ export function mountArchaeology(root){
  const observer=typeof ResizeObserver==="function"?new ResizeObserver(paint):null;
  if(observer)observer.observe(c);
  paint();
- return ()=>{unmountGuide();unmountNile?.();unmountHancock?.();unmountFractals?.();unmountGiza();observer?.disconnect();window.removeEventListener("hashchange",sync)};
+ return ()=>{unmountGuide();unmountTwin?.();unmountNile?.();unmountHancock?.();unmountFractals?.();unmountGiza();observer?.disconnect();window.removeEventListener("hashchange",sync)};
 }

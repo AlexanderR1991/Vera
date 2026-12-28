@@ -22,7 +22,7 @@ export function earthView(i,base,chapters){
   const link=(key,title)=>`<a href="#${key}">${title}</a>`;
   const place=s=>`<a href="#ort-${s.id}" data-place="${s.id}"><span>${esc(s.name[i])}</span><small>${esc(s.question[i])}</small></a>`;
   const local={
-    khufu:[["befunde","Scans"],["gizeh",t("Mathematik","Maths")],["sternhimmel",t("Sterne","Stars")]],
+    khufu:[["giza","GIZA"],["befunde","Scans"],["gizeh",t("Mathematik","Maths")],["sternhimmel",t("Sterne","Stars")]],
     osiris:[["befunde",t("Befunde","Records")]],mykerinos:[["befunde","Scans"]],
     zawyet:[["zawyet",t("Grube in 3D","Pit in 3D")],["fraktale-sarg",t("Wanne","Vat")]],
     karnak:[["stimmen",t("Inschriften","Inscriptions")],["nil-achsen",t("Achsen","Axes")]],
@@ -74,6 +74,7 @@ export function earthView(i,base,chapters){
         <div class="earth-sheet">
           <div class="earth-shortcuts">
             ${link("karte-nil",t("Ägypten · Zum Nil","Egypt · Nile valley"))}
+            ${link("giza",t("GIZA · Königskammer","GIZA · King’s Chamber"))}
             ${link("nilatlas",t("Nilatlas","Nile atlas"))}
             ${link("zawyet","Zawyet el-Aryan · 3D")}
             ${link("hancock","Graham Hancock")}

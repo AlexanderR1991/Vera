@@ -1,0 +1,14 @@
+{
+  "schema": "vera.giza.request/v1",
+  "id": "VERA-KHUFU-001",
+  "site": "khufu",
+  "scope": "eg.giza.khufu.kc.roof",
+  "question": [
+    "Wie stark unterscheiden sich die sichtbaren Balkenbreiten an Nord- und Südseite der Königskammer?",
+    "How much do exposed roof beam widths differ at the north and south sides of the King’s Chamber?"
+  ],
+  "observable": "visible_width_south_minus_north",
+  "epoch": "petrie-1883",
+  "output": "paired_profiles_1d",
+  "geometry_authority": false
+}
