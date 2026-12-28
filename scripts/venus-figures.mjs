@@ -3,7 +3,7 @@
 import sharp from "sharp";
 import { mkdir, writeFile, readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
-const revision="f3ddab73b7b563f23cc33cea6e6ed0f74f096619";
+const revision="c22b4e96ac159dbec87fbbcee3e98766bd3a592a";
 const root=process.argv[2];
 if(!root) throw Error("Supply the local VENUS checkout for "+revision);
 const out="public/images/venus";
@@ -73,3 +73,26 @@ for(let j=0;j<N;j++)for(let i=0;i<N;i++){
   rgba[idx+3]=255;
 }
 await store("globe",sharp(rgba,{raw:{width:N,height:N,channels:4}}).resize(1050),86);
+
+function collect(rows,stability,hold,extension){
+  return hold.map(({target,fixed,panels})=>{
+    const row=rows.find(x=>x.id===target);
+    const test=stability.find(x=>x.id===target);
+    const key={"PIA00149-A3":"maxwell","PIA00147-B3":"alpha"}[target];
+    const windows=test.left.subfield_r.map((r,j)=>[r,test.second_left.subfield_r[j]]);
+    const strips=extension.strips.filter(s=>s.target===target).map(s=>({
+      side:s.direction.toLowerCase(),values:s.panels.map(p=>p.missing?null:p.standard.ok)
+    }));
+    strips.push({side:"outer",values:panels.map(p=>p.ok)});
+    return {key,target,name:row.region,lat:row.lat,lon:row.lon_e,
+      shifts:fixed.map(f=>[f.angle,f.km]),windows,strips};
+  });
+}
+function serialize(revision,sites){
+  return JSON.stringify({revision,sites},(key,val)=>val,2)
+    .replace(/\[\s*([-\d.truefals]+(?:,\s*[-\d.truefals]+)+)\s*\]/g,(_,s)=>"["+s.replace(/,\s*/g,", ")+"]")+"\n";
+}
+const rows=JSON.parse(await fetchFile("research/results.json"));
+const stability=JSON.parse(await fetchFile("research/stability.json"));
+const sites=collect(rows,stability,hold,extension);
+await writeFile("src/lib/venus-study.json",serialize(revision,sites));

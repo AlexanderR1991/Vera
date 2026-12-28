@@ -17,7 +17,7 @@ FEEDBACK = REPOSITORY + "/issues/new?template=kritik.yml"
 ENTRIES = {"de": "vera-fragen", "en": "ask-vera"}
 
 
-STUDY = {"human-computer", "papyrus-h", "grabamt", "lesarten", "sternprobe", "datierung", "prozessor", "himmel", "pruefplan"}
+STUDY = {"venus", "venus-probe", "venus-hubble", "human-computer", "papyrus-h", "grabamt", "lesarten", "sternprobe", "datierung", "prozessor", "himmel", "pruefplan"}
 LEDGER = "https://aeraweb.org/wp-content/uploads/2024/09/AERAgram23_1-2.pdf#page=21"
 EARTH_PHOTOS = ("upsala", "elbe", "sandy-cay")
 AURORA = "iss043-e-86375"
@@ -334,9 +334,9 @@ def check_lab(read, entries):
                 required = {url + "#" + key for key in STUDY - {"human-computer", "himmel"}} | {LEDGER}
                 if (not controls <= page.ids or page.duplicates & controls or page.ids & legacy
                         or not required <= links):
-                    errors.append(f"{path}: incomplete Human Computer study or retired chapter present")
+                    errors.append(f"{path}: incomplete Venus or Human Computer study or retired chapter present")
                 else:
-                    print(f"{path}{slug}: The Human Computer, tombs, ledger, shafts and links verified")
+                    print(f"{path}{slug}: Venus, radar controls, Hubble, The Human Computer, tombs, ledger, shafts and links verified")
             elif ("querfrage" not in page.ids or "pair-" + slug not in pages["archaeologie"].ids):
                 errors.append(f"{path}{slug}: missing cross-topic question")
         if set(runs) != set(expected):

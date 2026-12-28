@@ -66,7 +66,8 @@ for(const lang of ["de","en"]){
       pages.push(content);
     }
     const study=pages[categories.findIndex(g=>g.id==="lab-archaeologie")];
-    if(!study?.includes("The Human Computer") || !study.includes('id="sternprobe"') ||
+    if(!["venus","venus-probe","venus-hubble"].every(id=>study?.includes('id="'+id+'"')) ||
+      !study?.includes("The Human Computer") || !study.includes('id="sternprobe"') ||
       /id="(?:giza|hancock|nilatlas|welt|run-r2[012])"/.test(study))
       errors.push("Archaeology study missing or archived sections still published "+lang);
     const stale=(await readdir(join(out,"research"))).filter(f=>/^(?:giza[.-]|hancock-|nile-|zawyet$|giza$)/.test(f));

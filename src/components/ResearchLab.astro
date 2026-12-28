@@ -5,6 +5,7 @@ import {research, researchSlug} from "../lib/open-research.mjs";
 import Inventions from "./Inventions.astro";
 import {inventions} from "../lib/inventions.mjs";
 import ResearchEngine from "./ResearchEngine.astro";
+import VenusStudy from "./VenusStudy.astro";
 import Archaeology from "./Archaeology.astro";
 import {bridges,studyTerms} from "../lib/human-computer.mjs";
 import DaylightHeader from "./DaylightHeader.astro";
@@ -24,7 +25,7 @@ const bridge=bridges.find(x=>"lab-"+x.topic===topic);
 const i=locale(lang);
 const extrasFor=(id:string)=>[...research.filter(x=>topicSlug(labTargets[x.id])===topicSlug(id)).map(x=>x.title[lang]),
   ...bridges.filter(x=>"lab-"+x.topic===id).flatMap(x=>[x.q[i],x.test[i]]),
-  id==="lab-archaeologie" ? studyTerms(i) :
+  id==="lab-archaeologie" ? studyTerms(i)+" Venus Magellan Radar Hubble Maxwell Montes Alpha Regio" :
   id==="lab-klima" ? "Iris Methan Harbour Hafenstadt" : id==="lab-sensorik" ? "Tageslicht Daylight" : ""].join(" ");
 const t=(de:string,en:string)=>i?en:de;
 const pct=(x:number)=>new Intl.NumberFormat(i?"en-GB":"de-DE",{style:"percent",minimumFractionDigits:1,maximumFractionDigits:1}).format(x);
@@ -77,7 +78,7 @@ const groups=Object.entries(ranks).filter(([key])=>entries.some(r=>r.impact===ke
         <a class="lab-label lab-category" data-lab-topic={group.id} id={group.id}
           href={pathFor(lang,topicSlug(group.id))}
           data-extras={extrasFor(group.id)}>
-          <h2><LabSketch topic={group.id} />{group.name[i]}</h2>
+          <h2><LabSketch topic={group.id} /><span>{group.name[i]}{group.id==="lab-archaeologie"&&<small class="vx-teaser">{t("Von Gizeh zur Venus","From Giza to Venus")}</small>}</span></h2>
           <span class="lab-spectrum" aria-hidden="true">
             {group.items.map(r=><i data-key={anchor(r.id)} data-grade={r.impact} data-match={labSearchText(r,i)} style={"--rank:"+ranks[r.impact][0]}></i>)}
           </span>
@@ -93,7 +94,7 @@ const groups=Object.entries(ranks).filter(([key])=>entries.some(r=>r.impact===ke
     )}
     {categories.filter(g=>g===current).map(group=>
       <div class="lab-category lab-detail" data-lab-topic={group.id} id={group.id} data-name={group.name[i]}>
-        {group.id==="lab-archaeologie"&&<Archaeology {lang}/>}
+        {group.id==="lab-archaeologie"&&<><VenusStudy {lang}/><Archaeology {lang}/></>}
         {group.id==="lab-klima"&&<>
           <details class="lab-extra" data-lab-extra>
             <summary><span>{t("Messung","Data")}</span>{t("Wann trügt die Stille?","When does silence mislead?")}</summary>

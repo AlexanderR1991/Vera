@@ -66,6 +66,9 @@ export function buildSiteSearchIndex(lang) {
     const i=locale(lang);
     const study=(key,title,description,extra="")=>add("page",title,description,
       route(lang,topicSlug("archaeologie"),key),extra);
+    study("venus",i?"From Giza to Venus":"Von Gizeh zur Venus",i?"From a diagram to a radar experiment.":"Von einer Zeichnung zum Radartest.","NASA Magellan Radar Giza Gizeh Venus");
+    study("venus-probe",i?"Venus · Where does the pattern end?":"Venus · Wo hört das Muster auf?",i?"Compare 36 control fields.":"36 Kontrollfelder vergleichen.","Maxwell Montes Alpha Regio Magellan FMAP");
+    study("venus-hubble",i?"Could Hubble observe Venus?":"Kann Hubble die Venus beobachten?",i?"Clouds, radar and solar exclusion.":"Wolken, Radar und der Sperrbereich um die Sonne.","Hubble VERITAS 5783");
     study("human-computer","The Human Computer",i?"Could a society compute together?":"Konnte eine Gesellschaft gemeinsam rechnen?",studyTerms(i));
     study("papyrus-h","Papyrus H",i?"Compare two accounts of provisions.":"Zwei Abrechnungen im Vergleich.","Wadi el-Jarf");
     study("lesarten",i?"Reading hieroglyphs":"Hieroglyphen lesen","G 1457 · jmj-r Axt-xwfw");

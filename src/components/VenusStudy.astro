@@ -1,0 +1,202 @@
+---
+import snapshot from "../lib/venus-study.json";
+import "../styles/venus-study.css";
+interface Props { lang:"de"|"en" }
+const {lang}=Astro.props;
+const t=(de:string,en:string)=>lang==="de"?de:en;
+const local=(n:number,d:number)=>n.toFixed(d).replace(".",t(",","."));
+const root="https://github.com/AlexanderR1991/VENUS";
+const research=root+"/blob/"+snapshot.revision+"/research/";
+const img=import.meta.env.BASE_URL.replace(/\/$/,"")+"/images/venus/";
+const toRad=(d:number)=>Math.PI*d/180;
+const sites=snapshot.sites.map(s=>{
+  // Orthographic north-up projection matching scripts/venus-figures.mjs.
+  const a=toRad(s.lat),b=toRad(s.lon-10),c=toRad(26);
+  const x=300+250*Math.cos(a)*Math.sin(b);
+  const y=300-250*(Math.sin(a)*Math.cos(c)-Math.cos(a)*Math.cos(b)*Math.sin(c));
+  const controls=s.strips.flatMap(p=>p.values).filter(Boolean);
+  return {...s,x,y,controls,coordinates:local(Math.abs(s.lat),5)+"° "+(s.lat>0?"N":"S")+"  ·  "+local(s.lon,5)+"° "+t("O","E")};
+});
+const pass=(r:number[])=>r.every((n,j)=>j%2?n>0:n<0);
+const names=[t("Westen","West"),t("Osten","East")];
+const stories=[
+  [t("Die Pfeile","The arrows"),t(
+    "Auf einem Schnitt durch die Cheops-Pyramide lagen Planetenbahnen. Ein Pfeil führte unseren Blick zur Venus. War das eine Himmelskarte? Die Bahnen hatte jemand in die Zeichnung eingetragen. An der Pyramide selbst hatten wir sie nie gemessen.",
+    "A diagram of the Great Pyramid placed planetary orbits over a cross-section. An arrow drew our eyes to Venus. Was this a map of the sky? Someone had added the orbits to the drawing. We had never measured them in the stone.")],
+  [t("Die Versuchung","The temptation"),t(
+    "Wie leicht wir uns etwas passend machen, zeigte der Nordschacht. Im Modell für 2570 v. Chr. verfehlt er Thuban um 1,33°. Nehmen wir nur die äußeren elf Meter als Richtung, bleiben 0,07°. Der Stern blieb derselbe. Wir hatten den Maßstab für einen Treffer verschoben.",
+    "The northern shaft showed us how easy it is to make things fit. In our model for 2570 BCE it misses Thuban by 1.33°. Use just the outer eleven metres to set the direction and the gap shrinks to 0.07°. We had changed what counted as a match.")],
+  [t("Die Wette","The prediction"),t(
+    "Hätten Menschen einst auf der Venus gelebt, was könnten wir heute noch erkennen? Aus der Spekulation wurde eine kleinere Frage. Wenn sich ein Muster über die Landschaft fortsetzt, müssten dieselben Abstände und Richtungen auch auf neu geöffneten Bildern auftauchen.",
+    "If people had once lived on Venus, what could we still see? That speculation led to a smaller question. If a pattern extends across the landscape, the same distances and directions should turn up in areas we have yet to open.")]
+];
+---
+<article id="venus" class="vx" data-lab-extra aria-labelledby="vx-title">
+  <div class="vx-hero">
+    <div class="vx-intro">
+      <div class="vx-meta"><i></i> VERA &nbsp; / &nbsp; {t("Archäologie","Archaeology")} &nbsp; · &nbsp; 02</div>
+      <h2 id="vx-title">{t("Von Gizeh","From Giza")}<br/>{t("zur Venus","to Venus")}</h2>
+      <p>{t("Zwei Richtungen, fast im rechten Winkel. Neunmal im gleichen Radarbild. Wie viel bleibt davon, wenn wir den Bildrand überschreiten?",
+        "Two directions, almost at right angles. Nine matches in the same radar image. What survives beyond the edge of the frame?")}</p>
+      <div class="vx-links">
+        <a class="vx-cta" href="#venus-probe">{t("Selbst prüfen","Try the test")} ↓</a>
+        <a href="#venus-weg">{t("Unser Weg","Our path")}</a>
+        <a href="#venus-hubble">Hubble</a>
+      </div>
+    </div>
+    <figure class="vx-planet">
+      <img width="1050" height="1050" src={img+"globe.webp"} fetchpriority="high"
+        alt={t("Magellan-Radarmosaik der Venus in Kupfertönen. Maxwell Montes liegt nördlich von Alpha Regio.","Copper-tinted Magellan radar mosaic of Venus. Maxwell Montes lies north of Alpha Regio.")}/>
+      <svg viewBox="0 0 600 600" aria-hidden="true" fill="none" stroke="currentColor">
+        <circle cx="300" cy="300" r="262" opacity=".32" stroke-width=".8"/>
+        {Array.from({length:72},(_,k)=><path transform={"rotate("+k*5+" 300 300)"} d={k%6?"M300 38v-4":"M300 38v-12"} opacity={k%6?".4":".9"}/>)}
+        {sites.map(({x,y,name},j)=><g>
+          <circle cx={x} cy={y} r="12" opacity=".7"/>
+          <circle cx={x} cy={y} r="4" fill="white"/>
+          <path d={"M"+(x+9)+" "+(y+(j?8:-8))+" L380 "+(j?551:65)+" H565"}/>
+          <text x="390" y={j?577:54} stroke="none" fill="currentColor">{name}</text>
+        </g>)}
+      </svg>
+      <figcaption>{t("Magellan · Radar in Falschfarbe · Licht simuliert","Magellan · False-colour radar · Simulated lighting")}</figcaption>
+    </figure>
+  </div>
+  <div class="vx-verdict">
+    <strong>0 <span>/ 36</span></strong>
+    <p>{t("In keinem der 36 auswertbaren Vergleichsfelder kehrte das jeweilige Richtungspaar wieder. Wir haben keinen Beleg für ein Bauwerk oder eine Herkunft des Menschen von der Venus gefunden.",
+      "None of the 36 usable comparison fields repeated its original pair of directions. We found no evidence of a built structure or of humans originating on Venus.")}</p>
+  </div>
+  <section id="venus-weg" class="vx-block">
+    <div class="vx-meta">01 &nbsp; / &nbsp; {t("Feldnotizen","Field notes")}</div>
+    <h3>{t("Wie wir uns hierhergeirrt haben","How we stumbled onto Venus")}</h3>
+    <div class="vx-story">
+      {stories.map(([title,copy],j)=><div><h4>{title}</h4><p>{copy}</p>
+        {j===1&&<a href="#sternprobe">{t("Die Schachtwinkel nachrechnen","Check the shaft angles")} ↓</a>}
+      </div>)}
+    </div>
+  </section>
+  <section id="venus-probe" class="vx-block">
+    <div class="vx-meta">02 &nbsp; / &nbsp; MAGELLAN &nbsp; · &nbsp; FMAP</div>
+    <h3>{t("Wo hört das Muster auf?","Where does the pattern end?")}</h3>
+    <p>{t("Wir verglichen jedes Bild mit einer verschobenen Kopie. In 56 Feldern prüften wir 204.960 Kombinationen aus Winkel und Abstand. Bei so viel Auswahl erfüllten 52 Felder irgendwo die einfache Vorzeichenregel. Für die Gegenprobe froren wir die zwei stabilsten Richtungspaare ein.",
+      "We compared each image with a shifted copy. Across 56 fields we tried 204,960 combinations of angle and distance. With that much choice, 52 fields met the simple sign rule somewhere. We fixed the two most stable pairs of directions before testing new ground.")}</p>
+    <div class="vx-controls" data-places hidden role="group" aria-label={t("Ort wählen","Choose site")}>
+      {sites.map((site,j)=><button type="button" aria-controls={"vx-"+site.key} aria-pressed={j===0?"true":"false"}>{site.name} · {site.target.slice(-2)}</button>)}
+    </div>
+    {sites.map(s=><div id={"vx-"+s.key} class="vx-site" data-field>
+      <div class="vx-demo">
+        <figure>
+          <div class="vx-image">
+            <img width="384" height="384" loading="lazy" src={img+s.key+".webp"} alt={s.name+" · "+t("Radarbild, Norden oben, 28,8 km breit","Radar, north up, 28.8 km wide")}/>
+            <svg viewBox="0 0 384 384" fill="none" stroke="white" aria-hidden="true">
+              <g data-window transform="translate(32 32)">
+                <rect width="320" height="320" stroke-width="2"/>
+                <rect x="-110" y="-110" width="540" height="540" stroke="#010912" stroke-width="220" opacity=".49"/>
+                {s.shifts.map(([angle,d],i)=><g transform={"rotate("+angle+" 160 160)"} stroke={i?"#98eaff":"#ffc38b"} stroke-width="2.5">
+                  <path d={"M160 160v-"+d/.075+"m-5 7l5 -7 5 7"}/>
+                </g>)}
+                <circle cx="160" cy="160" r="3" fill="white"/>
+              </g>
+              <path d="M17 358v6h66.667v-6" stroke-width="2"/>
+              <text x="16" y="350">5 km</text><text x="351" y="26">N</text>
+            </svg>
+          </div>
+          <figcaption>{s.name} · {s.coordinates}</figcaption>
+        </figure>
+        <div>
+          <div class="vx-meta">{t("Im Ausgangsbild","Inside the original")} &nbsp; / &nbsp; {s.target.slice(-2)}</div>
+          <h4>{s.windows.filter(w=>w.every(pass)).length} {t("von 9 Ausschnitten","of 9 crops")}</h4>
+          <p>{t("Der Rahmen zeigt 24 km im Quadrat. Die Pfeile geben an, wie wir das Bild verschieben. Ihr Winkel von ","The frame is 24 km square. The arrows show the image shifts. Their ")}{s.shifts[1][0]-s.shifts[0][0]}°{t(" sagt nichts über eine Gebäudeecke aus."," angle tells us nothing about the corner of a building.")}</p>
+          <div class="vx-picker" hidden>
+            <div role="group" class="vx-dots" aria-label={t("Position des Ausschnitts","Crop position")}>
+              {s.windows.map((_,k)=><button type="button" aria-pressed={k===4?"true":"false"}
+                aria-label={t("Zeile ","Row ")+(1+Math.floor(k/3))+t(", Spalte ",", column ")+(k%3+1)}></button>)}
+            </div>
+            <div>{t("Wähle einen der neun überlappenden Ausschnitte.","Choose one of nine overlapping crops.")}<strong aria-live="polite" data-reading></strong></div>
+          </div>
+          <div class="vx-table" data-values={JSON.stringify(s.windows)}>
+            {s.shifts.map(([angle,d],i)=><div>
+              <span>{angle}° · {local(d,d===5.625?3:2)} km</span>
+              <span data-coeff>{s.windows[4][i].map(n=>local(n,4)).join("  ")}</span>
+            </div>)}
+          </div>
+          <p class="vx-note">{t("Die vier Werte messen die Ähnlichkeit bei ½, 1, 1½ und 2 Abständen. Beide Zeilen müssen die Folge − + − + zeigen. Werte nahe null bedeuten einen schwachen Zusammenhang.",
+            "Values measure correlation at ½, 1, 1½ and 2 times the distance. Both rows must read − + − +. Values near zero mean a weak association.")}</p>
+        </div>
+      </div>
+      <div class="vx-meta">{t("Jenseits des Bildrands","Outside the frame")} &nbsp; / &nbsp; {s.name}</div>
+      <h4>{s.controls.filter(v=>v?.every(Boolean)).length} {t("von","of")} {s.controls.length} {t("Kontrollfeldern","control fields")}</h4>
+      <p>{t("Für jedes neue Feld gelten die ursprünglichen Winkel und Abstände. Die Ziffern zeigen, welche Richtung die Regel erfüllte. Ein Strich bedeutet keine, ein Kreuz markiert fehlende Daten.",
+        "Every new field keeps the original angles and distances. A number identifies the direction that passed. A dash means neither passed. A cross marks missing data.")}</p>
+      <div class="vx-strips">
+        {s.strips.map(({side,values},i)=><figure>
+          <figcaption>{names[i]||(s.key==="alpha"?t("Süden","South"):t("Norden","North"))} · {values.filter(Boolean).length}/{values.length} {t("vollständig","complete")}</figcaption>
+          <div class="vx-strip">
+            <img loading="lazy" width={i===2?960:800} height={i===2?240:400} src={img+s.key+"-"+side+".webp"} alt={s.name+" · "+t("Kontrollstreifen","Control strip")}/>
+            <div>{values.map(v=><span class:list={{void:!v,partial:v?.some(Boolean)}}><b>{!v?"×":v.every(Boolean)?"1+2":v[0]?"1":v[1]?"2":"–"}</b></span>)}</div>
+          </div>
+        </figure>)}
+      </div>
+    </div>)}
+    <div class="vx-story vx-limits">
+      <div><h4>{t("Warum 36?","Why 36?")}</h4><p>{t("Zu acht ersten Kontrollen kamen 32 im Westen und Osten. Vier westlich von Maxwell enthielten Lücken. In sieben der 28 vollständigen neuen Felder passte eine Richtung allein. Alle Bilder stammen aus demselben Radarprodukt.",
+        "We added 32 western and eastern fields to eight earlier controls. Four west of Maxwell had gaps. Seven of the 28 complete new fields matched just one direction. All came from the same radar product.")}</p></div>
+      <div><h4>{t("Und die Pyramiden?","What about pyramids?")}</h4><p>{t("Ein eigener Test suchte in den vier neuen Streifen nach quadratischen Umrissen mit vier Dreiecksflächen von 1,5 bis 12 km Basisbreite. Kein Kandidat bestand. Eine 230 m breite Basis überspannt nur etwa drei Rasterabstände. Das reicht hier nicht.",
+        "A separate test looked for square outlines with four triangular faces and bases 1.5 to 12 km wide in the four new strips. No candidate passed. A 230 m base spans only about three grid intervals, too few for this test.")}</p></div>
+      <div><h4>{t("Was bleibt offen?","What remains open?")}</h4><p>{t("Wir haben nur Nachbarflächen geprüft. Lokale Falten im Gelände, die Blickrichtung des Radars und Zufall können ähnliche Kontraste erzeugen. Das Alter einer Struktur lässt sich aus dieser Rechnung nicht ablesen.",
+        "We only tested nearby terrain. Local folds, radar viewing geometry and chance can produce similar contrasts. This calculation cannot date a feature.")}</p></div>
+    </div>
+    <div class="vx-links">
+      <a href={research+"README.md"}>{t("Erste Suche","Initial search")} ↗</a>
+      <a href={research+"east-west/README.md"}>{t("Gegenprobe","Replication")} ↗</a>
+      <a href={research+"east-west/results.json"}>{t("Messwerte","Measurements")} · JSON</a>
+      <a href={research+"pyramids.md"}>{t("Formtest","Shape test")} ↗</a>
+    </div>
+  </section>
+
+  <section id="venus-hubble" class="vx-block vx-hubble">
+    <figure>
+      <img width="685" height="1000" loading="lazy" src={img+"hubble.png"} alt={t("Die helle Sichel der Venus im Ultraviolett","The bright crescent of Venus in ultraviolet")}/>
+      <figcaption>HST · WFPC2 · 24.01.1995<br/>L. Esposito (University of Colorado, Boulder) / NASA</figcaption>
+    </figure>
+    <div>
+      <div class="vx-meta">03 &nbsp; / &nbsp; {t("Beobachtungsplan","Observing plan")}</div>
+      <h3>{t("Kann Hubble nachsehen?","Could Hubble take a look?")}</h3>
+      <p>{t("Hubble hat die Venus schon fotografiert. Im UV-Bild von 1995 sehen wir die Wolkenoberseiten. Für unsere Frage müssten wir bis zum Boden sehen.",
+        "Hubble has photographed Venus before. Its 1995 ultraviolet image shows the cloud tops. To answer our question we need to see the ground.")}</p>
+      <p>{t("Die Venus bleibt von Hubble aus immer im Sperrbereich von 60,3° um die Sonne. Im heutigen Betrieb mit weniger Gyroskopen entfällt das frühere Sondermanöver. Das STScI prüft für Zyklus 35 auch keine Sonderanträge für die Venus.",
+        "Venus always lies within Hubble’s 60.3° solar exclusion zone. Reduced Gyro Mode rules out the former special manoeuvre. STScI will not review Venus proposals in Cycle 35, even for Director’s Discretionary time.")}</p>
+      <h4>{t("Worauf wir stattdessen warten","The observation we need")}</h4>
+      <p>{t("Für beide Orte fehlt uns im Atlas ein vollständiger zweiter Radarwinkel. Wir wollen dieselben Koordinaten und Abstände an einer weiteren Aufnahme prüfen und die Linien mit geologischen Karten vergleichen. Neue Radardaten der geplanten NASA-Mission VERITAS könnten dabei helfen.",
+        "Neither site has complete coverage from another radar angle in our atlas. We want to retest the same coordinates and shifts in a separate observation and compare the patterns with geological maps. New radar data from NASA’s planned VERITAS mission could help.")}</p>
+      <div class="vx-links">
+        <a href="https://science.nasa.gov/photojournal/venus-cloud-tops-viewed-by-hubble/">{t("NASA-Bild","NASA image")} ↗</a>
+        <a href="https://hla.stsci.edu/moving_targets_2018_Jan_05_wfpc2.html">{t("Archiv","Archive")} · 5783 / 02</a>
+        <a href="https://hst-docs.stsci.edu/hsp/hubble-space-telescope-call-for-proposals-for-cycle-35/hst-proposal-types-and-categories/hst-observations-needing-special-requirements">STScI · {t("Zyklus","Cycle")} 35 ↗</a>
+        <a href="https://science.nasa.gov/mission/veritas/">VERITAS ↗</a>
+      </div>
+    </div>
+  </section>
+  <div class="vx-end">
+    <h3>{t("Die Venus selbst erkunden","Explore Venus yourself")}</h3>
+    <p>{t("Speichere den Atlas und öffne die HTML-Datei im Browser. Wähle Maxwell Montes → A3 oder Alpha Regio → B3. Die neuen Kontrollfelder stehen hier im Labor und im Messprotokoll.",
+      "Save the atlas and open the HTML file in your browser. Select Maxwell Montes → A3 or Alpha Regio → B3. The new control fields are here in the lab and in the measurement log.")}</p>
+    <div class="vx-links">
+      <a class="vx-cta" href={root+"/raw/refs/heads/main/VENUS-01.html"}>{t("Atlas speichern","Save atlas")} · HTML ↓</a>
+      <a href="https://raw.githubusercontent.com/AlexanderR1991/VENUS/main/models/VENUS-01.blend">{t("Blender-Modell","Blender model")} ↓</a>
+      <a href={root}>VENUS · GitHub ↗</a>
+    </div>
+    <p class="vx-note">{t("Eigenständige, KI-gestützte Auswertung öffentlicher NASA/JPL-Daten. Der Globus zeigt das eingefärbte C3-Mosaik, dunkelblau markiert Datenlücken. Die Messung nutzt die ursprünglichen FMAP-Werte mit 75 m Rasterabstand. Die Abbildungen sind für den Bildschirm aufbereitet.",
+      "Independent, AI-assisted analysis of public NASA/JPL data. The globe uses a tinted C3 mosaic with gaps in dark blue. Measurements use original FMAP values at 75 m grid spacing. Images are processed for display.")}
+      <a href="https://astrogeology.usgs.gov/search/map/venus_magellan_global_c3_mdir_mosaic_2025m"> USGS · C3</a> · <a href="https://astrogeology.usgs.gov/search/map/venus_magellan_sar_fmap_left_look_global_mosaic_75m">FMAP</a>
+    </p>
+    <div class="vx-links">
+      <a href="#venus">↑ {t("Zum Globus","Back to the globe")}</a>
+      <a href="#human-computer">{t("Zurück nach Gizeh","Back to Giza")} · The Human Computer ↓</a>
+    </div>
+  </div>
+</article>
+
+<script>
+  import {mountVenus} from "../lib/venus-view.mjs";
+  for(const study of document.querySelectorAll(".vx")) mountVenus(study);
+</script>
