@@ -1,3 +1,4 @@
+import {planPath,renderLabPlan} from "../src/lib/lab-plan.mjs";
 import {topicSlug,experimentTopic} from "../src/lib/lab-routes.mjs";
 import {topicOf,runs,categories,highlights,anchor,locale,updated} from "../src/lib/research-lab.mjs";
 import {execFileSync} from "node:child_process";
@@ -63,6 +64,13 @@ for(const lang of ["de","en"]){
         !content.includes(g.id==="lab-archaeologie"?"data-arch":"lab-bridge") ||
         g.items.some(r=>!main.includes('href="'+url+'#'+anchor(r.id)+'"') || !content.includes('id="'+anchor(r.id)+'"')))
         errors.push("Missing topic link, canonical, bridge or legacy path "+url);
+      for (const run of g.items) {
+        const path=planPath(run,lang);
+        const plan=await readFile(join(out,path),"utf8");
+        const section=content.split('id="'+anchor(run.id)+'"')[1]?.split("</section>")[0];
+        if (!section?.includes('href="/Vera/'+path+'"') || plan!==renderLabPlan(run,lang))
+          errors.push("Incorrect lab plan or download for "+run.id+" "+lang);
+      }
       pages.push(content);
     }
     const combined=pages.join("\n");

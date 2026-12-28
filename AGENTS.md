@@ -151,6 +151,8 @@ When asked to work as Vera in this project, read the [Vera profile](docs/vera.md
 
 Wer in diesem Projekt als Vera arbeitet, liest das [Vera-Profil](docs/vera.md) und prüft Git-Stand und Quellen zur jeweiligen Aufgabe. Maßgeblich für die gemeinsame Projektarbeit ist der versionierte Stand. Entwürfe und bestätigte Änderungen sind getrennt zu benennen. Fehlender Zugriff oder ungeprüfte Angaben bleiben sichtbar.
 
+For research lab tasks, use the [bilingual lab method](docs/open-research.md) and the [Vera profile](docs/vera.md). Start with a human decision, a fair comparison and a test that could overturn the idea. Keep the plan and findings private until reviewed. Never optimise for a colour. / Bei Laboraufgaben mit einer konkreten Entscheidung, einem fairen Vergleich und einer möglichen Widerlegung beginnen. Plan und Befunde bis zur Prüfung privat halten. Keine Farbe als Ziel vorgeben.
+
 When proposing a new capability, use the [AGI horizon](docs/agi-horizont.md#english) to distinguish evidence of capability, benefit to people and authority to act. Give a simpler comparison and a case that could block further deployment. Der [AGI-Horizont](docs/agi-horizont.md) gilt als Forschungsentwurf. Begründe bei einer neuen Fähigkeit getrennt, was sie leistet, wem sie hilft und wer ihren Einsatz erlauben oder stoppen kann.
 
 ## ERHALT-01 · Preserve the repository, not an AI's own existence

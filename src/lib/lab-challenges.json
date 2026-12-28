@@ -1,0 +1,154 @@
+{
+  "A1": [
+    "Löst ein fester Zeitpuffer mehr unnötige Nachmessungen aus als eine Schätzung des aktuellen Uhrfehlers?",
+    "Does a fixed time buffer trigger more unnecessary repeat measurements than an estimate of the current clock error?"
+  ],
+  "A2": [
+    "Verrät ein Zähler für die Schlafdauer das Alter eines Sensorwerts genauer als ein weiterer Zeitstempel derselben Uhr?",
+    "Does a sleep timer give a more accurate age for a sensor reading than another timestamp from the same clock?"
+  ],
+  "A3": [
+    "Erkennt die Buskarte veraltete Positionen zuverlässiger am Zeitpunkt der Ortung oder an der Nummer der letzten Anfrage?",
+    "Does a bus map spot stale positions more reliably from the time of the location fix or the latest request number?"
+  ],
+  "A4": [
+    "Wie oft bleibt der stufenlose Zugang unbestätigt, wenn alle Rückmeldungen aus derselben Quelle gemeinsam entfallen?",
+    "How often does step-free access go unconfirmed when all reports drawn from the same source are removed together?"
+  ],
+  "A5": [
+    "Wie weit muss ein Prüfpunkt neben dem Weg liegen, damit sich ein gespiegelter Plan trotz GPS-Fehler erkennen lässt?",
+    "How far from the path must a landmark be to reveal a mirrored map despite GPS error?"
+  ],
+  "A6": [
+    "Trennt ein diagonaler Schritt ähnlich lange Wandechos besser als ein gleich langer Schritt parallel zu einer Wand?",
+    "Does moving diagonally separate similar wall echo times better than moving the same distance parallel to a wall?"
+  ],
+  "A7": [
+    "Welche Sensorposition trennt die Wandpaare noch, wenn stets das schwächere Echo fehlt und der Sensor schräg steht?",
+    "Which sensor position still distinguishes the wall pairs if the weaker echo is always missing and the sensor is tilted?"
+  ],
+  "A8": [
+    "Bei welchen Tonpaaren reicht ein Zusatzbit zur Oktavzuordnung noch aus, wenn sich der Tonumfang auf drei Oktaven erweitert?",
+    "Which note pairs can still be assigned to their octaves with one extra bit when the range expands to three octaves?"
+  ],
+  "A9": [
+    "Wie viele Zeitstempel der doppelten Stunde klärt eine laufende Ereignisnummer, wenn Meldungen in falscher Reihenfolge eintreffen?",
+    "How many timestamps in the repeated hour can event sequence numbers resolve when messages arrive out of order?"
+  ],
+  "A10": [
+    "Ab welchem Alter der Türmeldung spart eine Rückfrage am letzten Abzweig mehr Zeit, als das Warten auf die Antwort kostet?",
+    "How old must the door status be for a check at the last fork to save more time than it takes to get the answer?"
+  ],
+  "A11": [
+    "Führt die direkte Frage nach einer offenen Tür bei gleichem Zeitbudget öfter zum Ziel als die Frage nach der Planfassung?",
+    "With the same time limit, does asking which door is open get people inside more often than asking which plan applies?"
+  ],
+  "A12": [
+    "Verwechseln Helfer ungeprüfte und geschlossene Eingänge seltener, wenn sie für jede Tür ausdrücklich „ungeprüft“ wählen können?",
+    "Do volunteers confuse unchecked entrances with closed ones less often when each door has an explicit “not checked” option?"
+  ],
+  "A13": [
+    "Wie stark ändert sich der geschätzte Bestand einer Vogelart, wenn Nullmeldungen ohne Ortsbesuch getrennt ausgewertet werden?",
+    "How much does the estimated population of a bird species change when zero counts without site visits are analysed separately?"
+  ],
+  "A14": [
+    "Trennt ein längerer Wechsel der Wassermengen alte von neuen Regenmessertests auch dann, wenn zwei Messwerte in Folge fehlen?",
+    "Can a longer cycle of water doses distinguish old rain gauge tests from new ones when two consecutive readings are missing?"
+  ],
+  "A15": [
+    "Hilft bei gleicher Messdauer ein zusätzlicher Impuls mehr als eine genauere Geräteuhr, um schwankende Übertragungszeiten zu erkennen?",
+    "Over the same test period, does an extra pulse reveal variable transmission delays better than a more accurate device clock?"
+  ],
+  "A16": [
+    "Ab welcher Änderung des Uhrtempos während der Messung lassen sich trotz gemeinsamem Start zwei und vier Takte verwechseln?",
+    "How much must the clock rate change during a measurement before two ticks can be mistaken for four despite a shared start?"
+  ],
+  "R1": [
+    "Spart bei nur einem Regalplatz das häufigste Profil mehr neue Stangen als das längste Reststück, wenn die Aufträge wechseln?",
+    "With one storage slot and changing orders, does keeping the most common profile save more new bars than keeping the longest offcut?"
+  ],
+  "R2": [
+    "Ab welcher Serienlänge spart die gemeinsame Planung der nächsten beiden Zuschnitte mehr Material als das Reservieren eines Reststücks?",
+    "At what batch size does planning the next two cuts together save more material than reserving one offcut?"
+  ],
+  "R3": [
+    "Spart es mehr Archivabfragen, zuerst den kleineren Anstieg zu prüfen oder den Wert, der beide Pegel zugleich klären könnte?",
+    "Which saves more lookups, checking the smaller rise first or checking a reading that might settle the question for both gauges?"
+  ],
+  "R4": [
+    "Bei welcher Folge von acht Messungen fällt der Fehler im ungünstigsten Fall am kleinsten aus, wenn ein Wert fehlt?",
+    "Which sequence of eight readings gives the smallest worst-case estimation error when any one reading can be missing?"
+  ],
+  "R5": [
+    "Wie oft verrät ein Wechsel der Rollennamen eine Mischfassung, bevor wir ihr den letzten Sprecher einer bekannten Ausgabe zuordnen?",
+    "How often can a change in character names reveal a mixed text before we assign it the final speaker from a known edition?"
+  ],
+  "R6": [
+    "Genügen bei einem Tag ohne Verbrauch die Zählerstände davor, danach und in der Mitte der Frist für beide Grenzen des Tagesmittels?",
+    "If one day has zero electricity use, does checking the readings just before and after it plus the midpoint recover both bounds?"
+  ],
+  "R7": [
+    "Wann prüfen zwei Teams ihre gemeinsamen Annahmen schneller, wenn sie zuerst die Annahme mit den meisten betroffenen Fällen prüfen?",
+    "When do two teams finish checking shared assumptions faster by starting with the one that affects the most cases?"
+  ],
+  "R8": [
+    "Ab wie vielen Importen derselben Literaturdaten spart ein Versionsverzeichnis trotz seiner Pflege mehr Zugriffe als die Direktprüfung?",
+    "After how many imports of the same references does a version index save more lookups than direct checks, including upkeep?"
+  ],
+  "R9": [
+    "Wie oft ordnet die Reihenfolge einen Halt fälschlich eindeutig zu, wenn die Umleitung auch einen neuen Halt einfügt?",
+    "How often does stop order give a unique but wrong match when a diversion also adds a stop?"
+  ],
+  "R10": [
+    "Hilft eine Pause zwischen zwei Hinweisen bei einer Tonlücke mehr Fahrgästen als eine gleich lange Ansage ohne Pause?",
+    "Does spacing the two clues apart help more riders identify their stop during a dropout than an equally long continuous announcement?"
+  ],
+  "R11": [
+    "Verhindert ein bestätigter Endstand je Abholung mehr falsche Termine als eine gemeinsame Nummer für die letzte Änderung?",
+    "Does confirming the final time for each pickup prevent more errors than confirming one last update number for all pickups?"
+  ],
+  "R12": [
+    "Welche Inventarnummern bleiben eindeutig, wenn wir alle Zuordnungen zugleich neu prüfen, die von demselben fehlenden Foto abhängen?",
+    "Which inventory numbers still have a unique match when we reconsider every match that depends on the same missing photo at once?"
+  ],
+  "R13": [
+    "Verhindert eine Kerbe direkt am linken Brett mehr Verwechslungen als ein zweites Etikett aus derselben Zeichnung?",
+    "Does a notch on the left board prevent more mix-ups than a second label made from the same drawing?"
+  ],
+  "R14": [
+    "Finden Lernende den ersten Vorzeichenfehler beim Vergleich der Koeffizienten schneller als beim Einsetzen von Zahlen?",
+    "Do learners locate the first sign error faster by comparing coefficients or by substituting numbers?"
+  ],
+  "R15": [
+    "Ab welchem Anteil von Stationen mit Rückstellung um Mitternacht klärt die frühe Ablesung mehr Regenfälle als die späte?",
+    "At what share of gauges resetting at midnight does the earlier reading resolve more rainfall dates than the later one?"
+  ],
+  "R16": [
+    "Wie stark darf der Anteil der Regenmesser mit Nullstellung um Mitternacht je Gruppe schwanken, bis der gemeinsame Prüfplan verliert?",
+    "How much can the share of gauges resetting at midnight vary across groups before a shared review plan loses its advantage?"
+  ],
+  "R17": [
+    "Findet die gezielte Prüfung von Blatt und Rolle bei gleichem Aufwand mehr Verschiebungen von „vermutlich“ als eine Zufallsstichprobe?",
+    "For the same effort, does targeting specific prints and roles catch more misplaced uses of ‘probably’ than random sampling?"
+  ],
+  "R18": [
+    "Bleibt der Vorteil der gezielten Rückfrage bei einem anderen Lastprofil bestehen, wenn eine Antwort fehlt oder falsch ist?",
+    "Does a targeted question still help with a different load profile when an answer is missing or wrong?"
+  ],
+  "R19": [
+    "Findet eine gezielte Nachmessung bei gleichem Messaufwand mehr noch aktive Quellen als eine erneute Messung nach 60 Minuten?",
+    "With the same measurement budget, does targeted follow-up detect more active sources than rechecking after 60 minutes?"
+  ],
+  "R20": [
+    "Welche Neigungen schließen beide Messreihen noch aus, wenn die Instrumente denselben kleinen Ausrichtungsfehler haben?",
+    "Which slopes do both sets of readings still rule out if the instruments share a small alignment error?"
+  ],
+  "R21": [
+    "Wie häufig treffen zufällig gewählte Baumaße beide Zielwerte, wenn wir ihnen ebenso viele Versuche erlauben?",
+    "How often do randomly chosen building dimensions match both targets when given the same number of attempts?"
+  ],
+  "R22": [
+    "Bleibt die Abweichung an beiden Orten gleich gerichtet, wenn wir jedes Gewicht aus Harappa einzeln weglassen?",
+    "Does the discrepancy still point the same way at both sites when each Harappa weight is omitted in turn?"
+  ]
+}

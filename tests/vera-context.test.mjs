@@ -59,6 +59,10 @@ test("Vera exports the selected language from HEAD even with staged and unstaged
     assert.ok(output.endsWith(`${git("show", `HEAD:${path}`).trim()}\n`));
     assert.doesNotMatch(output, /private draft/);
   }
+  for (const [out,lang] of [[german,"de"],[english,"en"]]) {
+    assert.ok(out.includes(`${repository}/blob/${revision}/docs/open-research.md`));
+    assert.ok(out.includes(`node scripts/lab-plan.mjs R18 ${lang}`));
+  }
   assert.match(german, /Fürsorglich widersprechen/);
   assert.match(english, /Disagree with care/);
   assert.ok(german.includes(entry.de.observation));
