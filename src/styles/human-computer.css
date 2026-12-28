@@ -12,7 +12,7 @@
 .v-lab .thc .thc-tag{color:var(--ochre);font:500 .78rem/1.45 var(--vera-mono);text-transform:uppercase;letter-spacing:.08em}
 .thc nav,.thc-cite{display:flex;flex-wrap:wrap;column-gap:1.2rem;align-items:baseline}
 .v-lab .thc nav a{padding:.75rem 0;font-size:.95rem}
-.v-lab .thc section{border-top:var(--thin);padding:clamp(2rem,5vw,4rem) 0;margin-top:1rem}
+.v-lab .thc>section{border-top:var(--thin);padding:clamp(2rem,5vw,4rem) 0;margin-top:1rem}
 .v-lab .thc h3{font:400 clamp(1.95rem,4vw,3.35rem)/1.12 var(--serif);letter-spacing:-.025em;margin-bottom:1.5rem;text-wrap:balance}
 .v-lab .thc h4{font:400 clamp(1.4rem,3vw,2rem)/1.14 var(--serif);margin-bottom:1rem}
 .thc-books{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));gap:1px;margin-block:1.6rem 1rem;background:#ab9e8d}
