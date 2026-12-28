@@ -35,6 +35,20 @@ window.onload=()=>{
       const one=q=>doc.querySelector(q), click=q=>one(q).click();
       const all=q=>[...doc.querySelectorAll(q)];
       const check=(v,name)=>{if(!v) throw Error(frame.width+" "+name)};
+      if(frame.hasAttribute("data-home") || frame.dataset.labTest==="index"){
+        const start=one("#forsche"), q=selector=>start.querySelector(selector);
+        check(start && all("#forsche").length===1 && q("[data-run]").offsetHeight>=44,"quick start");
+        check(start.scrollWidth<=start.clientWidth+1 && q("#quick-review").hidden,"small quick start");
+        q("[data-expand]").click();
+        const field=q("#quick-text"), first=field.value;
+        check(!q("#quick-review").hidden && first.includes(q("[data-id]").textContent),"inspect assignment");
+        check(first.includes(doc.documentElement.lang==="de"?"KI-Entwurf":"AI draft"),"localized task");
+        check(start.scrollWidth<=start.clientWidth+1 && q("[data-chats]").hidden,"preview fits");
+        q("[data-next]").click();
+        check(field.value!==first && q("[data-background]").href.includes("?frage="+q("[data-id]").textContent+"#forschungsmotor"),"new case link");
+        q("[data-expand]").click();
+        check(q("#quick-review").hidden,"close preview");
+      }
       if(frame.hasAttribute("data-orbit-test")){
         const orbit=one("#orbit-3"), core=one("[data-learning-value]");
         const active=()=>one("#orbit-3 [data-note]:not([hidden])");
