@@ -1,6 +1,6 @@
 ---
-import {pathFor} from "../lib/paths.mjs";
-import {labTargets,topicSlug,labSearchText} from "../lib/lab-routes.mjs";
+import {base,pathFor} from "../lib/paths.mjs";
+import {labTargets,topicSlug,labSearchText,secondChoice} from "../lib/lab-routes.mjs";
 import {research, researchSlug} from "../lib/open-research.mjs";
 import Archaeology from "./Archaeology.astro";
 import giza from "../../public/research/giza.v1.json" with {type:"json"};
@@ -142,6 +142,10 @@ const groups=Object.entries(ranks).filter(([key])=>visibleRuns.some(r=>r.impact=
                 <h3 id={key+"-title"}>{r.title[i]}</h3>
                 <p>{r.use[i]}</p>
                 <div class="lab-evidence">{t("Prüfstand","Evidence")} · {evidence[r.evidence][i]}</div>
+                {r.id==="R18" && <a class="lab-follow" href={base+"research/second-choice/"+lang+".html"}>
+                  <span>{t("Folgeversuch","Follow-up")} · {secondChoice[i]}</span>
+                  <span aria-hidden="true">→</span>
+                </a>}
               </div>
               <span class="lab-field">{r.field[i]}</span>
               <span class="lab-equation"><span>{r.math[i].split(/([→=<>≈≠±])/).map((part,k)=>k%2?<em>{part}</em>:part)}</span><MicroPlot values={r.visual} /></span>

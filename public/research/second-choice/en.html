@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who gets a second choice? · Vera Research Lab</title>
+<meta name="description" content="A model with 24 households. How many get a choice of two start times without increasing peak demand?">
+<link rel="alternate" hreflang="de" href="./de.html">
+<link rel="stylesheet" href="./layout.css">
+<script type="module" src="./view.js"></script></head>
+<body><header>
+  <a class="logo" href="../../en/open-source-forschung/energie/#run-r18"><i class="mark" aria-hidden="true"></i><small>Vera &nbsp; / &nbsp; Research Lab</small></a>
+  <nav aria-label="Navigation">
+    <a href="../../en/open-source-forschung/energie/#run-r18">← Back to R18</a>
+    <a lang="de" hreflang="de" href="./de.html">Deutsch</a>
+  </nav>
+</header>
+<main><section class="hero"><svg id="threads" viewBox="0 0 500 320" aria-hidden="true"></svg>
+<div class="tag">Energy &amp; Manufacturing &nbsp; / &nbsp; Follow-up to R18</div>
+<h1>Who gets<br><em>a second choice?</em></h1>
+<p>24 households want to run their dishwashers on the same evening. How many can choose between two start times without raising the planned peak demand?</p></section>
+<section class="block" style="padding-top:10px">
+<div class="figures"><div><div class="num">2,102</div><b>in one round</b><p>The most second options we can offer over 365 evenings with the original start times fixed.</p></div>
+<div><div class="num">2,327</div><b>in two rounds</b><p>The minimum number of second options if everyone offered a choice in the first round commits to a time.</p></div>
+<div><div class="num">+225</div><b>more chances to choose</b><p>That’s 10.7% more offers. Across 8,760 household-evenings, the share with a choice rises from 24.0% to at least 26.6%.</p></div></div>
+<p class="callout">When a household commits to one time, it frees up the other for someone else. If there’s no reply, both times stay reserved. That can wipe out the entire gain.</p>
+<p class="info">We used historical German–Luxembourg wholesale electricity prices for 2025 and simulated the households, time windows and loads. We counted each household at most once per evening. The figures measure how often households had a choice. They tell us nothing about energy savings.</p></section>
+<section class="block"><div class="tag">01 &nbsp; / &nbsp; Try it yourself</div>
+<h2>Which time will you free up?</h2>
+<p>Pick a time for a few households. The preview shows who could then get a choice in round two. You can undo any answer in this simulation.</p>
+<noscript><p class="callout">On 8 March 2025, five households initially had a choice. Once all five replied, seven to eleven households had a choice in total. The interactive preview requires JavaScript.</p></noscript>
+<div id="demo" hidden>
+<div class="toolbar"><input id="date" type="date" min="2025-01-01" max="2025-12-31" value="2025-03-08" aria-label="Select an evening"><button data-day="2025-03-08">Example</button><button data-day="2025-11-10">Plenty of room</button><button data-day="2025-01-14">No room</button><span id="cap"></span></div>
+<div id="status" role="status"></div>
+<div class="graph"><div class="legend"><span style="--sw:#435669">Other demand</span><span style="--sw:#82bff3">Existing reservations</span><span style="--sw:#79e0b9">New options</span><span style="--sw:#f9c977">Limit</span></div><div id="plot"></div></div>
+<p class="info">Each bar shows the highest possible demand in one 15-minute interval. Different bars may reach their peaks under different choices. All values are simulated.</p>
+<div class="buttons"><button id="keep">All keep the first time</button><button id="change">All switch</button><button id="bad">Worst case</button><button id="clear">Clear answers</button></div>
+<div class="choices" id="choices"></div>
+<div id="freed"></div><div id="extra"></div><p class="info" id="range"></p>
+<details><summary>See the eight hourly prices and every household’s time window</summary><p id="prices"></p><div id="times"></div></details>
+</div>
+</section>
+<section class="block"><div class="tag">02 &nbsp; / &nbsp; Cross-check</div>
+<h2>Why a better schedule alone makes little difference</h2>
+<div class="two"><div><h3>One round, all offers at once</h3>
+<p>Each household already has a start time. For every evening, we found a schedule that matches a separately verified mathematical upper bound.</p>
+<div id="bars1"><p>Simple allocation B · 22.19%<br>16 passes C · 23.72%<br>Exact maximum · 24.00%</p></div><p class="info">Both charts show the share of household-evenings with a choice on a scale from 0 to 50%. Our original target of 50% is out of reach in this setup.</p></div>
+<div><h3>Two rounds, same peak limit</h3><p>We tested all 390,325 combinations of first-round answers across 365 evenings. To find the lower bound, we took the least favourable outcome for each evening and added them up.</p><div id="bars2"><p>No responses · 24.00%<br>Full response · 26.56 to 35.80%</p></div><p class="info">Even then, 142 evenings gained extra offers. On 39 evenings, nobody had a choice in round one. The range applies to the allocation rule we tested. Other two-round rules could produce different results.</p></div></div>
+<p class="callout challenge">Both times stay reserved until a household replies. Silence never releases a reservation. The model treats a confirmed choice as binding. Switching later would require a fresh check.</p>
+</section>
+<section class="block"><div class="tag">03 &nbsp; / &nbsp; Stress test</div>
+<h2>What the averages hide</h2>
+<div class="two"><div><h3>Who gets fewer choices?</h3>
+<table><thead><tr><th>Window</th><th>One round</th><th>Three rounds</th></tr></thead><tbody><tr><td>Early</td><td>16.7%</td><td>23.7%</td></tr><tr><td>Middle</td><td>17.9%</td><td>29.2%</td></tr><tr><td>Late</td><td>36.5%</td><td>50.3%</td></tr><tr><td>Overall</td><td>23.7%</td><td>34.4%</td></tr></tbody></table>
+<p class="info">This separate test used our predefined approximation C in 16 runs per evening. Everyone replied and each time was equally likely. The exact two-round test started from a different allocation. The early windows were also shorter.</p></div>
+<div><h3>Who replies?</h3>
+<table><thead><tr><th>Behaviour over three rounds</th><th>Offered a choice</th></tr></thead><tbody><tr><td>Nobody replies</td><td>23.7%</td></tr><tr><td>Half reply, 50/50 choice</td><td>28.5%</td></tr><tr><td>All switch</td><td>30.0%</td></tr><tr><td>All reply, 50/50 choice</td><td>34.4%</td></tr><tr><td>All keep the first time</td><td>40.5%</td></tr></tbody></table>
+<p class="info">When everyone replies and chooses at random, the simpler rule B reaches 33.4%, less than one percentage point behind C. That makes B a good starting point for a field trial.</p></div></div>
+<p class="callout challenge"><b>Where the guarantee breaks.</b> If the second heating pulse can also begin after 75 minutes, demand could exceed the original limit on 360 of 365 evenings under C. Even the original schedule is vulnerable on 332 evenings. These are possible breaches in a modified model. We have no measurements of actual failures.</p>
+</section>
+<section class="block"><div class="tag">04 &nbsp; / &nbsp; Check the method</div><h2>What we tested</h2>
+<details open><summary>How the model works</summary>
+<p>Each evening runs from 16:00 to midnight. Each of the 24 appliances draws 1 kW for two 15-minute intervals, using 0.5 kWh in total. The second heating pulse begins 45 or 60 minutes after the start. Together the appliances use 12 kWh every evening, regardless of the choices made. Other demand follows a fixed hourly profile between 8 and 14 kW.</p>
+<p>The two start times must fit the household’s time window and be at least one hour apart. The reference start minimises the average wholesale cost across both delays. For each delay, neither option may cost more than 1 euro cent above the reference start with that same delay. We model only the wholesale component. Household bills include other charges.</p>
+<p>The limit is the highest possible 15-minute demand under the original coordinated schedule. This modelling assumption does not establish that the schedule is safe for a real grid. Other starting schedules may give different results. A household counts only once per interval, even if both options could draw power then.</p></details>
+<details><summary>How do we prove the maximum?</summary><p>For each household, we mark every interval when its original start could produce a heating pulse. A second start only needs extra capacity in intervals that household hasn’t already reserved. If the new schedule fits every interval, households may choose any combination of the offered times.</p><p>We give every free unit of capacity a non-negative weight. If a household’s lightest alternative weighs less than one, we add the difference once for that household. Each offer then accounts for at least one unit. Adding all available weights and these adjustments, then rounding down, gives an upper bound on the number of offers. On all 365 evenings, a schedule reaches that bound exactly. <a href="https://github.com/AlexanderR1991/Vera/blob/main/tests/second-choice.test.mjs">Calculation and verification tests on GitHub</a></p></details>
+<details><summary>How sensitive is the result?</summary><p>Raising the limit by 1 kW would increase one-round coverage from 23.7% to 43.1%. Allowing a gap of 30 minutes instead of 60 would give 32.3%. We used method C for both comparisons. Each changes the original conditions, so we report them separately.</p><p>On 26 June 2024, two price archives disagreed during a <a href="https://www.epexspot.com/sites/default/files/download_center_files/240627_Partial%20Decoupling_MSCS.pdf">partial decoupling of electricity markets</a>. The model found nine offers with SMARD prices and none with the <a href="https://github.com/valentin-17/epf/blob/ee9b6fddfabf829fe4077561bf4a82a0d3c29ea7/data/raw/de_prices_2024.csv">other series</a>. This date falls before the test year.</p></details><details><summary>What would change our recommendation?</summary><p>Waiting for a firm answer takes time. We would change the process if delays and follow-up questions outweighed the benefit, if early starters consistently had fewer choices or if measured demand exceeded the limit. The next step is to replay historical time windows and measured loads without controlling any devices. A voluntary study could then test whether people value a second option.</p></details>
+<details><summary>Sources and limitations</summary><p>This experiment builds on <a href="../../en/open-source-forschung/energie/#run-r18">Vera R18</a>. The original study on how to ask for an estimate stands on its own. The lab assesses potential impact separately from the evidence. The colour on R18 belongs to the original experiment.</p>
+<p>Electricity prices from <a href="https://www.smard.de/home/datennutzung">Bundesnetzagentur | SMARD.de</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://github.com/fiebermax/AuE_Flexibilitaetswert_DayAhead/blob/1e7ca7d7515ddf779cee6a700349946a1c59600a/data/preise_clean.csv">Archived series</a> for Germany–Luxembourg, 2023 to 2025, from 16:00 to midnight local time. We converted prices to euro cents per MWh and used a constant price within each hour. From October 2025 we used hourly averages of 15-minute prices. We developed the model on 2023–24 data and tested it separately on 2025 data. The exact two-round analysis was a follow-up. There has been no independent field study.</p>
+<p>Related work covers <a href="https://arxiv.org/abs/2212.03976">robust operating envelopes</a> and <a href="https://doi.org/10.1109/TSG.2025.3539962">menus of charging times</a>. The LINEAR field trial reported <a href="https://emis.vito.be/sites/emis/files/articles/1125/2014/Linear_Final_Report.pdf#page=50">demand peaks from simultaneous starts</a>. Our contribution is a reproducible example. We make no claim of scientific priority.</p></details>
+</section></main>
+<footer><a href="../../en/open-source-forschung/energie/#run-r18">← When to start the dishwasher? · R18</a><br>28 Dec 2026 · AI-assisted model study · All calculations run locally. No real appliances are controlled.</footer>
+</body>
+</html>

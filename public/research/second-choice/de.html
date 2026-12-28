@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wer bekommt die zweite Wahl? · Vera Forschungslabor</title>
+<meta name="description" content="Ein Modellversuch mit 24 Haushalten. Wie viele dürfen zwischen zwei Startzeiten wählen, ohne dass die geplante Lastspitze steigt?">
+<link rel="alternate" hreflang="en" href="./en.html">
+<link rel="stylesheet" href="./layout.css">
+<script type="module" src="./view.js"></script></head>
+<body><header>
+  <a class="logo" href="../../de/open-source-forschung/energie/#run-r18"><i class="mark" aria-hidden="true"></i><small>Vera &nbsp; / &nbsp; Forschungslabor</small></a>
+  <nav aria-label="Navigation">
+    <a href="../../de/open-source-forschung/energie/#run-r18">← Zurück zu R18</a>
+    <a lang="en" hreflang="en" href="./en.html">English</a>
+  </nav>
+</header>
+<main><section class="hero"><svg id="threads" viewBox="0 0 500 320" aria-hidden="true"></svg>
+<div class="tag">Energie &amp; Fertigung &nbsp; / &nbsp; Folgeversuch zu R18</div>
+<h1>Wer bekommt<br><em>die zweite Wahl?</em></h1>
+<p>24 Haushalte wollen am selben Abend spülen. Wer kann zwischen zwei Startzeiten wählen, wenn die geplante Lastspitze gleich bleiben soll?</p></section>
+<section class="block" style="padding-top:10px">
+<div class="figures"><div><div class="num">2.102</div><b>in einer Runde</b><p>Maximal mögliche Zweitangebote über 365 Abende bei festen Erstterminen.</p></div>
+<div><div class="num">2.327</div><b>in zwei Runden</b><p>Mindestens so viele Angebote, wenn alle Gefragten der ersten Runde verbindlich antworten.</p></div>
+<div><div class="num">+225</div><b>weitere Wahlmöglichkeiten</b><p>10,7 % mehr Angebote. Der Anteil an allen 8.760 Teilnahmen steigt von 24,0 auf mindestens 26,6 %.</p></div></div>
+<p class="callout">Wer sich festlegt, gibt einen reservierten Termin frei. Andere dürfen ihn anschließend wählen. Wer schweigt, behält beide Termine. Dann kann der gesamte Vorteil entfallen.</p>
+<p class="info">Modellvergleich 2025 mit historischen DE-LU-Börsenpreisen. Alle Haushalte, Zeitfenster und Lasten sind simuliert. Jede Person zählt je Abend höchstens einmal. Die Werte messen angebotene Wahlmöglichkeiten, keine Stromersparnis.</p></section>
+<section class="block"><div class="tag">01 &nbsp; / &nbsp; Selbst ausprobieren</div>
+<h2>Welche Zeit gibst du frei?</h2>
+<p>Wähle für einige Haushalte einen Termin. Die Vorschau zeigt sofort, wer dadurch in Runde zwei eine zusätzliche Wahl bekommen könnte. Du kannst jede Antwort zurücknehmen.</p>
+<noscript><p class="callout">Am 8. März 2025 erhielten zuerst fünf Haushalte eine zweite Startzeit. Nach ihren Antworten konnten insgesamt sieben bis elf wählen. Für die interaktive Vorschau ist JavaScript erforderlich.</p></noscript>
+<div id="demo" hidden>
+<div class="toolbar"><input id="date" type="date" min="2025-01-01" max="2025-12-31" value="2025-03-08" aria-label="Versuchsabend"><button data-day="2025-03-08">Beispiel</button><button data-day="2025-11-10">Viel Spielraum</button><button data-day="2025-01-14">Kein Spielraum</button><span id="cap"></span></div>
+<div id="status" role="status"></div>
+<div class="graph"><div class="legend"><span style="--sw:#435669">Sonstige Last</span><span style="--sw:#82bff3">Bestehende Zusagen</span><span style="--sw:#79e0b9">Neue Optionen</span><span style="--sw:#f9c977">Obergrenze</span></div><div id="plot"></div></div>
+<p class="info">Jeder Balken zeigt die höchste mögliche Leistung in dieser Viertelstunde. Die Höchstwerte aller Balken müssen nicht gemeinsam eintreten. Der Verlauf zeigt keine gemessene Leistung.</p>
+<div class="buttons"><button id="keep">Alle behalten die erste Zeit</button><button id="change">Alle wechseln</button><button id="bad">Ungünstigster Fall</button><button id="clear">Alle offen</button></div>
+<div class="choices" id="choices"></div>
+<div id="freed"></div><div id="extra"></div><p class="info" id="range"></p>
+<details><summary>Die acht Börsenpreise und alle Zeitfenster dieses Abends</summary><p id="prices"></p><div id="times"></div></details>
+</div>
+</section>
+<section class="block"><div class="tag">02 &nbsp; / &nbsp; Gegenprobe</div>
+<h2>Warum ein besserer Plan allein kaum hilft</h2>
+<div class="two"><div><h3>Eine Runde, alle Angebote gleichzeitig</h3>
+<p>Die erste Zeit steht schon fest. Für jeden Tag liefern ein konkreter Plan und eine getrennt nachgeprüfte mathematische Obergrenze dieselbe Zahl.</p>
+<div id="bars1"><p>Einfache Vergabe B · 22,19 %<br>16 Suchläufe C · 23,72 %<br>Exaktes Maximum · 24,00 %</p></div><p class="info">Gemeinsame Skala von 0 bis 50 % aller Teilnahmen. Der Grenzwert 50 % war unser ursprüngliches Ziel. Dieses Ziel ist in diesem Aufbau unerreichbar.</p></div>
+<div><h3>Zwei Runden, gleiche Lastgrenze</h3><p>Wir haben alle 390.325 Antwortkombinationen der ersten Runde über 365 Abende durchgerechnet. Je Abend blieb nur die ungünstigste Kombination für die untere Grenze.</p><div id="bars2"><p>Ohne Antworten · 24,00 %<br>Alle antworten · 26,56 bis 35,80 %</p></div><p class="info">An 142 Abenden kamen selbst dann Angebote hinzu. An 39 Abenden gab es schon in Runde eins keine Wahl. Die Spanne gilt für die hier getestete Vergabe, kein universelles Optimum über zwei Runden.</p></div></div>
+<p class="callout challenge">Bei fehlender Antwort bleiben beide Optionen reserviert. Aus einem ausbleibenden Klick darf niemand eine Freigabe ableiten. Eine bestätigte Wahl ist für diesen Versuch verbindlich. Ein späterer Wechsel erfordert eine neue Prüfung.</p>
+</section>
+<section class="block"><div class="tag">03 &nbsp; / &nbsp; Belastungstest</div>
+<h2>Was die Durchschnittswerte verdecken</h2>
+<div class="two"><div><h3>Wer kommt seltener zum Zug?</h3>
+<table><thead><tr><th>Zeitfenster</th><th>Eine Runde</th><th>Drei Runden</th></tr></thead><tbody><tr><td>Früh</td><td>16,7 %</td><td>23,7 %</td></tr><tr><td>Mitte</td><td>17,9 %</td><td>29,2 %</td></tr><tr><td>Spät</td><td>36,5 %</td><td>50,3 %</td></tr><tr><td>Gesamt</td><td>23,7 %</td><td>34,4 %</td></tr></tbody></table>
+<p class="info">Zusatzversuch mit der vorab festgelegten Näherung C, 16 Durchläufe je Abend, alle antworten und wählen beide Zeiten gleich wahrscheinlich. Andere Ausgangslage als beim exakten Zweirundenversuch. Frühe Zeitfenster sind auch kürzer.</p></div>
+<div><h3>Wer antwortet?</h3>
+<table><thead><tr><th>Verhalten in drei Runden</th><th>Zweitangebot</th></tr></thead><tbody><tr><td>Niemand antwortet</td><td>23,7 %</td></tr><tr><td>50 % antworten, Auswahl 50/50</td><td>28,5 %</td></tr><tr><td>Alle wechseln</td><td>30,0 %</td></tr><tr><td>Alle antworten, Auswahl 50/50</td><td>34,4 %</td></tr><tr><td>Alle behalten die erste Zeit</td><td>40,5 %</td></tr></tbody></table>
+<p class="info">Die einfache Vergabe B erreicht bei vollständigen Antworten und zufälliger Wahl 33,4 %. Sie liegt damit weniger als einen Prozentpunkt hinter C. Für den ersten Vergleich mit Messdaten schlagen wir deshalb die einfache Regel vor.</p></div></div>
+<p class="callout challenge"><b>Wo die Zusage bricht.</b> Erlauben wir den zweiten Impuls auch nach 75 Minuten, kann die ursprüngliche Grenze an 360 von 365 Abenden im Plan C überschritten werden. Bereits der Erstplan ist an 332 Abenden anfällig. Das sind mögliche Überschreitungen unter einem geänderten Modell, keine gemessenen Ausfälle.</p>
+</section>
+<section class="block"><div class="tag">04 &nbsp; / &nbsp; Nachvollziehen</div><h2>Was wir geprüft haben</h2>
+<details open><summary>Die Spielregeln</summary>
+<p>Ein Abend dauert von 16 bis 24 Uhr. Die 24 Geräte brauchen je zwei Viertelstunden mit je 1 kW, also 0,5 kWh. Der zweite Heizimpuls beginnt 45 oder 60 Minuten nach Start. Das ergibt 12 kWh Geräteenergie an jedem Abend, unabhängig von der Wahl. Die sonstige Last variiert stündlich zwischen 8 und 14 kW. Diese Lastkurve wurde für den Versuch fest vorgegeben.</p>
+<p>Beide Termine liegen im persönlichen Zeitfenster und mindestens eine Stunde auseinander. Der Referenzstart minimiert die mittleren Börsenkosten beider Verzögerungen. Bei jeder der beiden Verzögerungen darf kein angebotener Termin mehr als 1 Cent über diesem Referenzstart mit derselben Verzögerung liegen. Das betrifft nur den modellierten Börsenanteil, keine Endkundenrechnung.</p>
+<p>Die Obergrenze ist die höchste mögliche Viertelstundenleistung des koordinierten Erstplans. Sie ist keine Netzfreigabe. Andere Erstpläne können andere Ergebnisse liefern. In jeder Viertelstunde zählt ein Haushalt nur einmal, selbst wenn zwei seiner Optionen diesen Zeitpunkt treffen könnten.</p></details>
+<details><summary>Wie lässt sich das Optimum beweisen?</summary><p>Für jeden Haushalt markieren wir alle Viertelstunden, in denen sein Ersttermin einen Impuls auslösen könnte. Die zweite Startzeit muss nur dort zusätzliche Plätze belegen, wo bisher noch kein eigener Impuls möglich war. Passt der neue Plan in jeder Viertelstunde, ist jede Kombination der angebotenen Zeiten erlaubt.</p><p>Wir geben jedem unbesetzten Platz ein nichtnegatives Gewicht. Wenn die leichteste Alternative eines Haushalts weniger als eins wiegt, ergänzen wir die Differenz einmal für diesen Haushalt. Damit kostet jede vergebene Alternative mindestens eine Zähleinheit. Die Summe aller verfügbaren Gewichte plus dieser Ergänzungen, abgerundet, begrenzt die Zahl der Zweitangebote. An allen 365 Abenden gibt es einen Plan mit genau dieser Anzahl. <a href="https://github.com/AlexanderR1991/Vera/blob/main/tests/second-choice.test.mjs">Rechenweg und Prüftests auf GitHub</a></p></details>
+<details><summary>Wie empfindlich ist das Ergebnis?</summary><p>Mit einer zusätzlichen Reserve von 1 kW würden in einer Runde 43,1 % statt 23,7 % ein Angebot bekommen. Bei nur 30 statt 60 Minuten Abstand sind es 32,3 %. Für diese Vergleiche verwenden wir Verfahren C. Beides verändert die Aufgabenstellung und zählt deshalb getrennt.</p><p>Am 26. Juni 2024 unterschieden sich zwei Preisarchive bei einer <a href="https://www.epexspot.com/sites/default/files/download_center_files/240627_Partial%20Decoupling_MSCS.pdf">Störung der Marktkopplung</a>. Mit der SMARD-Reihe gab es im Modell neun Angebote, mit der <a href="https://github.com/valentin-17/epf/blob/ee9b6fddfabf829fe4077561bf4a82a0d3c29ea7/data/raw/de_prices_2024.csv">abweichenden Reihe</a> keines. Dieses Datum liegt vor dem Testjahr.</p></details><details><summary>Welcher Befund würde die Empfehlung ändern?</summary><p>Verbindliche Antworten kosten Zeit. Wenn Wartezeit und Rückfragen den Nutzen überwiegen, wenn Frühstarter dauerhaft weniger Wahl haben oder wenn reale Lastkurven die Grenze brechen, sollte man den Ablauf ändern. Als nächster Schritt eignen sich historische Zeitfenster und gemessene Leistungskurven im reinen Schattenbetrieb. Erst danach ließe sich freiwillig testen, ob Menschen die zweite Wahl schätzen.</p></details>
+<details><summary>Quellen und Grenzen</summary><p>Der Versuch erweitert <a href="../../de/open-source-forschung/energie/#run-r18">Vera R18</a>. Die ursprüngliche Untersuchung zur Schätzfrage bleibt eigenständig. Das Labor bewertet Wirkungspotenzial und Belegstand getrennt. Die Farbe am Eintrag R18 bezieht sich auf den ursprünglichen Versuch.</p>
+<p>Strompreise von <a href="https://www.smard.de/home/datennutzung">Bundesnetzagentur | SMARD.de</a> unter <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://github.com/fiebermax/AuE_Flexibilitaetswert_DayAhead/blob/1e7ca7d7515ddf779cee6a700349946a1c59600a/data/preise_clean.csv">Archivierte Zeitreihe</a>, DE-LU, 2023 bis 2025, je 16 bis 24 Uhr, Ortszeit, umgerechnet in Cent/MWh, im Modell je Stunde unverändert. Ab Oktober 2025 Stundenmittel der Viertelstundenpreise. Entwicklung 2023/24, zeitlich getrennter Modelltest 2025. Die exakte Zweirundenanalyse ist eine nachträgliche Vertiefung. Eine unabhängige Feldstudie fehlt.</p>
+<p>Verwandte Arbeiten zu <a href="https://arxiv.org/abs/2212.03976">robusten Betriebsgrenzen</a> und <a href="https://doi.org/10.1109/TSG.2025.3539962">wahlbasierten Ladeplänen</a>. Der LINEAR-Feldversuch berichtet über <a href="https://emis.vito.be/sites/emis/files/articles/1125/2014/Linear_Final_Report.pdf#page=50">gleichzeitige Lastspitzen</a>. Unser Beitrag ist das nachrechenbare Beispiel. Wir beanspruchen keine wissenschaftliche Priorität.</p></details>
+</section></main>
+<footer><a href="../../de/open-source-forschung/energie/#run-r18">← Wann die Spülmaschine starten? · R18</a><br>28.12.2026 · KI-unterstützter Modellversuch · Alle Berechnungen laufen lokal. Keine Steuerung realer Geräte.</footer>
+</body>
+</html>
