@@ -98,8 +98,11 @@ class ResearchLabTests(unittest.TestCase):
         topics = ["klima", "energie", "mobilitaet", "sensorik", "logik", "kultur", "archaeologie"]
         demos = {"klima": ["iris", "klimaschutz"], "sensorik": ["tageslicht", "pruefpause"],
                  "logik": ["uebergabe", "collatz", "zusage"], "mobilitaet": ["wege"], "kultur": ["buecher"]}
+        venus = "https://github.com/AlexanderR1991/VENUS"
+        targets = {k: f"BASE{k}/" for k in topics}
+        targets["archaeologie"] = venus
         links = "".join(
-            f'<a id="lab-{k}" data-lab-topic="lab-{k}" href="BASE{k}/"><svg>'
+            f'<a id="lab-{k}" data-lab-topic="lab-{k}" href="{targets[k]}"><svg>'
             f'<radialGradient id="light-lab-{k}"><stop stop-color="#aaab0{j}"/></radialGradient></svg></a>'
             for j, k in enumerate(topics))
         legacy = "".join(f'<a id="{key}" href="BASE{k}/#{key}">Open</a>'
@@ -166,11 +169,12 @@ class ResearchLabTests(unittest.TestCase):
                       'href="#run-r19"', 'data-project="seal"', 'data-grade="blue"', 'data-lab-topic="lab-klima"',
                       'data-rule="0"', 'data-sector="7"', 'data-verdict="early"', 'data-trace', 'href="#iris"',
                       'id="hc-period"', 'id="hc-swap"', 'href="#lesarten"', 'id="amt-4513"', LEDGER,
-                      'id="venus"', 'href="#venus-probe"', 'id="venus-hubble"', 'id="sternprobe"', 'href="#datierung"', 'id="pair-logik"', 'href="BASEklima/#run-r19"', 'href="BASEarchaeologie/"'):
+                      'id="venus"', 'href="#venus-probe"', 'id="venus-hubble"', 'id="sternprobe"', 'href="#datierung"', 'id="pair-logik"', 'href="BASEklima/#run-r19"', f'href="{venus}"'):
             with self.subTest(token=token):
                 changed = {k: v.replace(token, "") for k, v in html.items()}
                 self.assertEqual({e[:2] for e in verify(changed)}, {"de", "en"})
         for slug, before, after in (("", "<a id=", "<details id="),
+                                    ("", venus, "BASEarchaeologie/"),
                                     ("klima", "data-lab-extra", "open data-lab-extra"),
                                     ("", "</header>", "</header><section>Unsorted</section>")):
             self.assertTrue(verify({**html, slug: html[slug].replace(before, after, 1)}))
