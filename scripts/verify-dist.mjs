@@ -55,10 +55,11 @@ for(const lang of ["de","en"]){
     const sections=tiles.map(m=>m[1]);
     if(/<details[^>]*data-lab-topic|<section[^>]*class="lab-run"/.test(main))
       errors.push("Expected links only on the lab index "+lang);
+    const venus="https://alexanderr1991.github.io/VENUS/";
     const pages=[];
     for(const g of categories){
       const path=topicSlug(g.id), url="/Vera/"+lang+"/"+path+"/";
-      const target=g.id==="lab-archaeologie" ? "https://github.com/AlexanderR1991/VENUS" : url;
+      const target=g.id==="lab-archaeologie" ? venus : url;
       const tile=tiles.find(m=>m[1]===g.id)?.[0];
       const file=await readFile(join(out,lang,path,"index.html"),"utf8");
       const content=file.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1]??"";
@@ -69,7 +70,8 @@ for(const lang of ["de","en"]){
       pages.push(content);
     }
     const study=pages[categories.findIndex(g=>g.id==="lab-archaeologie")];
-    if(!["venus","venus-probe","venus-hubble"].every(id=>study?.includes('id="'+id+'"')) ||
+    if(!study?.includes('href="'+venus+'"') ||
+      !["venus","venus-probe","venus-hubble"].every(id=>study?.includes('id="'+id+'"')) ||
       !study?.includes("The Human Computer") || !study.includes('id="sternprobe"') ||
       /id="(?:giza|hancock|nilatlas|welt|run-r2[012])"/.test(study))
       errors.push("Archaeology study missing or archived sections still published "+lang);

@@ -98,7 +98,7 @@ class ResearchLabTests(unittest.TestCase):
         topics = ["klima", "energie", "mobilitaet", "sensorik", "logik", "kultur", "archaeologie"]
         demos = {"klima": ["iris", "klimaschutz"], "sensorik": ["tageslicht", "pruefpause"],
                  "logik": ["uebergabe", "collatz", "zusage"], "mobilitaet": ["wege"], "kultur": ["buecher"]}
-        venus = "https://github.com/AlexanderR1991/VENUS"
+        venus = "https://alexanderr1991.github.io/VENUS/"
         targets = {k: f"BASE{k}/" for k in topics}
         targets["archaeologie"] = venus
         links = "".join(
@@ -143,7 +143,7 @@ class ResearchLabTests(unittest.TestCase):
 
         controls = STUDY | {"hc-period", "hc-swap", "amt-4513", "sternmethode"} | {"pair-" + k for k in topics[:-1]}
         content["archaeologie"] = "".join(f'<div id="{key}"></div>' for key in controls)
-        content["archaeologie"] += f'<a href="{LEDGER}">Source</a>'
+        content["archaeologie"] += f'<a href="{LEDGER}">Source</a><a href="{venus}">VENUS</a>'
         content["archaeologie"] += "".join(f'<a href="#{key}">Study</a>' for key in STUDY)
         for k in topics:
             bridge = '<section id="querfrage"></section>' if k != "archaeologie" else ""
@@ -175,6 +175,8 @@ class ResearchLabTests(unittest.TestCase):
                 self.assertEqual({e[:2] for e in verify(changed)}, {"de", "en"})
         for slug, before, after in (("", "<a id=", "<details id="),
                                     ("", venus, "BASEarchaeologie/"),
+                                    ("", venus, "https://github.com/AlexanderR1991/VENUS"),
+                                    ("archaeologie", venus, "https://github.com/AlexanderR1991/VENUS"),
                                     ("klima", "data-lab-extra", "open data-lab-extra"),
                                     ("", "</header>", "</header><section>Unsorted</section>")):
             self.assertTrue(verify({**html, slug: html[slug].replace(before, after, 1)}))
