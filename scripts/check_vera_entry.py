@@ -311,8 +311,9 @@ def check_lab(read, entries):
         for slug, page in pages.items():
             topic = "lab-" + slug
             url = urljoin(SITE, path + slug + "/")
+            target = "https://github.com/AlexanderR1991/VENUS" if slug == "archaeologie" else url
             if (page.lang != lang or page.canonical != url or page.h1_count != 1
-                    or urljoin(index.canonical or SITE, index.lab_links.get(topic, "")) != url
+                    or urljoin(index.canonical or SITE, index.lab_links.get(topic, "")) != target
                     or page.lab_topics != {topic} or page.lab_open or page.lab_links
                     or page.duplicates & (set(expected) | set(demos) | {topic, "hafenstadt", "querfrage"})):
                 errors.append(f"{path}{slug}: incorrect topic, URL, language or duplicate")

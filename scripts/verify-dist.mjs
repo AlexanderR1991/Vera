@@ -51,15 +51,18 @@ for(const lang of ["de","en"]){
    try{await access(join(out,cover));}catch{errors.push("Missing news preview image "+cover);}
   }
   if(slug===researchSlug){
-    const sections=Array.from(main.matchAll(/data-lab-topic="([^"]+)"/g),m=>m[1]);
+    const tiles=Array.from(main.matchAll(/<a\b[^>]*\bdata-lab-topic="([^"]+)"[^>]*>/g));
+    const sections=tiles.map(m=>m[1]);
     if(/<details[^>]*data-lab-topic|<section[^>]*class="lab-run"/.test(main))
       errors.push("Expected links only on the lab index "+lang);
     const pages=[];
     for(const g of categories){
       const path=topicSlug(g.id), url="/Vera/"+lang+"/"+path+"/";
+      const target=g.id==="lab-archaeologie" ? "https://github.com/AlexanderR1991/VENUS" : url;
+      const tile=tiles.find(m=>m[1]===g.id)?.[0];
       const file=await readFile(join(out,lang,path,"index.html"),"utf8");
       const content=file.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1]??"";
-      if(!main.includes('href="'+url+'"') || !file.includes('rel="canonical" href="https://alexanderr1991.github.io'+url+'"') ||
+      if(!tile?.includes('href="'+target+'"') || !file.includes('rel="canonical" href="https://alexanderr1991.github.io'+url+'"') ||
         !content.includes(g.id==="lab-archaeologie"?"data-arch":"lab-bridge") ||
         g.items.some(r=>!main.includes('href="'+url+'#'+anchor(r.id)+'"') || !content.includes('id="'+anchor(r.id)+'"')))
         errors.push("Missing topic link, canonical, bridge or legacy path "+url);
