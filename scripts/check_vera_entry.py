@@ -17,6 +17,7 @@ FEEDBACK = REPOSITORY + "/issues/new?template=kritik.yml"
 ENTRIES = {"de": "vera-fragen", "en": "ask-vera"}
 
 
+VENUS = "https://alexanderr1991.github.io/VENUS/"
 STUDY = {"venus", "venus-probe", "venus-hubble", "human-computer", "papyrus-h", "grabamt", "lesarten", "sternprobe", "datierung", "prozessor", "himmel", "pruefplan"}
 LEDGER = "https://aeraweb.org/wp-content/uploads/2024/09/AERAgram23_1-2.pdf#page=21"
 EARTH_PHOTOS = ("upsala", "elbe", "sandy-cay")
@@ -311,7 +312,7 @@ def check_lab(read, entries):
         for slug, page in pages.items():
             topic = "lab-" + slug
             url = urljoin(SITE, path + slug + "/")
-            target = "https://github.com/AlexanderR1991/VENUS" if slug == "archaeologie" else url
+            target = VENUS if slug == "archaeologie" else url
             if (page.lang != lang or page.canonical != url or page.h1_count != 1
                     or urljoin(index.canonical or SITE, index.lab_links.get(topic, "")) != target
                     or page.lab_topics != {topic} or page.lab_open or page.lab_links
@@ -332,7 +333,7 @@ def check_lab(read, entries):
                 legacy = {"giza", "gizeh", "nilatlas", "hancock", "welt", "fraktale", "sternhimmel",
                           "run-r20", "run-r21", "run-r22"}
                 links = {urljoin(url, ref) for tag, ref in page.refs if tag == "a"}
-                required = {url + "#" + key for key in STUDY - {"human-computer", "himmel"}} | {LEDGER}
+                required = {url + "#" + key for key in STUDY - {"human-computer", "himmel"}} | {LEDGER, VENUS}
                 if (not controls <= page.ids or page.duplicates & controls or page.ids & legacy
                         or not required <= links):
                     errors.append(f"{path}: incomplete Venus or Human Computer study or retired chapter present")

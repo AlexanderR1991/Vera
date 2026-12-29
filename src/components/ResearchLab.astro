@@ -76,7 +76,7 @@ const groups=Object.entries(ranks).filter(([key])=>entries.some(r=>r.impact===ke
     {!current && <nav aria-label={t("Rubriken","Topics")}>
       {categories.map(group=>
         <a class="lab-label lab-category" data-lab-topic={group.id} id={group.id}
-          href={group.id==="lab-archaeologie" ? "https://github.com/AlexanderR1991/VENUS" : pathFor(lang,topicSlug(group.id))}
+          href={group.id==="lab-archaeologie" ? "https://alexanderr1991.github.io/VENUS/" : pathFor(lang,topicSlug(group.id))}
           data-extras={extrasFor(group.id)}>
           <h2><LabSketch topic={group.id} /><span>{group.name[i]}{group.id==="lab-archaeologie"&&<small class="vx-teaser">{t("Von Gizeh zur Venus","From Giza to Venus")}</small>}</span></h2>
           <span class="lab-spectrum" aria-hidden="true">
