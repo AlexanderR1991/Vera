@@ -9,7 +9,7 @@ import sys
 from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 
-from validate_site import DIST, ROOT, SITE, Page
+from validate_site import DIST, ROOT, SITE, VENUS, Page
 
 PROJECT = json.loads((ROOT / "public/project.json").read_text(encoding="utf-8"))
 REPOSITORY = PROJECT["repository"]
@@ -17,7 +17,6 @@ FEEDBACK = REPOSITORY + "/issues/new?template=kritik.yml"
 ENTRIES = {"de": "vera-fragen", "en": "ask-vera"}
 
 
-VENUS = "https://alexanderr1991.github.io/VENUS/"
 STUDY = {"venus", "venus-probe", "venus-hubble", "human-computer", "papyrus-h", "grabamt", "lesarten", "sternprobe", "datierung", "prozessor", "himmel", "pruefplan"}
 LEDGER = "https://aeraweb.org/wp-content/uploads/2024/09/AERAgram23_1-2.pdf#page=21"
 EARTH_PHOTOS = ("upsala", "elbe", "sandy-cay")

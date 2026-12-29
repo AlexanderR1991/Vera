@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 SITE = json.loads((ROOT / "public/project.json").read_text(encoding="utf8"))["website"]
 BASE = urlsplit(SITE)
+VENUS = "https://alexanderr1991.github.io/VENUS/"
 
 
 class Page(HTMLParser):
@@ -110,6 +111,9 @@ def check():
         for tag, ref in page.refs:
             url = urlsplit(urljoin(page_url, ref))
             if url.scheme not in ("http", "https") or url.netloc != BASE.netloc:
+                continue
+            # The VENUS project shares the Pages host but has its own deployment.
+            if tag == "a" and ref == VENUS:
                 continue
             links += 1
             if not url.path.startswith(BASE.path):

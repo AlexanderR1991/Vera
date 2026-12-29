@@ -36,3 +36,21 @@ class SitemapTest(unittest.TestCase):
                 with self.assertRaises(SystemExit) as rejected:
                     validate_site.check()
                 self.assertIn("Duplicate sitemap URL: " + urls[0], str(rejected.exception))
+
+
+class ProjectLinkTest(unittest.TestCase):
+    def test_only_the_exact_venus_link_is_external(self):
+        venus = "https://alexanderr1991.github.io/VENUS/"
+        with tempfile.TemporaryDirectory() as tmp:
+            dist = Path(tmp)
+            (dist / "sitemap.xml").write_text("<urlset/>", encoding="utf8")
+            page = dist / "links.html"
+            with patch.object(validate_site, "DIST", dist), patch.object(validate_site, "check_rule_pack"):
+                page.write_text(f'<a href="{venus}">VENUS</a>', encoding="utf8")
+                validate_site.check()
+                for markup in (f'<img src="{venus}">', f'<a href="{venus}missing/">Missing</a>',
+                               '<a href="/VENUS/">Relative</a>', '<a href="/wrong/">Wrong</a>'):
+                    with self.subTest(markup=markup):
+                        page.write_text(markup, encoding="utf8")
+                        with self.assertRaisesRegex(SystemExit, "outside the deployed base"):
+                            validate_site.check()
