@@ -104,3 +104,22 @@
 **Davor** [Sortieren](rechner.md#sortieren) · [Vergleichen](anfang.md#vergleichen)
 
 **Quelle** [Google · Machine Learning Crash Course, Dividing datasets](https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets) · [Accuracy und Recall](https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall)
+
+## Fehlalarme
+
+**Wie oft stimmt die Warnung „kurz“?** Mit der Regel „unter 10 K“ aus der Gegenprobe zu „Lernen“ meldest du 7 und 9 K. Du findest das einzige kurze Stück, doch nur eine von zwei Warnungen stimmt.
+
+**Probe.** Zeichne für ein neues Papiermodell zehn Reihen mit je zehn Kästchen. Jedes steht für ein Stück. Schreibe neben fünf Reihen „kurz“, neben fünf „passt“. Kreise bei „kurz“ je neun Kästchen ein, bei „passt“ je eins. Jeder Kreis ist eine Warnung. Zähle erst alle Kreise, dann die bei „kurz“.
+
+| Wirklich kurz | Wirklich passend | Kurze gefunden | Fehlalarme | Richtige unter allen Warnungen |
+| ---: | ---: | ---: | ---: | ---: |
+| 50 | 50 | 45 | 5 | 45 von 50 |
+| 10 | 90 | 9 | 9 | 9 von 18 |
+
+**Gegenprobe.** Wiederhole die Probe mit einer Reihe „kurz“ und neun Reihen „passt“. In beiden Fällen sind neun Urteile pro Reihe richtig, also 90 von 100. Jetzt kommt zu jedem der neun Treffer ein Fehlalarm. Nur die Hälfte der Warnungen stimmt.
+
+**Grenze.** Im Modell ist vorgegeben, welche Stücke kurz sind. Wie viele kurze Stücke die Regel übersieht, lässt sich an den Warnungen allein nicht ablesen. Miss auch dort nach, wo die Warnung ausblieb.
+
+**Davor** [Lernen](rechner.md#lernen)
+
+**Quelle** [Saito und Rehmsmeier (2015) · Abb. 1C und Tabelle 2, unterschiedlich häufige Fälle](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118432#pone.0118432.t002) · [Google · Machine Learning Crash Course, Precision](https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#precision)
