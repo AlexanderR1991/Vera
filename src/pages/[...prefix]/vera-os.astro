@@ -1,0 +1,36 @@
+---
+import project from "../../../public/project.json" with {type:"json"};
+import {locales, pathFor} from "../../lib/paths.mjs";
+import {playground, repository} from "../../lib/prometheus.mjs";
+
+export function getStaticPaths() {
+  return locales.flatMap(lang => [
+    {params:{prefix:lang}, props:{lang, target:playground(lang), preview:new URL(lang+"/vera-os/",playground(lang)).href}},
+    {params:{prefix:lang+"/forum"}, props:{lang, target:repository+"/issues", preview:""}}
+  ]);
+}
+const {lang, target, preview} = Astro.props;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={target} />
+    <title>PROMETHEUS · {project.name}</title>
+    <script is:inline data-preview={preview} data-target={target}>
+      // Existing chapter bookmarks open the corresponding experiment.
+      const {preview, target} = document.currentScript.dataset;
+      const chapters = "test vorschau entwicklung raum rechenweg schreibtisch bauplan universum einheit vollkommen profil desktop neustart rueckweg mitbauen welten".split(" ");
+      const hash = location.hash;
+      location.replace(preview && chapters.includes(hash.slice(1)) ? preview + hash : target);
+    </script>
+    <noscript><meta http-equiv="refresh" content={"0;url="+target} /></noscript>
+  </head>
+  <body>
+    <a class="brand__name" data-project-version={project.version} href={pathFor(lang)}>{project.name}</a>
+    <h1>PROMETHEUS</h1>
+    <a href={target}>{lang==="de"?"Zum neuen Projekt":"Continue to the new project"}</a>
+  </body>
+</html>

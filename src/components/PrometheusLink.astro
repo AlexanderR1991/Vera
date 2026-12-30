@@ -1,0 +1,36 @@
+---
+import {playground, repository} from "../lib/prometheus.mjs";
+const {lang}=Astro.props;
+const de=lang==="de";
+---
+<section id="vera-os" class="container" aria-labelledby="prometheus-name" data-prometheus>
+  <a class="play" href={playground(lang)}>
+    <svg viewBox="0 0 42 48" width="36" height="42" aria-hidden="true">
+      <path d="M22 2C28 17 6 18 10 34C4 27 3 21 5 17C-6 39 15 50 26 44C43 35 42 19 29 10C34 22 25 25 25 31C20 25 34 15 22 2Z" fill="currentColor" />
+    </svg>
+    <div>
+      <h2 id="prometheus-name">PROMETHEUS</h2>
+      <span>{de?"Offener Linux-Spielplatz":"Open Linux playground"}</span>
+    </div>
+    <b>{de?"Ausprobieren":"Try it"} ↗</b>
+  </a>
+  <a class="source" href={repository}>GitHub ↗</a>
+</section>
+<style>
+  section{display:flex;align-items:center;gap:1.6rem;border-block:1px solid #bdcfe32c;padding-block:.85rem;scroll-margin-top:8rem}
+  a{font-size:.92rem;text-decoration:none;color:#edf4fc}
+  .play{display:flex;align-items:center;gap:1.1rem;flex:1}
+  svg{flex:none;color:#ffad75}
+  h2{margin:0 0 .22em;letter-spacing:.13em;font:500 1rem/1.3 var(--vera-mono,monospace)}
+  .source,span{color:#becde0}
+  .source{display:flex;align-items:center;min-height:44px}
+  b{margin-left:auto;font-weight:500;white-space:nowrap}
+  a:is(:hover,:focus-visible),a:is(:hover,:focus-visible) b{color:#ffbd90}
+  @media(max-width:680px){
+    section,.play{gap:.65rem}
+    .play{font-size:.8rem}
+    h2{font-size:.9rem}
+    svg{width:24px}
+    b{display:none}
+  }
+</style>

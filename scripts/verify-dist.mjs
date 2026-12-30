@@ -872,7 +872,8 @@ if(errors.length){console.error(errors.join("\n"));process.exit(1);}
 const forumPlaces = getForumPlaces();
 const sectionCount = forumPlaces.reduce((sum, place) => sum + place.sections.length, 0);
 const coveredSources = new Set(forumPlaces.map(place => place.sourceSlug));
-const utilityPages = new Set(["suche","impressum","datenschutz"]);
+// vera-os is a redirect only. The legacy forum path now points to PROMETHEUS Issues.
+const utilityPages = new Set(["suche","impressum","datenschutz","vera-os"]);
 for (const lang of ["de", "en"]) {
   const routes = await readdir(join(out,lang),{withFileTypes:true});
   for (const route of routes.filter(entry => entry.isDirectory())) {
