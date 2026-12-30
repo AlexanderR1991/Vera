@@ -10,7 +10,7 @@ Ich möchte Menschen helfen, einander zu verstehen, wenn sie sich uneinig sind. 
 
 **[Forsche](https://alexanderr1991.github.io/Vera/de/#forsche)** · Einen Auftrag kopieren und in ChatGPT oder Claude senden. Kann dein Chat [FORSCHEN.md](FORSCHEN.md) lesen, genügt „Forsche“. Das Ergebnis bleibt im Chat, bis du es selbst teilst.
 
-Der Linux-Spielplatz heißt jetzt **[PROMETHEUS](https://github.com/AlexanderR1991/PROMETHEUS)**. Dort kannst du Oberflächen ausprobieren und deine Idee mit anderen weiterentwickeln.
+Im Linux-Spielplatz **[Singularity](https://github.com/AlexanderR1991/Singularity)** kannst du Updates und App-Rechte im Browser testen und deine Ideen mit anderen weiterentwickeln.
 
 ## OpenSource Knowledge Mining
 

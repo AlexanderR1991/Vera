@@ -9,7 +9,7 @@ import sys
 from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 
-from validate_site import DIST, ROOT, SITE, VENUS, MOVED, PROMETHEUS, PROMETHEUS_REPO, Page
+from validate_site import DIST, ROOT, SITE, VENUS, MOVED, SINGULARITY, SINGULARITY_REPO, Page
 
 PROJECT = json.loads((ROOT / "public/project.json").read_text(encoding="utf-8"))
 REPOSITORY = PROJECT["repository"]
@@ -71,7 +71,7 @@ class EntryPage(Page):
         if tag not in self.VOID_TAGS:
             self.ancestors.append((tag, props))
         # Verify the static links and the full contents of each topic separately.
-        if tag == "a" and any("data-prometheus" in parent for _, parent in self.ancestors):
+        if tag == "a" and any("data-singularity" in parent for _, parent in self.ancestors):
             self.project_links.append(props.get("href"))
         if (depth and "data-lab" in self.ancestors[depth - 1][1]
                 and tag not in ("script", "style") and "hidden" not in props):
@@ -406,15 +406,15 @@ def check_landscapes(live):
     return errors
 
 
-def check_prometheus(read):
+def check_singularity(read):
     """Check all invitations and preserve links to the old project and its forum."""
     errors = []
     for path, lang in (("", "de"), ("de/", "de"), ("en/", "en")):
         try:
             home = read(path)
-            if (home.project_links != [PROMETHEUS[lang], PROMETHEUS_REPO]
+            if (home.project_links != [SINGULARITY[lang], SINGULARITY_REPO]
                     or "vera-os" not in home.ids - home.duplicates):
-                errors.append(f"{path or '/'}: incorrect PROMETHEUS invitation")
+                errors.append(f"{path or '/'}: incorrect Singularity invitation")
         except Exception as error:
             errors.append(f"{path or '/'}: {error}")
     for path, target in MOVED.items():
@@ -422,7 +422,7 @@ def check_prometheus(read):
             page = read(path.removesuffix("index.html"))
             if (page.refresh != ["0;url=" + target] or ("a", target) not in page.refs
                     or page.canonical != target):
-                errors.append(f"{path}: missing PROMETHEUS redirect or fallback")
+                errors.append(f"{path}: missing Singularity redirect or fallback")
         except Exception as error:
             errors.append(f"{path}: {error}")
     return errors
@@ -440,7 +440,7 @@ def main():
     errors.extend(check_lab(lambda path: read_page(path, args.live), catalogue))
     errors.extend(check_landscapes(args.live))
     errors.extend(check_venus_images(args.live))
-    errors.extend(check_prometheus(lambda path: read_page(path, args.live)))
+    errors.extend(check_singularity(lambda path: read_page(path, args.live)))
     if not args.live and os.getenv("GITHUB_ACTIONS") == "true":
         from check_vera_desktop import check_desktop
         check_desktop()

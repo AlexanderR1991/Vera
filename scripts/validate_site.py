@@ -15,12 +15,12 @@ DIST = ROOT / "dist"
 SITE = json.loads((ROOT / "public/project.json").read_text(encoding="utf8"))["website"]
 BASE = urlsplit(SITE)
 VENUS = "https://alexanderr1991.github.io/VENUS/"
-PROMETHEUS = {"de": "https://alexanderr1991.github.io/PROMETHEUS/",
-              "en": "https://alexanderr1991.github.io/PROMETHEUS/?lang=en"}
-PROMETHEUS_REPO = "https://github.com/AlexanderR1991/PROMETHEUS"
+SINGULARITY = {"de": "https://alexanderr1991.github.io/Singularity/",
+              "en": "https://alexanderr1991.github.io/Singularity/?lang=en"}
+SINGULARITY_REPO = "https://github.com/AlexanderR1991/Singularity"
 # Only these retired pages may leave the sitemap and navigation graph.
-MOVED = {f"{lang}/{prefix}vera-os/index.html": (PROMETHEUS_REPO + "/issues" if prefix else target)
-         for lang, target in PROMETHEUS.items() for prefix in ("", "forum/")}
+MOVED = {f"{lang}/{prefix}vera-os/index.html": (SINGULARITY_REPO + "/issues" if prefix else target)
+         for lang, target in SINGULARITY.items() for prefix in ("", "forum/")}
 
 
 class Page(HTMLParser):
@@ -128,7 +128,7 @@ def check():
             if url.scheme not in ("http", "https") or url.netloc != BASE.netloc:
                 continue
             # Sister projects share this Pages host but have separate deployments.
-            if tag == "a" and (ref == VENUS or ref in PROMETHEUS.values()):
+            if tag == "a" and (ref == VENUS or ref in SINGULARITY.values()):
                 continue
             links += 1
             if not url.path.startswith(BASE.path):

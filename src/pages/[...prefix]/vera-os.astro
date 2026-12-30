@@ -1,7 +1,7 @@
 ---
 import project from "../../../public/project.json" with {type:"json"};
 import {locales, pathFor} from "../../lib/paths.mjs";
-import {playground, repository} from "../../lib/prometheus.mjs";
+import {playground, repository} from "../../lib/singularity.mjs";
 
 export function getStaticPaths() {
   return locales.flatMap(lang => [
@@ -18,7 +18,7 @@ const {lang, target, preview} = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <link rel="canonical" href={target} />
-    <title>PROMETHEUS · {project.name}</title>
+    <title>Singularity · {project.name}</title>
     <script is:inline data-preview={preview} data-target={target}>
       // Existing chapter bookmarks open the corresponding experiment.
       const {preview, target} = document.currentScript.dataset;
@@ -30,7 +30,7 @@ const {lang, target, preview} = Astro.props;
   </head>
   <body>
     <a class="brand__name" data-project-version={project.version} href={pathFor(lang)}>{project.name}</a>
-    <h1>PROMETHEUS</h1>
+    <h1>Singularity</h1>
     <a href={target}>{lang==="de"?"Zum neuen Projekt":"Continue to the new project"}</a>
   </body>
 </html>
