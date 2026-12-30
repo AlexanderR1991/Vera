@@ -79,6 +79,12 @@ export function makeTimeline(history, lang) {
     }
     const key = JSON.stringify(cover);
     if (!ids.has(key)) ids.set(key, covers.push(cover) - 1);
+    // Describe the Linux move without advertising its retired project name.
+    // The original merge title remains available via the unchanged commit link.
+    if (sha === "2b0609465968398b3d13414da7a067dc35ab3df8") {
+      title = lang === "de" ? "Linux-Spielplatz aus Vera auslagern und alte Links bewahren"
+        : "Move the Linux playground out of Vera and preserve existing links";
+    }
     return {sha, seconds, title, files, pr, merge, cover:ids.get(key)};
   });
   return {rows, covers};

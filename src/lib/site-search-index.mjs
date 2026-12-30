@@ -45,7 +45,7 @@ export function buildSiteSearchIndex(lang) {
     add("page", title, pageDescriptions[slug] ?? (lang === "de" ? "Veröffentlichte Projektseite" : "Published project page"),
       route(lang, slug), slug.replace(/-/g, " ") + (slug === "index" ? " WIRKLICH REALLY" : ""));
   }
-  add("page", "PROMETHEUS", lang === "de" ? "Zum offenen Linux-Spielplatz und zum Quellcode." : "Open the Linux playground and its source code.",
+  add("page", "Singularity · Linux", lang === "de" ? "Zum offenen Spielplatz und zum Quellcode." : "Open the playground and its source code.",
     route(lang,"index","vera-os"),"Vera OS Desktop");
   add("page",lang==="de"?"So arbeitet Vera · Wie ich dazulerne":"How Vera works · How I learn",
     lang==="de"?"Von der ersten Frage über die Gegenprobe bis zur nächsten Forschungsrunde.":"From a question through a counterexample to the next round.",

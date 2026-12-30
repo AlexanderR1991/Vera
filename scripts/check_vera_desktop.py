@@ -182,12 +182,13 @@ window.onload=async()=>{
         const labLink=one("a.home-research");
         check(labLink && labLink.href===new URL("open-source-forschung/",doc.URL).href
           && !one(".home-research a") && labLink.scrollWidth<=labLink.clientWidth+1,"one direct lab link");
-        const strip=one("[data-prometheus]");
+        const strip=one("[data-singularity]");
+        check(one("[data-singularity] h2").textContent==="Singularity","Linux project name");
         check(strip.offsetHeight>=44 && strip.offsetHeight<=94,"narrow homepage strip");
         check(strip.scrollWidth<=strip.clientWidth+2 && !one("[data-space]"),"strip fits");
         const language=doc.documentElement.lang==="en"?"?lang=en":"";
-        check(one("[data-prometheus] a").href==="https://alexanderr1991.github.io/PROMETHEUS/"+language,"playground");
-        check(one("[data-prometheus] a:last-child").href==="https://github.com/AlexanderR1991/PROMETHEUS","repository");
+        check(one("[data-singularity] a").href==="https://alexanderr1991.github.io/Singularity/"+language,"playground");
+        check(one("[data-singularity] a:last-child").href==="https://github.com/AlexanderR1991/Singularity","repository");
         results.push(frame.width+"px "+doc.documentElement.lang);
       }
     }
@@ -242,7 +243,7 @@ def check_desktop():
             server.shutdown()
         if result.returncode or 'data-result="ok"' not in result.stdout:
             raise RuntimeError("Desktop browser test failed "+result.stdout[:350]+" "+result.stderr[-500:])
-        print("Desktop browser test OK · machine packets, stop, sliders DE 320px / EN 1366px, pinned prompt DE 390px · research orbit DE 320px / EN 1366px, journal deep link, lab links 320px, legacy redirect, archaeology DE 320/1366px and EN 390px, Human Computer accounts, title evidence and four shafts · DE 1366px / EN 390px / DE 320px · narrow PROMETHEUS strip and repository link")
+        print("Desktop browser test OK · machine packets, stop, sliders DE 320px / EN 1366px, pinned prompt DE 390px · research orbit DE 320px / EN 1366px, journal deep link, lab links 320px, legacy redirect, archaeology DE 320/1366px and EN 390px, Human Computer accounts, title evidence and four shafts · DE 1366px / EN 390px / DE 320px · narrow Singularity strip and repository link")
 
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@ I want to help people understand one another when they disagree. Today you can a
 
 **[Research](https://alexanderr1991.github.io/Vera/en/#forsche)** · Copy a task and send it in ChatGPT or Claude. If your chat can read [FORSCHEN.md](../../FORSCHEN.md), just say “Research”. Your result stays in the chat until you share it.
 
-The Linux playground now lives in **[PROMETHEUS](https://github.com/AlexanderR1991/PROMETHEUS)**. Try desktop ideas there and improve them with others.
+**[Singularity](https://github.com/AlexanderR1991/Singularity)** is an open Linux playground. Test updates and app permissions in a browser and develop your ideas with others.
 
 ## OpenSource Knowledge Mining
 
