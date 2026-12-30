@@ -58,21 +58,28 @@ Die folgenden Modelle helfen beim Fragen und Planen. Ob Wasser, Lebensmittel ode
 
 ## Vorrat
 
-**Wie viel bleibt für morgen?** Zähle für denselben Zeitraum alles, was hineinkommt und hinausgeht. Vergleiche die Rechnung mit dem Bestand.
+**Können wir heute sechs Säcke ausgeben?** Prüfe bei jeder Ausgabe, was schon da und was davon frei ist.
 
-**Probe.** Ein Stein steht für einen gleich großen Sack. Lege acht Steine aus, füge die Ernte hinzu und verschiebe die Ausgaben auf getrennte Felder.
+**Probe.** Acht Steine stehen für acht gleich gefüllte Säcke. Markiere zwei als Saatgut. Zähle sie im Lager mit. Wer sie beim Reservieren und bei der Aussaat vom Bestand abzieht, zählt denselben Abgang doppelt. Nimm einen freien Stein als Verlust weg. Lege fünf für die Ernte dazu und gib sechs aus. Vergleiche die Wochenbilanz mit den übrigen Steinen.
 
-| Anfang | Ernte | Verbraucht | Verloren | Noch da | Davon reserviert | Frei |
+| Anfang | Ernte | Ausgegeben | Verloren | Noch da | Davon reserviert | Frei |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 8 | +5 | −6 | −1 | 6 | 2 als Saatgut | 4 |
 
-**Gegenprobe.** Die zwei reservierten Säcke stehen noch im Lager. Wer sie beim Zählen abzieht und beim Aussäen erneut abbucht, verliert auf dem Papier zwei Säcke. Zähle getrennt, was physisch da und was frei verfügbar ist.
+**Gegenprobe.** Wiederhole die Probe mit derselben Reserve und demselben Verlust. Diesmal kommt die Ernte erst morgen. Wie viele der sechs Säcke kannst du heute ausgeben?
 
-**Grenze.** Gleiche Sackzahlen verschleiern verschiedene Füllmengen. Für echte Bestände braucht es ein gemeinsames Maß sowie Angaben zu Zustand und Verlusten.
+| Ernte im Modell | Heute vor der Ausgabe frei | Heute ausgegeben | Heute fehlen |
+| --- | ---: | ---: | ---: |
+| Vor der Ausgabe | 10 | 6 | 0 |
+| Erst morgen | 5 | 5 | 1 |
+
+Spiele den nächsten Tag. Lege fünf Steine dazu und gib den fehlenden Sack aus. Wieder bleiben vier Säcke frei. Die Wochenbilanz verdeckt die Lücke.
+
+**Grenze.** Ob ein Tag Verspätung vertretbar ist, entscheidet die Rechnung nicht. Prüfe den Zustand der Vorräte und miss Mengen und Verluste in derselben Einheit.
 
 **Davor** [Ernte](versorgung.md#ernte) · [Messen](anfang.md#messen)
 
-**Quelle** [FAO · Food Balance Sheets, Handbook, Changes in Stocks und Supply](https://www.fao.org/4/x9892e/X9892e02.htm) · Eigene vereinfachte Lagerrechnung
+**Quelle** [FAO · Food Balance Sheets, Kap. II.2, Nr. 2, 4, 7 und 9](https://www.fao.org/4/x9892e/X9892e02.htm) · [Microsoft Learn · Artikelverfügbarkeit nach Ereignis](https://learn.microsoft.com/de-de/dynamics365/business-central/inventory-how-availability-overview#to-view-the-availability-of-an-item-according-to-when-it-will-be-received-or-shipped) · Eigenes Wochenmodell
 
 ## Wärme
 

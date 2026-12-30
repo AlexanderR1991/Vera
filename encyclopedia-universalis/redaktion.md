@@ -12,7 +12,7 @@ Die Auswahl ist vorläufig. Verschiedene Orte, Lebensweisen und Fähigkeiten kö
 | --- | --- | --- | --- |
 | Ein Ersatzteil passt in beiden Werkstätten | [Toleranz](anfang.md#toleranz) | Messunsicherheit abschätzen | Zwei Personen können begründen, wie stark Ablesung und Fadenspannung ihr Ergebnis beeinflussen. |
 | Ein Plan passt auf ein Blatt | [Maßstab](anfang.md#maßstab) | Geometrie, Karten und Orientierung | Eine Person findet auf einem gedrehten Plan anhand zweier bekannter Punkte die Richtung zu einem dritten. |
-| Ein Ort kommt durch das Jahr | [Ernte](versorgung.md#ernte) | Boden, Wasserhaushalt, Jahreszeiten, Artenvielfalt, nachhaltiger Anbau | Ein örtlicher Kalender trennt Vorrat, Ertrag und Schätzung. |
+| Ein Ort kommt durch das Jahr | [Ernte](versorgung.md#ernte) und [Vorrat](versorgung.md#vorrat) | Boden, Wasserhaushalt, Jahreszeiten, Artenvielfalt, nachhaltiger Anbau | Ein örtlicher Kalender trennt Vorrat, Ertrag und Schätzung. |
 | Eine Siedlung bleibt bewohnbar | [Wasser](versorgung.md#wasser) und [Wärme](versorgung.md#wärme) | Wetter, Kreisläufe, Abfall, Baugrund, Lüftung, sichere Infrastruktur | Ein Lageplan macht Folgen für Menschen flussabwärts sichtbar. |
 | Menschen erhalten Hilfe | [Hygiene](versorgung.md#hygiene) | Anatomie, öffentliche Gesundheit, Pflege, Barrierefreiheit, Versorgungsketten | Eine fachlich geprüfte Übersicht benennt Zuständigkeiten und Grenzen der Selbsthilfe. |
 | Eine Werkstatt kann reparieren | [Stoffe](werkstatt.md#stoffe) und [Hebel](werkstatt.md#hebel) | Fasern, Holz, Keramik, Metalle, Fertigung, Verschleiß | Eine Materialwahl ändert sich nachvollziehbar mit der Aufgabe. |
