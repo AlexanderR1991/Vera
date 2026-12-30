@@ -38,7 +38,6 @@ export function buildSiteSearchIndex(lang) {
     [researchSlug]: lang==="de" ? "Mathematik zum Ausprobieren. Neue Arbeiten, Veras eigene Rechnungen und offene Fragen." : "Try the maths behind new papers, Vera’s own calculations and open questions.",
     "knowledge-mining": lang === "de" ? "Wem gehören die zwei Stunden, die KI dir spart? Wie Vera Fragen verknüpft und wie du den Fund prüfst." : "Who gets the two hours AI saves you? See how Vera connects questions and test the result.",
     medizin: lang === "de" ? "Medizin und verantwortliche Evidenzprüfung" : "Medicine and responsible evidence review",
-    "vera-os": lang === "de" ? "Vera OS · Offene Linux-Präsentation mit KDE Plasma, GNOME, Sway, Arch, NixOS, Neustart und Rollback." : "Vera OS · Open Linux presentation with KDE Plasma, GNOME, Sway, Arch, NixOS, restarts and rollback.",
     kubernetes: lang === "de" ? "Architekturentwurf für Veras Einsätze im Kubernetes-Cluster. Job, Pod und Container bei einem Ausfall vergleichen. K8s und YAML." : "Proposed architecture for missions in a Kubernetes cluster. Compare Job, Pod and container behaviour during a failure. K8s and YAML.",
     mcp: lang === "de" ? "Wie deine KI Veras Quellenprobe über MCP (Model Context Protocol) nutzen könnte" : "How your AI could use Vera’s source check via MCP (Model Context Protocol)"
   };
@@ -46,6 +45,8 @@ export function buildSiteSearchIndex(lang) {
     add("page", title, pageDescriptions[slug] ?? (lang === "de" ? "Veröffentlichte Projektseite" : "Published project page"),
       route(lang, slug), slug.replace(/-/g, " ") + (slug === "index" ? " WIRKLICH REALLY" : ""));
   }
+  add("page", "PROMETHEUS", lang === "de" ? "Zum offenen Linux-Spielplatz und zum Quellcode." : "Open the Linux playground and its source code.",
+    route(lang,"index","vera-os"),"Vera OS Desktop");
   add("page",lang==="de"?"So arbeitet Vera · Wie ich dazulerne":"How Vera works · How I learn",
     lang==="de"?"Von der ersten Frage über die Gegenprobe bis zur nächsten Forschungsrunde.":"From a question through a counterexample to the next round.",
     route(lang,"repository","orbit-3"),"Forschung Forschungsjournal Forschungskreislauf Research journal learning cycle");

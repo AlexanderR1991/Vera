@@ -9,7 +9,7 @@ import sys
 from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 
-from validate_site import DIST, ROOT, SITE, VENUS, Page
+from validate_site import DIST, ROOT, SITE, VENUS, MOVED, PROMETHEUS, PROMETHEUS_REPO, Page
 
 PROJECT = json.loads((ROOT / "public/project.json").read_text(encoding="utf-8"))
 REPOSITORY = PROJECT["repository"]
@@ -52,16 +52,7 @@ class EntryPage(Page):
         self.harbour_projects = set()
         self.iris_sectors = []
         self.iris_rules = []
-        self.desk_space = set()
-        self.workspace_parts = []
-        self.unity = []
-        self.unity_strip = 0
-        self.unity_hrefs = []
-        self.desk_apps = []
-        self.desk_windows = []
-        self.weave_pieces = []
-        self.weave_projects = []
-        self.weave_segments = 0
+        self.project_links = []
         self.game_paths = False
         self.first_question = None
         self.has_draft_heading = False
@@ -80,28 +71,8 @@ class EntryPage(Page):
         if tag not in self.VOID_TAGS:
             self.ancestors.append((tag, props))
         # Verify the static links and the full contents of each topic separately.
-        if "data-unity-strip" in props:
-            self.unity_strip += 1
-        if tag == "a" and any("data-unity-strip" in parent for _, parent in self.ancestors):
-            self.unity_hrefs.append(urljoin(SITE, props.get("href", "")))
-        for key in ("data-unity", "data-vu-pick", "data-vu-rule", "data-vu-line", "data-vu-option", "data-lightfield"):
-            if key in props:
-                self.unity.append(key)
-        self.desk_space.update({"data-iris", "data-scrub", "data-begin", "data-new",
-                                "data-export", "data-import"}.intersection(props))
-        for name in ("data-lightfield", "data-flow", "data-lens", "data-plot", "data-propose", "data-formula"):
-            if name in props:
-                self.workspace_parts.append(name)
-        if tag == "button" and "data-app" in props:
-            self.desk_apps.append(props["data-app"])
-        if tag == "section" and "data-window" in props:
-            self.desk_windows.append(props["data-window"])
-        if tag == "path" and props.get("id") == "weave-curve":
-            self.weave_segments = props.get("d", "").count("C")
-        if tag == "g" and "data-piece" in props:
-            self.weave_pieces.append(props["data-piece"])
-        if tag == "details" and props.get("name") == "vera-worlds":
-            self.weave_projects.append(props.get("data-world"))
+        if tag == "a" and any("data-prometheus" in parent for _, parent in self.ancestors):
+            self.project_links.append(props.get("href"))
         if (depth and "data-lab" in self.ancestors[depth - 1][1]
                 and tag not in ("script", "style") and "hidden" not in props):
             self.lab_surface.append((tag, props.get("id")))
@@ -435,100 +406,26 @@ def check_landscapes(live):
     return errors
 
 
-def check_weave(page, path, errors):
-    labels = [str(i) for i in range(6)]
-    if ("welten" not in page.ids - page.duplicates
-            or page.weave_pieces != labels or page.weave_projects != labels
-            or page.weave_segments != 600 or page.refs.count(("use", "#weave-curve")) != 6):
-        errors.append(f"{path}: incomplete Vera OS thread or project list")
-    else:
-        print(f"{path}#welten: six projects and six rotated pieces of 600 curves verified")
-
-
-def check_vera_os(live, revision):
-    """Follow all three invitations and verify the actual artefacts, also after deploy."""
+def check_prometheus(read):
+    """Check all invitations and preserve links to the old project and its forum."""
     errors = []
-    product = ["data-lightfield", "data-flow", "data-propose", "data-lens", "data-plot", "data-formula"]
-    chapters = set("test vu-title vorschau entwicklung raum rechenweg space-heading universum bauplan schreibtisch einheit vollkommen profil desktop neustart rueckweg mitbauen welten".split())
     for path, lang in (("", "de"), ("de/", "de"), ("en/", "en")):
         try:
-            home = read_page(path, live)
-            expected = urljoin(SITE, lang + "/vera-os/")
-            if home.unity_strip != 1 or home.unity_hrefs != [expected] or "vera-os" not in home.ids - home.duplicates:
-                errors.append(f"{path or '/'}: expected one direct link in a single Vera OS strip")
-            if (home.unity or home.workspace_parts or home.desk_apps or home.weave_pieces or home.weave_projects
-                    or any(tag == "img" and urljoin(SITE, ref) == urljoin(SITE, "images/vera-eclipse-73.png")
-                           for tag, ref in home.refs)):
-                errors.append(f"{path or '/'}: heavy OS content should be on the test page")
-            if not path:
-                continue
-            page = read_page(lang + "/vera-os/", live)
-            check_weave(page, expected, errors)
-            trial = (["data-unity"] + ["data-vu-pick"] * 4 + ["data-vu-line"] * 5 + ["data-vu-rule"] * 2
-                     + ["data-vu-option"] * 7 + ["data-lightfield"])
-            if page.unity != trial:
-                errors.append(f"{lang}: expected five profiles and seven offers before the workspace")
-            if revision and ("a", f"{REPOSITORY}/blob/{revision}/src/lib/vera-unity.mjs") not in page.refs:
-                errors.append(f"{lang}: wrong unity source revision")
-            if page.workspace_parts != product:
-                errors.append(f"{lang}: incomplete or misplaced time and data views")
-            if page.desk_space != {"data-iris", "data-scrub", "data-begin", "data-new", "data-export", "data-import"}:
-                errors.append(f"{lang}: incomplete spatial workspace")
-            if not any(tag == "img" and urljoin(SITE, ref) == urljoin(SITE, "images/vera-humanity.png")
-                       for tag, ref in page.refs):
-                errors.append(f"{lang}: missing OS for Humanity opening")
-            apps = ["vera", "files", "orbit", "terminal", "settings"]
-            if page.desk_apps != apps or page.desk_windows != apps:
-                errors.append(f"{lang}: incomplete desktop or dock")
-            if (page.lang != lang or page.canonical != expected or page.h1_count != 1
-                    or not chapters.issubset(page.ids - page.duplicates)):
-                errors.append(f"{lang}: incomplete Vera OS presentation")
-            if revision and ("a", f"{REPOSITORY}/blob/{revision}/src/lib/vera-os.mjs") not in page.refs:
-                errors.append(f"{lang}: wrong Vera OS source revision")
-            print(f"{expected} checked for {lang}, slim strip, five profiles, seven offers, time and data views before explanation, spatial workspace, Humanity, desktop, blueprint, chapters and source revision {revision}")
-        except (OSError, ValueError) as error:
-            errors.append(f"{lang}: Vera OS entry: {error}")
-    for name in ("vera-orbit-36", "vera-orbit-37", "vera-os"):
-        path = f"images/{name}.svg"
+            home = read(path)
+            if (home.project_links != [PROMETHEUS[lang], PROMETHEUS_REPO]
+                    or "vera-os" not in home.ids - home.duplicates):
+                errors.append(f"{path or '/'}: incorrect PROMETHEUS invitation")
+        except Exception as error:
+            errors.append(f"{path or '/'}: {error}")
+    for path, target in MOVED.items():
         try:
-            if live:
-                url = urljoin(SITE, path)
-                with urlopen(Request(url, headers={"Cache-Control": "no-cache"}), timeout=12) as res:
-                    if res.status != 200 or res.url != url or res.headers.get_content_type() != "image/svg+xml":
-                        raise ValueError("expected an SVG at its public URL")
-                    svg = res.read(512 * 1024)
-            else:
-                svg = (DIST / path).read_bytes()
-            if b"NaN" in svg or not svg.strip().endswith(b"</svg>"):
-                raise ValueError("incomplete SVG geometry")
-            if "orbit" in name and svg.count(b"Q") != 1200:
-                raise ValueError("expected one projected arc per point")
-            print(f"{path}: {len(svg)} bytes verified")
-        except (OSError, ValueError) as error:
+            page = read(path.removesuffix("index.html"))
+            if (page.refresh != ["0;url=" + target] or ("a", target) not in page.refs
+                    or page.canonical != target):
+                errors.append(f"{path}: missing PROMETHEUS redirect or fallback")
+        except Exception as error:
             errors.append(f"{path}: {error}")
-    for image in ("vera-universe", "vera-eclipse-0", "vera-eclipse-37", "vera-eclipse-73"):
-        check_os_image(f"images/{image}.png", 1920, 1080, live, errors)
-    check_os_image("images/vera-humanity.png", 1983, 793, live, errors)
     return errors
-
-
-def check_os_image(image, width, height, live, errors):
-    try:
-        if live:
-            with urlopen(urljoin(SITE, image), timeout=12) as res:
-                if res.headers.get_content_type() != "image/png":
-                    raise ValueError("unexpected image type")
-                data = res.read(8 * 1024 * 1024)
-        else:
-            data = (DIST / image).read_bytes()
-        if (not data.startswith(b"\x89PNG\r\n\x1a\n")
-                or int.from_bytes(data[16:20], "big") != width
-                or int.from_bytes(data[20:24], "big") != height
-                or data[-8:-4] != b"IEND"):
-            raise ValueError("incomplete wallpaper")
-        print(f"{image}: {len(data)} bytes, {width} × {height} verified")
-    except (OSError, ValueError) as error:
-        errors.append(f"{image}: {error}")
 
 
 def main():
@@ -543,7 +440,7 @@ def main():
     errors.extend(check_lab(lambda path: read_page(path, args.live), catalogue))
     errors.extend(check_landscapes(args.live))
     errors.extend(check_venus_images(args.live))
-    errors.extend(check_vera_os(args.live, args.revision))
+    errors.extend(check_prometheus(lambda path: read_page(path, args.live)))
     if not args.live and os.getenv("GITHUB_ACTIONS") == "true":
         from check_vera_desktop import check_desktop
         check_desktop()

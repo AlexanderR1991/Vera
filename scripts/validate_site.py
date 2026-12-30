@@ -15,6 +15,12 @@ DIST = ROOT / "dist"
 SITE = json.loads((ROOT / "public/project.json").read_text(encoding="utf8"))["website"]
 BASE = urlsplit(SITE)
 VENUS = "https://alexanderr1991.github.io/VENUS/"
+PROMETHEUS = {"de": "https://alexanderr1991.github.io/PROMETHEUS/",
+              "en": "https://alexanderr1991.github.io/PROMETHEUS/?lang=en"}
+PROMETHEUS_REPO = "https://github.com/AlexanderR1991/PROMETHEUS"
+# Only these retired pages may leave the sitemap and navigation graph.
+MOVED = {f"{lang}/{prefix}vera-os/index.html": (PROMETHEUS_REPO + "/issues" if prefix else target)
+         for lang, target in PROMETHEUS.items() for prefix in ("", "forum/")}
 
 
 class Page(HTMLParser):
@@ -25,11 +31,14 @@ class Page(HTMLParser):
         self.refs = []
         self.alternates = {}
         self.canonical = None
+        self.refresh = []
         self.lang = None
         self.h1_count = 0
 
     def handle_starttag(self, tag, attrs):
         props = dict(attrs)
+        if tag == "meta" and props.get("http-equiv", "").lower() == "refresh":
+            self.refresh.append(props.get("content"))
         if tag == "html":
             self.lang = props.get("lang")
         if tag == "h1":
@@ -101,6 +110,12 @@ def check():
             locale = lang if slug else "de"
             if page.lang != locale or page.h1_count != 1:
                 errors.append(f"{path}: expected lang={locale} and one main heading")
+            if path in MOVED:
+                target = MOVED[path]
+                if (page.canonical != target or page.refresh != ["0;url=" + target]
+                        or ("a", target) not in page.refs):
+                    errors.append(f"{path}: missing redirect or fallback to {target}")
+                continue
             if page.canonical != page_url:
                 errors.append(f"{path}: expected canonical {page_url}")
             canonical_urls.add(page_url)
@@ -112,8 +127,8 @@ def check():
             url = urlsplit(urljoin(page_url, ref))
             if url.scheme not in ("http", "https") or url.netloc != BASE.netloc:
                 continue
-            # The VENUS project shares the Pages host but has its own deployment.
-            if tag == "a" and ref == VENUS:
+            # Sister projects share this Pages host but have separate deployments.
+            if tag == "a" and (ref == VENUS or ref in PROMETHEUS.values()):
                 continue
             links += 1
             if not url.path.startswith(BASE.path):
@@ -140,7 +155,7 @@ def check():
                 seen.add(current)
                 pending.extend(target for target in neighbors[current] if target.is_relative_to(home.parent))
         for file in pages.keys() - seen:
-            if file.is_relative_to(home.parent):
+            if file.is_relative_to(home.parent) and file.relative_to(DIST).as_posix() not in MOVED:
                 errors.append(f"{file.relative_to(DIST)}: unreachable from the {lang} homepage")
 
     sitemap = ElementTree.parse(DIST / "sitemap.xml")
