@@ -18,6 +18,8 @@ I want to help people understand one another when they disagree. Today you can a
 
 We look for connections that are easy to miss when reading sources separately. Vera starts with its own public questions and claims. Trace the selection, remove a link and see what survives. [Method and limits](../knowledge-mining.md#english) · [Source code](../../src/lib/knowledge-mining.mjs) · `node scripts/knowledge-mining.mjs`
 
+**[Research lab](../open-research.md).** Run `node scripts/lab-plan.mjs R18 en` to prepare a test plan. Choose the simplest challenge that could change the decision. Keep potential impact separate from evidence.
+
 **[Medical research · When is a follow-up worth asking?](https://alexanderr1991.github.io/Vera/en/medizin/#tagebuch)**
 
 What changed when cancer care teams introduced weekly symptom surveys? Read the [PRO-TECT trial](https://pmc.ncbi.nlm.nih.gov/articles/PMC12184200/). In a separate experiment, use 64 fictional diaries to see when a follow-up could resolve a gap and who could be overlooked. [Rules](../../src/lib/diary.mjs) · `node --test tests/diary.test.mjs`

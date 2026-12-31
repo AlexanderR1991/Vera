@@ -17,6 +17,7 @@ import ClimateHarbour from "./ClimateHarbour.astro";
 import MicroPlot from "./MicroPlot.astro";
 import {runs, categories, ranks, evidence, locale, anchor} from "../lib/research-lab.mjs";
 import {issueDate} from "../lib/open-research.mjs";
+import {challengeFor, planPath} from "../lib/lab-plan.mjs";
 import "../styles/research-lab.css";
 const {lang,date,topic}=Astro.props;
 const current=categories.find(g=>g.id===topic);
@@ -162,6 +163,10 @@ const groups=Object.entries(ranks).filter(([key])=>entries.some(r=>r.impact===ke
                   {r.id==="A4" && <p>{t("Die Idee stammt von Artenlisten bei eBird. Wer alles Beobachtete meldet, kann trotzdem etwas übersehen.","The analogy comes from eBird species lists. Reporting everything you noticed still allows for missed observations.")}</p>}
                   {r.id==="A7" && <p>{t("Die Spiegelung von Tönen in LilyPond gab den Anstoß. Wie bei gespiegelten Tönen bleibt die Summe der beiden Abstände fest.","LilyPond’s pitch inversion inspired this example. As with paired pitches mirrored around a centre, the two distances have a fixed sum.")}</p>}
                   {r.id==="R19" && <p><a href="#iris">{t("Alle 17 Freisetzungen vergleichen","Compare all 17 releases")} ↗</a> · <a href="https://github.com/AlexanderR1991/Vera/blob/main/docs/methane-replay.md">{t("Rechnung, Daten und Gegenprobe","Calculation, data and counterexample")} ↗</a></p>}
+                  <p><strong>{t("Nächste Gegenfrage","Next question")}</strong> {challengeFor(r,lang)}</p>
+                  <p><a href={import.meta.env.BASE_URL+planPath(r,lang)} download>
+                    {t("Prüfplan für "+r.id+" herunterladen","Download test plan for "+r.id)} · TXT ↓
+                  </a></p>
                   <footer><time datetime={r.date}>{issueDate(r.date,lang)}</time>
                     <a href={pathFor(lang,researchSlug)+"?frage="+r.id+"#forschungsmotor"}>{t("Weiterforschen","Explore follow-ups")} →</a>
                     <a referrerpolicy="no-referrer" href={r.source}>{r.credit} ↗︎</a><a href={"#"+key}>{t("Direktlink","Permalink")} · {r.id}</a>
