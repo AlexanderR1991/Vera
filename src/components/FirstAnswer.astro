@@ -2,6 +2,7 @@
 import ForumSectionLink from "./ForumSectionLink.astro";
 import everyday from "../../public/knowledge/everyday-questions.json" with { type: "json" };
 import { hardCaseAnswers } from "../lib/hard-case-answers.mjs";
+import { knowledgeAnswers } from "../lib/knowledge-answers.mjs";
 import { privateWriting } from "../lib/first-answer.mjs";
 import { pathFor } from "../lib/paths.mjs";
 
@@ -17,11 +18,11 @@ const practiceLabel = t("Meine Situation für mich sortieren", "Sort through the
   data-pause={t("Ich höre hier auf. Du musst nichts erklären.", "I’ll stop here. You don’t have to explain.")}
   data-unknown={t("Dazu habe ich noch keine passende Antwort.", "I don’t have a matching answer for that yet.")}
   data-unknown-next={t("Du kannst es dabei belassen.", "You can leave it here.")}
-  data-reject={t("Das trifft meinen Konflikt nicht", "That doesn’t fit my conflict")}
+  data-reject={t("Das passt nicht zu meiner Frage", "That doesn’t fit my question")}
   data-rephrase={t("Frage ändern", "Edit my question")}
   data-empty={t("Schreib zuerst deine Frage ins Feld.", "Type your question first.")}>
   <h2 id="first-answer-title">{t("Frag mich etwas", "Ask me something")}</h2>
-  <p id="first-question-hint">{t("Ich suche in vorbereiteten Antworten und Übungen. Dein Text bleibt in diesem Browser. Wer deinen Bildschirm sieht, kann deine Frage mitlesen. Du brauchst kein Konto.", "I look through prepared answers and exercises. Your text stays in this browser. Anyone who can see your screen can read your question. You don’t need an account.")}</p>
+  <p id="first-question-hint">{t("Ich suche in vorbereiteten Antworten und Übungen. Manchmal finde ich nur eine verwandte Textstelle. Dein Text bleibt in diesem Browser. Wer deinen Bildschirm sieht, kann deine Frage mitlesen. Du brauchst kein Konto.", "I look through prepared answers and exercises. Sometimes I only find a related passage. Your text stays in this browser. Anyone who can see your screen can read your question. You don’t need an account.")}</p>
   <ForumSectionLink lang={lang} place="index" section="fragen" />
   <form hidden autocomplete="off">
     <label for="first-question">{t("Was beschäftigt dich?", "What’s on your mind?")}</label>
@@ -44,10 +45,15 @@ const practiceLabel = t("Meine Situation für mich sortieren", "Sort through the
     <p data-answer id="first-answer-content"></p>
     <p class="first-answer__follow" data-follow></p>
     <ul data-choices-list></ul>
+    <details data-readings hidden>
+      <summary>{t("Mögliche Fundstellen ansehen", "See related reading")}</summary>
+      <p>{t("Diese Wörter aus deiner Frage führen zu möglichen Lesetipps. Ob sie deine Frage klären, bleibt offen.", "Words in your question point to these reading suggestions. They may leave it unanswered.")}</p>
+      <ul></ul>
+    </details>
     <div class="first-answer__actions">
-      <a data-source><span data-source-label>{t("Grundlage lesen", "Read the source")}</span> <span aria-hidden="true">↗</span></a>
+      <a data-source><span data-source-label>{t("Grundlage lesen", "Read the source")}</span> <span aria-hidden="true">→</span></a>
       <a data-first-practice href={practice}>{practiceLabel}</a>
-      <button type="button" data-first-reject>{t("Das trifft meinen Konflikt nicht", "That doesn’t fit my conflict")}</button>
+      <button type="button" data-first-reject>{t("Das passt nicht zu meiner Frage", "That doesn’t fit my question")}</button>
     </div>
   </div>
   <a class="first-answer__example" href={pathFor(lang, "schnittmengen", "zuhoeren")}>
@@ -63,6 +69,14 @@ const practiceLabel = t("Meine Situation für mich sortieren", "Sort through the
       <summary>{privateWriting[lang].heading}</summary>
       <p class="private-writing">{privateWriting[lang].text}</p>
     </details>
+    {knowledgeAnswers.map(entry => (
+      <details>
+        <summary>{entry[lang].question}</summary>
+        <p>{entry[lang].answer}</p>
+        <p>{entry[lang].followUp}</p>
+        <a class="first-answer__example" href={pathFor(lang) + entry.path}>{entry[lang].action} →</a>
+      </details>
+    ))}
     {hardCaseAnswers.map(entry => (
       <details>
         <summary>{entry[lang].question}</summary>
@@ -89,6 +103,8 @@ const practiceLabel = t("Meine Situation für mich sortieren", "Sort through the
     const sourceLabel = source.querySelector("[data-source-label]")!;
     const defaultLabel = sourceLabel.textContent;
     const choices = result.querySelector<HTMLElement>("[data-choices-list]")!;
+    const readings = result.querySelector<HTMLDetailsElement>("[data-readings]")!;
+    const readingList = readings.querySelector("ul")!;
     const practice = result.querySelector<HTMLAnchorElement>("[data-first-practice]")!;
     const reject = result.querySelector<HTMLButtonElement>("[data-first-reject]")!;
 
@@ -141,6 +157,17 @@ const practiceLabel = t("Meine Situation für mich sortieren", "Sort through the
           item.append(link);
           choices.append(item);
         }
+      }
+      readings.open = false;
+      readings.hidden = !reply.readings;
+      readingList.replaceChildren();
+      for (const item of reply.readings ?? []) {
+        const row = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = item.href;
+        link.textContent = item.title;
+        row.append(link, document.createTextNode(" · " + item.terms.join(", ")));
+        readingList.append(row);
       }
       result.hidden = false;
       heading.focus();
@@ -204,7 +231,8 @@ const practiceLabel = t("Meine Situation für mich sortieren", "Sort through the
   .first-answer__actions { display: flex; flex-wrap: wrap; align-items: start; gap: 0 1.25rem; }
   [data-first-reject] { padding: 0; text-align: start; border: 0; background: transparent; }
   .first-answer :is(a, button, textarea):focus-visible { outline: 2px solid var(--vera-signal); outline-offset: 3px; }
-  .first-answer__read summary { padding-block: .65rem; cursor: pointer; }
+  [data-readings] :global(li) { margin-bottom: .6rem; }
+  [data-readings] summary, .first-answer__read summary { padding-block: .65rem; cursor: pointer; }
   .first-answer__read details { margin-inline-start: 1rem; border-top: 1px solid var(--line); }
   .first-answer__read p { margin: 0 0 1rem; line-height: 1.55; }
 </style>
