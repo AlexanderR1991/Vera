@@ -95,6 +95,28 @@
 
 **Quelle** [U.S. Geological Survey · Exploring Maps, Abschnitt „Scale“, PDF-Seite 9](https://files.eric.ed.gov/fulltext/ED409230.pdf#page=9) · [Ying Wu · Image Formation and Camera Calibration, § 1.1, Abb. 1 und Gl. 1](https://hades.mech.northwestern.edu/images/1/17/Image_Formation_and_Camera_Calibration.pdf#page=2) · Eigene Papierprobe.
 
+## Ausrichten
+
+**Wo liegt das Ziel, wenn der Plan verdreht ist?** Schau zu einem bekannten Punkt. Zeichne auf dem Plan einen Pfeil von deinem Standort dorthin. Drehe den Plan, bis der Pfeil in deine Blickrichtung zeigt.
+
+**Probe.** Zeichne das Gelände auf Karopapier. Übernimm aus der Tabelle nur ○, □ und △, je ein Zeichen pro Kästchen. Lege durchsichtiges Papier darüber, zeichne die drei Zeichen nach und ergänze nur auf dieser Kopie das Ziel ×.
+
+| Plan | Links | Mitte | Rechts |
+| --- | :---: | :---: | :---: |
+| Oben | · | □ | · |
+| Mitte | · | · | × |
+| Unten | △ | ○ | · |
+
+Zeichne auf der Kopie den Pfeil vom Kreis zum Quadrat. Verdrehe die Kopie. Lege Kreis auf Kreis und drehe den Plan um diesen Standort, bis auch Quadrat auf Quadrat liegt. Blicke vom Kreis zum Quadrat. Das Ziel liegt ein Kästchen voraus und eines rechts.
+
+**Gegenprobe.** Wende den Plan wie eine Buchseite. Richte Kreis und Quadrat erneut aus. Alle Abstände stimmen noch, doch das Ziel liegt jetzt links. Prüfe das Dreieck. Es liegt auf der falschen Seite.
+
+**Grenze.** Zwei Punkte genügen zum Drehen, wenn du die richtige Blattseite kennst. Bei möglicher Spiegelung prüfe einen dritten bekannten Punkt abseits der Geraden durch die ersten beiden. Auf der Geraden bliebe auch er am selben Platz.
+
+**Davor** [Maßstab](anfang.md#maßstab)
+
+**Quelle** [Swiss Orienteering · O-Kompetenzraster, K1.1–K1.3](https://www.swiss-orienteering.ch/files/SwissOrienteering_O-Kompetenzen_Web.pdf#page=5) · [Illustrative Mathematics · Defining Reflections, Aufgabe 1510, Definition](https://tasks.illustrativemathematics.org/content-standards/tasks/1510) · Eigene Papierprobe
+
 ## Zeit
 
 **Wie hältst du einen Zeitpunkt fest, wenn niemand eine Uhr hat?** Halte ein wiederkehrendes Ereignis und seinen Beobachtungsort zusammen fest.

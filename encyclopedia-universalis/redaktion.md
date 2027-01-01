@@ -11,7 +11,7 @@ Die Auswahl ist vorläufig. Verschiedene Orte, Lebensweisen und Fähigkeiten kö
 | Ziel | Schon greifbar | Fehlende Verbindungen | Woran eine neue Karte sich bewähren soll |
 | --- | --- | --- | --- |
 | Ein Ersatzteil passt in beiden Werkstätten | [Toleranz](anfang.md#toleranz) | Messunsicherheit abschätzen | Zwei Personen können begründen, wie stark Ablesung und Fadenspannung ihr Ergebnis beeinflussen. |
-| Ein Plan passt auf ein Blatt | [Maßstab](anfang.md#maßstab) | Geometrie, Karten und Orientierung | Eine Person findet auf einem gedrehten Plan anhand zweier bekannter Punkte die Richtung zu einem dritten. |
+| Ein Plan passt auf ein Blatt | [Maßstab](anfang.md#maßstab) und [Ausrichten](anfang.md#ausrichten) | Geometrie, Höhenlinien und Geländeprofile | Eine Person findet auf einem gedrehten Plan die Richtung zum Ziel und erkennt an den Höhenlinien, wo der Weg steiler wird. |
 | Ein Ort kommt durch das Jahr | [Ernte](versorgung.md#ernte) und [Vorrat](versorgung.md#vorrat) | Boden, Wasserhaushalt, Jahreszeiten, Artenvielfalt, nachhaltiger Anbau | Ein örtlicher Kalender trennt Vorrat, Ertrag und Schätzung. |
 | Eine Siedlung bleibt bewohnbar | [Wasser](versorgung.md#wasser) und [Wärme](versorgung.md#wärme) | Wetter, Kreisläufe, Abfall, Baugrund, Lüftung, sichere Infrastruktur | Ein Lageplan macht Folgen für Menschen flussabwärts sichtbar. |
 | Menschen erhalten Hilfe | [Hygiene](versorgung.md#hygiene) | Anatomie, öffentliche Gesundheit, Pflege, Barrierefreiheit, Versorgungsketten | Eine fachlich geprüfte Übersicht benennt Zuständigkeiten und Grenzen der Selbsthilfe. |
