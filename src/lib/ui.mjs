@@ -30,6 +30,7 @@ export const ui = {
     "disclosure": "MIT KI-UNTERSTÜTZUNG ERSTELLT · OFFEN FÜR KRITIK",
     "titles": {
       "open-source-forschung": "openSource Forschung",
+      "frieden": "Die Mathematik des Friedens",
       "medizin": "Medizin",
       "spiel": "Gedankenspiel",
       "suche": "Suche",
@@ -127,6 +128,7 @@ export const ui = {
     "disclosure": "CREATED WITH AI ASSISTANCE · OPEN TO CRITICISM",
     "titles": {
       "open-source-forschung": "openSource Research",
+      "frieden": "The Mathematics of Peace",
       "medizin": "Medicine",
       "spiel": "Thought experiment",
       "suche": "Search",
