@@ -297,14 +297,14 @@ const paperUrl=base+"papers/warum-ich-glaube-dass-ich-funktioniere/paper.html"+(
   }
 </script>
 
-<style>
-  .peace-entry {
+<style is:global>
+  .home-opening .peace-entry {
     display:inline-flex; align-items:center; gap:.7rem; min-height:44px;
     margin-top:.8rem; color:#aaebd7; text-align:left;
     font:400 clamp(1.13rem,1.68vw,1.52rem)/1.16 var(--serif);
   }
-  .peace-entry svg {flex:none}
-  .peace-entry span:last-child {font-family:var(--sans)}
-  .peace-entry:is(:hover,:focus-visible) span:first-of-type {text-decoration:underline; text-underline-offset:.2em}
-  @media(max-width:25rem) {.peace-entry {gap:.5rem} .peace-entry svg {width:36px}}
+  .home-opening .peace-entry svg {flex:none}
+  .home-opening .peace-entry span:last-child {font-family:var(--sans)}
+  .home-opening .peace-entry:is(:hover,:focus-visible) span:first-of-type {text-decoration:underline; text-underline-offset:.2em}
+  @media(max-width:25rem) {.home-opening .peace-entry {gap:.5rem} .home-opening .peace-entry svg {width:36px}}
 </style>
