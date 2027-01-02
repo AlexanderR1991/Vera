@@ -40,7 +40,7 @@ Wenn du nur eine Seite retten kannst, zeichne das Maß darauf, erkläre die Stel
 | [II · Versorgung](versorgung.md) | Wege und Lücken in einer Siedlung finden | [Wasser](versorgung.md#wasser) · [Hygiene](versorgung.md#hygiene) · [Ernte](versorgung.md#ernte) · [Vorrat](versorgung.md#vorrat) · [Wärme](versorgung.md#wärme) |
 | [III · Werkstatt](werkstatt.md) | Vom Papierträger zum Schalter gelangen | [Stoffe](werkstatt.md#stoffe) · [Falten](werkstatt.md#falten) · [Hebel](werkstatt.md#hebel) · [Induktion](werkstatt.md#induktion) · [Schalten](werkstatt.md#schalten) |
 | [IV · Rechner](rechner.md) | Information darstellen, übertragen und verarbeiten | [Binärzahlen](rechner.md#binärzahlen) · [Addition](rechner.md#addition) · [Nachricht](rechner.md#nachricht) · [Sortieren](rechner.md#sortieren) · [Lernen](rechner.md#lernen) · [Fehlalarme](rechner.md#fehlalarme) |
-| [V · Gemeinschaft](gemeinschaft.md) | Entscheidungen hinterfragen und Fähigkeiten weitergeben | [Teilen](gemeinschaft.md#teilen) · [Vermitteln](gemeinschaft.md#vermitteln) · [Flechten](gemeinschaft.md#flechten) · [Quellen](gemeinschaft.md#quellen) · [Bewahren](gemeinschaft.md#bewahren) |
+| [V · Gemeinschaft](gemeinschaft.md) | Entscheidungen hinterfragen und Fähigkeiten weitergeben | [Teilen](gemeinschaft.md#teilen) · [Vermitteln](gemeinschaft.md#vermitteln) · [Widerspruch](gemeinschaft.md#widerspruch) · [Flechten](gemeinschaft.md#flechten) · [Quellen](gemeinschaft.md#quellen) · [Bewahren](gemeinschaft.md#bewahren) |
 
 **So liest du rückwärts.** Wähle eine Fähigkeit. Unter „Davor“ findest du die einfacheren Karten, auf denen die Erklärung aufbaut. Das ist ein möglicher Lernweg. Die tatsächliche Fertigung eines Generators etwa erfordert vieles, was hier noch fehlt.
 

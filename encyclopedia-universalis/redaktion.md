@@ -20,7 +20,7 @@ Die Auswahl ist vorläufig. Verschiedene Orte, Lebensweisen und Fähigkeiten kö
 | Aus Logik wird ein Rechner | [Addition](rechner.md#addition) | Halbleiter, Speicher, Takt, Programme, Schnittstellen | Ein Papiermodell führt mit anderen Eingaben dieselben Regeln aus. |
 | Wissen reist und bleibt lesbar | [Nachricht](rechner.md#nachricht) und [Bewahren](gemeinschaft.md#bewahren) | Schriftträger, Druck, Optik, Funk, Netze, Übersetzung | Eine andere Gruppe kann eine verlorene Zeichenerklärung rekonstruieren. |
 | Forschung kann sich korrigieren | [Vergleichen](anfang.md#vergleichen), [Lernen](rechner.md#lernen) und [Fehlalarme](rechner.md#fehlalarme) | Stichprobenauswahl, Wahrscheinlichkeit, Statistik, unabhängige Wiederholung, Modellgrenzen | Ein fremder Fall unterscheidet zwei bisher gleich passende Erklärungen. |
-| Menschen regeln gemeinsame Angelegenheiten | [Teilen](gemeinschaft.md#teilen) und [Vermitteln](gemeinschaft.md#vermitteln) | Rechte, Machtbegrenzung, Institutionen, Wirtschaft, Logistik, Geschichte | Ein begründeter Widerspruch bleibt sichtbar, auch wenn die Mehrheit zustimmt. |
+| Menschen regeln gemeinsame Angelegenheiten | [Teilen](gemeinschaft.md#teilen), [Vermitteln](gemeinschaft.md#vermitteln) und [Widerspruch](gemeinschaft.md#widerspruch) | Rechte, Machtbegrenzung, Institutionen, Wirtschaft, Logistik, Geschichte | Ein begründeter Widerspruch bleibt nach der Abstimmung sichtbar. Wer kann eine erneute Prüfung verlangen? |
 | Eine Generation unterrichtet die nächste | [Flechten](gemeinschaft.md#flechten) | Sprachlernen, Bilder, Kunst, Musik, unterschiedliche Lernzugänge | Eine Person kann den Handgriff mit anderem Material vorführen. |
 
 ## Täglich verdichten

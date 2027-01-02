@@ -35,6 +35,31 @@
 
 **Quelle** [Verfahrensvorbild · Mediationsgesetz §§ 1–2, Freiwilligkeit und Beteiligung](https://www.gesetze-im-internet.de/mediationsg/BJNR157710012.html) · [Vera · FREI-01](../docs/ki-charta.md#frei-01--freiwilligkeit)
 
+## Widerspruch
+
+**Was fehlt im Protokoll „Mit vier zu eins beschlossen“?** Halte neben dem Beschluss fest, welcher Einwand bleibt und wie ihr ihn prüft.
+
+**Probe.** Im Planspiel teilen sich Lesekreis und Chor einen Raum. Jede Gruppe braucht einen ganzen Abend. Die Mehrheit beschließt „Montag lesen, Dienstag singen“. Schreibe die Tage nebeneinander und lege je einen Zettel mit dem Gruppennamen darunter. Decke die letzte Spalte ab. Löst ein Tausch der Zettel den Konflikt im ersten Fall?
+
+| Abstimmung | Lesekreis kann | Chor kann | Hilft Tauschen? |
+| --- | --- | --- | --- |
+| 4 Ja, 1 Nein | nur Dienstag | beide Abende | ja |
+| 4 Ja, 1 Nein | nur Dienstag | nur Dienstag | nein |
+
+**Gegenprobe.** Spiele die zweite Zeile. Jetzt schließt der Tausch den Chor aus. Die Stimmenzahl ist gleich geblieben. Ergänze das Protokoll so, dass die nächste Gruppe den gescheiterten Vorschlag erkennt.
+
+> **Beschluss** · Montag lesen, Dienstag singen (4 Ja, 1 Nein).
+>
+> **Einwand** · Beide Gruppen können nur dienstags. Der Plan schließt den Lesekreis aus, ein Tausch den Chor.
+>
+> **Nächste Prüfung** · Vor dem ersten Termin klären beide Gruppen, ob dienstags ein zweiter Raum frei ist.
+
+**Grenze.** Im Spiel gilt die Mehrheitsregel. Ein Beschluss belegt keine Einigkeit. Ob es einen geeigneten zweiten Raum gibt, bleibt offen.
+
+**Davor** [Vermitteln](gemeinschaft.md#vermitteln) · [Zählen](anfang.md#zählen)
+
+**Quelle** [W3C Process, §§ 5.2.3 und 5.3 · Abstimmung, Einwände und Antworten](https://www.w3.org/policies/process/20250818/#Votes) · [RFC 7282, § 6 · Einwände im Konsensverfahren](https://www.rfc-editor.org/rfc/rfc7282.html#section-6) · Eigenes Planspiel
+
 ## Flechten
 
 **Was fehlt dem fertigen Zopf?** Eine Form bewahrt nur einen Teil der Bewegungen, mit denen sie entstanden ist.
