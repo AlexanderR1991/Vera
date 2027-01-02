@@ -1,4 +1,5 @@
 ---
+import VaccineEvidence from "./VaccineEvidence.astro";
 import DiaryExperiment from "./DiaryExperiment.astro";
 import Layout from "../layouts/SiteLayout.astro";
 import ForumSectionLink from "./ForumSectionLink.astro";
@@ -9,8 +10,12 @@ import "../styles/mission.css";
 
 const {lang = "de"} = Astro.props;
 const t = (de, en) => lang === "de" ? de : en;
-const title = t("Woran erkennen wir, dass eine Behandlung hilft?", "How do we know a treatment helps?");
+const title = t("Wie prüfen wir, was Menschen hilft?", "How can we tell what helps people?");
 const lead = t(
+  "Wie viele Menschen erkrankten trotz Impfung? Was verrät ein EKG über die Lebenserwartung? Und wann sollte eine Klinik nachfragen, wenn ein Tagebucheintrag fehlt?",
+  "How many people fell ill despite vaccination? What can an ECG tell us about survival? When should a clinic follow up on a missing diary entry?"
+);
+const castQuestion = t(
   "Ein Medikament unterdrückt auffällige Herzschläge. Den Unterschied kann man im EKG sehen. Würdest du erwarten, dass dadurch weniger Menschen sterben oder einen Herzstillstand erleiden?",
   "A medicine suppresses unusual heartbeats. You can see the change on an ECG. Would you expect fewer people to die or have a cardiac arrest?"
 );
@@ -33,17 +38,21 @@ const evidenceForm = project.repository + "/issues/new?" + new URLSearchParams({
       <h1>{title}</h1>
       <p class="mission-lead">{lead}</p>
       <nav class="mission-toc" aria-label={t("Auf dieser Seite", "On this page")}>
-        <a href="#cast">{t("Am Beispiel versuchen", "Try the example")}</a>
+        <a href="#impfstoffe">{t("Impfstofftransparenz", "Vaccine transparency")}</a>
+        <a href="#cast">{t("Herzrhythmus und CAST", "Heart rhythm and CAST")}</a>
         <a href="#tagebuch">{t("Eine Rückfrage ausprobieren","Test a follow-up question")}</a>
         <a href="#pruefen">{t("Eine Aussage prüfen", "Examine a claim")}</a>
         <a href="#mitmachen">{t("Eine Quelle einbringen", "Contribute a source")}</a>
       </nav>
     </header>
 
+    <VaccineEvidence {lang} />
+
     <section id="cast">
       <p class="section-kicker">CAST · 1989 · {claim.id}</p>
       <h2>{t("Was das EKG offenließ", "What the ECG left unanswered")}</h2>
       <ForumSectionLink lang={lang} place="medizin" section="cast" />
+      <p class="mission-lead">{castQuestion}</p>
       <p>{t(
         "Nach einem Herzinfarkt hatten manche Menschen zusätzliche Schläge aus den Herzkammern. Sie spürten davon wenig oder gar nichts. Häufige Extraschläge gingen mit einem höheren Risiko für plötzlichen Tod einher. Daher lag die Vermutung nahe, dass ein Mittel gegen die Extraschläge Leben retten könnte.",
         "After a heart attack, some people had extra beats starting in the lower chambers of the heart. They barely felt them, if at all. Frequent extra beats were associated with a higher risk of sudden death. It seemed plausible that suppressing them with a medicine might save lives."

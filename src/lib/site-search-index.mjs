@@ -89,6 +89,11 @@ export function buildSiteSearchIndex(lang) {
   }
   for (const item of research)
     add("page",item.title[lang],item.intro[lang],route(lang,topicSlug(experimentTopic(item)),item.id),item.field[lang]+" "+item.finding[lang]);
+  add("page", lang === "de" ? "Medizin · Impfstofftransparenz" : "Medicine · Vaccine transparency",
+    lang === "de" ? "Comirnaty 2020. Was bedeuten 95 % Wirksamkeit? Fallzahlen, mRNA und Myokarditis prüfen."
+      : "Comirnaty in 2020. What did 95% efficacy mean? Check case counts, mRNA and myocarditis.",
+    route(lang,"medizin","impfstoffe"), "BNT162b2 BioNTech Pfizer COVID-19 " +
+      (lang === "de" ? "Impfung Impfstoffe Nebenwirkungen Risiken Herzmuskelentzündung" : "vaccination vaccines side effects risks"));
   add("page", lang === "de" ? "Wann lohnt sich eine Rückfrage?" : "When is a follow-up worth asking?",
     lang === "de" ? "Medizinische Forschung für den Alltag. Die Studie PRO-TECT und 64 erfundene Symptomtagebücher." : "Medical research for everyday life. The PRO-TECT trial and 64 fictional symptom diaries.",
     route(lang,"medizin","tagebuch"), lang === "de" ? "Algorithmus Krebs Onkologie Datenlücken" : "Algorithm cancer oncology missing entries");
