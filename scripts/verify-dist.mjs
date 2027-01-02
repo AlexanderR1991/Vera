@@ -50,7 +50,19 @@ for(const lang of ["de","en"]){
     errors.push("Missing news preview, game, proof or counterexample for "+lang);
    try{await access(join(out,cover));}catch{errors.push("Missing news preview image "+cover);}
   }
+  if(slug==="medizin"){
+    const review = main.match(/<section\b[^>]*id="impfstoffe"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+    if(!main.includes('href="#impfstoffe"') ||
+       !["cast","tagebuch","pruefen","mitmachen"].every(id=>main.includes('id="'+id+'"')) ||
+       !review.includes('href="/Vera/'+lang+'/open-source-forschung/#lab-medizin"') ||
+       !review.includes(lang==="de" ? "Medizinische Fachprüfung offen" : "Medical review pending") ||
+       (review.match(/name="med-unit"/g)??[]).length!==2 ||
+       !["NEJMoa2034577","144416/download#page=23","35442390/"].every(source=>review.includes(source)))
+      errors.push("Medicine chapter missing a case, review status, unit switch or source in "+lang);
+  }
   if(slug===researchSlug){
+    if(!main.includes('id="lab-medizin"') || !main.includes('href="/Vera/'+lang+'/medizin/#impfstoffe"'))
+      errors.push("Missing medicine link on lab index in "+lang);
     const tiles=Array.from(main.matchAll(/<a\b[^>]*\bdata-lab-topic="([^"]+)"[^>]*>/g));
     const sections=tiles.map(m=>m[1]);
     if(/<details[^>]*data-lab-topic|<section[^>]*class="lab-run"/.test(main))

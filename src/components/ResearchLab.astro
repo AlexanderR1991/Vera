@@ -74,6 +74,17 @@ const groups=Object.entries(ranks).filter(([key])=>entries.some(r=>r.impact===ke
     {!current && <Inventions {lang}/>}
     {!current && <ResearchEngine {lang}/>}
     {!current && <nav aria-label={t("Rubriken","Topics")}>
+      <div class="lab-category" id="lab-medizin" data-name={t(
+        "Medizin Impfung Impfstoffe Impfstofftransparenz mRNA Comirnaty BNT162b2 Myokarditis Wirksamkeit Nebenwirkungen",
+        "Medicine vaccination vaccines vaccine transparency mRNA Comirnaty BNT162b2 myocarditis efficacy side effects"
+      )}>
+        <a class="lab-label lab-medicine" data-lab-extra href={pathFor(lang,"medizin","impfstoffe")}>
+          <h2><LabSketch topic="lab-medizin" /><span>{t("Medizin","Medicine")}
+            <small>{t("Impfstofftransparenz","Vaccine transparency")}</small>
+          </span></h2>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg>
+        </a>
+      </div>
       {categories.map(group=>
         <a class="lab-label lab-category" data-lab-topic={group.id} id={group.id}
           href={group.id==="lab-archaeologie" ? "https://alexanderr1991.github.io/VENUS/" : pathFor(lang,topicSlug(group.id))}

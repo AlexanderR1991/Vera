@@ -185,6 +185,9 @@
   .lab-filters select{max-width:100%}
 }
 .v-lab a.lab-label{color:var(--vera-paper);text-decoration:none}
+.v-lab .lab-label.lab-medicine{grid-template-columns:minmax(0,1fr) 1.4rem}
+.lab-medicine h2{grid-row:auto}
+.lab-medicine small{display:block;color:var(--muted);font:400 .85rem/1.45 var(--sans);letter-spacing:normal;overflow-wrap:anywhere}
 .v-lab .lab-legacy{display:none;scroll-margin-top:6rem}
 .v-lab .lab-legacy:target,.v-lab .lab-back{display:block;padding:1.4rem 0}
 .v-lab .lab-list-title{font:400 1.9rem/1.2 var(--serif);padding:2rem 0 1rem;scroll-margin-top:6rem}

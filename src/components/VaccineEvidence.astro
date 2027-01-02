@@ -1,0 +1,130 @@
+---
+import {arms, proportion, differencePoints, efficacyPercent} from "../lib/vaccine-evidence.mjs";
+import {pathFor} from "../lib/paths.mjs";
+const {lang} = Astro.props;
+const t = (de:string, en:string) => lang === "de" ? de : en;
+const format = (n:number, digits = 0) => n.toLocaleString(t("de-DE","en-GB"), {
+  minimumFractionDigits:digits, maximumFractionDigits:digits
+});
+const per = 10000;
+const [vaccine, placebo] = arms;
+---
+<section id="impfstoffe" aria-labelledby="impfstoffe-title">
+  <p class="section-kicker">{t("Impfstofftransparenz · Comirnaty · 2020", "Vaccine transparency · Comirnaty · 2020")}</p>
+  <h2 id="impfstoffe-title">{t("Was bedeuteten die 95 %?", "What did 95% mean?")}</h2>
+  <p class="review">{t("KI-Entwurf · Medizinische Fachprüfung offen · Keine individuelle Impfempfehlung",
+    "AI draft · Medical review pending · No individual vaccination advice")}</p>
+  <div class="comparison">
+    <div>
+      <p>{t(
+        "Die ursprüngliche Studie verglich Menschen, die per Zufall den Impfstoff BNT162b2 oder ein Placebo erhielten. Wie oft erkrankten sie erstmals an COVID-19 mit Symptomen und positivem Labortest?",
+        "The original trial randomly assigned people to receive BNT162b2 or a placebo. How often did they develop a first episode of COVID-19 with symptoms and a positive lab test?"
+      )}</p>
+      <p>{t(
+        "Diese Auswertung zählt Fälle ab dem siebten Tag nach Dosis zwei bei Menschen ohne vorherigen Infektionsnachweis. Die Beobachtung endete für diese Analyse am 14. November 2020.",
+        "This analysis counted cases from seven days after the second dose in people with no prior evidence of infection. The cut-off was 14 November 2020."
+      )}</p>
+    </div>
+    <figure>
+      <figcaption>{t("Erkrankungen im Studienzeitraum", "Cases during the study period")}</figcaption>
+      <fieldset>
+        <legend>{t("Fallzahlen anzeigen", "Show case counts")}</legend>
+        <label><input type="radio" name="med-unit" value="total" checked />{t("Originalzahlen","Original counts")}</label>
+        <label><input type="radio" name="med-unit" value="equal" />{t("Je 10.000","Per 10,000")}</label>
+      </fieldset>
+      {arms.map(arm => <div class="arm">
+        <div class="line"><strong>{arm.name}</strong>
+          <span class="original">{format(arm.cases)} {t("von","of")} {format(arm.participants)}</span>
+          <span class="equal">{format(per * proportion(arm),1)} {t("je","per")} {format(per)}</span>
+        </div>
+        <div class="scale" aria-hidden="true"><i style={{width:100 * proportion(arm) / 0.01 + "%"}}></i></div>
+        <div class="share">{format(100 * proportion(arm),3)} %</div>
+      </div>)}
+      <p class="axis">{t("Beide Balken zeigen Fallanteile auf einer Skala von 0 bis 1 %. Die Umrechnung rundet auf eine Nachkommastelle.",
+        "Both bars show the proportion of cases on a scale from 0 to 1%. Counts per 10,000 are rounded to one decimal place.")}</p>
+    </figure>
+  </div>
+  <p class="reading">{t(
+    "Der Unterschied zwischen den beobachteten Anteilen betrug "+format(differencePoints,2)+" Prozentpunkte. Vergleicht man die Erkrankungsraten pro Beobachtungszeit, war die Rate in der Impfgruppe um "+format(efficacyPercent,1)+" % niedriger. Beide Zahlen beschreiben dieselbe Studie.",
+    "The observed proportions differed by "+format(differencePoints,2)+" percentage points. Comparing cases per unit of follow-up time, the rate in the vaccine group was "+format(efficacyPercent,1)+"% lower. Both figures describe the same trial."
+  )}</p>
+  <p>{t("Aus diesen Zahlen allein lässt sich weder der heutige persönliche Schutz noch die Wirkung auf die Weitergabe des Virus ablesen.",
+    "These figures alone cannot tell you your personal protection today or the effect on transmission.")}</p>
+
+  <details>
+    <summary>{t("Wie rechne ich das nach? Wer hat die Studie bezahlt?", "How can I check the calculation? Who funded the trial?")}</summary>
+    <p>{t(
+      "Für den absoluten Unterschied teilst du in jeder Gruppe die Fälle durch die Teilnehmerzahl. Für die relative Wirksamkeit vergleichst du die Raten pro Personenjahr. Ein Personenjahr entspricht zum Beispiel zwölf Menschen, die jeweils einen Monat beobachtet werden.",
+      "For the absolute difference, divide cases by participants in each group. For relative efficacy, compare rates per person-year. For example, twelve people followed for one month each contribute one person-year."
+    )}</p>
+    <p class="formula">({placebo.cases} / {format(placebo.participants)} − {vaccine.cases} / {format(vaccine.participants)}) × 100 ≈ {format(differencePoints,2)} {t("Prozentpunkte","percentage points")}</p>
+    <p class="formula">[1 − ({vaccine.cases} / {format(vaccine.personYears)}) / ({placebo.cases} / {format(placebo.personYears)})] × 100 ≈ {format(efficacyPercent,1)} %</p>
+    <p>{t(
+      "Die Veröffentlichung gibt für die relative Wirksamkeit ein 95-%-Kredibilitätsintervall von 90,3 bis 97,6 % an. Pfizer und BioNTech finanzierten die Studie. Die US-Arzneimittelbehörde FDA prüfte dieselben Daten. Das ist eine weitere Bewertung derselben Beobachtungen.",
+      "The paper reports a 95% credible interval of 90.3% to 97.6% for relative efficacy. Pfizer and BioNTech funded the trial. The US Food and Drug Administration reviewed the same data. The two reports share one set of observations."
+    )}</p>
+    <p><a href="https://doi.org/10.1056/NEJMoa2034577">Polack et al. · 2020</a> · <a href="https://www.fda.gov/media/144416/download#page=23">{t("FDA · Tabelle 6","FDA · Table 6")}</a></p>
+  </details>
+  <details>
+    <summary>{t("Welche Anweisung trägt die mRNA? Was ist öffentlich?", "What instructions does the mRNA carry? What is public?")}</summary>
+    <p>{t(
+      "Einige Zellen lesen die mRNA und stellen vorübergehend das Spike-Protein her. Das Immunsystem kann es danach wiedererkennen. Der Körper baut die mRNA ab. Sie verändert die menschliche DNA nicht.",
+      "Some cells read the mRNA and temporarily produce the spike protein. The immune system can then recognise it. The body breaks down the mRNA. It does not change human DNA."
+    )} <a href="https://www.ema.europa.eu/en/human-regulatory-overview/public-health-threats/coronavirus-disease-covid-19/covid-19-medicines/covid-19-vaccines-key-facts">{t("EMA · mRNA und DNA","EMA · mRNA and DNA")}</a></p>
+    <p>{t(
+      "Im ersten Bewertungsbericht beschreibt die Europäische Arzneimittel-Agentur (EMA) den Wirkstoff und die Qualitätsprüfung. Spätere Varianten haben eigene Unterlagen. Prüfe immer Produktversion und Datum. Personenbezogene Daten und geschützte Geschäftsangaben können geschwärzt sein.",
+      "The European Medicines Agency (EMA) describes the active substance and quality assessment in its initial report. Later versions have their own documents. Check the version and date. Personal data and confidential commercial information may be redacted."
+    )}</p>
+    <p><a href="https://www.ema.europa.eu/en/documents/assessment-report/comirnaty-epar-public-assessment-report_en.pdf#page=15">{t("Erstbericht · Abschnitt 2.2.2","Initial report · Section 2.2.2")}</a> · <a href="https://www.ema.europa.eu/en/medicines/human/EPAR/comirnaty">{t("Produktinformationen und Risiken","Product information and risks")}</a> · <a href="https://www.ema.europa.eu/en/about-us/how-we-work/access-documents">{t("Unterlagen anfordern","Request documents")}</a></p>
+  </details>
+  <aside aria-labelledby="med-safety">
+    <h3 id="med-safety">{t("Wie fiel ein seltenes Risiko auf?", "How did a rare risk come to light?")}</h3>
+    <p>{t(
+      "Eine zweite Forschungsgruppe wertete Krankenhausdiagnosen aus Dänemark, Finnland, Norwegen und Schweden aus (2020–2021). Bei männlichen 16- bis 24-Jährigen schätzte sie für die 28 Tage nach der zweiten von zwei BNT162b2-Dosen 5,55 zusätzliche Fälle von Herzmuskelentzündung je 100.000 Geimpfte im Vergleich zu ungeimpfter Beobachtungszeit (95-%-Konfidenzintervall 3,70 bis 7,39).",
+      "Another team studied hospital diagnoses in Denmark, Finland, Norway and Sweden in 2020–2021. Among males aged 16 to 24, they estimated 5.55 additional cases of myocarditis per 100,000 vaccinated people in the 28 days after the second of two BNT162b2 doses compared with unvaccinated follow-up time (95% confidence interval 3.70 to 7.39)."
+    )}</p>
+    <p>{t(
+      "Die Registerstudie zeigt einen Zusammenhang auf Gruppenebene. Sie klärt die Ursache eines einzelnen Falls nicht. Mehrere Autoren legten Beziehungen zu Unternehmen außerhalb der Studie offen.",
+      "This registry study shows an association at group level. It cannot determine the cause of an individual case. Several authors disclosed industry ties outside the study."
+    )} <a href="https://pubmed.ncbi.nlm.nih.gov/35442390/">{t("Karlstad et al. · 2022 · Ergebnisse und Interessenkonflikte","Karlstad et al. · 2022 · Results and disclosures")}</a></p>
+    <p><strong>{t("Kann man die beiden Ergebnisse gegeneinander aufrechnen?", "Can we subtract one result from the other?")}</strong> {t(
+      "Nein. Gruppen, Zeitfenster und Erkrankungen unterscheiden sich. Für einen fairen Vergleich bräuchten wir für dieselbe Altersgruppe im selben Zeitraum Daten zu beiden Erkrankungen und ihrer Schwere.",
+      "No. The populations, time windows and outcomes differ. A fair comparison would need data on both outcomes and their severity in the same age group over the same period."
+    )}</p>
+  </aside>
+  <p><a href="#mitmachen">{t("Eine Quelle oder Korrektur einbringen","Contribute a source or correction")} →</a> · <a href={pathFor(lang,"open-source-forschung","lab-medizin")}>{t("Zurück zum Forschungslabor","Back to the research lab")}</a></p>
+</section>
+<style>
+  #impfstoffe {--mint:#81dfd2;overflow-wrap:anywhere}
+  #impfstoffe h2 {margin:.8rem 0}
+  #impfstoffe p {line-height:1.65;margin:0 0 1rem;max-width:76ch}
+  #impfstoffe .review,.axis,.share {color:var(--vera-dim);font-size:.91rem}
+  .comparison {display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);margin:2rem 0;align-items:center}
+  figure {margin:0;padding:1.25rem 0;border-block:1px solid var(--vera-line);font-variant-numeric:tabular-nums}
+  figcaption {color:var(--vera-paper);font-size:1.12rem;font-weight:600}
+  fieldset {border:0;display:flex;flex-wrap:wrap;gap:.45rem 1.2rem;margin:.75rem 0 1.4rem;padding:0;min-width:0}
+  legend {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  label {display:flex;align-items:center;gap:.45rem;min-height:44px;cursor:pointer;font-size:.95rem}
+  input {accent-color:var(--mint);width:1rem;height:1rem;margin:0}
+  .line {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem .75rem}
+  .arm {margin-bottom:1.2rem}
+  .scale {height:.45rem;background:#343b43;margin:.5rem 0 .25rem}
+  .scale i {display:block;height:100%;background:var(--mint)}
+  .share {text-align:right}
+  #impfstoffe .axis {margin:0}
+  @supports selector(:has(*)) {
+    figure:has([value="total"]:checked) .equal,
+    figure:has([value="equal"]:checked) .original {display:none}
+  }
+  @supports not selector(:has(*)) {
+    fieldset {display:none}
+    .equal {flex-basis:100%;text-align:right}
+  }
+  .reading {color:var(--vera-paper);font-size:1.15rem}
+  details {max-width:76ch;border-top:1px solid var(--vera-line)}
+  summary {cursor:pointer;padding:1rem 0;color:var(--mint);font-weight:600}
+  .formula {font:500 1rem var(--vera-mono);color:var(--vera-paper)}
+  aside {margin:2.5rem 0 1.5rem;padding-left:clamp(1rem,3vw,2rem);border-left:2px solid var(--mint)}
+  @media(max-width:54rem){.comparison{grid-template-columns:minmax(0,1fr);gap:1rem}}
+  @media print {#impfstoffe fieldset{display:none} #impfstoffe .line span{display:inline}}
+</style>
