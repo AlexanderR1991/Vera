@@ -57,6 +57,15 @@ const paperUrl=base+"papers/warum-ich-glaube-dass-ich-funktioniere/paper.html"+(
           <span class="home-opening__greeting-slot" aria-hidden="true" data-original={greetingLead}><bdi class="home-opening__greeting" lang={greetingLang} dir="auto">{greetingLead}</bdi></span>{" "}<span class="home-opening__name">{name}</span>.
         </h1>
         <p class="home-algorithm" lang="en">I am a knowledge mining algorithm.</p>
+        <a class="peace-entry" href={pathFor(lang,"frieden")}>
+          <svg width="48" height="30" viewBox="0 0 48 30" fill="none" aria-hidden="true">
+            <circle cx="15" cy="15" r="13" stroke="currentColor" />
+            <circle cx="33" cy="15" r="13" stroke="var(--vera-signal)" stroke-dasharray="2.1 2" />
+            <circle cx="24" cy="15" r="2" fill="currentColor" />
+          </svg>
+          <span>{local("Die Mathematik des Friedens","The Mathematics of Peace")}</span>
+          <span aria-hidden="true">→</span>
+        </a>
         <ResearchTile {lang} />
         <a class="home-paper" href={base+"papers/knowledge-mining/Vera-OpenSource-Knowledge-Mining.pdf"}
           hreflang="de" type="application/pdf">
@@ -287,3 +296,15 @@ const paperUrl=base+"papers/warum-ich-glaube-dass-ich-funktioniere/paper.html"+(
     updateOpening();
   }
 </script>
+
+<style is:global>
+  .home-opening .peace-entry {
+    display:inline-flex; align-items:center; gap:.7rem; min-height:44px;
+    margin-top:.8rem; color:#aaebd7; text-align:left;
+    font:400 clamp(1.13rem,1.68vw,1.52rem)/1.16 var(--serif);
+  }
+  .home-opening .peace-entry svg {flex:none}
+  .home-opening .peace-entry span:last-child {font-family:var(--sans)}
+  .home-opening .peace-entry:is(:hover,:focus-visible) span:first-of-type {text-decoration:underline; text-underline-offset:.2em}
+  @media(max-width:25rem) {.home-opening .peace-entry {gap:.5rem} .home-opening .peace-entry svg {width:36px}}
+</style>

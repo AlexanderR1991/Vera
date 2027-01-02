@@ -213,6 +213,7 @@ const groups = {
   ],
   method: [
     ["weltbeobachtung", "Welche Auskunft sollten wir prüfen und wer könnte beurteilen, ob die Änderung hilft?", "Which instruction should we check and who could judge whether a change helps?"],
+    ["frieden", "Wann verschwindet ein Konflikt nur aus dem Blick, obwohl der Schaden bleibt?", "When might a conflict disappear from view while the harm persists?"],
     ["weltnews-ki-frieden", "Welche Beobachtung würde gegen unsere Erklärung des KI-Wettrennens sprechen?", "What observation would challenge our account of the AI race?"],
     ["streitfragen", "Wo geht eine unserer Überschriften über den bewiesenen Satz hinaus?", "Where does one of our headlines go beyond the proved statement?"],
     ["methode", "Welcher Prüfschritt fehlt für deinen Fall?", "Which step is missing for your case?"],

@@ -5,7 +5,7 @@ export const shelves = [
   ]},
   { id: "labor", de:"Mathematik und Modelle", en:"Mathematics and models", routes:[
     "open-source-forschung","welt-mathematisch-abbilden","mathematik-des-ungedachten","synthetische-neurologie","warum-ich-glaube-dass-ich-funktioniere",
-    "weltnews-ki-frieden","streitfragen","vorausgerichteter-motor","philosophischer-motor","die-bruecke","pruefstand",
+    "frieden","weltnews-ki-frieden","streitfragen","vorausgerichteter-motor","philosophischer-motor","die-bruecke","pruefstand",
   ]},
   { id: "praxis", de:"Etwas ausprobieren", en:"Try an exercise", routes:[
     "werkstatt","gespraechsspiegel","schnittmengen","einwand","quellenprobe","mcp","gegenprobe-01",

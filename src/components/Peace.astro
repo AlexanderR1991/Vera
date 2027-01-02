@@ -1,0 +1,163 @@
+---
+import Layout from "../layouts/SiteLayout.astro";
+import {pathFor} from "../lib/paths.mjs";
+import {bound, guarantees} from "../lib/peace.mjs";
+import "../styles/peace.css";
+
+const {lang} = Astro.props;
+const t = (de: string, en: string) => lang === "de" ? de : en;
+const n = 10;
+const start = guarantees(n, 1, 1);
+const rings = [
+  {label:t("Bruch verhindern","Prevent a breach"), count:start.prevent, vote:t("Nein","No")},
+  {label:t("Bruch auslösen","Cause a breach"), count:start.breach, vote:t("Ja","Yes")}
+];
+const title = t("Die Mathematik des Friedens","The Mathematics of Peace");
+const question = t("Ist der Weg des Friedens immer der schwerste?", "Is the path of peace always the hardest?");
+const fmt = new Intl.NumberFormat(lang);
+---
+<Layout {lang} slug="frieden" pageTitle={title} description={question}>
+  <article class="peace container" data-peace data-n={n}>
+    <header class="pc-hero">
+      <div>
+        <p class="pc-tag">{t("Vera  /  Gedankenexperiment","Vera  /  Thought experiment")}</p>
+        <h1>{t("Die Mathematik des","The Mathematics of")} <em>{t("Friedens","Peace")}</em></h1>
+        <p class="pc-question">{question}</p>
+        <p>{t("Zehn Menschen haben einen Waffenstillstand vereinbart. In unserem Modell entscheidet jede Person mit Ja oder Nein über einen Angriff. Zunächst reicht ein einziges Ja.", "Ten people have agreed to a ceasefire. In our model each person votes yes or no on an attack. At first, a single yes is enough.")}</p>
+        <p>{t("Wie viele Stimmen müssen feststehen, damit der Ausgang sicher ist, egal wie die anderen entscheiden?", "How many votes must be fixed to guarantee the outcome, regardless of how everyone else votes?")}</p>
+      </div>
+      <figure class="pc-panel">
+        <figcaption class="pc-key">
+          <span>{t("01  /  Eine Runde","01  /  One round")}</span>
+          <span>{t("10 Personen","10 people")}</span>
+        </figcaption>
+        <div class="pc-rings">
+          {rings.map(({count,label,vote}) => (
+            <div class="pc-ring">
+              <strong>{label}</strong>
+              <svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor">
+                <circle cx="100" cy="100" r="95" opacity=".34" pathLength="100" stroke-dasharray=".22 1.78" stroke-width="3"/>
+                <circle cx="100" cy="100" r="79" opacity=".32"/>
+                <circle cx="100" cy="100" r="60" opacity=".18"/>
+                {Array.from({length:n}, (_,i) => (
+                  <circle data-vote cx="100" cy="21" r="9" stroke-width="1.6"
+                    transform={"rotate(" + (360 * i / n) + " 100 100)"}
+                    fill={i < count ? "currentColor" : "var(--vera-panel)"}/>
+                ))}
+              </svg>
+              <span class="pc-count"><b data-count>{count}</b>{vote}</span>
+            </div>
+          ))}
+        </div>
+        <p class="pc-legend">{t("Ein Punkt pro Person. Volle Punkte stehen fest, offene bleiben frei. Die Kreise zeigen zwei getrennte Fälle.", "One dot per person. Filled votes are fixed, hollow ones are free. The circles show two separate cases.")}</p>
+        <div data-pc-controls hidden>
+          <label for="pc-votes">{t("Wie viele Ja lösen den Angriff aus?", "How many yes votes trigger the attack?")} <b data-r>1</b></label>
+          <input id="pc-votes" type="range" min="1" max={n} value="1" step="1" />
+          <div class="pc-buttons">
+            <button type="button" data-set="1">{t("Eine Stimme","One vote")}</button>
+            <button type="button" data-set="6">{t("Mehrheit","Majority")}</button>
+            <button type="button" data-set="10">{t("Einstimmig","Unanimous")}</button>
+          </div>
+        </div>
+        <p class="pc-result" role="status" aria-atomic="true" data-summary>{t("10 Nein sichern den Waffenstillstand. Ein Ja genügt für den Bruch.", "10 no votes secure the ceasefire. One yes is enough to break it.")}</p>
+      </figure>
+    </header>
+
+    <section class="pc-row" id="regel">
+      <div>
+        <p class="pc-tag">{t("02  /  Gegenbeispiel","02  /  Counterexample")}</p>
+        <h2>{t("Was kippt das Ergebnis?", "What reverses the result?")}</h2>
+        <p>{t("Verlange Einstimmigkeit für den Angriff. Jetzt kann eine einzige Person ihn verhindern. Dieselben zehn Menschen, die umgekehrte Schwierigkeit. Damit fällt das Wort „immer“.", "Require unanimous approval for the attack. Now one person can stop it. Same ten people, opposite result. That single counterexample rules out “always”.")}</p>
+        <p>{t("Wir zählen die nötigen Festlegungen. Über Mut, Leid, Wahrscheinlichkeit oder die Kosten einer Entscheidung sagt diese Zahl nichts aus.", "We count the decisions needed for a guarantee. This tells us nothing about courage, suffering, probability or the cost of making a choice.")}</p>
+      </div>
+      <div>
+        <table>
+          <caption>{t("Mindestzahl fester Stimmen in einer Runde", "Minimum votes to fix in one round")}</caption>
+          <thead><tr>
+            <th scope="col">{t("Angriff ab","Attack threshold")}</th>
+            <th scope="col">{t("Verhindern","Prevent")}</th>
+            <th scope="col">{t("Auslösen","Cause")}</th>
+          </tr></thead>
+          <tbody>
+            {[1,5,6,10].map(r => (
+              <tr><th scope="row">{r} {t("Ja","yes")}</th>
+                <td>{guarantees(n,r,1).prevent} {t("Nein","no")}</td>
+                <td>{r} {t("Ja","yes")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <details>
+          <summary>{t("Warum genügt genau diese Zahl?", "Why is this the exact minimum?")}</summary>
+          <p>{t("Von n Personen müssen mindestens r zustimmen, damit der Angriff stattfindet. Stehen n − r + 1 Nein fest, bleiben höchstens r − 1 mögliche Ja. Ein Nein weniger lässt bereits r Ja zu.", "Of n people, at least r must agree for an attack to take place. Fix n − r + 1 no votes and at most r − 1 yes votes remain possible. One fewer no would allow r yes votes.")}</p>
+          <p>{t("Umgekehrt erzwingen r feste Ja einen Angriff. Bei weniger festen Ja könnten alle übrigen Nein sagen. Jede Kombination muss möglich sein und alle müssen die Entscheidungsregel einhalten.", "Conversely, r fixed yes votes guarantee an attack. With fewer, everyone else could vote no. We assume every combination is possible and everyone follows the decision rule.")}</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="pc-row" id="zeit">
+      <div>
+        <p class="pc-tag">{t("03  /  Zeit","03  /  Time")}</p>
+        <h2>{t("Eine Runde ist noch kein Weg.", "One round is only the beginning.")}</h2>
+        <p>{t("Stell dir vor, morgen entscheiden alle neu. Um den Waffenstillstand zu halten, muss jede Runde gelingen. Um ihn zu brechen, reicht eine. Wiederholte Stimmen derselben Person zählen einzeln.", "Imagine that tomorrow everyone chooses again. A ceasefire must hold in every round. A breach only has to happen once. Each new vote by the same person counts separately.")}</p>
+        <p>{t("Bei Einstimmigkeit genügt in jeder Runde ein Nein. Nach zehn Runden sind das zehn Nein. Für einen Bruch braucht es zehn Ja in einer einzigen Runde. Ab Runde elf ist die lückenlose Garantie aufwendiger.", "With unanimity, one no per round is enough. Over ten rounds that makes ten no votes. A breach takes ten yes votes in any one round. From round eleven, guaranteeing an unbroken ceasefire takes more votes.")}</p>
+      </div>
+      <figure class="pc-time">
+        <figcaption>{t("Feste Stimmen über T Runden bei n = 10", "Fixed votes over T rounds for n = 10")}</figcaption>
+        <div data-pc-controls hidden>
+          <label for="pc-rounds">{t("Runden","Rounds")} <b data-rounds>4</b></label>
+          <input type="range" id="pc-rounds" min="1" max="15" step="1" value="4" />
+          <p class="pc-legend">{t("Es gilt die Schwelle aus den Kreisen oben.", "Uses the threshold set in the circles above.")} <a href="#pc-votes">{t("Ändern","Change")} ↑</a></p>
+        </div>
+        <div class="pc-totals" role="status" aria-atomic="true">
+          <p>{t("Bruch verhindern","Prevent a breach")} <strong data-total>4 × 10 = 40 {t("Nein","no")}</strong></p>
+          <p>{t("Bruch auslösen","Cause a breach")} <strong data-once>1 {t("Ja","yes")}</strong></p>
+        </div>
+        <p class="pc-legend">{t("Für T Runden und eine Schwelle von r Ja lauten die Minima T × (n − r + 1) und r. Zu Beginn gilt T = 4 und r = 1.", "For T rounds and a threshold of r yes votes, the minimum counts are T × (n − r + 1) and r. Initially T = 4 and r = 1.")}</p>
+      </figure>
+    </section>
+
+    <section class="pc-row" id="rueckkehr">
+      <div>
+        <p class="pc-tag">{t("04  /  Erholung","04  /  Recovery")}</p>
+        <h2>{t("Was geschieht nach dem ersten Fehler?", "What happens after the first mistake?")}</h2>
+        <p>{t("In einer Gruppe verbreitet sich ein falscher Vorwurf. Acht Gespräche drehen sich darum. Erreicht eine Korrektur dieselben Menschen wie der Vorwurf? Oder bleibt die Behauptung in anderen Gruppen lebendig?", "A false accusation spreads through a group. Eight conversations are carrying it. Does a correction reach the same people as the accusation? Or does the story live on in other groups?")}</p>
+        <p>{t("Ein zweites Modell beginnt mit acht aktiven Konfliktherden. Wir zählen auch jeden Herd mit, der weiterbesteht. Angenommen, ihre Zahl sinkt in jeder Runde im bedingten Mittel um mindestens die Hälfte. Neue äußere Störungen bleiben aus.", "A second model starts with eight active conflicts. Any conflict that persists still counts. Suppose the conditional average falls by at least half each round, with no new external shocks.")}</p>
+      </div>
+      <figure class="pc-decay">
+        <figcaption>{t("Obergrenze für die mittlere Zahl aktiver Konfliktherde", "Upper bound on the expected number of active conflicts")}</figcaption>
+        <div class="pc-bars">
+          {[0,1,2,3,4].map(tick => (
+            <div>
+              <b>{fmt.format(bound(8,0.5,tick))}</b>
+              <i aria-hidden="true" style={"height:" + bound(100,0.5,tick) + "%"}></i>
+              <span>{tick}</span>
+            </div>
+          ))}
+        </div>
+        <p class="pc-legend">{t("Runde 0 bis 4 · Modellwerte. 0,5 ist eine Grenze für den Durchschnitt vieler möglicher Verläufe. In einem einzelnen Verlauf kann die Zahl sogar steigen.", "Rounds 0 to 4 · Model values. 0.5 bounds the average across possible histories. In any one history the count may even rise.")}</p>
+        <details>
+          <summary>{t("Wann klingt die Kette sicher ab?", "When does the chain die out?")}</summary>
+          <p>{t("Xₜ ist die nichtnegative ganze Zahl aktiver Herde. Für einen festen Faktor 0 ≤ q < 1 gelte in jeder Runde E[Xₜ₊₁ | Xₜ] ≤ q Xₜ. Wiederholtes Mitteln ergibt", "Xₜ is the nonnegative integer count of active conflicts. Assume E[Xₜ₊₁ | Xₜ] ≤ q Xₜ in each round for a fixed 0 ≤ q < 1. Taking expectations repeatedly gives")}</p>
+          <p class="pc-equation">P(Xₜ ≥ 1) ≤ E[Xₜ] ≤ 8 · q<sup>t</sup> → 0</p>
+          <p>{t("Jeder Verlauf mit einem aktiven Herd trägt mindestens eins zum Zählwert bei. Darum gilt die erste Ungleichung. Null bleibt unter der Annahme null. Die Kette endet also mit Wahrscheinlichkeit eins, ohne festen Endtermin. Ob reale Konflikte diese Annahme erfüllen, ist offen.", "Every history with an active conflict contributes at least one to the count. This gives the first inequality. Under the assumption, zero stays zero. The chain therefore ends with probability one, with no fixed deadline. Whether real conflicts satisfy this assumption is an open question.")}</p>
+        </details>
+      </figure>
+    </section>
+
+    <section class="pc-end" id="praxis">
+      <p class="pc-tag">{t("Veras Leitfrage","Vera’s guiding question")}</p>
+      <h2>{t("Wie machen wir es leichter, Schaden zu stoppen und Fehler zu korrigieren?", "How can we make it easier to stop harm and correct mistakes?")}</h2>
+      <p>{t("Eine Gruppe kann auch still werden, weil die betroffene Person ausgeschlossen wurde. Die Zahl der sichtbaren Konflikte fällt auf null. Der Schaden bleibt.", "A group can go quiet because the person affected has been excluded. The visible conflict count drops to zero. The harm remains.")}</p>
+      <p>{t("Darum prüfen wir bei Vera, wen eine Korrektur erreicht, wer noch sicher widersprechen kann und ob ein Fehler rückgängig zu machen ist. Bei Gefahr hat Schutz Vorrang. Niemand schuldet anderen eine Versöhnung.", "At Vera we ask who receives a correction, who can still disagree safely and whether a mistake can be reversed. Safety comes first when someone is at risk. Nobody owes anyone reconciliation.")}</p>
+      <nav aria-label={t("Weiterdenken","Explore further")}>
+        <a href={pathFor(lang,"einwand")}>{t("Einen Einwand prüfen","Test an objection")} →</a>
+        <a href={pathFor(lang,"weltnews-ki-frieden")}>{t("Zwingt uns KI zum Frieden?", "Will AI force us to make peace?")} →</a>
+      </nav>
+    </section>
+  </article>
+</Layout>
+<script>
+  import {initPeace} from "../client/peace.mjs";
+  initPeace();
+</script>
